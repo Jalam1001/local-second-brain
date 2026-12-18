@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -120,7 +121,7 @@ private fun AskScreen() {
             singleLine = false, maxLines = 3,
         )
         Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(null to "All", "document" to "Docs", "image" to "Images", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
+            listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Images", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
                 FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp) },
                     modifier = Modifier.testTag("filter_${key ?: "all"}"))
             }

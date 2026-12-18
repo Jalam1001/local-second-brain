@@ -68,6 +68,15 @@ class BrainService : Service() {
     }
 
     private fun modelRoutes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiServer.ApiResponse? = when {
+        path == "/device" && method == "GET" -> ApiServer.ApiResponse(200, JSONObject()
+            .put("all_files_access", android.os.Environment.isExternalStorageManager())
+            .put("storage_roots", org.json.JSONArray(app.storageRoots()))
+            .put("android_sdk", android.os.Build.VERSION.SDK_INT)
+            .put("device", android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
+            .put("abis", org.json.JSONArray(android.os.Build.SUPPORTED_ABIS.toList()))
+            .put("app_version", BuildConfig.VERSION_NAME)
+            .put("max_heap_mb", Runtime.getRuntime().maxMemory() / 1_048_576)
+            .put("heap_used_mb", (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1_048_576))
         path == "/models" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.models.describe()))
         path == "/models/download" && method == "POST" ->
             if (app.models.startDownload()) ApiServer.ApiResponse(202, JSONObject().put("started", true))
