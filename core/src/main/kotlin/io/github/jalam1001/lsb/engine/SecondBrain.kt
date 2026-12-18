@@ -141,6 +141,9 @@ class SecondBrain(
         val t0 = System.currentTimeMillis()
         return try {
             val a = Rag.answer(lm, r.parsed, r.hits, onText = onText)
+            if (a.saysNotFound && r.hits.first().score >= STRONG_MATCH)
+                return r.copy(rag = a, llmNote = "the answer model said it could not find this, although the search found closely matching files; the summary of what you have and where is shown instead",
+                    tookMillis = r.retrievalMillis + (System.currentTimeMillis() - t0))
             r.copy(answer = a.text, answerKind = "llm", rag = a, tookMillis = r.retrievalMillis + (System.currentTimeMillis() - t0))
         } catch (e: Throwable) {
             r.copy(llmNote = "the language model failed: ${e.message ?: e.javaClass.simpleName}; the summary is shown instead")
@@ -148,4 +151,9 @@ class SecondBrain(
     }
 
     fun file(id: Long): FileRecord? = store.file(id)
+
+    companion object {
+        /** Retrieval confidence above which a "not found" from the answer model is treated as the model's mistake. */
+        const val STRONG_MATCH = 0.6f
+    }
 }

@@ -193,3 +193,13 @@ class NameAndFrameTest {
         kotlin.test.assertNull(io.github.jalam1001.lsb.extraction.image.ImageExtractor.gifFrames("notagif".toByteArray()))
     }
 }
+
+class ApkNameTextTest {
+    @Test
+    fun screenNamesAreSpelledOut() {
+        val i = io.github.jalam1001.lsb.extraction.apk.ApkInfo("Arity", "org.woheller69.arity", "1.0", 1, 21, 34, emptyList(),
+            listOf("org.woheller69.arity.Calculator", "org.woheller69.arity.ShowGraph"), emptyList(), emptyList(), emptyList())
+        val t = io.github.jalam1001.lsb.extraction.apk.ApkExtractor.nameText(i)
+        assertTrue(t.startsWith("Android app Arity") && t.contains("calculator") && t.contains("Screens: Calculator, Show Graph."), t)
+    }
+}

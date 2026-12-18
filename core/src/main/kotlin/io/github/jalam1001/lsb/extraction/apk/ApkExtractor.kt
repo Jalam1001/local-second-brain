@@ -51,7 +51,12 @@ class ApkExtractor(private val platform: ApkPlatform) : Extractor {
         meta["services"] = info.services.size.toString()
         meta["receivers"] = info.receivers.size.toString()
         meta["providers"] = info.providers.size.toString()
-        return Extraction(meta, listOf(Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = "AndroidManifest", text = describe(file, info))))
+        val chunks = listOf(
+            Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = "AndroidManifest", text = describe(file, info)),
+            // A short second passage with only the names, so meaning search is not diluted by the permission list.
+            Chunk(ordinal = 1, sourceType = SourceType.METADATA, locator = "app and screen names", text = nameText(info)),
+        )
+        return Extraction(meta, chunks)
     }
 
     companion object {
@@ -69,6 +74,19 @@ class ApkExtractor(private val platform: ApkPlatform) : Extractor {
             "pdf" to "PDF documents", "mgr" to "manager", "nav" to "navigation", "vpn" to "virtual private network",
             "kb" to "keyboard", "dict" to "dictionary", "notes" to "notes", "wx" to "weather", "fm" to "radio", "tv" to "television",
         )
+
+        private fun spaced(s: String) = s.replace(Regex("([a-z])([A-Z])"), "$1 $2").replace('_', ' ').trim()
+
+        /** "Android app Arity (arity, calculator). Screens: Calculator, Show Graph, ..." built from names inside the package. */
+        fun nameText(i: ApkInfo) = buildString {
+            append("Android app ").append(i.label ?: short(i.packageName))
+            val screens = i.activities.map { spaced(short(it)) }.filter { it.isNotBlank() && !it.contains('$') }.distinct().take(8)
+            val words = nameWords(i.label, i.packageName + (screens.firstOrNull()?.let { "." + it.replace(" ", "") } ?: ""))
+            if (words.isNotBlank()) append(" (").append(words.split(' ').joinToString(", ")).append(")")
+            append(".")
+            if (screens.isNotEmpty()) append(" Screens: ").append(screens.joinToString(", ")).append(".")
+            if (i.description != null) append(" ").append(i.description)
+        }
 
         /** Splits the label and the package's last parts into words (ArityCalc -> arity calc) and spells out short forms. */
         fun nameWords(label: String?, packageName: String): String {

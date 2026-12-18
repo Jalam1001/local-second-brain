@@ -167,7 +167,7 @@ class ApiServer(
                 val answer = JSONObject().put("text", r.answer).put("kind", r.answerKind)
                 val rag = r.rag
                 if (rag != null) {
-                    answer.put("model", rag.modelId)
+                    answer.put("model", rag.modelId).put("model_text", rag.text)
                         .put("citations", JSONArray(rag.cited.map { n -> r.hits[n - 1].let { h ->
                             JSONObject().put("source", n).put("file_id", h.file.id).put("name", h.file.name).put("location", h.file.location) } }))
                         .put("citations_added_by_app", JSONArray(rag.addedCitations))

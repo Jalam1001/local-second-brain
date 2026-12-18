@@ -100,6 +100,17 @@ def wait_api(seconds=60):
     return False
 
 
+def wait_ui(rid, seconds=30):
+    """Waits until an element with this test tag is on screen (the UI can be slow while the answer model holds memory)."""
+    end = time.time() + seconds
+    while True:
+        xml = ui_dump()
+        if f'resource-id="{rid}"' in xml or time.time() > end:
+            return xml
+        sh("input keyevent 4", check=False) if "android:id/aerr" in xml or "Close app" in xml else None
+        time.sleep(2)
+
+
 def launch():
     sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity")
     adb("forward", "tcp:8080", "tcp:8080")
@@ -491,7 +502,10 @@ def main():
     # ---------------------------------------------------------------- V15 UI
     def v15():
         launch(); time.sleep(2)
-        xml = ui_dump(); tap_id(xml, "tab_ask"); time.sleep(1)
+        xml = wait_ui("tab_ask")
+        if 'resource-id="tab_ask"' not in xml:
+            sh(f"am force-stop {PKG}"); launch(); xml = wait_ui("tab_ask", 60)
+        tap_id(xml, "tab_ask"); time.sleep(1)
         xml = ui_dump(); tap_id(xml, "query"); time.sleep(0.5)
         sh("input text 'Find%sa%sposter%sabout%sartificial%sintelligence'")
         sh("input keyevent 111", check=False)  # hide keyboard
