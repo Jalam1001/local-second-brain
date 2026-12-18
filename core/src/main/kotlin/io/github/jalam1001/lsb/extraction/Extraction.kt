@@ -55,3 +55,9 @@ interface Extractor {
 }
 
 class UnsupportedFormatException(msg: String) : Exception(msg)
+
+/** Reads files directly from the local filesystem by absolute path. */
+object LocalFileAccess : FileAccess {
+    override fun open(location: String): InputStream = java.io.File(location).inputStream()
+    override fun exists(location: String) = java.io.File(location).isFile
+}

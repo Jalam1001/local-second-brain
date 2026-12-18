@@ -20,6 +20,7 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.1.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.xerial:sqlite-jdbc:3.47.1.0")
+    testImplementation("org.json:json:20240303")
 }
 
 tasks.test {
@@ -28,6 +29,7 @@ tasks.test {
     environment("LSB_MODELS_DIR", System.getenv("LSB_MODELS_DIR") ?: "")
     environment("LSB_DATASET_DIR", System.getenv("LSB_DATASET_DIR") ?: "")
     environment("LSB_REPORT_DIR", System.getenv("LSB_REPORT_DIR") ?: "")
+    environment("LSB_REFERENCE_DIR", System.getenv("LSB_REFERENCE_DIR") ?: "")
     maxHeapSize = "3g"
     testLogging {
         events("passed", "skipped", "failed")

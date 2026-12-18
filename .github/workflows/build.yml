@@ -1,0 +1,57 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Cache model files
+        uses: actions/cache@v4
+        with:
+          path: ~/lsb-models
+          key: models-${{ hashFiles('models/pins.json') }}
+      - name: Download pinned models and verify checksums
+        run: python3 tools/fetch_models.py fetch ~/lsb-models
+      - name: Python reference outputs (tokenizers, preprocessing, ONNX)
+        run: |
+          python3 -m pip install --quiet onnxruntime==1.20.1 "transformers==4.47.1" pillow numpy
+          python3 tools/reference.py ~/lsb-models ~/lsb-reference
+      - name: Unit, persistence and model parity tests
+        env:
+          LSB_MODELS_DIR: /home/runner/lsb-models
+          LSB_REFERENCE_DIR: /home/runner/lsb-reference
+          LSB_REPORT_DIR: /home/runner/lsb-report
+        run: ./gradlew --no-daemon :core:test :api:test
+      - name: Build release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
+      - name: Summary
+        if: always()
+        run: |
+          ls -la app/android/build/outputs/apk/release/ || true
+          cat ~/lsb-report/*.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk
+          path: app/android/build/outputs/apk/release/*.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            core/build/reports/tests
+            core/build/test-results
+            api/build/test-results
+            /home/runner/lsb-report

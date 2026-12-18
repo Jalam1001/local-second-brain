@@ -1,0 +1,49 @@
+package io.github.jalam1001.lsb.inference
+
+import io.github.jalam1001.lsb.engine.ModelStatus
+import java.io.File
+
+/**
+ * Loads the encoders from a directory laid out as in [ModelCatalog]
+ * (minilm/..., clip/...). Encoders are created on first use and kept.
+ */
+open class ModelDir(val dir: File, private val threads: Int = 4) : ModelStatus {
+    private var text: TextEncoder? = null
+    private var visual: VisualEncoder? = null
+    private var textError: String? = null
+    private var visualError: String? = null
+
+    fun filesPresent(model: String) = ModelCatalog.files.filter { it.model == model }.all { File(dir, it.path).isFile }
+
+    override fun textReady() = filesPresent("text")
+    override fun visualReady() = filesPresent("visual")
+
+    @Synchronized fun textEncoder(): TextEncoder? {
+        text?.let { return it }
+        if (!textReady()) return null
+        return try { MiniLmEncoder(File(dir, "minilm"), threads).also { text = it; textError = null } }
+        catch (e: Throwable) { textError = e.toString(); null }
+    }
+
+    @Synchronized fun visualEncoder(): VisualEncoder? {
+        visual?.let { return it }
+        if (!visualReady()) return null
+        return try { ClipEncoder(File(dir, "clip"), threads).also { visual = it; visualError = null } }
+        catch (e: Throwable) { visualError = e.toString(); null }
+    }
+
+    /** Closes loaded sessions, e.g. after new model files were installed. */
+    @Synchronized fun unload() {
+        text?.close(); visual?.close(); text = null; visual = null
+    }
+
+    override fun describe(): Map<String, Any?> = mapOf(
+        "directory" to dir.absolutePath,
+        "text_model" to mapOf("name" to "all-MiniLM-L6-v2 (int8 ONNX)", "dimensions" to 384, "installed" to textReady(), "loaded" to (text != null), "error" to textError),
+        "visual_model" to mapOf("name" to "CLIP ViT-B/32 (int8 ONNX)", "dimensions" to 512, "installed" to visualReady(), "loaded" to (visual != null), "error" to visualError),
+        "files" to ModelCatalog.files.map { f ->
+            val file = File(dir, f.path)
+            mapOf("path" to f.path, "present" to file.isFile, "bytes" to (if (file.isFile) file.length() else 0L), "expected_bytes" to f.bytes, "license" to f.license)
+        },
+    )
+}

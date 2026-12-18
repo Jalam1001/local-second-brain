@@ -1,0 +1,300 @@
+package io.github.jalam1001.lsb.app
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings as AndroidSettings
+import android.webkit.MimeTypeMap
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
+import io.github.jalam1001.lsb.engine.QueryResult
+import io.github.jalam1001.lsb.model.Category
+import io.github.jalam1001.lsb.retrieval.Answer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        BrainService.start(this)
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        setContent { App() }
+    }
+}
+
+// Larger type throughout, as requested: body text 18 sp, titles 22 sp.
+private val big = Typography().let { t ->
+    t.copy(
+        bodyLarge = t.bodyLarge.copy(fontSize = 19.sp, lineHeight = 27.sp),
+        bodyMedium = t.bodyMedium.copy(fontSize = 17.sp, lineHeight = 24.sp),
+        titleLarge = t.titleLarge.copy(fontSize = 24.sp),
+        titleMedium = t.titleMedium.copy(fontSize = 20.sp),
+        labelLarge = t.labelLarge.copy(fontSize = 17.sp),
+    )
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun App() {
+    val dark = androidx.compose.foundation.isSystemInDarkTheme()
+    MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme(), typography = big) {
+        var tab by rememberSaveable { mutableIntStateOf(0) }
+        Scaffold(
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
+            topBar = {
+                Column(Modifier.statusBarsPadding()) {
+                    TabRow(selectedTabIndex = tab) {
+                        listOf("Ask", "Folders", "Setup").forEachIndexed { i, label ->
+                            Tab(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${label.lowercase()}"),
+                                text = { Text(label, fontSize = 19.sp) })
+                        }
+                    }
+                }
+            },
+        ) { pad ->
+            Box(Modifier.padding(pad).fillMaxSize()) {
+                when (tab) { 0 -> AskScreen(); 1 -> FoldersScreen(); else -> SetupScreen() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AskScreen() {
+    val app = LsbApp.of(LocalContext.current)
+    val scope = rememberCoroutineScope()
+    var text by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf<String?>(null) }
+    var result by remember { mutableStateOf<QueryResult?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    fun run() {
+        if (text.isBlank() || busy) return
+        busy = true
+        scope.launch {
+            val cats = filter?.let { Category.parse(it) }?.let { setOf(it) }
+            result = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats) }.getOrNull() }
+            busy = false
+        }
+    }
+
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        OutlinedTextField(
+            value = text, onValueChange = { text = it },
+            modifier = Modifier.fillMaxWidth().testTag("query"),
+            label = { Text("Ask about your files") },
+            placeholder = { Text("Find everything I have about neural networks") },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { run() }),
+            singleLine = false, maxLines = 3,
+        )
+        Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(null to "All", "document" to "Docs", "image" to "Images", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
+                FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp) },
+                    modifier = Modifier.testTag("filter_${key ?: "all"}"))
+            }
+        }
+        Button(onClick = { run() }, enabled = !busy, modifier = Modifier.padding(vertical = 8.dp).testTag("ask")) {
+            Text(if (busy) "Searching..." else "Ask")
+        }
+        val r = result
+        if (r != null) {
+            Text(r.answer, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer").padding(bottom = 4.dp))
+            Text("Summary composed from the results below (${r.hits.size} results, ${r.tookMillis} ms)",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                itemsIndexed(r.hits) { i, hit ->
+                    Card(Modifier.fillMaxWidth().testTag("result_$i")) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(hit.file.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text("${hit.file.category.label} · ${hit.file.format.uppercase()} · relevance %.2f".format(hit.score),
+                                style = MaterialTheme.typography.bodyMedium)
+                            Text(hit.file.location, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                            hit.evidence.firstOrNull()?.let { ev ->
+                                val where = ev.chunk.locator?.let { " ($it)" } ?: ""
+                                Text("Matched by ${ev.matchedBy.replace('_', ' ')}, from ${Answer.provenance(ev.chunk.sourceType)}$where",
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (ev.chunk.text.isNotBlank()) Text(ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4)
+                            }
+                            TextButton(onClick = { openFile(context, hit.file.location) }) { Text("Open") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun openFile(context: android.content.Context, location: String) {
+    val f = File(location)
+    val uri = try { FileProvider.getUriForFile(context, context.packageName + ".files", f) } catch (e: Exception) { return }
+    val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase()) ?: "*/*"
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (_: ActivityNotFoundException) { }
+}
+
+/** Maps a document-tree URI (primary:Documents/x) to a filesystem path. */
+private fun treeToPath(uri: Uri): String? {
+    val id = uri.lastPathSegment ?: return null
+    val colon = id.indexOf(':'); if (colon < 0) return null
+    val vol = id.substring(0, colon); val rel = id.substring(colon + 1)
+    val base = if (vol == "primary") Environment.getExternalStorageDirectory().absolutePath else "/storage/$vol"
+    return if (rel.isEmpty()) base else "$base/$rel"
+}
+
+@Composable
+private fun FoldersScreen() {
+    val context = LocalContext.current
+    val app = LsbApp.of(context)
+    var tick by remember { mutableIntStateOf(0) }
+    var path by rememberSaveable { mutableStateOf("") }
+    var message by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) { while (true) { delay(700); tick++ } }
+    val granted = remember(tick) { Environment.isExternalStorageManager() }
+    val roots = remember(tick) { app.brain.roots() }
+    val p = remember(tick) { app.brain.progress() }
+    val stats = remember(tick / 3) { runCatching { app.brain.stats() }.getOrNull() }
+
+    fun add(location: String) {
+        val f = File(location.trim().trimEnd('/'))
+        message = when {
+            location.isBlank() -> "Type a folder path or choose a folder."
+            !f.isDirectory -> "That folder does not exist or cannot be read."
+            app.storageRoots().none { f.absolutePath == it || f.absolutePath.startsWith("$it/") } -> "Choose a folder in shared storage."
+            else -> { app.brain.store.addRoot(f.absolutePath, f.name.ifEmpty { f.absolutePath }); path = ""; "Added ${f.absolutePath}" }
+        }
+        tick++
+    }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let { treeToPath(it) }?.let { add(it) } }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (!granted) {
+            Text("Second Brain needs \"All files access\" to read the folders you choose. It only reads them and never changes or uploads your files.")
+            Button(onClick = {
+                context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
+            }, modifier = Modifier.testTag("grant_access")) { Text("Allow all files access") }
+        }
+        Text("Folders to index", style = MaterialTheme.typography.titleLarge)
+        if (roots.isEmpty()) Text("No folders yet.")
+        roots.forEach { r ->
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text(r.location, Modifier.weight(1f))
+                TextButton(onClick = { app.brain.store.removeRoot(r.id); tick++ }) { Text("Remove") }
+            }
+        }
+        OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Folder path") },
+            placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
+            OutlinedButton(onClick = { picker.launch(null) }) { Text("Choose folder") }
+        }
+        message?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
+        HorizontalDivider()
+        val ready = app.models.textReady() && app.models.visualReady()
+        if (!ready) Text("Install the models on the Setup tab before indexing.", color = MaterialTheme.colorScheme.error)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { BrainService.start(context, BrainService.ACTION_INDEX); tick++ }, enabled = ready && granted && roots.isNotEmpty() && !p.running,
+                modifier = Modifier.testTag("index")) { Text("Index now") }
+            OutlinedButton(onClick = { app.brain.cancelIndexing() }, enabled = p.running) { Text("Cancel") }
+        }
+        val progressText = if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
+            (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
+        else if (p.finishedAtMillis != null) "Last run: scanned ${p.scanned}, new ${p.added}, changed ${p.modified}, unchanged ${p.unchanged}, removed ${p.removed}, " +
+            "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
+        else "Not indexed yet."
+        Text(progressText, modifier = Modifier.testTag("progress"))
+        if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
+        p.recentErrors.takeIf { it.isNotEmpty() }?.let { Text("Recent problems:\n" + it.takeLast(5).joinToString("\n"), style = MaterialTheme.typography.bodySmall) }
+        HorizontalDivider()
+        if (stats != null) {
+            Text("Index", style = MaterialTheme.typography.titleLarge)
+            Text(
+                "${stats.files} files: " + Category.entries.joinToString(", ") { "${stats.byCategory[it] ?: 0} ${it.label}" } +
+                    ".\nChunks ${stats.chunks}, text vectors ${stats.vectors["text"] ?: 0}, visual vectors ${stats.vectors["visual"] ?: 0}." +
+                    "\nDatabase ${"%.1f".format(stats.databaseBytes / 1e6)} MB.",
+                modifier = Modifier.testTag("stats"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SetupScreen() {
+    val context = LocalContext.current
+    val app = LsbApp.of(context)
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { delay(700); tick++ } }
+    val st = remember(tick) { app.models.state }
+    val textOk = remember(tick) { app.models.textReady() }
+    val visOk = remember(tick) { app.models.visualReady() }
+    var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download/local-second-brain-models") }
+    var apiOn by remember { mutableStateOf(app.settings.apiEnabled) }
+    var token by remember { mutableStateOf(app.settings.apiToken) }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("Models", style = MaterialTheme.typography.titleLarge)
+        Text("Text model (all-MiniLM-L6-v2): " + if (textOk) "installed" else "not installed", modifier = Modifier.testTag("model_text"))
+        Text("Image model (CLIP ViT-B/32): " + if (visOk) "installed" else "not installed", modifier = Modifier.testTag("model_visual"))
+        Text("Both run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
+            style = MaterialTheme.typography.bodyMedium)
+        if (st.running) {
+            Text("Installing ${st.currentFile ?: ""}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
+            LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
+            OutlinedButton(onClick = { app.models.cancelInstall() }) { Text("Cancel") }
+        } else {
+            st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
+            Button(onClick = { app.models.startDownload() }, enabled = !(textOk && visOk), modifier = Modifier.testTag("download_models")) { Text("Download models") }
+            OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Or import from folder") },
+                modifier = Modifier.fillMaxWidth(), singleLine = true)
+            OutlinedButton(onClick = { app.models.startImport(File(importPath)) }, enabled = !(textOk && visOk)) { Text("Import models") }
+        }
+        HorizontalDivider()
+        Text("Local REST API", style = MaterialTheme.typography.titleLarge)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f))
+            Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
+        }
+        OutlinedTextField(value = token, onValueChange = { token = it }, label = { Text("Access token (optional)") },
+            supportingText = { Text("When set, requests must send: Authorization: Bearer <token>") },
+            modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedButton(onClick = { app.settings.apiToken = token; BrainService.start(context, BrainService.ACTION_RESTART_API) }) { Text("Save token") }
+        BrainService.apiError?.let { Text("API problem: $it", color = MaterialTheme.colorScheme.error) }
+        HorizontalDivider()
+        Text("Privacy", style = MaterialTheme.typography.titleLarge)
+        Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. The only network use is the one-time model download.",
+            style = MaterialTheme.typography.bodyMedium)
+        Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall)
+    }
+}

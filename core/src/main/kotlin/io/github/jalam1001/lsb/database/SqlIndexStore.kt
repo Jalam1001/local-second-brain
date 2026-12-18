@@ -159,7 +159,7 @@ class SqlIndexStore(private val db: SqlDb) : IndexStore {
         if (category != null) { where += "category = ?"; args += category.name }
         if (status != null) { where += "status = ?"; args += status.name }
         val w = if (where.isEmpty()) "" else "WHERE " + where.joinToString(" AND ")
-        return db.query("SELECT $fileCols FROM files $w ORDER BY location LIMIT ? OFFSET ?", args + listOf(limit, offset), ::fileRow)
+        return db.query("SELECT $fileCols FROM files $w ORDER BY location LIMIT ${limit.coerceIn(0, 100000)} OFFSET ${offset.coerceAtLeast(0)}", args, ::fileRow)
     }
 
     private fun chunkRow(r: Row) = Chunk(r.long(0), r.long(1), r.long(2).toInt(), SourceType.valueOf(r.string(3)!!), r.string(4), r.string(5)!!)

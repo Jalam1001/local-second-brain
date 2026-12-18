@@ -102,7 +102,7 @@ class ApiServer(
                 .put("endpoints", JSONArray(listOf(
                     "GET /status", "GET /stats", "GET /categories", "GET /roots", "POST /roots", "DELETE /roots/{id}",
                     "POST /index", "GET /index/progress", "POST /index/cancel", "POST /search", "POST /query",
-                    "GET /files", "GET /sources/{id}", "GET /models", "POST /models/install",
+                    "GET /files", "GET /sources/{id}", "GET /models", "POST /models/download", "POST /models/import",
                 ))))
             path == "/status" && method == "GET" -> ok(JSONObject()
                 .put("service", "Local Second Brain")
@@ -140,6 +140,8 @@ class ApiServer(
             }
             path == "/index" && method == "POST" -> {
                 if (brain.roots().isEmpty()) throw ApiError(409, "no_roots", "add a folder first (POST /roots)")
+                if (!brain.models.textReady() || !brain.models.visualReady())
+                    throw ApiError(409, "models_missing", "install the models first (POST /models/download or POST /models/import)")
                 val ids = body?.optJSONArray("roots")?.let { a -> (0 until a.length()).map { a.getLong(it) }.toSet() }
                 if (!brain.startIndexing(ids)) throw ApiError(409, "already_running", "an indexing run is already in progress")
                 ApiResponse(202, JSONObject().put("started", true).put("progress", Json.progress(brain.progress())))

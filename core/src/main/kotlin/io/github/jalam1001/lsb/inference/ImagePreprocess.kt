@@ -21,9 +21,10 @@ object ImagePreprocess {
 
     fun clip(img: Rgb): FloatArray {
         val (w, h) = img.width to img.height
-        val scale = SIZE.toDouble() / min(w, h)
-        val nw = max(SIZE, (w * scale).roundToInt())
-        val nh = max(SIZE, (h * scale).roundToInt())
+        // Same output size rule as transformers' CLIPImageProcessor: the short side
+        // becomes 224 and the long side is truncated, not rounded.
+        val nw = if (w <= h) SIZE else max(SIZE, (SIZE.toLong() * w / h).toInt())
+        val nh = if (h <= w) SIZE else max(SIZE, (SIZE.toLong() * h / w).toInt())
         val resized = resizeBicubic(img, nw, nh)
         val left = (nw - SIZE) / 2
         val top = (nh - SIZE) / 2

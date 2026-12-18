@@ -1,0 +1,144 @@
+package io.github.jalam1001.lsb.app
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.IBinder
+import android.os.PowerManager
+import android.util.Log
+import io.github.jalam1001.lsb.api.ApiServer
+import org.json.JSONObject
+import java.io.File
+import kotlin.concurrent.thread
+
+/**
+ * Keeps the engine alive while the app is in the background: hosts the
+ * loopback REST API and runs indexing with a progress notification.
+ */
+class BrainService : Service() {
+    private var api: ApiServer? = null
+    private var monitor: Thread? = null
+    private var wake: PowerManager.WakeLock? = null
+    @Volatile private var stopping = false
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Second Brain service", NotificationManager.IMPORTANCE_LOW))
+        startForeground(NOTE_ID, note("Ready"), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        startApi()
+        monitor = thread(name = "lsb-monitor", isDaemon = true) { watch() }
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_INDEX -> LsbApp.of(this).let { app ->
+                if (app.models.textReady() && app.models.visualReady()) app.brain.startIndexing()
+            }
+            ACTION_RESTART_API -> { api?.stop(); api = null; startApi() }
+            ACTION_STOP -> { stopping = true; stopSelf() }
+        }
+        return START_STICKY
+    }
+
+    private fun startApi() {
+        val app = LsbApp.of(this)
+        if (!app.settings.apiEnabled) return
+        try {
+            api = ApiServer(
+                brain = app.brain,
+                port = app.settings.apiPort,
+                token = { app.settings.apiToken.ifBlank { null } },
+                appVersion = BuildConfig.VERSION_NAME,
+                extra = { method, path, body -> modelRoutes(app, method, path, body) },
+                allowedRootPrefixes = { app.storageRoots() },
+            ).also { it.start(5_000, true) }
+            Log.i(TAG, "REST API listening on 127.0.0.1:${app.settings.apiPort}")
+        } catch (e: Exception) {
+            Log.e(TAG, "REST API failed to start", e)
+            apiError = e.message
+        }
+    }
+
+    private fun modelRoutes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiServer.ApiResponse? = when {
+        path == "/models" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.models.describe()))
+        path == "/models/download" && method == "POST" ->
+            if (app.models.startDownload()) ApiServer.ApiResponse(202, JSONObject().put("started", true))
+            else throw ApiServer.ApiError(409, "already_running", "a model installation is already running")
+        path == "/models/import" && method == "POST" -> {
+            val folder = body?.optString("path")?.takeIf { it.isNotBlank() }
+                ?: throw ApiServer.ApiError(400, "missing_path", "give the folder that holds minilm/ and clip/ as {\"path\": ...}")
+            val f = File(folder)
+            if (app.storageRoots().none { folder == it || folder.startsWith("$it/") } || !f.isDirectory)
+                throw ApiServer.ApiError(400, "bad_path", "folder not found in shared storage")
+            if (app.models.startImport(f)) ApiServer.ApiResponse(202, JSONObject().put("started", true))
+            else throw ApiServer.ApiError(409, "already_running", "a model installation is already running")
+        }
+        else -> null
+    }
+
+    /** Updates the notification and holds a wake lock while indexing runs. */
+    private fun watch() {
+        val nm = getSystemService(NotificationManager::class.java)
+        var last = ""
+        while (!stopping) {
+            val app = LsbApp.of(this)
+            val p = app.brain.progress()
+            val text = when {
+                p.running -> "Indexing: ${p.processed} of ${p.toProcess} files" + (p.current?.let { " - " + it.substringAfterLast('/') } ?: "")
+                app.models.state.running -> "Installing models: ${app.models.state.bytesDone / 1_000_000} of ${app.models.state.bytesTotal / 1_000_000} MB"
+                else -> "Ready" + if (api != null) " - API on 127.0.0.1:${app.settings.apiPort}" else ""
+            }
+            if (p.running || app.models.state.running) acquire() else release()
+            if (text != last) { nm.notify(NOTE_ID, note(text)); last = text }
+            try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
+        }
+    }
+
+    private fun acquire() {
+        if (wake?.isHeld == true) return
+        wake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "lsb:index").also { it.acquire(6 * 3600_000L) }
+    }
+
+    private fun release() { wake?.let { if (it.isHeld) it.release() }; wake = null }
+
+    private fun note(text: String): Notification {
+        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        return Notification.Builder(this, CHANNEL)
+            .setSmallIcon(android.R.drawable.ic_menu_search)
+            .setContentTitle("Second Brain")
+            .setContentText(text)
+            .setContentIntent(open)
+            .setOngoing(true)
+            .build()
+    }
+
+    override fun onDestroy() {
+        stopping = true
+        monitor?.interrupt()
+        api?.stop()
+        release()
+        super.onDestroy()
+    }
+
+    companion object {
+        const val TAG = "LSB"
+        const val CHANNEL = "brain"
+        const val NOTE_ID = 1
+        const val ACTION_INDEX = "io.github.jalam1001.lsb.INDEX"
+        const val ACTION_RESTART_API = "io.github.jalam1001.lsb.RESTART_API"
+        const val ACTION_STOP = "io.github.jalam1001.lsb.STOP"
+        @Volatile var apiError: String? = null
+
+        fun start(context: Context, action: String? = null) {
+            context.startForegroundService(Intent(context, BrainService::class.java).setAction(action))
+        }
+    }
+}

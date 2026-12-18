@@ -157,3 +157,13 @@ class QueryParserTest {
 class KeywordTest {
     @Test fun stems() { assertEquals(listOf("neural", "network"), Keywords.queryTerms("neural networks")) }
 }
+
+class ModelCatalogTest {
+    /** The app's pinned model list must match models/pins.json written by the pinning workflow. */
+    @Test fun matchesPins() {
+        val pins = java.io.File("../models/pins.json").readText()
+        for (f in io.github.jalam1001.lsb.inference.ModelCatalog.files) {
+            assertTrue(f.sha256 in pins && f.url in pins && "\"bytes\": ${f.bytes}" in pins, f.path)
+        }
+    }
+}
