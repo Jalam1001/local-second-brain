@@ -174,3 +174,22 @@ class ModelCatalogTest {
         }
     }
 }
+
+class NameAndFrameTest {
+    @Test
+    fun apkNameWordsSpellOutShortForms() {
+        val w = io.github.jalam1001.lsb.extraction.apk.ApkExtractor.nameWords("ArityCalc", "org.woheller69.arity")
+        assertTrue(w.contains("arity") && w.contains("calc") && w.contains("calculator"), w)
+    }
+
+    @Test
+    fun gifFramesAreCounted() {
+        // 2-frame 1x1 GIF, global colour table of 2 entries.
+        val header = "GIF89a".toByteArray() + byteArrayOf(1, 0, 1, 0, 0x80.toByte(), 0, 0) + ByteArray(6)
+        val gce = byteArrayOf(0x21, 0xF9.toByte(), 4, 0, 10, 0, 0, 0)
+        val frame = byteArrayOf(0x2C, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x4C, 0x01, 0)
+        val gif = header + gce + frame + gce + frame + byteArrayOf(0x3B)
+        assertEquals(2, io.github.jalam1001.lsb.extraction.image.ImageExtractor.gifFrames(gif))
+        kotlin.test.assertNull(io.github.jalam1001.lsb.extraction.image.ImageExtractor.gifFrames("notagif".toByteArray()))
+    }
+}

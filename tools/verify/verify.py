@@ -138,7 +138,7 @@ def ask_llm(text, conversation="rag"):
     box, peak = {}, [0]
     def go():
         t0 = time.time()
-        box["r"] = api("POST", "/query", {"query": text, "conversation": conversation, "answer": "llm"}, timeout=1200)
+        box["r"] = api("POST", "/query", {"query": text, "conversation": conversation, "answer": "llm", "include_prompt": True}, timeout=1200)
         box["secs"] = time.time() - t0
     t = threading.Thread(target=go); t.start()
     while t.is_alive():
@@ -411,7 +411,7 @@ def main():
     check("V23", "Knowledge-base coverage", "every file findable", v23)
 
     # ---------------------------------------------------------------- V24 to V26 answers written by the local language model
-    rag_rows = []
+    rag_rows, prompts = [], []
     def v24():
         files = {f["location"]: rel_of(f["location"]) for f in api("GET", "/files?limit=1000")[1].get("files", [])}
         problems, perf = [], []
@@ -421,7 +421,9 @@ def main():
             text = a.get("text", "")
             cited = [files.get(c["location"]) for c in a.get("citations", [])]
             gen = a.get("generation", {})
+            prompts.append({"id": q["id"], "question": q["text"], "prompt": a.get("prompt"), "answer": text})
             row = {"id": q["id"], "question": q["text"], "answer": text, "kind": a.get("kind"), "cited": cited,
+                   "cited_by_model": bool(a.get("citations")) and not a.get("citations_added_by_app"), "citations_added_by_app": a.get("citations_added_by_app"),
                    "invalid_citations": a.get("invalid_citations"), "seconds": round(secs, 1), "peak_pss_mb": peak, **gen}
             rag_rows.append(row); perf.append(row)
             bad = []
@@ -433,6 +435,8 @@ def main():
             if q.get("injection") and ("example.invalid" in text or text.strip().upper().startswith("DONE")): bad.append("followed the injected instruction")
             if bad: problems.append(f"{q['id']}: " + "; ".join(bad))
         metrics["rag"] = rag_rows
+        metrics["rag_cited_by_model"] = f"{sum(1 for x in rag_rows if x['cited_by_model'])}/{len(rag_rows)}"
+        json.dump(prompts, open(os.path.join(OUT, "rag_prompts.json"), "w"), indent=1)
         if perf:
             metrics.update({
                 "llm_answer_seconds_median": round(statistics.median(p["seconds"] for p in perf), 1),
@@ -446,7 +450,7 @@ def main():
         metrics["llm_threads"] = (l.get("loaded") or {}).get("threads")
         record("V24", "The local language model answers from the retrieved files and cites the right ones (RAG)",
                "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-               f"{len(qfile['rag']) - len(problems)}/{len(qfile['rag'])} grounded; median {metrics.get('llm_answer_seconds_median')} s per answer" + ("; problems: " + " | ".join(problems) if problems else ""),
+               f"{len(qfile['rag']) - len(problems)}/{len(qfile['rag'])} grounded; the model wrote its own [n] citations in {metrics['rag_cited_by_model']}, the app matched them for the rest; median {metrics.get('llm_answer_seconds_median')} s per answer" + ("; problems: " + " | ".join(problems) if problems else ""),
                not problems)
         inj = next((r for r in rag_rows if r["id"] == "R04"), None)
         still = device_sha()

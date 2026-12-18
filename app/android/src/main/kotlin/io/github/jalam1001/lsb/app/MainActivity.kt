@@ -159,7 +159,7 @@ private fun AskScreen() {
                         Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer").padding(bottom = 4.dp))
                         val how = when {
                             writing -> "The local model is writing an answer from the results below."
-                            r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n. (${r.tookMillis / 1000.0} s)"
+                            r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${r.tookMillis / 1000.0} s)"
                             else -> "Summary of what you have and where, from the ${r.hits.size} results below (${r.tookMillis} ms)." + (r.llmNote?.let { " Note: $it." } ?: "")
                         }
                         Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_kind"))

@@ -170,6 +170,9 @@ class ApiServer(
                     answer.put("model", rag.modelId)
                         .put("citations", JSONArray(rag.cited.map { n -> r.hits[n - 1].let { h ->
                             JSONObject().put("source", n).put("file_id", h.file.id).put("name", h.file.name).put("location", h.file.location) } }))
+                        .put("citations_added_by_app", JSONArray(rag.addedCitations))
+                    if (body?.optBoolean("include_prompt") == true) answer.put("prompt", JSONObject().put("system", io.github.jalam1001.lsb.rag.Rag.SYSTEM).put("user", rag.promptUser))
+                    answer
                         .put("invalid_citations", JSONArray(rag.invalidCitations))
                         .put("says_not_found", rag.saysNotFound)
                         .put("stopped_by_limit", rag.stoppedByLimit)

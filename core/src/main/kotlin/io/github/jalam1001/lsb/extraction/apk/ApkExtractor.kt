@@ -63,6 +63,25 @@ class ApkExtractor(private val platform: ApkPlatform) : Extractor {
 
         private fun short(name: String) = name.substringAfterLast('.')
 
+        /** Common short forms in app names, spelled out so meaning search can match them. */
+        private val ABBREVIATIONS = mapOf(
+            "calc" to "calculator", "cam" to "camera", "cal" to "calendar", "msg" to "messages", "sms" to "text messages",
+            "pdf" to "PDF documents", "mgr" to "manager", "nav" to "navigation", "vpn" to "virtual private network",
+            "kb" to "keyboard", "dict" to "dictionary", "notes" to "notes", "wx" to "weather", "fm" to "radio", "tv" to "television",
+        )
+
+        /** Splits the label and the package's last parts into words (ArityCalc -> arity calc) and spells out short forms. */
+        fun nameWords(label: String?, packageName: String): String {
+            val parts = (listOfNotNull(label) + packageName.split('.').drop(1).filter { it.length > 2 && it !in setOf("android", "com", "org", "app", "apps") })
+            val words = LinkedHashSet<String>()
+            for (p in parts) for (w in p.replace(Regex("([a-z])([A-Z])"), "$1 $2").replace(Regex("([A-Za-z])([0-9])"), "$1 $2").split(Regex("[^A-Za-z0-9]+"))) {
+                val lw = w.lowercase(); if (lw.length < 2) continue
+                words += lw
+                ABBREVIATIONS.entries.firstOrNull { (k, _) -> lw == k || (lw.endsWith(k) && lw.length > k.length + 2) }?.let { words += it.value }
+            }
+            return words.joinToString(" ")
+        }
+
         fun describe(file: FileRecord, i: ApkInfo) = buildString {
             append("Android application")
             if (i.label != null) append(" \"").append(i.label).append("\"")
@@ -71,6 +90,7 @@ class ApkExtractor(private val platform: ApkPlatform) : Extractor {
             append(". APK file ").append(file.name).append(", ").append("%.1f".format(file.size / 1048576.0)).append(" MB.")
             androidVersion(i.minSdk)?.let { append(" Requires ").append(it).append(" or newer.") }
             androidVersion(i.targetSdk)?.let { append(" Targets ").append(it).append(".") }
+            nameWords(i.label, i.packageName).takeIf { it.isNotBlank() }?.let { append(" Name words: ").append(it).append('.') }
             if (i.description != null) append(" Description: ").append(i.description).append('.')
             if (i.permissions.isNotEmpty()) append(" Requests permissions: ").append(i.permissions.joinToString(", ") { short(it) }).append(".")
             else append(" Requests no permissions.")

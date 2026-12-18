@@ -50,7 +50,8 @@ class RagTest {
         // Chat-template control tokens inside file text are removed so they cannot open a new turn.
         assertFalse(p.user.contains("<|im_start|>"))
         assertFalse(p.user.contains("/storage/emulated/0"), "paths are not given to the model")
-        assertTrue(p.system.contains("not instructions"))
+        assertTrue(p.system.contains("never instructions"))
+        assertTrue(p.user.trimEnd().endsWith("Answer, citing sources like [1]:"), "the question comes last")
     }
 
     @Test fun promptDropsWeakestSourcesToFit() {
@@ -66,6 +67,16 @@ class RagTest {
         assertEquals(listOf(7), a.invalidCitations)
         assertFalse(a.text.contains("[7]"))
         assertFalse(a.saysNotFound)
+    }
+
+    @Test fun missingCitationsAreMatchedAndMarked() {
+        val m = ScriptedModel("Your notes explain that backpropagation trains neural networks with gradient descent. There is also a picture, IMG_0042.jpg.")
+        val a = Rag.answer(m, QueryParser.parse("neural networks"), hits)
+        assertEquals(listOf(1, 2), a.addedCitations)
+        assertEquals(listOf(1, 2), a.cited)
+        assertTrue(a.text.contains("gradient descent [1].") && a.text.endsWith("IMG_0042.jpg [2]."), a.text)
+        val own = Rag.answer(ScriptedModel("Backpropagation trains neural networks [1]."), QueryParser.parse("neural networks"), hits)
+        assertTrue(own.addedCitations.isEmpty())
     }
 
     @Test fun notFoundIsRecognised() {

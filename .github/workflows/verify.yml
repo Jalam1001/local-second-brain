@@ -16,10 +16,10 @@ jobs:
     steps:
       - name: Free disk space for the emulator and the answer model
         run: |
-          df -h /
+          df -h /; nproc; grep -m1 flags /proc/cpuinfo | grep -o "avx2\|fma" | sort -u | tr "\n" " "
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift /opt/microsoft /opt/google/chrome
           sudo docker image prune --all --force > /dev/null 2>&1 || true
-          df -h /
+          df -h /; nproc; grep -m1 flags /proc/cpuinfo | grep -o "avx2\|fma" | sort -u | tr "\n" " "
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -50,7 +50,7 @@ jobs:
           mkdir -p /tmp/apk && cp app/android/build/outputs/apk/release/*.apk /tmp/apk/
           rm -rf app/android/build/intermediates app/android/.cxx core/build api/build
           mkdir -p app/android/build/outputs/apk/release && cp /tmp/apk/*.apk app/android/build/outputs/apk/release/
-          df -h /
+          df -h /; nproc; grep -m1 flags /proc/cpuinfo | grep -o "avx2\|fma" | sort -u | tr "\n" " "
           touch verification/.started
       - name: Enable KVM
         run: |
@@ -67,7 +67,7 @@ jobs:
           ram-size: 4096M
           heap-size: 576M
           disk-size: 6000M
-          cores: 4
+          cores: 2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           script: python3 tools/verify/verify.py app/android/build/outputs/apk/release/app-release.apk ~/lsb-dataset tools/dataset/queries.json verification || true

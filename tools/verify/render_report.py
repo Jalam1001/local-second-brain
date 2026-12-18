@@ -43,7 +43,7 @@ if m.get("rag"):
     lines += ["## Answers written by the local language model", "", "Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.", ""]
     for x in m["rag"]:
         lines += [f"{x['id']} \"{x['question']}\" ({x.get('seconds')} s, {x.get('prompt_tokens')} prompt tokens, {x.get('output_tokens')} answer tokens)", "",
-                  "> " + (x.get("answer") or "").replace("\n", "\n> "), "", f"Cited: {', '.join(c or '?' for c in x.get('cited') or []) or 'none'}.", ""]
+                  "> " + (x.get("answer") or "").replace("\n", "\n> "), "", f"Cited: {', '.join(c or '?' for c in x.get('cited') or []) or 'none'}" + ("" if x.get("cited_by_model") or not x.get("citations_added_by_app") else " (numbers added by the app, the model wrote none)") + ".", ""]
     for x in m.get("rag_not_found") or []:
         lines += [f"{x['id']} not found: {x.get('answer')}", ""]
 if m.get("findability"):
