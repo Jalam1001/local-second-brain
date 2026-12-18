@@ -119,22 +119,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.0059030307456851006
+    "text": 0.01998911425471306
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.09448637813329697
+    "text": 0.08979509770870209
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": -0.008104748092591763
+    "text": 0.0014743832871317863
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.09515177458524704
+    "text": 0.09735463559627533
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -231,7 +231,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.1627202033996582,
+    "text": 0.16218887269496918,
     "visual": 0.23200801014900208
    }
   ]
@@ -356,22 +356,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.07617920637130737
+    "text": 0.08362088352441788
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.14145494997501373
+    "text": 0.1472039818763733
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.04707847908139229
+    "text": 0.05046593025326729
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.09761320054531097
+    "text": 0.08919709920883179
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -466,7 +466,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.13999778032302856,
+    "text": 0.1712343543767929,
     "visual": 0.2232867181301117
    }
   ]
@@ -593,22 +593,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": -0.03517434746026993
+    "text": -0.027514945715665817
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": -0.048233095556497574
+    "text": -0.04527933895587921
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": -0.036807429045438766
+    "text": -0.028547989204525948
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": -0.0392155759036541
+    "text": -0.033238187432289124
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -703,7 +703,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.12495612353086472,
+    "text": 0.14257633686065674,
     "visual": 0.23432059586048126
    }
   ]
@@ -827,22 +827,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.022041797637939453
+    "text": 0.02493886649608612
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.024381421506404877
+    "text": 0.03175758197903633
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.03424232825636864
+    "text": 0.04339393973350525
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.09794557839632034
+    "text": 0.10055903345346451
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -938,7 +938,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.1493285447359085,
+    "text": 0.11194922029972076,
     "visual": 0.22511322796344757
    }
   ]
@@ -1061,22 +1061,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.08987592160701752
+    "text": 0.08502434939146042
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.04363936558365822
+    "text": 0.06619767844676971
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.0626293420791626
+    "text": 0.061338987201452255
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.06651315838098526
+    "text": 0.08042013645172119
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -1171,7 +1171,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.13092322647571564,
+    "text": 0.10080457478761673,
     "visual": 0.2327108532190323
    }
   ]
@@ -1297,22 +1297,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.02370886132121086
+    "text": 0.049554504454135895
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.16794143617153168
+    "text": 0.18682505190372467
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.0961928516626358
+    "text": 0.1049850732088089
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.09832701832056046
+    "text": 0.12338188290596008
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -1407,7 +1407,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.24613936245441437,
+    "text": 0.2739006578922272,
     "visual": 0.22590908408164978
    }
   ]
@@ -1534,22 +1534,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.004067030735313892
+    "text": 0.020274098962545395
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.16552719473838806
+    "text": 0.16303813457489014
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.04689231514930725
+    "text": 0.04364325851202011
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.003930955193936825
+    "text": 0.0052375178784132
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -1644,7 +1644,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.09509310126304626,
+    "text": 0.10363607853651047,
     "visual": 0.2260868102312088
    }
   ]
@@ -1770,22 +1770,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.03589624539017677
+    "text": 0.05606767162680626
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.07923008501529694
+    "text": 0.09859240055084229
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.06760723888874054
+    "text": 0.07131794840097427
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.11514636874198914
+    "text": 0.11575724184513092
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -1881,7 +1881,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.08610168844461441,
+    "text": 0.11855009943246841,
     "visual": 0.23018667101860046
    }
   ]
@@ -2006,22 +2006,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": -0.09566250443458557
+    "text": -0.08849409222602844
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.01294537354260683
+    "text": 0.02140061929821968
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": -0.004832103382796049
+    "text": 0.02408279851078987
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.03319274261593819
+    "text": 0.04005100950598717
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -2116,7 +2116,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.08522750437259674,
+    "text": 0.1360672265291214,
     "visual": 0.19253811240196228
    }
   ]
@@ -2242,22 +2242,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.035047102719545364
+    "text": 0.03271649777889252
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": -0.0018177330493927002
+    "text": -0.011524669826030731
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.07868123799562454
+    "text": 0.07771925628185272
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.09072546660900116
+    "text": 0.08456281572580338
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -2353,7 +2353,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.061411358416080475,
+    "text": -0.0008375271572731435,
     "visual": 0.21490199863910675
    }
   ]
@@ -2478,24 +2478,24 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.04773236811161041,
+    "text": 0.04941274970769882,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.4548110067844391,
+    "text": 0.44366416335105896,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.0329488106071949
+    "text": 0.04776822403073311
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.04821639880537987
+    "text": 0.07048419862985611
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -2590,7 +2590,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.12753574550151825,
+    "text": 0.11818838119506836,
     "visual": 0.22415468096733093
    }
   ]
@@ -2716,22 +2716,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.035047102719545364
+    "text": 0.03271649777889252
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": -0.0018177330493927002
+    "text": -0.011524669826030731
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.07868123799562454
+    "text": 0.07771925628185272
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.09072546660900116
+    "text": 0.08456281572580338
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -2827,7 +2827,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.061411358416080475,
+    "text": -0.0008375271572731435,
     "visual": 0.21490199863910675
    }
   ]
@@ -2952,22 +2952,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.04696907103061676
+    "text": 0.06334124505519867
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.053094591945409775
+    "text": 0.06793788820505142
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.008577794767916203
+    "text": 0.004919736180454493
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.11667420715093613
+    "text": 0.10875846445560455
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -3062,7 +3062,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.21782882511615753,
+    "text": 0.22218506038188934,
     "visual": 0.210426464676857
    }
   ]
@@ -3187,22 +3187,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": -7.345154881477356e-05
+    "text": 0.0022905217483639717
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": -0.002174021676182747
+    "text": 0.004248779267072678
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.039028722792863846
+    "text": 0.05885531008243561
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": -0.0118465106934309
+    "text": -0.011432936415076256
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -3297,7 +3297,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.06930701434612274,
+    "text": 0.07281414419412613,
     "visual": 0.22714506089687347
    }
   ]
@@ -3422,22 +3422,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.013894324190914631
+    "text": 0.015452264808118343
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.023703787475824356
+    "text": 0.026118336245417595
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": -0.05584924668073654
+    "text": -0.04682992771267891
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.0019241536501795053
+    "text": 0.010893203318119049
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -3532,7 +3532,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.050870660692453384,
+    "text": 0.06295478343963623,
     "visual": 0.22844305634498596
    }
   ]
@@ -3657,22 +3657,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.016797954216599464
+    "text": 0.0220231581479311
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.015417281538248062
+    "text": 0.0025756130926311016
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.0923725962638855
+    "text": 0.07396779954433441
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.027493033558130264
+    "text": 0.02592681348323822
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -3767,7 +3767,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.19573773443698883,
+    "text": 0.1852826327085495,
     "visual": 0.22614750266075134
    }
   ]
@@ -3892,22 +3892,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.036649901419878006
+    "text": 0.04253331199288368
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.031366825103759766
+    "text": 0.030595820397138596
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.05655255541205406
+    "text": 0.025994153693318367
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.14468351006507874
+    "text": 0.12697331607341766
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -4002,7 +4002,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.09160321205854416,
+    "text": 0.10770170390605927,
     "visual": 0.2280074506998062
    }
   ]
@@ -4126,22 +4126,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.09658084064722061
+    "text": 0.09834161400794983
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.0075853001326322556
+    "text": -0.0015742513351142406
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.09738349169492722
+    "text": 0.0986846536397934
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.13119250535964966
+    "text": 0.1329292207956314
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -4236,7 +4236,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.051776934415102005,
+    "text": 0.047983426600694656,
     "visual": 0.21845431625843048
    }
   ]
@@ -4361,22 +4361,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.04803194850683212
+    "text": 0.04463723674416542
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.1411709040403366
+    "text": 0.11768411099910736
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.05167730525135994
+    "text": 0.044561613351106644
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.10357779264450073
+    "text": 0.11238225549459457
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -4471,7 +4471,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.07685177028179169,
+    "text": 0.10553736239671707,
     "visual": 0.23300738632678986
    }
   ]
@@ -4596,22 +4596,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": 0.05894036963582039
+    "text": 0.06826934218406677
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.07282382994890213
+    "text": 0.07206890732049942
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.07235661894083023
+    "text": 0.06514082103967667
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.12588822841644287
+    "text": 0.12486391514539719
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -4706,7 +4706,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.17136843502521515,
+    "text": 0.1438508778810501,
     "visual": 0.2126799076795578
    }
   ]
@@ -4831,22 +4831,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": -0.02714514546096325
+    "text": -0.029850101098418236
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.01825859397649765
+    "text": -0.0016301784198731184
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.023324616253376007
+    "text": 0.07183919101953506
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.04126983508467674
+    "text": 0.07897017896175385
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -4941,7 +4941,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.16813406348228455,
+    "text": 0.16754402220249176,
     "visual": 0.19647713005542755
    }
   ]
@@ -5066,22 +5066,22 @@
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
     "category": "apk",
-    "text": -0.01574232056736946
+    "text": -0.016294829547405243
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
     "category": "apk",
-    "text": 0.0239383764564991
+    "text": 0.007328292820602655
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
     "category": "apk",
-    "text": 0.06683004647493362
+    "text": 0.06259094178676605
    },
    {
     "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
     "category": "apk",
-    "text": 0.04997079446911812
+    "text": 0.0469835102558136
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
@@ -5176,7 +5176,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.15263310074806213,
+    "text": 0.13144882023334503,
     "visual": 0.22530516982078552
    }
   ]
