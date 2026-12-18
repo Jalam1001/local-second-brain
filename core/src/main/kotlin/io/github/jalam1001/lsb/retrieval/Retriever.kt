@@ -1,0 +1,160 @@
+package io.github.jalam1001.lsb.retrieval
+
+import io.github.jalam1001.lsb.database.IndexStore
+import io.github.jalam1001.lsb.database.Keywords
+import io.github.jalam1001.lsb.database.VectorMatrix
+import io.github.jalam1001.lsb.inference.TextEncoder
+import io.github.jalam1001.lsb.inference.VisualEncoder
+import io.github.jalam1001.lsb.inference.l2normalize
+import io.github.jalam1001.lsb.model.Category
+import io.github.jalam1001.lsb.model.Chunk
+import io.github.jalam1001.lsb.model.FileRecord
+import io.github.jalam1001.lsb.model.IndexStatus
+import io.github.jalam1001.lsb.model.Spaces
+
+/** Thresholds for deciding relevance. Defaults were calibrated on the controlled test collection (docs/benchmarks.md). */
+data class RetrievalConfig(
+    /** Text (MiniLM) cosine at which a passage starts to count as relevant, and at which it is certainly relevant. */
+    val textLow: Float = 0.30f,
+    val textHigh: Float = 0.55f,
+    /** CLIP text-to-image cosine bounds. */
+    val visualLow: Float = 0.22f,
+    val visualHigh: Float = 0.30f,
+    /** A visual hit must also be within this margin of the best visual hit for the query. */
+    val visualMargin: Float = 0.04f,
+    /** Minimum share of query terms a keyword-only hit must contain. */
+    val keywordCoverage: Float = 0.99f,
+    val maxResults: Int = 20,
+)
+
+/** Why a file matched: one piece of evidence with its provenance. */
+data class Evidence(
+    val chunk: Chunk,
+    /** "semantic_text", "visual", or "keyword". */
+    val matchedBy: String,
+    val similarity: Float,
+)
+
+data class Hit(
+    val file: FileRecord,
+    val score: Float,
+    val evidence: List<Evidence>,
+)
+
+data class SearchTimings(val encodeMillis: Long, val searchMillis: Long)
+
+/**
+ * Retrieval and ranking engine (PRD section 11, item 8): hybrid search over
+ * the TEXT space (MiniLM), the VISUAL space (CLIP) and the keyword index,
+ * grouped per file. Scores from different spaces are mapped onto a common
+ * 0..1 confidence scale before being combined.
+ */
+class Retriever(
+    private val store: IndexStore,
+    private val textEncoder: () -> TextEncoder?,
+    private val visualEncoder: () -> VisualEncoder?,
+    var config: RetrievalConfig = RetrievalConfig(),
+) {
+    private var cacheVersion = -1L
+    private val cache = HashMap<String, VectorMatrix>()
+
+    @Synchronized private fun matrix(space: String, dim: Int): VectorMatrix {
+        val v = store.version()
+        if (v != cacheVersion) { cache.clear(); cacheVersion = v }
+        return cache.getOrPut(space) { store.vectors(space, dim) }
+    }
+
+    /** Raw per-file similarity scores, exposed for the evaluation harness. */
+    data class Scores(val text: Map<Long, Pair<Long, Float>>, val visual: Map<Long, Pair<Long, Float>>, val keyword: Map<Long, Pair<Long, Float>>)
+
+    var lastTimings: SearchTimings? = null; private set
+
+    fun scores(q: ParsedQuery): Scores {
+        val t0 = System.nanoTime()
+        val te = textEncoder()
+        val ve = visualEncoder()
+        val qText = te?.encode(listOf(q.subject))?.first()
+        val qVis = ve?.let { enc ->
+            val vs = enc.encodeText(listOf(q.visualPhrase, q.subject))
+            // Average the phrase and the bare subject (a light prompt ensemble).
+            val v = FloatArray(vs[0].size) { (vs[0][it] + vs[1][it]) / 2f }
+            l2normalize(v)
+        }
+        val t1 = System.nanoTime()
+        val text = if (qText != null) bestPerFile(topK(matrix(Spaces.TEXT, te.dim), qText, 300)) else emptyMap()
+        val visual = if (qVis != null) bestPerFile(topK(matrix(Spaces.VISUAL, ve.dim), qVis, 300)) else emptyMap()
+        val terms = Keywords.queryTerms(q.subject)
+        val kwRaw = store.keywordSearch(terms, 300)
+        val kw = HashMap<Long, Pair<Long, Float>>()
+        if (terms.isNotEmpty()) {
+            val chunks = store.chunks(kwRaw.map { it.first })
+            for ((cid, _) in kwRaw) {
+                val c = chunks[cid] ?: continue
+                val toks = Keywords.tokens(c.text)
+                val covered = terms.count { t -> toks.any { it.startsWith(t) } }.toFloat() / terms.size
+                val prev = kw[c.fileId]
+                if (prev == null || covered > prev.second) kw[c.fileId] = cid to covered
+            }
+        }
+        lastTimings = SearchTimings((t1 - t0) / 1_000_000, (System.nanoTime() - t1) / 1_000_000)
+        return Scores(text, visual, kw)
+    }
+
+    private fun topK(m: VectorMatrix, q: FloatArray, k: Int): List<Pair<Long, Float>> {
+        if (m.size == 0) return emptyList()
+        val sims = FloatArray(m.size)
+        val d = m.dim
+        for (i in 0 until m.size) {
+            var s = 0f
+            val base = i * d
+            for (j in 0 until d) s += m.data[base + j] * q[j]
+            sims[i] = s
+        }
+        return sims.indices.sortedByDescending { sims[it] }.take(k).map { m.chunkIds[it] to sims[it] }
+    }
+
+    private fun bestPerFile(hits: List<Pair<Long, Float>>): Map<Long, Pair<Long, Float>> {
+        val chunks = store.chunks(hits.map { it.first })
+        val best = HashMap<Long, Pair<Long, Float>>()
+        for ((cid, s) in hits) {
+            val fid = chunks[cid]?.fileId ?: continue
+            if ((best[fid]?.second ?: -2f) < s) best[fid] = cid to s
+        }
+        return best
+    }
+
+    private fun conf(s: Float, low: Float, high: Float) = ((s - low) / (high - low)).coerceIn(0f, 1f)
+
+    fun search(q: ParsedQuery, categories: Set<Category> = q.categories, limit: Int = config.maxResults): List<Hit> {
+        val sc = scores(q)
+        val c = config
+        val bestVisual = sc.visual.values.maxOfOrNull { it.second } ?: 0f
+        val fileIds = sc.text.keys + sc.visual.keys + sc.keyword.keys
+        val chunkIds = (sc.text.values + sc.visual.values + sc.keyword.values).map { it.first }
+        val chunks = store.chunks(chunkIds)
+        val hits = ArrayList<Hit>()
+        for (fid in fileIds) {
+            val file = store.file(fid) ?: continue
+            if (file.status != IndexStatus.INDEXED) continue
+            if (categories.isNotEmpty() && file.category !in categories) continue
+            val ev = ArrayList<Evidence>()
+            var score = 0f
+            sc.text[fid]?.let { (cid, s) ->
+                val conf = conf(s, c.textLow, c.textHigh)
+                if (conf > 0f) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "semantic_text", s) } }
+            }
+            sc.visual[fid]?.let { (cid, s) ->
+                val conf = conf(s, c.visualLow, c.visualHigh)
+                if (conf > 0f && s >= bestVisual - c.visualMargin) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "visual", s) } }
+            }
+            sc.keyword[fid]?.let { (cid, cov) ->
+                if (cov >= c.keywordCoverage) {
+                    score = maxOf(score, 0.35f) + 0.1f
+                    if (ev.none { it.chunk.id == cid }) chunks[cid]?.let { ev += Evidence(it, "keyword", cov) }
+                }
+            }
+            if (ev.isNotEmpty() && score > 0f) hits += Hit(file, score.coerceAtMost(1f), ev.sortedByDescending { it.similarity })
+        }
+        return hits.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.file.name }).take(limit)
+    }
+}

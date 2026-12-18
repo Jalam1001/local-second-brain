@@ -1,0 +1,209 @@
+package io.github.jalam1001.lsb.api
+
+import fi.iki.elonen.NanoHTTPD
+import io.github.jalam1001.lsb.engine.SecondBrain
+import io.github.jalam1001.lsb.model.Category
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+import java.io.File
+
+/**
+ * Local REST API (PRD section 12). Binds to 127.0.0.1 only. Requests whose
+ * Host header is not a loopback name are refused, which blocks web pages from
+ * reaching the API through DNS rebinding. An optional bearer token can be
+ * required. The API uses the same [SecondBrain] engine as the app.
+ */
+class ApiServer(
+    private val brain: SecondBrain,
+    port: Int = 8080,
+    private val token: () -> String? = { null },
+    private val appVersion: String = "dev",
+    /** Platform-specific routes (model management). Return null when the route is not handled. */
+    private val extra: (method: String, path: String, body: JSONObject?) -> ApiResponse? = { _, _, _ -> null },
+    /** Locations new roots may be added under (storage the app is allowed to read). */
+    private val allowedRootPrefixes: () -> List<String> = { listOf("/") },
+) : NanoHTTPD("127.0.0.1", port) {
+
+    class ApiResponse(val status: Int, val body: Any)
+
+    class ApiError(val status: Int, val code: String, override val message: String) : Exception(message)
+
+    override fun serve(session: IHTTPSession): Response {
+        return try {
+            checkHost(session)
+            checkToken(session)
+            val method = session.method.name
+            val path = session.uri.trimEnd('/').ifEmpty { "/" }
+            val body = readBody(session)
+            val r = route(method, path, body, session.parms)
+            json(r.status, r.body)
+        } catch (e: ApiError) {
+            error(e.status, e.code, e.message)
+        } catch (e: JSONException) {
+            error(400, "bad_json", "request body is not valid JSON: ${e.message}")
+        } catch (e: Exception) {
+            error(500, "internal_error", e.toString())
+        }
+    }
+
+    private fun checkHost(s: IHTTPSession) {
+        val host = (s.headers["host"] ?: "").substringBefore(':').lowercase()
+        if (host.isNotEmpty() && host !in setOf("127.0.0.1", "localhost", "[::1]", "::1"))
+            throw ApiError(403, "forbidden_host", "only loopback host names are accepted")
+    }
+
+    private fun checkToken(s: IHTTPSession) {
+        val t = token() ?: return
+        val auth = s.headers["authorization"] ?: ""
+        if (auth != "Bearer $t") throw ApiError(401, "unauthorized", "missing or wrong bearer token (see the app's API settings)")
+    }
+
+    private fun readBody(s: IHTTPSession): JSONObject? {
+        if (s.method != Method.POST && s.method != Method.PUT) return null
+        val len = s.headers["content-length"]?.toIntOrNull() ?: 0
+        if (len <= 0) return null
+        if (len > 1_000_000) throw ApiError(413, "too_large", "request body larger than 1 MB")
+        val buf = ByteArray(len)
+        var read = 0
+        while (read < len) {
+            val n = s.inputStream.read(buf, read, len - read)
+            if (n < 0) break
+            read += n
+        }
+        val text = String(buf, 0, read, Charsets.UTF_8).trim()
+        if (text.isEmpty()) return null
+        return JSONObject(text)
+    }
+
+    private fun categories(body: JSONObject?, params: Map<String, String>): Set<Category>? {
+        val raw = ArrayList<String>()
+        body?.optString("category")?.takeIf { it.isNotBlank() }?.let { raw += it }
+        body?.optJSONArray("categories")?.let { a -> for (i in 0 until a.length()) raw += a.getString(i) }
+        params["category"]?.let { raw += it.split(',') }
+        if (raw.isEmpty()) return null
+        return raw.map { Category.parse(it) ?: throw ApiError(400, "bad_category", "unknown category '$it' (use document, image, audio, video, apk, other)") }.toSet()
+    }
+
+    private fun requireQuery(body: JSONObject?, params: Map<String, String>): String {
+        val q = body?.optString("query")?.takeIf { it.isNotBlank() } ?: params["q"] ?: params["query"]
+        if (q.isNullOrBlank()) throw ApiError(400, "missing_query", "provide a non-empty \"query\" string")
+        if (q.length > 2000) throw ApiError(400, "query_too_long", "query longer than 2000 characters")
+        return q
+    }
+
+    fun route(method: String, path: String, body: JSONObject?, params: Map<String, String> = emptyMap()): ApiResponse {
+        extra(method, path, body)?.let { return it }
+        fun ok(b: Any) = ApiResponse(200, b)
+        return when {
+            path == "/" && method == "GET" -> ok(JSONObject()
+                .put("service", "Local Second Brain")
+                .put("version", appVersion)
+                .put("endpoints", JSONArray(listOf(
+                    "GET /status", "GET /stats", "GET /categories", "GET /roots", "POST /roots", "DELETE /roots/{id}",
+                    "POST /index", "GET /index/progress", "POST /index/cancel", "POST /search", "POST /query",
+                    "GET /files", "GET /sources/{id}", "GET /models", "POST /models/install",
+                ))))
+            path == "/status" && method == "GET" -> ok(JSONObject()
+                .put("service", "Local Second Brain")
+                .put("version", appVersion)
+                .put("status", "ok")
+                .put("uptime_ms", System.currentTimeMillis() - brain.startedAtMillis)
+                .put("models", Json.any(brain.models.describe()))
+                .put("semantic_text_ready", brain.models.textReady())
+                .put("semantic_visual_ready", brain.models.visualReady())
+                .put("indexing", Json.progress(brain.progress()))
+                .put("files_indexed", brain.stats().files))
+            path == "/stats" && method == "GET" -> ok(Json.stats(brain.stats()))
+            path == "/categories" && method == "GET" -> {
+                val s = brain.stats()
+                ok(JSONObject().put("categories", JSONArray(Category.entries.map { c ->
+                    JSONObject().put("category", c.label).put("files", s.byCategory[c] ?: 0)
+                })))
+            }
+            path == "/roots" && method == "GET" -> ok(JSONObject().put("roots", JSONArray(brain.roots().map { Json.root(it) })))
+            path == "/roots" && method == "POST" -> {
+                val p = body?.optString("path")?.takeIf { it.isNotBlank() } ?: throw ApiError(400, "missing_path", "provide \"path\" of a folder")
+                val f = File(p)
+                val canonical = runCatching { f.canonicalPath }.getOrDefault(p)
+                if (allowedRootPrefixes().none { canonical == it.trimEnd('/') || canonical.startsWith(it.trimEnd('/') + "/") })
+                    throw ApiError(403, "path_not_allowed", "folder is outside the storage this app may read")
+                if (!f.isDirectory) throw ApiError(404, "not_a_folder", "no readable folder at $p")
+                val r = brain.store.addRoot(canonical, body.optString("label").ifBlank { f.name })
+                ApiResponse(201, Json.root(r))
+            }
+            path.startsWith("/roots/") && method == "DELETE" -> {
+                val id = path.removePrefix("/roots/").toLongOrNull() ?: throw ApiError(400, "bad_id", "root id must be a number")
+                if (brain.roots().none { it.id == id }) throw ApiError(404, "not_found", "no root with id $id")
+                brain.store.removeRoot(id)
+                ok(JSONObject().put("removed", id))
+            }
+            path == "/index" && method == "POST" -> {
+                if (brain.roots().isEmpty()) throw ApiError(409, "no_roots", "add a folder first (POST /roots)")
+                val ids = body?.optJSONArray("roots")?.let { a -> (0 until a.length()).map { a.getLong(it) }.toSet() }
+                if (!brain.startIndexing(ids)) throw ApiError(409, "already_running", "an indexing run is already in progress")
+                ApiResponse(202, JSONObject().put("started", true).put("progress", Json.progress(brain.progress())))
+            }
+            path == "/index/progress" && method == "GET" -> ok(Json.progress(brain.progress()))
+            path == "/index/cancel" && method == "POST" -> { brain.cancelIndexing(); ok(JSONObject().put("cancelling", brain.progress().running)) }
+            path == "/search" && method == "POST" -> {
+                val q = requireQuery(body, params)
+                val limit = (body?.optInt("limit", 20) ?: 20).coerceIn(1, 100)
+                val t0 = System.currentTimeMillis()
+                val hits = brain.search(q, categories(body, params), limit)
+                ok(JSONObject().put("query", q).put("took_ms", System.currentTimeMillis() - t0)
+                    .put("count", hits.size).put("results", JSONArray(hits.map { Json.hit(it) })))
+            }
+            path == "/query" && method == "POST" -> {
+                val q = requireQuery(body, params)
+                val limit = (body?.optInt("limit", 20) ?: 20).coerceIn(1, 100)
+                val r = brain.query(q, body?.optString("conversation")?.ifBlank { null } ?: "default", categories(body, params), limit)
+                ok(JSONObject()
+                    .put("query", r.query)
+                    .put("interpreted", JSONObject().put("subject", r.parsed.subject).put("visual_phrase", r.parsed.visualPhrase)
+                        .put("categories", JSONArray(r.parsed.categories.map { it.label })).put("refers_to_previous", r.parsed.refersToPrevious))
+                    .put("answer", JSONObject().put("text", r.answer).put("kind", "generated_summary")
+                        .put("note", "The answer sentence is assembled by the system from the results below; only the evidence is file content."))
+                    .put("found", r.found)
+                    .put("about_previous_results", r.aboutPrevious)
+                    .put("took_ms", r.tookMillis)
+                    .put("count", r.hits.size)
+                    .put("results", JSONArray(r.hits.map { Json.hit(it) })))
+            }
+            path == "/files" && method == "GET" -> {
+                val cat = params["category"]?.let { Category.parse(it) ?: throw ApiError(400, "bad_category", "unknown category '$it'") }
+                val status = params["status"]?.let { s -> io.github.jalam1001.lsb.model.IndexStatus.entries.firstOrNull { it.label == s } ?: throw ApiError(400, "bad_status", "unknown status '$s'") }
+                val limit = params["limit"]?.toIntOrNull()?.coerceIn(1, 1000) ?: 100
+                val offset = params["offset"]?.toIntOrNull()?.coerceAtLeast(0) ?: 0
+                val files = brain.store.files(cat, status, limit, offset)
+                ok(JSONObject().put("count", files.size).put("files", JSONArray(files.map { Json.file(it) })))
+            }
+            path.startsWith("/sources/") && method == "GET" -> {
+                val id = path.removePrefix("/sources/").toLongOrNull() ?: throw ApiError(400, "bad_id", "source id must be a number")
+                val f = brain.file(id) ?: throw ApiError(404, "not_found", "no indexed file with id $id")
+                val exists = File(f.location).exists()
+                ok(JSONObject().put("file", Json.file(f)).put("exists_on_storage", exists)
+                    .put("chunks", JSONArray(brain.store.chunksOf(id).map { Json.chunk(it) })))
+            }
+            path in setOf("/status", "/stats", "/categories", "/roots", "/index", "/index/progress", "/index/cancel", "/search", "/query", "/files") ->
+                throw ApiError(405, "method_not_allowed", "$method is not allowed on $path")
+            else -> throw ApiError(404, "not_found", "no endpoint $method $path")
+        }
+    }
+
+    private fun json(status: Int, body: Any): Response {
+        val text = when (body) { is JSONObject -> body.toString(2); is JSONArray -> body.toString(2); else -> body.toString() }
+        val st = object : Response.IStatus {
+            override fun getDescription() = "$status " + (reasons[status] ?: "Status")
+            override fun getRequestStatus() = status
+        }
+        return newFixedLengthResponse(st, "application/json; charset=utf-8", text + "\n")
+    }
+
+    private val reasons = mapOf(200 to "OK", 201 to "Created", 202 to "Accepted", 400 to "Bad Request", 401 to "Unauthorized",
+        403 to "Forbidden", 404 to "Not Found", 405 to "Method Not Allowed", 409 to "Conflict", 413 to "Payload Too Large",
+        500 to "Internal Server Error", 503 to "Service Unavailable")
+
+    private fun error(status: Int, code: String, message: String) =
+        json(status, JSONObject().put("error", JSONObject().put("code", code).put("message", message).put("status", status)))
+}

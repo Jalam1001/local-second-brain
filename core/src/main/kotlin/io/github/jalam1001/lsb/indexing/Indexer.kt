@@ -1,0 +1,173 @@
+package io.github.jalam1001.lsb.indexing
+
+import io.github.jalam1001.lsb.classification.Classifier
+import io.github.jalam1001.lsb.database.IndexStore
+import io.github.jalam1001.lsb.database.PendingVector
+import io.github.jalam1001.lsb.discovery.Differ
+import io.github.jalam1001.lsb.discovery.StorageSource
+import io.github.jalam1001.lsb.extraction.Extractor
+import io.github.jalam1001.lsb.extraction.FileAccess
+import io.github.jalam1001.lsb.extraction.Limits
+import io.github.jalam1001.lsb.extraction.UnsupportedFormatException
+import io.github.jalam1001.lsb.inference.TextEncoder
+import io.github.jalam1001.lsb.inference.VisualEncoder
+import io.github.jalam1001.lsb.model.Category
+import io.github.jalam1001.lsb.model.Chunk
+import io.github.jalam1001.lsb.model.DiscoveredFile
+import io.github.jalam1001.lsb.model.IndexStatus
+import io.github.jalam1001.lsb.model.SourceType
+import io.github.jalam1001.lsb.model.Spaces
+import java.util.concurrent.atomic.AtomicBoolean
+
+/** Live progress of an indexing run (PRD section 15). */
+data class IndexProgress(
+    val running: Boolean = false,
+    val phase: String = "idle",
+    val scanned: Int = 0,
+    val added: Int = 0,
+    val modified: Int = 0,
+    val unchanged: Int = 0,
+    val removed: Int = 0,
+    val toProcess: Int = 0,
+    val processed: Int = 0,
+    val indexed: Int = 0,
+    val failed: Int = 0,
+    val unsupported: Int = 0,
+    val current: String? = null,
+    val startedAtMillis: Long? = null,
+    val finishedAtMillis: Long? = null,
+    val cancelled: Boolean = false,
+    val error: String? = null,
+    val recentErrors: List<String> = emptyList(),
+) {
+    val elapsedMillis: Long? get() = startedAtMillis?.let { (finishedAtMillis ?: System.currentTimeMillis()) - it }
+}
+
+/**
+ * Semantic indexing engine (PRD section 11, item 6). Scans sources, works out
+ * what changed, and processes pending files one at a time. A file's results
+ * are written in one transaction, so an interrupted run leaves unfinished
+ * files PENDING and the next run picks them up (recovery). Originals are
+ * only ever opened for reading.
+ */
+class Indexer(
+    private val store: IndexStore,
+    private val extractors: List<Extractor>,
+    private val textEncoder: () -> TextEncoder?,
+    private val visualEncoder: () -> VisualEncoder?,
+    private val access: FileAccess,
+    var limits: Limits = Limits(),
+) {
+    private val cancel = AtomicBoolean(false)
+    @Volatile var progress = IndexProgress(); private set
+    private val listeners = ArrayList<(IndexProgress) -> Unit>()
+
+    fun addListener(l: (IndexProgress) -> Unit) = synchronized(listeners) { listeners += l }
+    private fun update(p: IndexProgress) { progress = p; synchronized(listeners) { listeners.toList() }.forEach { it(p) } }
+
+    fun cancel() = cancel.set(true)
+
+    /** Runs a full incremental pass over [sources]. Blocking; call from a worker thread. */
+    fun run(sources: List<StorageSource>) {
+        cancel.set(false)
+        val started = System.currentTimeMillis()
+        var p = IndexProgress(running = true, phase = "scanning", startedAtMillis = started)
+        update(p)
+        try {
+            val scanned = ArrayList<DiscoveredFile>()
+            for (s in sources) s.walk({ cancel.get() }) { f ->
+                scanned += f
+                if (scanned.size % 50 == 0) update(p.copy(scanned = scanned.size, current = f.name))
+            }
+            if (cancel.get()) { finish(p.copy(scanned = scanned.size, cancelled = true)); return }
+            val owned: (String) -> Boolean = { loc -> sources.any { it.owns(loc) } }
+            val diff = Differ.diff(scanned, store.knownStates(), owned)
+            store.removeLocations(diff.removed)
+            for (f in diff.added + diff.modified) {
+                val head = runCatching { access.readBytes(f.location, 16) }.getOrNull()
+                val c = Classifier.classify(f.name, head)
+                store.upsertPending(f, c.category, c.format)
+            }
+            val pending = store.pending(owned)
+            p = p.copy(phase = "processing", scanned = scanned.size, added = diff.added.size, modified = diff.modified.size,
+                unchanged = diff.unchanged.size, removed = diff.removed.size, toProcess = pending.size)
+            update(p)
+            val errors = ArrayList<String>()
+            for (file in pending) {
+                if (cancel.get()) { p = p.copy(cancelled = true); break }
+                update(p.copy(current = file.name))
+                val (status, err) = processOne(file.id)
+                when (status) {
+                    IndexStatus.INDEXED -> p = p.copy(indexed = p.indexed + 1)
+                    IndexStatus.FAILED -> { p = p.copy(failed = p.failed + 1); errors += "${file.name}: $err" }
+                    IndexStatus.UNSUPPORTED -> p = p.copy(unsupported = p.unsupported + 1)
+                    else -> {}
+                }
+                p = p.copy(processed = p.processed + 1, recentErrors = errors.takeLast(20))
+                update(p)
+            }
+            finish(p)
+        } catch (t: Throwable) {
+            finish(p.copy(error = t.toString()))
+        } finally {
+            runCatching { visualEncoder()?.releaseImageModel() }
+        }
+    }
+
+    private fun finish(p: IndexProgress) = update(p.copy(running = false, phase = if (p.cancelled) "cancelled" else "done", current = null, finishedAtMillis = System.currentTimeMillis()))
+
+    /** Extracts, embeds and stores one file. Returns its new status and any error. */
+    fun processOne(fileId: Long): Pair<IndexStatus, String?> {
+        val file = store.file(fileId) ?: return IndexStatus.FAILED to "file record missing"
+        val extractor = extractors.firstOrNull { it.supports(file.format) }
+        if (file.category == Category.OTHER || extractor == null) {
+            val chunk = Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = null,
+                text = "File ${file.name} (${file.format}), format not supported for content indexing.")
+            store.storeResult(fileId, IndexStatus.UNSUPPORTED, "format ${file.format} is not supported", emptyMap(), listOf(chunk), emptyList())
+            return IndexStatus.UNSUPPORTED to null
+        }
+        return try {
+            val ex = extractor.extract(file, access, limits)
+            val vectors = ArrayList<PendingVector>()
+            val text = textEncoder()
+            val textChunks = ex.chunks.filter { it.text.isNotBlank() }
+            if (text != null && textChunks.isNotEmpty()) {
+                val vs = text.encode(textChunks.map { it.text })
+                textChunks.forEachIndexed { i, c -> vectors += PendingVector(c.ordinal, Spaces.TEXT, vs[i]) }
+            }
+            val chunks = ArrayList(ex.chunks)
+            if (ex.visuals.isNotEmpty()) {
+                val vis = visualEncoder()
+                var ordinal = (chunks.maxOfOrNull { it.ordinal } ?: -1) + 1
+                var decoded = 0
+                for (item in ex.visuals) {
+                    if (cancel.get()) break
+                    val px = runCatching { item.pixels() }.getOrNull() ?: continue
+                    decoded++
+                    if (vis == null) continue
+                    val v = vis.encodeImage(px)
+                    chunks += Chunk(ordinal = ordinal, sourceType = SourceType.VISUAL, locator = item.locator, text = "")
+                    vectors += PendingVector(ordinal, Spaces.VISUAL, v)
+                    ordinal++
+                }
+                if (decoded == 0 && file.category == Category.IMAGE) throw UnsupportedFormatException("image pixels could not be decoded")
+            }
+            val meta = ex.metadata + (if (ex.warnings.isNotEmpty()) mapOf("warnings" to ex.warnings.joinToString("; ")) else emptyMap())
+            store.storeResult(fileId, IndexStatus.INDEXED, null, meta, chunks, vectors)
+            IndexStatus.INDEXED to null
+        } catch (e: UnsupportedFormatException) {
+            store.storeResult(fileId, IndexStatus.FAILED, e.message, emptyMap(), listOf(nameChunk(file.name, file.format)), emptyList())
+            IndexStatus.FAILED to e.message
+        } catch (e: Exception) {
+            val msg = (e.message ?: e.javaClass.simpleName).take(300)
+            store.storeResult(fileId, IndexStatus.FAILED, msg, emptyMap(), listOf(nameChunk(file.name, file.format)), emptyList())
+            IndexStatus.FAILED to msg
+        } catch (e: OutOfMemoryError) {
+            store.storeResult(fileId, IndexStatus.FAILED, "ran out of memory", emptyMap(), listOf(nameChunk(file.name, file.format)), emptyList())
+            IndexStatus.FAILED to "ran out of memory"
+        }
+    }
+
+    private fun nameChunk(name: String, format: String) =
+        Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = null, text = "File $name ($format) could not be processed.")
+}
