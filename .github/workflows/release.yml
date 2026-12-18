@@ -1,0 +1,30 @@
+name: Attach APK to release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
+      - name: Attach APK and verification report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cp app/android/build/outputs/apk/release/app-release.apk "local-second-brain-$TAG.apk"
+          sha256sum "local-second-brain-$TAG.apk" > "local-second-brain-$TAG.apk.sha256"
+          files="local-second-brain-$TAG.apk local-second-brain-$TAG.apk.sha256"
+          [ -f verification/REPORT.md ] && cp verification/REPORT.md "verification-report-$TAG.md" && files="$files verification-report-$TAG.md"
+          gh release upload "$TAG" $files --clobber

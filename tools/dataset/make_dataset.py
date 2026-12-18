@@ -31,7 +31,7 @@ def note(rel, category, topic, **extra):
     manifest["files"][rel] = {"category": category, "topic": topic, **extra}
 
 
-def get(url, tries=4):
+def get(url, tries=6):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -40,7 +40,8 @@ def get(url, tries=4):
         except Exception as e:
             if i == tries - 1:
                 raise
-            time.sleep(3 * (i + 1))
+            print(f"get {url[:80]}: {e}, retrying", file=sys.stderr)
+            time.sleep(5 * (i + 1))
 
 
 def run(*cmd):
@@ -172,7 +173,14 @@ def commons(query, n, exclude=()):
         for search in (f"{q} filetype:bitmap", q):
             params = {"action": "query", "generator": "search", "gsrnamespace": "6", "gsrsearch": search,
                       "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1024", "format": "json"}
-            data = json.loads(get(COMMONS + "?" + urllib.parse.urlencode(params)))
+            for attempt in range(6):
+                time.sleep(1.5 + attempt * 5)  # stay well inside Wikimedia's API rate limits
+                data = json.loads(get(COMMONS + "?" + urllib.parse.urlencode(params)))
+                if "query" in data or "error" not in data:
+                    break
+                print(f"commons: API said {json.dumps(data.get('error'))[:300]}, retrying", file=sys.stderr)
+            if "query" not in data:
+                print(f"commons: no results for '{search}': {json.dumps(data)[:300]}", file=sys.stderr)
             pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
             for p in pages:
                 if p["title"] in seen:
