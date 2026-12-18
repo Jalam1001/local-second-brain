@@ -21,6 +21,9 @@ Database: 0.8 MB, 92 chunks, vectors {'text': 57, 'visual': 32}.
 Retrieval quality: top-1 correct 16/17, mean precision@5 0.922, mean recall@10 0.912.
 Held-out queries (written after calibration, not used to tune it): top-1 correct 4/5, mean precision@5 0.8, mean recall@10 0.8.
 Query latency (engine): median 135 ms, p95 194 ms; including HTTP: median 156 ms.
+Knowledge-base coverage (V23), files found by their topic with their location, by kind: None.
+Local language model: None, n/a, downloaded and verified in None s; loaded in None ms with None threads.
+Answers written by the model (V24): median None s per answer including retrieval, prompt median None tokens, prompt reading None tokens/s, writing None tokens/s, peak app memory (PSS) while writing None MB.
 
 ## Tests
 
@@ -195,4 +198,17 @@ H03: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0009.md.
 H04: top-1 relevant False, P@5 0.0, R@10 0.0. Top results: .
 
 H05: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0008.txt.
+
+## Still to check on the physical devices
+
+These need the real hardware (Samsung Galaxy Tab A9 8 GB, OnePlus 8 Pro 12 GB, Samsung Galaxy S26 12 GB) and were not tested here:
+
+D1 NOT TESTED: install the release APK on each device and confirm it opens (arm64-v8a build; the emulator ran the x86_64 build of the same APK).
+D2 NOT TESTED: indexing speed, peak memory and battery use on each device with a real collection of several thousand files.
+D3 NOT TESTED: query latency on each device (the emulator used the host CPU through hardware virtualisation).
+D4 NOT TESTED: background indexing with the screen off and the vendor battery optimisation (Samsung One UI, OxygenOS) left at its defaults.
+D5 NOT TESTED: photos from the device cameras (real HEIC files from Samsung, Motion Photos) and files on an SD card on the Tab A9.
+D6 NOT TESTED: the large-text interface at each device's own font size and display size settings.
+D7 NOT TESTED: model download over the device's own Wi-Fi, and import from a folder.
+D8 NOT TESTED: speed and memory of the local language model on each device (arm64 build with dot-product instructions; the emulator figures above are from an x86_64 build on a server CPU), and whether the 1.5B model fits comfortably next to other apps on the 8 GB Tab A9.
 
