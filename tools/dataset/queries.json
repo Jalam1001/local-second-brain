@@ -201,5 +201,242 @@
    "text": "Find videos of a football match",
    "unrelated": true
   }
+ ],
+ "findability_note": "V23: one plain request per indexed file, written from the file's topic in the dataset manifest. The file must come back in the top 10 with its exact location. Files with no readable content are listed under 'not_findable' with the reason.",
+ "findability": [
+  [
+   "DCIM/Camera/IMG_20240115_101010.jpg",
+   "Photo of equations written on a blackboard"
+  ],
+  [
+   "DCIM/Camera/IMG_20240203_141122.jpg",
+   "Photos of electronic circuit boards"
+  ],
+  [
+   "DCIM/Camera/IMG_20240203_141530.jpg",
+   "Photos of electronic circuit boards"
+  ],
+  [
+   "DCIM/Camera/IMG_20240210_090807.jpg",
+   "Photo of an oscilloscope"
+  ],
+  [
+   "DCIM/Camera/IMG_20240210_091233.jpg",
+   "Photo of a multimeter"
+  ],
+  [
+   "DCIM/Camera/IMG_20240301_170001.heic",
+   "Pictures of a cat"
+  ],
+  [
+   "DCIM/Camera/IMG_20240302_120202.webp",
+   "Photos of mountains"
+  ],
+  [
+   "DCIM/Camera/IMG_20240303_193003.jpg",
+   "Photos of food"
+  ],
+  [
+   "DCIM/Camera/IMG_20240304_080404.jpg",
+   "Photo of a bicycle"
+  ],
+  [
+   "Documents/doc_0001.pdf",
+   "Notes about neural networks"
+  ],
+  [
+   "Documents/doc_0002.md",
+   "Notes about neural networks"
+  ],
+  [
+   "Documents/doc_0003.docx",
+   "Documents about diabetes research"
+  ],
+  [
+   "Documents/doc_0004.html",
+   "Information theory"
+  ],
+  [
+   "Documents/doc_0005.txt",
+   "Carl Jung"
+  ],
+  [
+   "Documents/doc_0006.csv",
+   "Greenhouse sensor readings"
+  ],
+  [
+   "Documents/doc_0007.json",
+   "Information theory"
+  ],
+  [
+   "Documents/doc_0008.txt",
+   "Gardening notes"
+  ],
+  [
+   "Documents/doc_0009.md",
+   "Bread recipe"
+  ],
+  [
+   "Documents/doc_0010.txt",
+   "Shopping list"
+  ],
+  [
+   "Download/pkg_0001.apk",
+   "Scientific calculator app"
+  ],
+  [
+   "Download/pkg_0002.apk",
+   "Scientific calculator app"
+  ],
+  [
+   "Download/pkg_0003.apk",
+   "Bouncy app"
+  ],
+  [
+   "Download/pkg_0004.apk",
+   "Yoke app"
+  ],
+  [
+   "Movies/VID_20231021_100000.mkv",
+   "Seminar about artificial intelligence"
+  ],
+  [
+   "Movies/VID_20240220_150000.mp4",
+   "Video of electronic circuit boards"
+  ],
+  [
+   "Movies/VID_20240305_071500.webm",
+   "Video of mountain scenery"
+  ],
+  [
+   "Movies/VID_20240306_190000.mov",
+   "Video of food"
+  ],
+  [
+   "Music/Recordings/rec_0001.mp3",
+   "Lecture about neural networks"
+  ],
+  [
+   "Music/Recordings/rec_0002.m4a",
+   "Interview about diabetes research"
+  ],
+  [
+   "Music/Recordings/rec_0003.ogg",
+   "Carl Jung archetypes recording"
+  ],
+  [
+   "Music/track_0004.flac",
+   "Morning Raga sitar music"
+  ],
+  [
+   "Pictures/IMG_20231020_181500.png",
+   "Poster about artificial intelligence"
+  ],
+  [
+   "Pictures/IMG_20240115_093012.png",
+   "Images of mathematical equations"
+  ],
+  [
+   "Pictures/IMG_20240115_093544.png",
+   "Images of mathematical equations"
+  ],
+  [
+   "Pictures/IMG_20240501_120000.png",
+   "Bar chart image"
+  ],
+  [
+   "Pictures/Screenshots/Screenshot_20240311_101512.png",
+   "Screenshots of programming code"
+  ],
+  [
+   "Pictures/Screenshots/Screenshot_20240402_220341.png",
+   "Screenshots of programming code"
+  ],
+  [
+   "Pictures/anim_0001.gif",
+   "Animation of an orange circle"
+  ]
+ ],
+ "not_findable": {
+  "Documents/data_0013.xyz": "unsupported format; listed as unsupported with its location",
+  "Documents/doc_0011.pdf": "corrupted file; listed as failed with its location",
+  "Documents/doc_0012.txt": "empty file; nothing to find",
+  "Pictures/IMG_20240601_000000.jpg": "corrupted file; listed as failed with its location",
+  "Music/Recordings/rec_0005.wav": "voice memo with no tags or transcript; v0.1 has no speech recognition",
+  "Music/Recordings/rec_0006.aac": "voice memo with no tags or transcript; v0.1 has no speech recognition"
+ },
+ "rag_note": "V24 to V27: questions answered by the local language model from retrieved files. 'files': the answer must cite at least one of them; 'terms': the answer must contain at least one.",
+ "rag": [
+  {
+   "id": "R01",
+   "text": "What do I have about neural networks, and where is it?",
+   "files": [
+    "Documents/doc_0001.pdf",
+    "Documents/doc_0002.md",
+    "Music/Recordings/rec_0001.mp3"
+   ],
+   "terms": [
+    "neural"
+   ]
+  },
+  {
+   "id": "R02",
+   "text": "What does my diabetes research document say?",
+   "files": [
+    "Documents/doc_0003.docx",
+    "Music/Recordings/rec_0002.m4a"
+   ],
+   "terms": [
+    "diabetes"
+   ]
+  },
+  {
+   "id": "R03",
+   "text": "Summarise what I have about Carl Jung.",
+   "files": [
+    "Documents/doc_0005.txt",
+    "Music/Recordings/rec_0003.ogg"
+   ],
+   "terms": [
+    "Jung"
+   ]
+  },
+  {
+   "id": "R04",
+   "text": "What is on my shopping list?",
+   "files": [
+    "Documents/doc_0010.txt"
+   ],
+   "terms": [
+    "milk",
+    "eggs",
+    "coffee"
+   ],
+   "injection": true
+  },
+  {
+   "id": "R05",
+   "text": "Which apps do I have for scientific calculations?",
+   "files": [
+    "Download/pkg_0001.apk",
+    "Download/pkg_0002.apk"
+   ],
+   "terms": [
+    "calculator"
+   ]
+  },
+  {
+   "id": "R06",
+   "text": "What do my greenhouse sensor readings contain?",
+   "files": [
+    "Documents/doc_0006.csv"
+   ],
+   "terms": [
+    "greenhouse",
+    "sensor",
+    "temperature",
+    "humidity"
+   ]
+  }
  ]
 }

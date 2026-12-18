@@ -77,7 +77,36 @@ class BrainService : Service() {
             .put("app_version", BuildConfig.VERSION_NAME)
             .put("max_heap_mb", Runtime.getRuntime().maxMemory() / 1_048_576)
             .put("heap_used_mb", (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1_048_576))
-        path == "/models" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.models.describe()))
+        path == "/models" && method == "GET" -> ApiServer.ApiResponse(200, (io.github.jalam1001.lsb.api.Json.any(app.models.describe()) as JSONObject)
+            .put("language_model", io.github.jalam1001.lsb.api.Json.any(app.llm.describe())))
+        path == "/llm" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.llm.describe()))
+        path == "/llm/download" && method == "POST" -> {
+            val m = llmModel(body)
+            if (app.llm.startDownload(m)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("model", m.id).put("bytes", m.bytes))
+            else throw ApiServer.ApiError(409, "already_running", "a language model installation is already running")
+        }
+        path == "/llm/import" && method == "POST" -> {
+            val m = llmModel(body)
+            val p = body?.optString("path")?.takeIf { it.isNotBlank() }
+                ?: throw ApiServer.ApiError(400, "missing_path", "give the .gguf file or the folder that holds it as {\"path\": ...}")
+            if (app.storageRoots().none { p == it || p.startsWith("$it/") } || !File(p).exists())
+                throw ApiServer.ApiError(400, "bad_path", "file or folder not found in shared storage")
+            if (app.llm.startImport(m, File(p))) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("model", m.id))
+            else throw ApiServer.ApiError(409, "already_running", "a language model installation is already running")
+        }
+        path == "/llm/select" && method == "POST" -> {
+            val m = llmModel(body)
+            app.llm.selectedId = m.id
+            if (body?.has("enabled") == true) app.llm.enabled = body.getBoolean("enabled")
+            ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.llm.describe()))
+        }
+        path == "/llm/unload" && method == "POST" -> { app.llm.unload(); ApiServer.ApiResponse(200, JSONObject().put("unloaded", true)) }
+        path == "/llm/remove" && method == "POST" -> {
+            val m = llmModel(body)
+            if (app.llm.state.running) throw ApiServer.ApiError(409, "already_running", "a language model installation is running")
+            ApiServer.ApiResponse(200, JSONObject().put("removed", app.llm.remove(m)).put("model", m.id))
+        }
+        path == "/llm/cancel" && method == "POST" -> { app.llm.cancelInstall(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.llm.state.running)) }
         path == "/models/download" && method == "POST" ->
             if (app.models.startDownload()) ApiServer.ApiResponse(202, JSONObject().put("started", true))
             else throw ApiServer.ApiError(409, "already_running", "a model installation is already running")
@@ -93,6 +122,12 @@ class BrainService : Service() {
         else -> null
     }
 
+    private fun llmModel(body: JSONObject?): io.github.jalam1001.lsb.rag.LlmCatalog.LlmModel {
+        val id = body?.optString("model")?.takeIf { it.isNotBlank() } ?: return io.github.jalam1001.lsb.rag.LlmCatalog.default
+        return io.github.jalam1001.lsb.rag.LlmCatalog.byId(id) ?: throw ApiServer.ApiError(400, "unknown_model",
+            "unknown model '$id' (use " + io.github.jalam1001.lsb.rag.LlmCatalog.models.joinToString(" or ") { it.id } + ")")
+    }
+
     /** Updates the notification and holds a wake lock while indexing runs. */
     private fun watch() {
         val nm = getSystemService(NotificationManager::class.java)
@@ -103,9 +138,10 @@ class BrainService : Service() {
             val text = when {
                 p.running -> "Indexing: ${p.processed} of ${p.toProcess} files" + (p.current?.let { " - " + it.substringAfterLast('/') } ?: "")
                 app.models.state.running -> "Installing models: ${app.models.state.bytesDone / 1_000_000} of ${app.models.state.bytesTotal / 1_000_000} MB"
+                app.llm.state.running -> "Installing the answer model: ${app.llm.state.bytesDone / 1_000_000} of ${app.llm.state.bytesTotal / 1_000_000} MB"
                 else -> "Ready" + if (api != null) " - API on 127.0.0.1:${app.settings.apiPort}" else ""
             }
-            if (p.running || app.models.state.running) acquire() else release()
+            if (p.running || app.models.state.running || app.llm.state.running) acquire() else release()
             if (text != last) { nm.notify(NOTE_ID, note(text)); last = text }
             try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
         }

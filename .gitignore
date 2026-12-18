@@ -10,3 +10,4 @@ models/*.onnx
 models/**/*.onnx
 *.db
 *.db-journal
+__pycache__/

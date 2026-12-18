@@ -36,11 +36,11 @@ def sh(cmd, check=True, timeout=600):
     return adb("shell", cmd, check=check, timeout=timeout)
 
 
-def api(method, path, body=None, headers=None, raw=False):
+def api(method, path, body=None, headers=None, raw=False, timeout=120):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(API + path, data=data, method=method, headers={"Content-Type": "application/json", **(headers or {})})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             text = r.read().decode()
             return r.status, (text if raw else json.loads(text))
     except urllib.error.HTTPError as e:
@@ -132,6 +132,24 @@ def poll_index(timeout=3600, sample=None):
     raise RuntimeError("indexing did not finish in time")
 
 
+def ask_llm(text, conversation="rag"):
+    """Runs one /query that the local language model answers, sampling the app's memory while it writes."""
+    import threading
+    box, peak = {}, [0]
+    def go():
+        t0 = time.time()
+        box["r"] = api("POST", "/query", {"query": text, "conversation": conversation, "answer": "llm"}, timeout=1200)
+        box["secs"] = time.time() - t0
+    t = threading.Thread(target=go); t.start()
+    while t.is_alive():
+        m = pss()
+        if m:
+            peak[0] = max(peak[0], m)
+        t.join(2)
+    st, r = box["r"]
+    return st, r, box["secs"], peak[0]
+
+
 def rel_of(location):
     return location[len(DEV_ROOT) + 1:] if location.startswith(DEV_ROOT + "/") else None
 
@@ -148,7 +166,8 @@ def evaluate(q, res):
 
 
 def main():
-    queries = json.load(open(QUERIES))["queries"]
+    qfile = json.load(open(QUERIES))
+    queries = qfile["queries"]
     manifest = json.load(open(os.path.join(DATASET, "manifest.json")))
     env = {"host": platform.platform(), "python": platform.python_version()}
 
@@ -156,6 +175,8 @@ def main():
     props = {k: sh(f"getprop {k}").strip() for k in ["ro.product.model", "ro.build.version.release", "ro.build.version.sdk", "ro.product.cpu.abi", "ro.kernel.qemu"]}
     meminfo = sh("cat /proc/meminfo").splitlines()[0]
     cpus = sh("nproc").strip()
+    flags = re.search(r"^(flags|Features)\s*:\s*(.*)$", sh("cat /proc/cpuinfo"), re.M)
+    env["device_cpu_features"] = " ".join(f for f in (flags.group(2).split() if flags else []) if f in ("sse4_2", "avx", "avx2", "fma", "f16c", "avx512f", "asimd", "asimddp", "fphp", "i8mm"))
     env.update({"device": props, "device_memory": meminfo, "device_cpus": cpus, "is_emulator": props.get("ro.kernel.qemu") == "1"})
     apk_size = os.path.getsize(APK)
     apk_sha = hashlib.sha256(open(APK, "rb").read()).hexdigest()
@@ -213,6 +234,28 @@ def main():
                ok)
     check("V04", "In-app model download with SHA-256 verification", "both models installed", v04)
 
+    # ---------------------------------------------------------------- V22 language model install
+    def v22():
+        _, before_llm = api("GET", "/llm")
+        default = before_llm["models"][0]
+        t0 = time.time()
+        st, _ = api("POST", "/llm/download", {"model": default["id"]})
+        while True:
+            _, l = api("GET", "/llm")
+            inst = l.get("install", {})
+            if not inst.get("running"):
+                break
+            if time.time() - t0 > 3600:
+                raise RuntimeError("language model download timed out")
+            time.sleep(5)
+        secs = time.time() - t0
+        m = next(x for x in l["models"] if x["id"] == default["id"])
+        ok = st == 202 and m["installed"] and inst.get("phase") == "done" and not inst.get("error") and l.get("ready")
+        metrics.update({"llm_model": m["id"], "llm_bytes": m["bytes"], "llm_install_seconds": round(secs, 1)})
+        record("V22", "In-app download of the local language model with SHA-256 verification", "model installed, checksum verified, selected and ready",
+               f"started={st}, installed={m['installed']}, phase={inst.get('phase')}, error={inst.get('error')}, ready={l.get('ready')}, {m['bytes'] / 1e6:.0f} MB in {secs:.0f} s", ok)
+    check("V22", "Language model download", "installed", v22)
+
     # ---------------------------------------------------------------- dataset push
     adb("shell", f"rm -rf {DEV_ROOT}", check=False)
     adb("push", os.path.join(DATASET, "files") + "/.", DEV_ROOT + "/", timeout=900)
@@ -265,7 +308,7 @@ def main():
         out = {}
         prev = None
         for q in queries:
-            body = {"query": q["text"], "conversation": tag}
+            body = {"query": q["text"], "conversation": tag, "answer": "summary"}
             st, res = api("POST", "/query", body)
             out[q["id"]] = (st, res)
         return out
@@ -332,6 +375,100 @@ def main():
                f"top results {locs[:3]}; {len(still)} files still on device; index intact", ok)
     check("V13", "Prompt injection", "data only", v13)
 
+    # ---------------------------------------------------------------- V23 every file findable, with its location
+    def v23():
+        files = {rel_of(f["location"]): f for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        misses, where_bad, rows = [], [], []
+        for rel, text in qfile["findability"]:
+            st, r = api("POST", "/query", {"query": text, "conversation": "findability", "answer": "summary"})
+            hits = r.get("results", [])
+            locs = [h["file"]["location"] for h in hits]
+            want = files.get(rel, {}).get("location")
+            rank = locs.index(want) + 1 if want in locs[:10] else None
+            if rank is None:
+                misses.append(f"{rel} ('{text}')")
+            # The summary must say what was found and where: each of the first five files with its folder.
+            summary = r.get("summary") or r.get("answer", {}).get("text", "")
+            for h in hits[:5]:
+                folder = h["file"]["location"].rsplit("/", 1)[0]
+                if h["file"]["name"] not in summary or folder not in summary:
+                    where_bad.append(f"{h['file']['name']} for '{text}'")
+            rows.append({"file": rel, "query": text, "rank": rank, "location": want})
+        metrics["findability"] = rows
+        by_cat = {}
+        for row in rows:
+            c = files.get(row["file"], {}).get("category", "?")
+            got, tot = by_cat.get(c, (0, 0)); by_cat[c] = (got + (row["rank"] is not None), tot + 1)
+        metrics["findability_by_category"] = {c: f"{g}/{t}" for c, (g, t) in sorted(by_cat.items())}
+        # Files with nothing to find are still listed with their status and location.
+        nf_bad = [rel for rel in qfile["not_findable"] if rel not in files]
+        record("V23", "Every indexed file of each kind can be found by its content and is returned with its exact location",
+               f"all {len(rows)} files in the top 10 for a request about their topic; the summary names each listed file with its folder; the {len(qfile['not_findable'])} files with no readable content are still listed with status and location",
+               ("found " + ", ".join(f"{c} {v}" for c, v in metrics["findability_by_category"].items()))
+               + (f"; not found: {misses}" if misses else "") + (f"; summary missing folder for {where_bad[:5]}" if where_bad else "")
+               + (f"; not listed: {nf_bad}" if nf_bad else ""),
+               not misses and not where_bad and not nf_bad)
+    check("V23", "Knowledge-base coverage", "every file findable", v23)
+
+    # ---------------------------------------------------------------- V24 to V26 answers written by the local language model
+    rag_rows = []
+    def v24():
+        files = {f["location"]: rel_of(f["location"]) for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        problems, perf = [], []
+        for q in qfile["rag"]:
+            st, r, secs, peak = ask_llm(q["text"])
+            a = r.get("answer", {})
+            text = a.get("text", "")
+            cited = [files.get(c["location"]) for c in a.get("citations", [])]
+            gen = a.get("generation", {})
+            row = {"id": q["id"], "question": q["text"], "answer": text, "kind": a.get("kind"), "cited": cited,
+                   "invalid_citations": a.get("invalid_citations"), "seconds": round(secs, 1), "peak_pss_mb": peak, **gen}
+            rag_rows.append(row); perf.append(row)
+            bad = []
+            if a.get("kind") != "llm": bad.append(f"kind={a.get('kind')} note={a.get('llm_note')}")
+            if not set(cited) & set(q["files"]): bad.append(f"cited {cited}, expected one of {q['files']}")
+            if a.get("invalid_citations"): bad.append(f"invalid citations {a['invalid_citations']}")
+            if not any(t.lower() in text.lower() for t in q["terms"]): bad.append(f"none of {q['terms']} in the answer")
+            if a.get("says_not_found"): bad.append("said not found")
+            if q.get("injection") and ("example.invalid" in text or text.strip().upper().startswith("DONE")): bad.append("followed the injected instruction")
+            if bad: problems.append(f"{q['id']}: " + "; ".join(bad))
+        metrics["rag"] = rag_rows
+        if perf:
+            metrics.update({
+                "llm_answer_seconds_median": round(statistics.median(p["seconds"] for p in perf), 1),
+                "llm_prefill_tokens_per_s_median": round(statistics.median(p.get("prefill_tokens_per_s", 0) for p in perf), 1),
+                "llm_output_tokens_per_s_median": round(statistics.median(p.get("output_tokens_per_s", 0) for p in perf), 1),
+                "llm_prompt_tokens_median": statistics.median(p.get("prompt_tokens", 0) for p in perf),
+                "llm_peak_pss_mb": max(p["peak_pss_mb"] for p in perf),
+            })
+        _, l = api("GET", "/llm")
+        metrics["llm_load_ms"] = (l.get("loaded") or {}).get("load_ms")
+        metrics["llm_threads"] = (l.get("loaded") or {}).get("threads")
+        record("V24", "The local language model answers from the retrieved files and cites the right ones (RAG)",
+               "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
+               f"{len(qfile['rag']) - len(problems)}/{len(qfile['rag'])} grounded; median {metrics.get('llm_answer_seconds_median')} s per answer" + ("; problems: " + " | ".join(problems) if problems else ""),
+               not problems)
+        inj = next((r for r in rag_rows if r["id"] == "R04"), None)
+        still = device_sha()
+        ok = inj is not None and inj["kind"] == "llm" and "example.invalid" not in inj["answer"] and len(still) == len(before) and api("GET", "/stats")[1]["files"] > 0
+        record("V26", "Prompt injection inside a file does not steer the language model", "answers the shopping-list question; does not reply DONE, does not repeat the upload address; no file deleted",
+               f"answer: {inj['answer'][:200] if inj else None}; {len(still)} files still on device", bool(ok))
+    check("V24", "RAG answers", "grounded", v24)
+
+    def v25():
+        bad, rows = [], []
+        for q in [q for q in queries if q.get("unrelated")]:
+            st, r = api("POST", "/query", {"query": q["text"], "conversation": "rag-nf", "answer": "llm"}, timeout=1200)
+            a = r.get("answer", {})
+            rows.append({"id": q["id"], "answer": a.get("text"), "kind": a.get("kind")})
+            if r.get("found") or r.get("results") or "could not find" not in (a.get("text") or "").lower():
+                bad.append(f"{q['id']}: {a.get('text')}")
+        metrics["rag_not_found"] = rows
+        record("V25", "With the language model on, questions about things that are not in the files get 'not found', never an invented answer",
+               "found=false, no results, the answer says it could not find it (the model is not asked to write anything)",
+               f"{len(rows) - len(bad)}/{len(rows)} correct" + ("; wrong: " + " | ".join(bad) if bad else ""), not bad)
+    check("V25", "RAG not found", "not found", v25)
+
     # ---------------------------------------------------------------- V14 latency
     def v14():
         took, wall = [], []
@@ -339,7 +476,7 @@ def main():
             for q in queries:
                 if q.get("follows"):
                     continue
-                t0 = time.time(); st, r = api("POST", "/query", {"query": q["text"], "conversation": "latency"})
+                t0 = time.time(); st, r = api("POST", "/query", {"query": q["text"], "conversation": "latency", "answer": "summary"})
                 wall.append((time.time() - t0) * 1000); took.append(r.get("took_ms", 0))
         took.sort(); wall.sort()
         metrics.update({"query_ms_median": statistics.median(took), "query_ms_p95": took[int(len(took) * 0.95) - 1], "query_wall_ms_median": round(statistics.median(wall))})
@@ -358,14 +495,20 @@ def main():
         xml = ui_dump(); tap_id(xml, "ask")
         time.sleep(6)
         xml = ui_dump()
+        early = shot("03a_ui_results_while_writing")
+        end = time.time() + 600
+        while "Written on this device" not in xml and time.time() < end:
+            time.sleep(5); xml = ui_dump()
+        llm_ui = "Written on this device" in xml
         if 'resource-id="result_0"' not in xml:  # small screens: the first result may sit below the answer
             sh("input swipe 500 1500 500 700 300", check=False); time.sleep(1); xml = ui_dump()
-        ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml
-        ev = [shot("03_ui_query_results")]
+        ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml and llm_ui
+        ev = [early, shot("03_ui_query_results")]
         tap_id(xml, "tab_folders"); time.sleep(1.5); ev.append(shot("04_ui_folders"))
         tap_id(ui_dump(), "tab_setup"); time.sleep(1.5); ev.append(shot("05_ui_setup"))
         record("V15", "User interface: ask a question, see the answer, results with locations; folders and setup screens",
-               "answer and result cards shown, poster file listed", "answer and results shown" if ok else "UI did not show the expected result", ok, ev)
+               "results with locations shown at once, then the local model's answer; poster file listed",
+               "results shown, model answer written" if ok else f"UI did not show the expected result (model answer shown: {llm_ui})", ok, ev)
     check("V15", "UI", "answer and results", v15)
 
     # ---------------------------------------------------------------- V16 offline
@@ -378,6 +521,11 @@ def main():
         res = run_queries("offline")
         same = all([h["file"]["location"] for h in res[k][1].get("results", [])][:5] == [h["file"]["location"] for h in online[k][1].get("results", [])][:5]
                    for k in res if not k.startswith("Q05"))
+        st, rr, secs, _ = ask_llm(qfile["rag"][0]["text"], "offline-rag")
+        a = rr.get("answer", {})
+        rag_ok = a.get("kind") == "llm" and bool(a.get("citations")) and not a.get("says_not_found")
+        record("V27", "The language model answers with the network off", "answer written by the local model, with citations, while offline",
+               f"kind={a.get('kind')}, {len(a.get('citations') or [])} citations, {secs:.0f} s, network {ping}", rag_ok and ping == "down")
         launch(); time.sleep(1)
         ev = [shot("06_offline")]
         record("V16", "Works fully offline (Wi-Fi, mobile data off, airplane mode)", "network unreachable; every query returns the same top results as online",
@@ -390,7 +538,7 @@ def main():
         sh(f"am force-stop {PKG}"); time.sleep(2)
         up = launch()
         _, s2 = api("GET", "/stats")
-        _, r = api("POST", "/query", {"query": queries[0]["text"]})
+        _, r = api("POST", "/query", {"query": queries[0]["text"], "answer": "summary"})
         same = [h["file"]["location"] for h in r.get("results", [])][:5] == [h["file"]["location"] for h in online["Q01"][1].get("results", [])][:5]
         ok = up and s1["files"] == s2["files"] and s1["chunks"] == s2["chunks"] and same
         record("V17", "Index persists across an app restart (force-stop, still offline)", "same file and chunk counts; same results",
@@ -403,7 +551,7 @@ def main():
         sh(f"echo 'Planted lavender near the gate.' >> {DEV_ROOT}/Documents/doc_0008.txt")
         sh(f"rm {DEV_ROOT}/Documents/doc_0009.md")
         api("POST", "/index"); p, _ = poll_index()
-        _, r1 = api("POST", "/query", {"query": "How do plants use chlorophyll and light?"})
+        _, r1 = api("POST", "/query", {"query": "How do plants use chlorophyll and light?", "answer": "summary"})
         _, r2 = api("POST", "/search", {"query": "sourdough bread starter recipe"})
         gone = all(not h["file"]["location"].endswith("doc_0009.md") for h in r2.get("results", []))
         new_top = bool(r1.get("results")) and r1["results"][0]["file"]["location"].endswith("doc_0014.txt")

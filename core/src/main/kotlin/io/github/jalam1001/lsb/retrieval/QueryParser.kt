@@ -85,9 +85,13 @@ object QueryParser {
         }
         val subject = subjectWords.joinToString(" ").ifBlank { lower.filter { it !in filler }.joinToString(" ") }.ifBlank { rest }
         val firstVisual = lower.indexOfFirst { it in visualNouns }
-        val visualPhrase = if (firstVisual >= 0) {
-            lower.drop(firstVisual).filter { it !in setOf("my", "all", "every", "the") }.joinToString(" ")
-        } else "a photo of $subject"
+        val afterNoun = if (firstVisual >= 0) lower.drop(firstVisual + 1).filter { it !in filler && it !in setOf("my", "all", "every", "the") } else emptyList()
+        val visualPhrase = when {
+            firstVisual < 0 -> "a photo of $subject"
+            // "a bar chart image": the picture word comes last, so describe it as "image of bar chart".
+            afterNoun.isEmpty() -> "${lower[firstVisual]} of $subject"
+            else -> lower.drop(firstVisual).filter { it !in setOf("my", "all", "every", "the") }.joinToString(" ")
+        }
         val visualIntent = firstVisual >= 0 || Category.IMAGE in categories || Category.VIDEO in categories
         return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious, visualIntent)
     }

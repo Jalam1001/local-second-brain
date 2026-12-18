@@ -36,7 +36,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import io.github.jalam1001.lsb.engine.AnswerMode
 import io.github.jalam1001.lsb.engine.QueryResult
+import io.github.jalam1001.lsb.rag.LlmCatalog
 import io.github.jalam1001.lsb.model.Category
 import io.github.jalam1001.lsb.retrieval.Answer
 import kotlinx.coroutines.Dispatchers
@@ -101,6 +103,8 @@ private fun AskScreen() {
     var filter by rememberSaveable { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<QueryResult?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var writing by remember { mutableStateOf(false) }
+    var partial by remember { mutableStateOf("") }
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -112,7 +116,17 @@ private fun AskScreen() {
         busy = true
         scope.launch {
             val cats = filter?.let { Category.parse(it) }?.let { setOf(it) }
-            result = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats) }.getOrNull() }
+            // First the results and the summary of what was found and where, then the local model's answer.
+            val found = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats, mode = AnswerMode.SUMMARY) }.getOrNull() }
+            result = found
+            if (found != null && found.hits.isNotEmpty() && !found.aboutPrevious && app.llm.ready()) {
+                writing = true; partial = ""
+                val written = withContext(Dispatchers.Default) {
+                    runCatching { app.brain.writeAnswer(found, AnswerMode.LLM) { t -> scope.launch { partial = t }; true } }.getOrNull()
+                }
+                if (written != null) result = written
+                writing = false
+            }
             busy = false
         }
     }
@@ -134,18 +148,29 @@ private fun AskScreen() {
             }
         }
         Button(onClick = { run() }, enabled = !busy, modifier = Modifier.padding(vertical = 8.dp).testTag("ask")) {
-            Text(if (busy) "Searching..." else "Ask")
+            Text(if (writing) "Writing answer..." else if (busy) "Searching..." else "Ask")
         }
         val r = result
         if (r != null) {
-            Text(r.answer, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer").padding(bottom = 4.dp))
-            Text("Summary composed from the results below (${r.hits.size} results, ${r.tookMillis} ms)",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    Column {
+                        val shown = if (writing && partial.isNotBlank()) partial else r.answer
+                        Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer").padding(bottom = 4.dp))
+                        val how = when {
+                            writing -> "The local model is writing an answer from the results below."
+                            r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n. (${r.tookMillis / 1000.0} s)"
+                            else -> "Summary of what you have and where, from the ${r.hits.size} results below (${r.tookMillis} ms)." + (r.llmNote?.let { " Note: $it." } ?: "")
+                        }
+                        Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_kind"))
+                        if (r.answerKind == "llm" && r.summary != r.answer)
+                            Text(r.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp).testTag("summary"))
+                    }
+                }
                 itemsIndexed(r.hits) { i, hit ->
                     Card(Modifier.fillMaxWidth().testTag("result_$i")) {
                         Column(Modifier.padding(12.dp)) {
-                            Text(hit.file.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text("[${i + 1}] ${hit.file.name}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                             Text("${hit.file.category.label} · ${hit.file.format.uppercase()} · relevance %.2f".format(hit.score),
                                 style = MaterialTheme.typography.bodyMedium)
                             Text(hit.file.location, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
@@ -289,6 +314,8 @@ private fun SetupScreen() {
             OutlinedButton(onClick = { app.models.startImport(File(importPath)) }, enabled = !(textOk && visOk)) { Text("Import models") }
         }
         HorizontalDivider()
+        AnswerModelSection(app, tick)
+        HorizontalDivider()
         Text("Local REST API", style = MaterialTheme.typography.titleLarge)
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f))
@@ -301,8 +328,51 @@ private fun SetupScreen() {
         BrainService.apiError?.let { Text("API problem: $it", color = MaterialTheme.colorScheme.error) }
         HorizontalDivider()
         Text("Privacy", style = MaterialTheme.typography.titleLarge)
-        Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. The only network use is the one-time model download.",
+        Text("Your files are only read, never modified, moved or uploaded. The index and the answer model stay in this app's private storage and are excluded from backups. The only network use is the one-time model downloads; answers are written on this device.",
             style = MaterialTheme.typography.bodyMedium)
         Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall)
     }
+}
+
+@Composable
+private fun AnswerModelSection(app: LsbApp, tick: Int) {
+    val st = remember(tick) { app.llm.state }
+    val installed = remember(tick) { app.llm.installed().map { it.id }.toSet() }
+    var selected by remember { mutableStateOf(app.llm.selectedId) }
+    var enabled by remember { mutableStateOf(app.llm.enabled) }
+    var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download") }
+    Text("Answer model (optional)", style = MaterialTheme.typography.titleLarge)
+    Text("A small language model that runs on this device and writes the answer from the files that search found, naming each file. Search works without it.",
+        style = MaterialTheme.typography.bodyMedium)
+    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Text("Write answers with the model", Modifier.weight(1f))
+        Switch(checked = enabled, onCheckedChange = { enabled = it; app.llm.enabled = it }, modifier = Modifier.testTag("llm_enabled"))
+    }
+    LlmCatalog.models.forEach { m ->
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    RadioButton(selected = selected == m.id, onClick = { selected = m.id; app.llm.selectedId = m.id })
+                    Text(m.displayName, style = MaterialTheme.typography.titleMedium)
+                }
+                Text("${m.bytes / 1_000_000} MB, ${m.license}. ${m.note}", style = MaterialTheme.typography.bodyMedium)
+                Text(if (m.id in installed) "Installed" else "Not installed", modifier = Modifier.testTag("llm_state_${m.id}"))
+                if (st.running && st.model == m.id) {
+                    Text("${st.phase ?: ""} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
+                    LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
+                    OutlinedButton(onClick = { app.llm.cancelInstall() }) { Text("Cancel") }
+                } else if (m.id in installed) {
+                    OutlinedButton(onClick = { app.llm.remove(m) }) { Text("Remove") }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { app.llm.startDownload(m) }, enabled = !st.running, modifier = Modifier.testTag("llm_download_${m.id}")) { Text("Download") }
+                        OutlinedButton(onClick = { app.llm.startImport(m, File(importPath)) }, enabled = !st.running) { Text("Import") }
+                    }
+                }
+            }
+        }
+    }
+    if (!st.running) st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
+    OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Import from (file or folder)") },
+        modifier = Modifier.fillMaxWidth(), singleLine = true)
 }

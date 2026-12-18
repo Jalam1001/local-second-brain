@@ -32,12 +32,14 @@ class Settings(context: Context) {
 class LsbApp : Application() {
     lateinit var settings: Settings; private set
     lateinit var models: ModelManager; private set
+    lateinit var llm: LlmManager; private set
     lateinit var brain: SecondBrain; private set
 
     override fun onCreate() {
         super.onCreate()
         settings = Settings(this)
         models = ModelManager(File(filesDir, "models"))
+        llm = LlmManager(this, File(filesDir, "llm"))
         val store = SqlIndexStore(AndroidSqlDb(this))
         val extractors = listOf(
             TextExtractor(PdfBoxReader(this)),
@@ -48,7 +50,7 @@ class LsbApp : Application() {
         )
         val indexer = Indexer(store, extractors, { models.textEncoder() }, { models.visualEncoder() }, LocalFileAccess)
         val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() })
-        brain = SecondBrain(store, indexer, retriever, models)
+        brain = SecondBrain(store, indexer, retriever, models, languageModel = { llm.model() })
     }
 
     /** Shared storage the app may index: the primary volume and any mounted SD cards or USB drives. */
@@ -57,6 +59,12 @@ class LsbApp : Application() {
         File("/storage").listFiles()?.filter { it.isDirectory && it.name != "self" && it.name != "emulated" && it.canRead() }
             ?.forEach { out += it.absolutePath }
         return out.toList()
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // Give the language model's memory back when Android asks for it; it loads again on the next answer.
+        if (level >= TRIM_MEMORY_BACKGROUND) llm.unload()
     }
 
     companion object {

@@ -103,6 +103,7 @@ class ApiServer(
                     "GET /status", "GET /stats", "GET /categories", "GET /roots", "POST /roots", "DELETE /roots/{id}",
                     "POST /index", "GET /index/progress", "POST /index/cancel", "POST /search", "POST /query",
                     "GET /files", "GET /sources/{id}", "GET /models", "POST /models/download", "POST /models/import",
+                    "GET /llm", "POST /llm/download", "POST /llm/import", "POST /llm/select", "POST /llm/remove", "POST /llm/unload", "POST /llm/cancel",
                 ))))
             path == "/status" && method == "GET" -> ok(JSONObject()
                 .put("service", "Local Second Brain")
@@ -159,19 +160,41 @@ class ApiServer(
             path == "/query" && method == "POST" -> {
                 val q = requireQuery(body, params)
                 val limit = (body?.optInt("limit", 20) ?: 20).coerceIn(1, 100)
-                val r = brain.query(q, body?.optString("conversation")?.ifBlank { null } ?: "default", categories(body, params), limit)
+                val modeRaw = body?.optString("answer")?.ifBlank { null } ?: params["answer"]
+                val mode = if (modeRaw == null) io.github.jalam1001.lsb.engine.AnswerMode.AUTO
+                    else io.github.jalam1001.lsb.engine.AnswerMode.parse(modeRaw) ?: throw ApiError(400, "bad_answer_mode", "answer must be auto, llm or summary")
+                val r = brain.query(q, body?.optString("conversation")?.ifBlank { null } ?: "default", categories(body, params), limit, mode)
+                val answer = JSONObject().put("text", r.answer).put("kind", r.answerKind)
+                val rag = r.rag
+                if (rag != null) {
+                    answer.put("model", rag.modelId)
+                        .put("citations", JSONArray(rag.cited.map { n -> r.hits[n - 1].let { h ->
+                            JSONObject().put("source", n).put("file_id", h.file.id).put("name", h.file.name).put("location", h.file.location) } }))
+                        .put("invalid_citations", JSONArray(rag.invalidCitations))
+                        .put("says_not_found", rag.saysNotFound)
+                        .put("stopped_by_limit", rag.stoppedByLimit)
+                        .put("generation", JSONObject().put("prompt_tokens", rag.stats.promptTokens).put("output_tokens", rag.stats.outputTokens)
+                            .put("prefill_ms", rag.stats.prefillMillis).put("generate_ms", rag.stats.generateMillis)
+                            .put("prefill_tokens_per_s", Json.round(rag.stats.prefillTokensPerSecond.toFloat()))
+                            .put("output_tokens_per_s", Json.round(rag.stats.outputTokensPerSecond.toFloat())))
+                        .put("note", "Written on this device by the local language model from the numbered results below; [n] refers to result n. File locations come from the index, not from the model.")
+                } else {
+                    answer.put("note", "Summary assembled by the system from the results below; only the evidence is file content.")
+                }
+                r.llmNote?.let { answer.put("llm_note", it) }
                 ok(JSONObject()
                     .put("query", r.query)
                     .put("interpreted", JSONObject().put("subject", r.parsed.subject).put("visual_phrase", r.parsed.visualPhrase)
                         .put("categories", JSONArray(r.parsed.categories.map { it.label })).put("refers_to_previous", r.parsed.refersToPrevious)
                         .put("visual_intent", r.parsed.visualIntent))
-                    .put("answer", JSONObject().put("text", r.answer).put("kind", "generated_summary")
-                        .put("note", "The answer sentence is assembled by the system from the results below; only the evidence is file content."))
+                    .put("answer", answer)
+                    .put("summary", r.summary)
                     .put("found", r.found)
                     .put("about_previous_results", r.aboutPrevious)
                     .put("took_ms", r.tookMillis)
+                    .put("retrieval_ms", r.retrievalMillis)
                     .put("count", r.hits.size)
-                    .put("results", JSONArray(r.hits.map { Json.hit(it) })))
+                    .put("results", JSONArray(r.hits.mapIndexed { i, h -> Json.hit(h).put("source", i + 1) })))
             }
             path == "/files" && method == "GET" -> {
                 val cat = params["category"]?.let { Category.parse(it) ?: throw ApiError(400, "bad_category", "unknown category '$it'") }

@@ -12,6 +12,14 @@ Updates: every release is signed with the same key, so a newer APK installs over
 
 Uninstalling removes the app, its index and its models. Your files are not touched.
 
+## Getting the models without the in-app download
+
+The app's "Download models" button fetches six files from Hugging Face at pinned revisions and checks each SHA-256 against models/pins.json. To prepare them elsewhere (for example in Termux or on a computer) and copy them over:
+
+    python3 tools/fetch_models.py fetch lsb-models
+
+This needs only Python 3 and writes lsb-models/minilm (model.onnx, vocab.txt) and lsb-models/clip (text_model.onnx, vision_model.onnx, vocab.json, merges.txt), verifying every checksum. Copy the lsb-models folder to the device, for example to /storage/emulated/0/Download/lsb-models, type that path under "Or import from folder" on the Setup tab and tap "Import models", or call POST /models/import with {"path": "/storage/emulated/0/Download/lsb-models"}. The files are checked again on import.
+
 ## Building from source
 
     ./gradlew :app:assembleRelease

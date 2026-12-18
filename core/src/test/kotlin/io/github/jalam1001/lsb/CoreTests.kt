@@ -135,6 +135,7 @@ class QueryParserTest {
             assertEquals("neural networks", it.subject); assertTrue(it.categories.isEmpty()); assertTrue(!it.visualIntent)
         }
         assertTrue(QueryParser.parse("Find screenshots containing programming code").visualIntent)
+        QueryParser.parse("Show me a bar chart image").let { assertEquals("bar chart", it.subject); assertEquals("image of bar chart", it.visualPhrase) }
         assertTrue(QueryParser.parse("Find videos showing electronic circuit boards").visualIntent)
         assertTrue(!QueryParser.parse("What do I have about quantum chromodynamics?").visualIntent)
         QueryParser.parse("Show me all photographs of electronic equipment").let {

@@ -4,11 +4,12 @@ import io.github.jalam1001.lsb.model.Category
 import io.github.jalam1001.lsb.model.SourceType
 
 /**
- * Conversational answer composition (PRD sections 8 and 9). v0.1 does not use
- * a generative language model: the answer sentence is assembled from the
- * retrieved records, so it can only name files that really exist in the
- * index. The sentence itself is marked as generated; the evidence it cites is
- * verified file content or metadata.
+ * The answer written without the language model (PRD sections 8 and 9): a
+ * summary of what the person has about the topic and where each file is,
+ * assembled from the retrieved records, so it can only name files that
+ * really exist in the index. It is used when no local language model is
+ * installed, when the caller asks for it, and while the model is writing.
+ * With a model installed, [io.github.jalam1001.lsb.rag.Rag] writes the answer.
  */
 object Answer {
     data class Composed(val text: String, val found: Boolean)
@@ -31,6 +32,13 @@ object Answer {
         Category.OTHER -> plural(n, "other file")
     }
 
+    fun joinAnd(items: List<String>): String = when (items.size) {
+        0 -> ""
+        1 -> items[0]
+        2 -> "${items[0]} and ${items[1]}"
+        else -> items.dropLast(1).joinToString(", ") + " and " + items.last()
+    }
+
     fun compose(q: ParsedQuery, hits: List<Hit>, indexEmpty: Boolean, modelsMissing: Boolean): Composed {
         val topic = q.subject.ifBlank { q.original }
         if (indexEmpty) return Composed("Nothing has been indexed yet, so I can't answer. Add folders and start indexing first.", false)
@@ -40,9 +48,13 @@ object Answer {
             return Composed("I could not find anything about \"$topic\" in $scope.$tail", false)
         }
         val counts = hits.groupingBy { it.file.category }.eachCount().entries.sortedBy { it.key.ordinal }
-        val summary = counts.joinToString(", ") { catName(it.key, it.value) }
-        val names = hits.take(3).joinToString(", ") { it.file.name }
-        val more = if (hits.size > 3) " and ${hits.size - 3} more" else ""
-        return Composed("I found ${plural(hits.size, "item")} about \"$topic\": $summary. Best matches: $names$more. Each result lists the file it came from.", true)
+        val summary = joinAnd(counts.map { catName(it.key, it.value) })
+        // "What you have and where it is": the best files, grouped by the folder that holds them.
+        val shown = hits.take(5)
+        val byFolder = LinkedHashMap<String, MutableList<String>>()
+        for (h in shown) byFolder.getOrPut(h.file.location.substringBeforeLast('/', "")) { ArrayList() } += h.file.name
+        val where = byFolder.entries.joinToString(" ") { (folder, names) -> "In ${folder.ifBlank { "/" }}: ${joinAnd(names)}." }
+        val more = if (hits.size > shown.size) " There ${if (hits.size - shown.size == 1) "is 1 more result" else "are ${hits.size - shown.size} more results"} below." else ""
+        return Composed("You have ${plural(hits.size, "file")} about \"$topic\": $summary. $where$more", true)
     }
 }

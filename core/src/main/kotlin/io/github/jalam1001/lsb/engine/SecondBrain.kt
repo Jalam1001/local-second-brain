@@ -9,6 +9,9 @@ import io.github.jalam1001.lsb.indexing.IndexProgress
 import io.github.jalam1001.lsb.indexing.Indexer
 import io.github.jalam1001.lsb.model.Category
 import io.github.jalam1001.lsb.model.FileRecord
+import io.github.jalam1001.lsb.rag.LanguageModel
+import io.github.jalam1001.lsb.rag.Rag
+import io.github.jalam1001.lsb.rag.RagAnswer
 import io.github.jalam1001.lsb.retrieval.Answer
 import io.github.jalam1001.lsb.retrieval.Hit
 import io.github.jalam1001.lsb.retrieval.ParsedQuery
@@ -18,16 +21,38 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
+/** Who writes the answer text. */
+enum class AnswerMode(val label: String) {
+    /** The local language model when one is installed, otherwise the summary. */
+    AUTO("auto"),
+    /** The local language model; falls back to the summary (with a note) when none is installed. */
+    LLM("llm"),
+    /** The summary of what was found and where, without the language model. */
+    SUMMARY("summary");
+
+    companion object { fun parse(s: String?) = entries.firstOrNull { it.label.equals(s?.trim(), true) } }
+}
+
 /** Answer to a natural-language query. */
 data class QueryResult(
     val query: String,
     val parsed: ParsedQuery,
+    /** The answer shown to the person: written by the language model, or the summary. */
     val answer: String,
     val found: Boolean,
     val hits: List<Hit>,
     val tookMillis: Long,
     /** True when the answer is about the previous result set ("where is this stored?"). */
     val aboutPrevious: Boolean = false,
+    /** "llm" when the local language model wrote [answer], "summary" otherwise. */
+    val answerKind: String = "summary",
+    /** The summary of what was found and where; always present. */
+    val summary: String = answer,
+    /** Details of the language model's answer when it wrote one. */
+    val rag: RagAnswer? = null,
+    /** Why the language model was not used when it was asked for. */
+    val llmNote: String? = null,
+    val retrievalMillis: Long = tookMillis,
 )
 
 /** Information about installed models, provided by the platform. */
@@ -47,6 +72,8 @@ class SecondBrain(
     val retriever: Retriever,
     val models: ModelStatus,
     private val sourceFor: (Root) -> StorageSource = { LocalFileSource(File(it.location), id = "local:${it.location}", label = it.label) },
+    /** The installed local language model, or null when none is installed (retrieval still works). */
+    var languageModel: () -> LanguageModel? = { null },
 ) {
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "lsb-indexer").apply { isDaemon = true } }
     private val previous = ConcurrentHashMap<String, List<Hit>>()
@@ -79,7 +106,14 @@ class SecondBrain(
         return retriever.search(q, categories ?: q.categories, limit)
     }
 
-    fun query(text: String, conversation: String = "default", categories: Set<Category>? = null, limit: Int = 20): QueryResult {
+    fun query(
+        text: String,
+        conversation: String = "default",
+        categories: Set<Category>? = null,
+        limit: Int = 20,
+        mode: AnswerMode = AnswerMode.AUTO,
+        onText: ((String) -> Boolean)? = null,
+    ): QueryResult {
         val t0 = System.currentTimeMillis()
         val q = QueryParser.parse(text)
         val prev = previous[conversation]
@@ -91,7 +125,26 @@ class SecondBrain(
         val stats = store.stats()
         val composed = Answer.compose(q, hits, indexEmpty = stats.files == 0, modelsMissing = !models.textReady())
         if (hits.isNotEmpty()) previous[conversation] = hits
-        return QueryResult(text, q, composed.text, composed.found, hits, System.currentTimeMillis() - t0)
+        val base = QueryResult(text, q, composed.text, composed.found, hits, System.currentTimeMillis() - t0)
+        return if (mode == AnswerMode.SUMMARY) base else writeAnswer(base, mode, onText)
+    }
+
+    /**
+     * Has the local language model write the answer for a result that retrieval already produced.
+     * Nothing is generated when retrieval found nothing: the "not found" answer stays as it is,
+     * so the model cannot invent files.
+     */
+    fun writeAnswer(r: QueryResult, mode: AnswerMode = AnswerMode.AUTO, onText: ((String) -> Boolean)? = null): QueryResult {
+        if (mode == AnswerMode.SUMMARY || r.aboutPrevious || r.hits.isEmpty()) return r
+        val lm = runCatching { languageModel() }.getOrNull()
+            ?: return if (mode == AnswerMode.LLM) r.copy(llmNote = "no local language model is installed; the summary is shown instead") else r
+        val t0 = System.currentTimeMillis()
+        return try {
+            val a = Rag.answer(lm, r.parsed, r.hits, onText = onText)
+            r.copy(answer = a.text, answerKind = "llm", rag = a, tookMillis = r.retrievalMillis + (System.currentTimeMillis() - t0))
+        } catch (e: Throwable) {
+            r.copy(llmNote = "the language model failed: ${e.message ?: e.javaClass.simpleName}; the summary is shown instead")
+        }
     }
 
     fun file(id: Long): FileRecord? = store.file(id)

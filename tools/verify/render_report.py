@@ -27,6 +27,9 @@ lines += [
     f"Retrieval quality: top-1 correct {m.get('top1_correct')}, mean precision@5 {m.get('mean_precision_at_5')}, mean recall@10 {m.get('mean_recall_at_10')}.",
     f"Held-out queries (written after calibration, not used to tune it): top-1 correct {m.get('heldout_top1_correct')}, mean precision@5 {m.get('heldout_mean_precision_at_5')}, mean recall@10 {m.get('heldout_mean_recall_at_10')}.",
     f"Query latency (engine): median {m.get('query_ms_median')} ms, p95 {m.get('query_ms_p95')} ms; including HTTP: median {m.get('query_wall_ms_median')} ms.",
+    f"Knowledge-base coverage (V23), files found by their topic with their location, by kind: {m.get('findability_by_category')}.",
+    f"Local language model: {m.get('llm_model')}, {mb(m.get('llm_bytes'))}, downloaded and verified in {m.get('llm_install_seconds')} s; loaded in {m.get('llm_load_ms')} ms with {m.get('llm_threads')} threads.",
+    f"Answers written by the model (V24): median {m.get('llm_answer_seconds_median')} s per answer including retrieval, prompt median {m.get('llm_prompt_tokens_median')} tokens, prompt reading {m.get('llm_prefill_tokens_per_s_median')} tokens/s, writing {m.get('llm_output_tokens_per_s_median')} tokens/s, peak app memory (PSS) while writing {m.get('llm_peak_pss_mb')} MB.",
     "", "## Tests", "",
 ]
 for x in res:
@@ -36,4 +39,25 @@ for x in res:
 lines += ["## Per-query results", ""]
 for qid, q in (m.get("queries") or {}).items():
     lines += [f"{qid}: top-1 relevant {q['top1_relevant']}, P@5 {q['precision_at_5']}, R@10 {q['recall_at_10']}. Top results: {', '.join(t or '?' for t in q['top'][:5])}.", ""]
+if m.get("rag"):
+    lines += ["## Answers written by the local language model", "", "Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.", ""]
+    for x in m["rag"]:
+        lines += [f"{x['id']} \"{x['question']}\" ({x.get('seconds')} s, {x.get('prompt_tokens')} prompt tokens, {x.get('output_tokens')} answer tokens)", "",
+                  "> " + (x.get("answer") or "").replace("\n", "\n> "), "", f"Cited: {', '.join(c or '?' for c in x.get('cited') or []) or 'none'}.", ""]
+    for x in m.get("rag_not_found") or []:
+        lines += [f"{x['id']} not found: {x.get('answer')}", ""]
+if m.get("findability"):
+    lines += ["## Every file and where it was found (V23)", ""]
+    for row in m["findability"]:
+        lines += [f"{row['file']}: \"{row['query']}\" -> " + (f"rank {row['rank']}, at {row['location']}" if row["rank"] else "NOT FOUND in the top 10"), ""]
+lines += ["## Still to check on the physical devices", "",
+    "These need the real hardware (Samsung Galaxy Tab A9 8 GB, OnePlus 8 Pro 12 GB, Samsung Galaxy S26 12 GB) and were not tested here:", "",
+    "D1 NOT TESTED: install the release APK on each device and confirm it opens (arm64-v8a build; the emulator ran the x86_64 build of the same APK).",
+    "D2 NOT TESTED: indexing speed, peak memory and battery use on each device with a real collection of several thousand files.",
+    "D3 NOT TESTED: query latency on each device (the emulator used the host CPU through hardware virtualisation).",
+    "D4 NOT TESTED: background indexing with the screen off and the vendor battery optimisation (Samsung One UI, OxygenOS) left at its defaults.",
+    "D5 NOT TESTED: photos from the device cameras (real HEIC files from Samsung, Motion Photos) and files on an SD card on the Tab A9.",
+    "D6 NOT TESTED: the large-text interface at each device's own font size and display size settings.",
+    "D7 NOT TESTED: model download over the device's own Wi-Fi, and import from a folder.",
+    "D8 NOT TESTED: speed and memory of the local language model on each device (arm64 build with dot-product instructions; the emulator figures above are from an x86_64 build on a server CPU), and whether the 1.5B model fits comfortably next to other apps on the 8 GB Tab A9.", ""]
 open(sys.argv[2], "w").write("\n".join(lines) + "\n")
