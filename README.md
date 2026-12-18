@@ -1,16 +1,16 @@
 # Local Second Brain
 
-A personal, offline search and question-answering app for Android. It indexes the folders you choose (documents, photos and screenshots, recordings, videos and APK files) on the device, and answers plain-English questions with the exact files, passages, pages and timestamps the answer comes from. Nothing is uploaded and your files are never modified.
+A personal, offline search and question-answering app for Android: a knowledge base of what is on your device. It indexes the folders you choose (documents, photos and screenshots, recordings, videos and APK files) on the device, tells you what you have about a question and where it is, and, with an optional local language model, writes a short answer that cites the exact files, passages, pages and timestamps it comes from. Nothing is uploaded and your files are never modified.
 
 Status: v0.1.0, not yet released. Requirements are in [docs/PRD.md](docs/PRD.md). Results of the self-verification run are in [verification/REPORT.md](verification/REPORT.md).
 
 ## Using it
 
-Install the APK (Android 13+, arm64 or x86_64), allow "All files access", download the two models once (about 178 MB), add folders and tap "Index now". Then ask, for example "find everything I have about neural networks" or "photos of circuit boards". See [installation](docs/installation.md), the [user guide](docs/user-guide.md) and the [REST API](docs/api.md) (127.0.0.1:8080, for Termux and scripts).
+Install the APK (Android 13+, arm64 or x86_64), allow "All files access", download the two search models once (about 178 MB) and, if you want written answers, the answer model (about 1.1 GB, or 0.5 GB for the small one), add folders and tap "Index now". Then ask, for example "find everything I have about neural networks" or "photos of circuit boards". See [installation](docs/installation.md), the [user guide](docs/user-guide.md) and the [REST API](docs/api.md) (127.0.0.1:8080, for Termux and scripts).
 
 ## How it is built
 
-Kotlin engine (core/) with no Android dependencies, a NanoHTTPD API (api/) and a Compose app (app/android/). all-MiniLM-L6-v2 and CLIP ViT-B/32 run on the device through ONNX Runtime; SQLite holds metadata, an FTS4 keyword index and the vectors. Details: [architecture](docs/architecture.md), [model selection](docs/model-selection.md), [research](docs/research.md), [limitations](docs/limitations.md), [roadmap](docs/roadmap.md).
+Kotlin engine (core/) with no Android dependencies, a NanoHTTPD API (api/) and a Compose app (app/android/). all-MiniLM-L6-v2 and CLIP ViT-B/32 run on the device through ONNX Runtime; SQLite holds metadata, an FTS4 keyword index and the vectors. Written answers come from Qwen2.5 Instruct running in llama.cpp, built into the APK through the NDK (app/android/src/main/cpp). Details: [architecture](docs/architecture.md), [model selection](docs/model-selection.md), [research](docs/research.md), [limitations](docs/limitations.md), [roadmap](docs/roadmap.md).
 
 ## Building and testing
 

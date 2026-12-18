@@ -11,3 +11,4 @@ models/**/*.onnx
 *.db
 *.db-journal
 __pycache__/
+verification/.started

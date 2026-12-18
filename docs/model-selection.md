@@ -6,13 +6,19 @@ Text: sentence-transformers all-MiniLM-L6-v2, int8-quantised ONNX export from Xe
 
 Images: OpenAI CLIP ViT-B/32, int8-quantised text and vision encoders from Xenova/clip-vit-base-patch32 (revision 6b7c523703ae26e39be4b03774966f8571c7f523). 512-dimensional shared space, 65 MB text encoder plus 89 MB vision encoder. MIT. Used for photos, screenshots, diagrams, and video keyframes, and to embed the query words so they can be compared with pictures.
 
-Total download about 178 MB. Models are not in the APK and not in the repository; the app downloads them once (Setup tab or POST /models/download) or imports them from a folder (POST /models/import), and works offline afterwards.
+Total download for search about 178 MB. Models are not in the APK and not in the repository; the app downloads them once (Setup tab or POST /models/download) or imports them from a folder (POST /models/import), and works offline afterwards.
 
 ## Why these
 
 They are small enough for all three target devices (8 GB and 12 GB RAM) with room left for indexing, they have mature ONNX exports, and their tokenizers and preprocessing are simple enough to reimplement exactly in Kotlin. The CI parity test (core/src/test/.../ModelParityTest.kt) compares the Kotlin tokenizers, image preprocessing and embeddings with the Python reference implementation on every build. Results from the latest build are in [verification](../verification/).
 
-Larger alternatives seen in the candidate projects (EmbeddingGemma, BGE-M3, SigLIP 2, CLIP ViT-L/14, Whisper, OCR, local LLMs) would improve quality, multilingual coverage or add OCR and speech, at a cost of hundreds of megabytes to several gigabytes and much slower first indexing. They are on the [roadmap](roadmap.md).
+## Answer model (optional download)
+
+Recommended: Qwen2.5 1.5B Instruct, Q4_K_M GGUF from Qwen/Qwen2.5-1.5B-Instruct-GGUF (revision 91cad51170dc346986eccefdc2dd33a9da36ead9), 1.12 GB, Apache-2.0. Smaller choice for tight memory: Qwen2.5 0.5B Instruct, Q4_K_M (revision 9217f5db79a29953eb74d5343926648285ec7e67), 0.49 GB, Apache-2.0. Pins and checksums are in models/llm-pins.json. Both run in llama.cpp b13468 on the CPU.
+
+Why: the PRD caps the model at 4 GB and asks for much smaller. A 1.5B model at 4-bit is the largest size that leaves comfortable room on the 8 GB Galaxy Tab A9 next to the search models and the system (the file is memory-mapped; the 4,096-token cache adds about 120 MB). Qwen2.5 Instruct follows instructions and citation formats well for its size, has a 32K context so six sources fit easily, a built-in chat template that llama.cpp applies directly, and a permissive license with no usage gate. Alternatives considered: Llama 3.2 1B and 3B (Llama community license with acceptance terms, which an in-app download would accept for the user), Gemma 2 2B and Gemma 3 1B (Gemma terms with use restrictions), Phi-3.5 mini 3.8B (MIT, but about 2.4 GB at 4-bit and much slower on phones), SmolLM2 1.7B (Apache-2.0, weaker at following source-only instructions). llama.cpp was chosen over MediaPipe LLM Inference and ONNX Runtime GenAI because it runs any GGUF file, has mature ARM dot-product kernels, builds with the NDK into one library inside the APK, and has no Google Play Services or extra runtime downloads.
+
+Larger alternatives seen in the candidate projects (EmbeddingGemma, BGE-M3, SigLIP 2, CLIP ViT-L/14, Whisper, OCR, larger LLMs and vision-language models) would improve quality, multilingual coverage or add OCR and speech, at a cost of hundreds of megabytes to several gigabytes and much slower first indexing. They are on the [roadmap](roadmap.md).
 
 ## Known limits of these models
 

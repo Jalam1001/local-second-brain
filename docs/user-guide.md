@@ -12,7 +12,11 @@ When nothing in the index is relevant enough the app says so instead of guessing
 
 ## The answer text
 
-The summary above the results is assembled by the app from the results (how many of each kind were found and what they are). Everything quoted under a result comes word for word from your file. There is no AI chatbot writing new text, so the answer cannot contain facts that are not in your files.
+Two things appear above the results. First a summary the app writes itself from the results: what you have about the question and in which folders, for example "You have 3 files about "neural networks": 2 documents and 1 recording. In Documents: doc_0001.pdf and doc_0002.md." It shows straight away.
+
+Then, if the answer model is installed (Setup tab, "Answer model"), the model reads the numbered results and writes a short answer while you watch, such as "You have notes on how neural networks learn [1] and a lecture recording that explains backpropagation [3]." [n] means result n in the list below, where you see the file, its location and the passage it used. If your files do not answer the question it says "I could not find this in your files." The model only sees the retrieved passages, runs entirely on the device and sends nothing anywhere. You can switch it off on the Setup tab and keep only the summary.
+
+Everything quoted under a result comes word for word from your file.
 
 ## Folders and indexing
 
@@ -24,4 +28,4 @@ Photos, screenshots, diagrams and the four sampled frames of each video are sear
 
 ## Privacy
 
-Files are read, never modified, moved or uploaded. The index lives in the app's private storage and is excluded from Android backups. After the model download the app needs no network; the API answers only on this device.
+Files are read, never modified, moved or uploaded. The index lives in the app's private storage and is excluded from Android backups. After the model downloads the app needs no network, including for written answers; the API answers only on this device.

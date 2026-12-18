@@ -8,13 +8,15 @@ On-device indexing of chosen folders across five categories: documents (PDF, DOC
 
 Hybrid search: all-MiniLM-L6-v2 text embeddings, CLIP ViT-B/32 image embeddings searched with words, and SQLite FTS4 BM25 keywords, combined per file with calibrated thresholds so unrelated questions return nothing.
 
-Answers with evidence: every result quotes the matching passage or names the matching frame, with file location and page, section or timestamp. Follow-up "where is this stored?" questions. No language model, so no invented content.
+Answers with evidence: every result quotes the matching passage or names the matching frame, with file location and page, section or timestamp. Follow-up "where is this stored?" questions.
+
+Knowledge-base answers: every question gets a summary of what you have and where, and, with the optional local answer model (Qwen2.5 1.5B or 0.5B Instruct in llama.cpp, downloaded once with a SHA-256 check), a short written answer that cites the numbered results it used, says when your files do not answer the question, and runs fully offline.
 
 Incremental, resumable, cancellable background indexing with per-file error reporting; files are only read.
 
 Local REST API on 127.0.0.1:8080 with optional bearer token.
 
-Models downloaded once from pinned revisions with SHA-256 checks, or imported from a folder; fully offline afterwards.
+Search and answer models downloaded once from pinned revisions with SHA-256 checks, or imported from a folder; fully offline afterwards.
 
 Large-text Compose interface with Ask, Folders and Setup tabs.
 

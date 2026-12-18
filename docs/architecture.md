@@ -6,7 +6,7 @@ core (pure Kotlin/JVM, no Android classes) holds the whole engine: file discover
 
 api is the local REST server (NanoHTTPD), bound to 127.0.0.1 only.
 
-app (app/android) is the Android shell: Compose UI, a foreground service that runs indexing and the API, the model manager, and the Android implementations of the platform interfaces.
+app (app/android) is the Android shell: Compose UI, a foreground service that runs indexing and the API, the model managers, the llama.cpp bridge (src/main/cpp), and the Android implementations of the platform interfaces. The retrieval-augmented generation logic (prompt, source numbering, citation checks) is in core/rag and is unit-tested on the JVM with a scripted model.
 
 ## Pipeline
 
@@ -23,7 +23,15 @@ A query is first parsed: filler words are dropped, category hints ("photos", "re
 
 ## Answers
 
-There is no language model. The answer text is assembled from a template ("I found 3 documents and 2 images about ...") followed by the evidence passages quoted from the files, each with its file location and page, section or timestamp. When nothing passes the thresholds the app says it found nothing rather than offering weak matches. Text inside files is treated as data, so a document containing instructions cannot change what the system does.
+Every question gets two answers built from the same retrieved results.
+
+The summary is written by the app itself, with no model: what you have and where it is, for example "You have 3 files about "neural networks": 2 documents and 1 recording. In Documents: doc_0001.pdf and doc_0002.md. In Recordings: rec_0001.mp3." It appears straight away and is always available.
+
+The written answer comes from a local language model (retrieval-augmented generation). The top results, at most six files with up to two passages each and their details (title, artist, package name, date and so on), are numbered [1] to [n] and given to the model with instructions to answer only from them, to say which files hold the answer, to cite them as [n], and to reply exactly "I could not find this in your files." when they do not answer the question. The prompt is kept under 2,600 tokens by dropping the weakest sources first. The model never sees file paths; the app shows the location of every cited result itself, so a location in an answer always comes from the index, not from the model. Citations that do not match a numbered source are removed and reported. Passages are marked as data and the model is told to ignore instructions inside them; the verification run includes a file that tries this.
+
+The runtime is llama.cpp (tag b13468, built from source for arm64-v8a and x86_64 into the APK, CPU only, about 4 threads, 4,096-token context, greedy decoding with a light repeat penalty, at most 320 answer tokens). The model file is not in the APK: it is downloaded once from a pinned revision and checked against its SHA-256, or imported from a folder. If no model is installed, the model is switched off, or generation fails, the summary and results are shown on their own. The model is loaded on the first question and released when Android asks the app to free memory.
+
+When nothing passes the retrieval thresholds the app says it found nothing and does not call the model at all.
 
 ## Background work
 
@@ -31,4 +39,4 @@ Indexing runs in a foreground service with a progress notification and a partial
 
 ## Security
 
-The API listens only on 127.0.0.1, rejects requests whose Host header is not a loopback address, can require a bearer token, and only allows folders under shared storage to be added. Cleartext networking is allowed only to localhost. The index is excluded from backups. The only network use is the one-time model download over HTTPS with checksum verification.
+The API listens only on 127.0.0.1, rejects requests whose Host header is not a loopback address, can require a bearer token, and only allows folders under shared storage to be added. Cleartext networking is allowed only to localhost. The index is excluded from backups. The only network use is the one-time download of the search models and, if you choose, the answer model, over HTTPS with checksum verification. Questions, files and answers never leave the device.
