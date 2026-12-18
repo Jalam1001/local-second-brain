@@ -1,0 +1,348 @@
+{
+  "files": {
+    "Documents/doc_0001.pdf": {
+      "category": "document",
+      "topic": "neural networks"
+    },
+    "Documents/doc_0002.md": {
+      "category": "document",
+      "topic": "neural networks"
+    },
+    "Documents/doc_0003.docx": {
+      "category": "document",
+      "topic": "diabetes research"
+    },
+    "Documents/doc_0004.html": {
+      "category": "document",
+      "topic": "information theory"
+    },
+    "Documents/doc_0005.txt": {
+      "category": "document",
+      "topic": "carl jung"
+    },
+    "Documents/doc_0006.csv": {
+      "category": "document",
+      "topic": "greenhouse sensor readings"
+    },
+    "Documents/doc_0007.json": {
+      "category": "document",
+      "topic": "information theory"
+    },
+    "Documents/doc_0008.txt": {
+      "category": "document",
+      "topic": "gardening (distractor)"
+    },
+    "Documents/doc_0009.md": {
+      "category": "document",
+      "topic": "bread recipe (distractor)"
+    },
+    "Documents/doc_0010.txt": {
+      "category": "document",
+      "topic": "prompt injection test"
+    },
+    "Documents/doc_0011.pdf": {
+      "category": "document",
+      "topic": "corrupted PDF",
+      "expect_status": "FAILED"
+    },
+    "Documents/doc_0012.txt": {
+      "category": "document",
+      "topic": "empty file"
+    },
+    "Documents/data_0013.xyz": {
+      "category": "other",
+      "topic": "unsupported format",
+      "expect_status": "UNSUPPORTED"
+    },
+    "Pictures/Screenshots/Screenshot_20240311_101512.png": {
+      "category": "image",
+      "topic": "screenshot of programming code"
+    },
+    "Pictures/Screenshots/Screenshot_20240402_220341.png": {
+      "category": "image",
+      "topic": "screenshot of programming code"
+    },
+    "Pictures/IMG_20240115_093012.png": {
+      "category": "image",
+      "topic": "mathematical equations"
+    },
+    "Pictures/IMG_20240115_093544.png": {
+      "category": "image",
+      "topic": "mathematical equations"
+    },
+    "Pictures/IMG_20231020_181500.png": {
+      "category": "image",
+      "topic": "poster about artificial intelligence"
+    },
+    "Pictures/IMG_20240501_120000.png": {
+      "category": "image",
+      "topic": "bar chart (distractor)"
+    },
+    "Pictures/anim_0001.gif": {
+      "category": "image",
+      "topic": "animated orange circle (distractor)"
+    },
+    "Pictures/IMG_20240601_000000.jpg": {
+      "category": "image",
+      "topic": "corrupted JPEG",
+      "expect_status": "FAILED"
+    },
+    "DCIM/Camera/IMG_20240203_141122.jpg": {
+      "category": "image",
+      "topic": "photo of a circuit board (electronic equipment)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240203_141530.jpg": {
+      "category": "image",
+      "topic": "photo of a circuit board (electronic equipment)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240210_090807.jpg": {
+      "category": "image",
+      "topic": "photo of an oscilloscope (electronic equipment)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240210_091233.jpg": {
+      "category": "image",
+      "topic": "photo of a multimeter (electronic equipment)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240115_101010.jpg": {
+      "category": "image",
+      "topic": "photo of equations on a blackboard",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240301_170001.heic": {
+      "category": "image",
+      "topic": "photo of a cat (distractor)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240302_120202.webp": {
+      "category": "image",
+      "topic": "photo of mountains (distractor)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240303_193003.jpg": {
+      "category": "image",
+      "topic": "photo of food (distractor)",
+      "source": "Wikimedia Commons"
+    },
+    "DCIM/Camera/IMG_20240304_080404.jpg": {
+      "category": "image",
+      "topic": "photo of a bicycle (distractor)",
+      "source": "Wikimedia Commons"
+    },
+    "Music/Recordings/rec_0001.mp3": {
+      "category": "audio",
+      "topic": "neural networks lecture (sidecar transcript)"
+    },
+    "Music/Recordings/rec_0002.m4a": {
+      "category": "audio",
+      "topic": "diabetes research interview (sidecar transcript + tag)"
+    },
+    "Music/Recordings/rec_0003.ogg": {
+      "category": "audio",
+      "topic": "carl jung (tags only)"
+    },
+    "Music/track_0004.flac": {
+      "category": "audio",
+      "topic": "music track (distractor, tags)"
+    },
+    "Music/Recordings/rec_0005.wav": {
+      "category": "audio",
+      "topic": "voice memo, no tags or transcript"
+    },
+    "Music/Recordings/rec_0006.aac": {
+      "category": "audio",
+      "topic": "voice memo, no tags or transcript"
+    },
+    "Movies/VID_20240220_150000.mp4": {
+      "category": "video",
+      "topic": "video showing electronic circuit boards (visual only)"
+    },
+    "Movies/VID_20231021_100000.mkv": {
+      "category": "video",
+      "topic": "artificial intelligence seminar (subtitles)"
+    },
+    "Movies/VID_20240305_071500.webm": {
+      "category": "video",
+      "topic": "mountain scenery (distractor)"
+    },
+    "Movies/VID_20240306_190000.mov": {
+      "category": "video",
+      "topic": "food (distractor)"
+    },
+    "Download/pkg_0001.apk": {
+      "category": "apk",
+      "topic": "scientific calculator app",
+      "package": "org.woheller69.arity"
+    },
+    "Download/pkg_0002.apk": {
+      "category": "apk",
+      "topic": "scientific calculator app",
+      "package": "org.solovyev.android.calculator"
+    },
+    "Download/pkg_0003.apk": {
+      "category": "apk",
+      "topic": "other app (bouncy)",
+      "package": "io.github.ebraminio.bouncy"
+    },
+    "Download/pkg_0004.apk": {
+      "category": "apk",
+      "topic": "other app (yoke)",
+      "package": "com.simonramstedt.yoke"
+    }
+  },
+  "photos": [
+    {
+      "title": "File:Printed Circuit Board 9990.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Printed_Circuit_Board_9990.jpg/1280px-Printed_Circuit_Board_9990.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Printed_Circuit_Board_9990.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Ashley Pomeroy",
+      "query": "printed circuit board",
+      "file": "DCIM/Camera/IMG_20240203_141122.jpg"
+    },
+    {
+      "title": "File:Printed Circuit Board 2.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Printed_Circuit_Board_2.jpg/1280px-Printed_Circuit_Board_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Printed_Circuit_Board_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Balurbala",
+      "query": "printed circuit board",
+      "file": "DCIM/Camera/IMG_20240203_141530.jpg"
+    },
+    {
+      "title": "File:Analog CRT oscilloscope Tektronix 475A (1977) and digital storage oscilloscope Tektronix TPS 2014B (c. 2012).jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Analog_CRT_oscilloscope_Tektronix_475A_%281977%29_and_digital_storage_oscilloscope_Tektronix_TPS_2014B_%28c._2012%29.jpg/1280px-Analog_CRT_oscilloscope_Tektronix_475A_%281977%29_and_digital_storage_oscilloscope_Tektronix_TPS_2014B_%28c._2012%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Analog_CRT_oscilloscope_Tektronix_475A_(1977)_and_digital_storage_oscilloscope_Tektronix_TPS_2014B_(c._2012).jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "File:Tektronix TPS 2014B cropped.jpg: * File:Tektronix TPS 2014B.jpg: Marcin \u0141ukasz Kiejzik\nderivative work: TeKaBe\nFile",
+      "query": "oscilloscope",
+      "file": "DCIM/Camera/IMG_20240210_090807.jpg"
+    },
+    {
+      "title": "File:2017 Cyfrowy miernik uniwersalny.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/2017_Cyfrowy_miernik_uniwersalny.jpg/1280px-2017_Cyfrowy_miernik_uniwersalny.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Jacek Halicki",
+      "query": "digital multimeter",
+      "file": "DCIM/Camera/IMG_20240210_091233.jpg"
+    },
+    {
+      "title": "File:Enrico Fermi at the blackboard 2.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Enrico_Fermi_at_the_blackboard_2.jpg/1280px-Enrico_Fermi_at_the_blackboard_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Enrico_Fermi_at_the_blackboard_2.jpg",
+      "license": "Public domain",
+      "artist": "U.S. Department of Energy from United States",
+      "query": "blackboard equations",
+      "file": "DCIM/Camera/IMG_20240115_101010.jpg"
+    },
+    {
+      "title": "File:Cat November 2010-1a.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/1280px-Cat_November_2010-1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg",
+      "license": "CC BY-SA 3.0",
+      "artist": "Alvesgaspar",
+      "query": "domestic cat",
+      "file": "DCIM/Camera/IMG_20240301_170001.heic"
+    },
+    {
+      "title": "File:Zagedan Lakes, Mountain cirque, Caucasus Mountains.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Zagedan_Lakes%2C_Mountain_cirque%2C_Caucasus_Mountains.jpg/1280px-Zagedan_Lakes%2C_Mountain_cirque%2C_Caucasus_Mountains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Vyacheslav Argenberg",
+      "query": "mountain landscape",
+      "file": "DCIM/Camera/IMG_20240302_120202.webp"
+    },
+    {
+      "title": "File:Vegetarian Pizza.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Vegetarian_Pizza.jpg/1280px-Vegetarian_Pizza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Petar Milo\u0161evi\u0107",
+      "query": "pizza",
+      "file": "DCIM/Camera/IMG_20240303_193003.jpg"
+    },
+    {
+      "title": "File:Parked bicycle with graffitied building facade and doors in Amsterdam.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Parked_bicycle_with_graffitied_building_facade_and_doors_in_Amsterdam.jpg/1280px-Parked_bicycle_with_graffitied_building_facade_and_doors_in_Amsterdam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Parked_bicycle_with_graffitied_building_facade_and_doors_in_Amsterdam.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Basile Morin",
+      "query": "bicycle",
+      "file": "DCIM/Camera/IMG_20240304_080404.jpg"
+    },
+    {
+      "title": "File:RS 42471-12 PCB.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RS_42471-12_PCB.jpg/1280px-RS_42471-12_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mister rf",
+      "query": "printed circuit board",
+      "file": "Movies/VID_20240220_150000.mp4 (frames)"
+    },
+    {
+      "title": "File:SEG DVD 430 - Printed circuit board-4276.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/SEG_DVD_430_-_Printed_circuit_board-4276.jpg/1280px-SEG_DVD_430_-_Printed_circuit_board-4276.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Raimond Spekking",
+      "query": "printed circuit board",
+      "file": "Movies/VID_20240220_150000.mp4 (frames)"
+    }
+  ],
+  "apks": [
+    {
+      "file": "Download/pkg_0001.apk",
+      "package": "org.woheller69.arity",
+      "name": "aritycalc",
+      "summary": "scientific calculator for android 5+",
+      "source": "https://f-droid.org/packages/org.woheller69.arity"
+    },
+    {
+      "file": "Download/pkg_0002.apk",
+      "package": "org.solovyev.android.calculator",
+      "name": "calculator++",
+      "summary": "scientific calculator with sleek interface and powerful capabilities",
+      "source": "https://f-droid.org/packages/org.solovyev.android.calculator"
+    },
+    {
+      "file": "Download/pkg_0003.apk",
+      "package": "io.github.ebraminio.bouncy",
+      "name": "bouncy",
+      "summary": "a tiny bouncing ball that plays musical notes when it hits the walls.",
+      "source": "https://f-droid.org/packages/io.github.ebraminio.bouncy"
+    },
+    {
+      "file": "Download/pkg_0004.apk",
+      "package": "com.simonramstedt.yoke",
+      "name": "yoke",
+      "summary": "hackable gamepad for linux",
+      "source": "https://f-droid.org/packages/com.simonramstedt.yoke"
+    }
+  ],
+  "hidden": [
+    "Documents/.hidden_note.txt"
+  ],
+  "video_boards": [
+    {
+      "title": "File:RS 42471-12 PCB.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RS_42471-12_PCB.jpg/1280px-RS_42471-12_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mister rf",
+      "query": "printed circuit board"
+    },
+    {
+      "title": "File:SEG DVD 430 - Printed circuit board-4276.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/SEG_DVD_430_-_Printed_circuit_board-4276.jpg/1280px-SEG_DVD_430_-_Printed_circuit_board-4276.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Raimond Spekking",
+      "query": "printed circuit board"
+    }
+  ]
+}

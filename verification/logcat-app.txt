@@ -1,0 +1,76 @@
+--------- beginning of main
+12-18 20:35:18.766  3264  3264 I ocalsecondbrain: Using CollectorTypeCC GC.
+12-18 20:35:18.771  3264  3264 W ocalsecondbrain: Unexpected CPU variant for x86: x86_64.
+12-18 20:35:18.771  3264  3264 W ocalsecondbrain: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-18 20:35:18.777  3264  3264 E ocalsecondbrain: Not starting debugger since process cannot load the jdwp agent.
+12-18 20:35:18.806  3264  3264 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-18 20:35:18.806  3264  3264 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-18 20:35:18.829  3264  3264 D nativeloader: Configuring clns-6 for other apk /data/app/~~uBZkIX8N4d28v408Fyceog==/io.github.jalam1001.localsecondbrain-9RTIxbJV64RENIfcERZsAA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~uBZkIX8N4d28v408Fyceog==/io.github.jalam1001.localsecondbrain-9RTIxbJV64RENIfcERZsAA==/lib/x86_64:/data/app/~~uBZkIX8N4d28v408Fyceog==/io.github.jalam1001.localsecondbrain-9RTIxbJV64RENIfcERZsAA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.localsecondbrain
+12-18 20:35:18.837  3264  3264 V GraphicsEnvironment: Currently set values for:
+12-18 20:35:18.837  3264  3264 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-18 20:35:18.837  3264  3264 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-18 20:35:18.837  3264  3264 V GraphicsEnvironment: ANGLE GameManagerService for io.github.jalam1001.localsecondbrain: false
+12-18 20:35:18.837  3264  3264 V GraphicsEnvironment: io.github.jalam1001.localsecondbrain is not listed in per-application setting
+12-18 20:35:18.837  3264  3264 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 20:35:18.871  3264  3286 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-18 20:35:18.872  3264  3286 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-18 20:35:18.874  3264  3286 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-18 20:35:18.885  3264  3264 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-18 20:35:18.887  3264  3264 W OpenGLRenderer: Unknown dataspace 0
+12-18 20:35:18.933  3264  3264 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10141; state: ENABLED
+12-18 20:35:18.970  3264  3284 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-18 20:35:18.982  3264  3284 I Gralloc4: mapper 4.x is not supported
+12-18 20:35:19.271  3264  3264 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10141; state: ENABLED
+12-18 20:35:19.289  3264  3264 D TrafficStats: tagSocket(90) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:19.302  3264  3264 I LSB     : REST API listening on 127.0.0.1:8080
+12-18 20:35:19.309  3264  3291 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:19.359  3264  3291 D TrafficStats: tagSocket(92) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:19.374  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:19.376  3264  3296 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10141; state: ENABLED
+12-18 20:35:20.433  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:20.437  3264  3291 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:22.441  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:22.445  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:22.699  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:22.920  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:22.934  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:23.065  3264  3273 I ocalsecondbrain: NativeAlloc concurrent copying GC freed 504127(16MB) AllocSpace objects, 63(7648KB) LOS objects, 49% free, 14MB/29MB, paused 65us,8us total 395.295ms
+12-18 20:35:24.394  3264  3319 D ProfileInstaller: Skipping profile installation for io.github.jalam1001.localsecondbrain
+12-18 20:35:24.945  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:24.970  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:25.893  3264  3273 I ocalsecondbrain: NativeAlloc concurrent copying GC freed 14482(639KB) AllocSpace objects, 62(7592KB) LOS objects, 50% free, 20MB/40MB, paused 22us,6us total 150.985ms
+12-18 20:35:26.477  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:26.500  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:28.519  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:28.522  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:28.525  3264  3291 D TrafficStats: tagSocket(96) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:29.015  3264  3312 E HeifDecoderImpl: getSize: not supported!
+12-18 20:35:29.018  3264  3312 E HeifDecoderImpl: getSize: not supported!
+12-18 20:35:29.020  3264  3312 E HeifDecoderImpl: getSize: not supported!
+12-18 20:35:29.633  3264  3273 I ocalsecondbrain: NativeAlloc concurrent copying GC freed 14775(806KB) AllocSpace objects, 91(20MB) LOS objects, 49% free, 19MB/38MB, paused 27us,7us total 242.439ms
+12-18 20:35:30.531  3264  3291 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:30.765  3264  3312 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-18 20:35:30.765  3264  3312 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-18 20:35:30.765  3264  3312 D PdfBox-Android: Type 6 GSUB lookup table is not supported and will be ignored
+12-18 20:35:30.765  3264  3312 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-18 20:35:30.765  3264  3312 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
+12-18 20:35:30.773  3264  3312 W PdfBox-Android: Using fallback font LiberationSans for base font Times-Bold
+12-18 20:35:30.787  3264  3312 W PdfBox-Android: Using fallback font Roboto-Regular for base font Times-Italic
+12-18 20:35:30.794  3264  3312 W PdfBox-Android: Using fallback font LiberationSans for base font Times-BoldItalic
+12-18 20:35:30.801  3264  3312 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-Bold
+12-18 20:35:30.804  3264  3312 W PdfBox-Android: Using fallback font Roboto-Regular for base font Helvetica-Oblique
+12-18 20:35:30.805  3264  3312 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-BoldOblique
+12-18 20:35:30.809  3264  3312 W PdfBox-Android: Using fallback font Roboto-Regular for base font Symbol
+12-18 20:35:30.810  3264  3312 W PdfBox-Android: Using fallback font Roboto-Regular for base font ZapfDingbats
+12-18 20:35:30.810  3264  3312 W PdfBox-Android: Using fallback font LiberationSans for Helvetica-Bold
+12-18 20:35:31.884  3264  3312 D PdfBox-Android: Missing end of file marker '%%EOF'
+12-18 20:35:31.884  3264  3312 D PdfBox-Android: Set missing offset 9 for object 1 0 R
+12-18 20:35:32.550  3264  3291 D TrafficStats: tagSocket(107) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:32.820  3264  3273 I ocalsecondbrain: NativeAlloc concurrent copying GC freed 213922(6776KB) AllocSpace objects, 41(12MB) LOS objects, 49% free, 22MB/45MB, paused 35us,7us total 283.860ms
+12-18 20:35:34.566  3264  3291 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:36.213  3264  3273 I ocalsecondbrain: Background concurrent copying GC freed 3955(1288KB) AllocSpace objects, 40(24MB) LOS objects, 49% free, 20MB/41MB, paused 492us,5us total 208.756ms
+12-18 20:35:36.596  3264  3291 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:37.866  3264  3312 D OpenGLRenderer: --- Failed to create image decoder with message 'invalid input'
+12-18 20:35:37.889  3264  3273 I ocalsecondbrain: Background young concurrent copying GC freed 13401(648KB) AllocSpace objects, 44(17MB) LOS objects, 42% free, 23MB/41MB, paused 1.423ms,4us total 268.401ms
+12-18 20:35:38.622  3264  3291 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-18 20:35:40.639  3264  3291 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
