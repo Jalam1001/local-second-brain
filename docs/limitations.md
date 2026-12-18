@@ -4,7 +4,7 @@ No OCR: text that exists only as pixels (scanned PDFs, screenshots of code, phot
 
 No speech recognition: audio and video are searched by tags and by sidecar transcript or subtitle files, not by what is said.
 
-The written answer comes from a small local model (Qwen2.5 1.5B, or 0.5B). It answers only from the few files retrieved for the question (at most six), so it cannot count or survey your whole collection, and if retrieval misses a file the answer misses it too. Small models can still misread a passage or overstate it; every claim carries a [n] citation so you can check the quoted passage underneath. Writing an answer takes noticeably longer than searching; on phones it is expected to take tens of seconds, and the emulator figures in the verification report are not phone figures. The model download is about 1.1 GB.
+The written answer comes from a small local model (Qwen2.5 1.5B, or 0.5B). It answers only from the few files retrieved for the question (at most six), so it cannot count or survey your whole collection, and if retrieval misses a file the answer misses it too. Small models can still misread a passage or overstate it; every claim carries a [n] citation so you can check the quoted passage underneath. The 1.5B model does not always write those numbers itself; then the app adds them by matching words and says so under the answer. Writing an answer takes noticeably longer than searching; on phones it is expected to take tens of seconds, and the emulator figures in the verification report are not phone figures. The model download is about 1.1 GB.
 
 English first: all-MiniLM-L6-v2 and CLIP ViT-B/32 work best with English queries and content.
 
