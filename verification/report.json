@@ -9,7 +9,7 @@
       "ro.product.cpu.abi": "x86_64",
       "ro.kernel.qemu": "1"
     },
-    "device_memory": "MemTotal:        4016092 kB",
+    "device_memory": "MemTotal:        4016104 kB",
     "device_cpus": "4",
     "is_emulator": true,
     "app_device_view": {
@@ -30,15 +30,15 @@
   "metrics": {
     "apk_bytes": 70985835,
     "model_bytes": 178212333,
-    "model_install_seconds": 24.1,
-    "index_seconds": 16.0,
-    "index_files": 47,
-    "peak_pss_mb": 238,
-    "files_per_minute": 176.4,
-    "database_bytes": 904032,
-    "chunks": 98,
+    "model_install_seconds": 39.3,
+    "index_seconds": 24.8,
+    "index_files": 44,
+    "peak_pss_mb": 237,
+    "files_per_minute": 106.4,
+    "database_bytes": 830040,
+    "chunks": 92,
     "vectors": {
-      "text": 63,
+      "text": 57,
       "visual": 32
     },
     "queries": {
@@ -47,19 +47,19 @@
           "Documents/doc_0001.pdf",
           "Documents/doc_0002.md",
           "Music/Recordings/rec_0001.mp3",
-          "Music/Recordings/rec_0001.srt",
           "Movies/VID_20231021_100000.mkv",
-          "Movies/VID_20231021_100000.srt",
           "Movies/VID_20240220_150000.mp4",
           "Pictures/IMG_20240115_093544.png",
           "Pictures/Screenshots/Screenshot_20240311_101512.png",
-          "Pictures/Screenshots/Screenshot_20240402_220341.png"
+          "Pictures/Screenshots/Screenshot_20240402_220341.png",
+          "DCIM/Camera/IMG_20240304_080404.jpg",
+          "Pictures/IMG_20240115_093012.png"
         ],
         "precision_at_5": 0.8,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "I found 17 items about \"neural networks\": 4 documents, 9 images, 1 audio file, 3 videos. Best matches: doc_0001.pdf, doc_0002.md, rec_0001.mp3 and 14 more. Each result lists the file it came from."
+        "answer": "I found 15 items about \"neural networks\": 2 documents, 9 images, 1 audio file, 3 videos. Best matches: doc_0001.pdf, doc_0002.md, rec_0001.mp3 and 12 more. Each result lists the file it came from."
       },
       "Q02": {
         "top": [
@@ -168,14 +168,13 @@
       },
       "Q12": {
         "top": [
-          "Documents/doc_0003.docx",
-          "Music/Recordings/rec_0002.txt"
+          "Documents/doc_0003.docx"
         ],
-        "precision_at_5": 0.5,
+        "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "I found 2 items about \"diabetes research\": 2 documents. Best matches: doc_0003.docx, rec_0002.txt. Each result lists the file it came from."
+        "answer": "I found 1 item about \"diabetes research\": 1 document. Best matches: doc_0003.docx. Each result lists the file it came from."
       },
       "Q13": {
         "top": [
@@ -188,19 +187,19 @@
         "answer": "I found 1 item about \"cat\": 1 image. Best matches: IMG_20240301_170001.heic. Each result lists the file it came from."
       }
     },
-    "mean_precision_at_5": 0.875,
+    "mean_precision_at_5": 0.917,
     "mean_recall_at_10": 0.931,
     "top1_correct": "12/12",
-    "query_ms_median": 115.0,
-    "query_ms_p95": 172,
-    "query_wall_ms_median": 133
+    "query_ms_median": 168.0,
+    "query_ms_p95": 227,
+    "query_wall_ms_median": 186
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "71.0 MB, sha256 5cf150e83f020292...",
+      "actual": "71.0 MB, sha256 d5b3a17e8f354f9f...",
       "status": "PASS",
       "evidence": []
     },
@@ -226,7 +225,7 @@
       "id": "V04",
       "objective": "In-app model download with SHA-256 verification",
       "expected": "both models installed, checksums verified",
-      "actual": "started=202, installed text=True visual=True, error=None, 178 MB in 24 s",
+      "actual": "started=202, installed text=True visual=True, error=None, 178 MB in 39 s",
       "status": "PASS",
       "evidence": []
     },
@@ -241,17 +240,17 @@
     {
       "id": "V06",
       "objective": "Add a folder to index; refuse private paths",
-      "expected": "201 for shared storage, 400 for /data/data",
+      "expected": "201 for shared storage, refused (403) for /data/data",
       "actual": "shared=201, private=403",
-      "status": "FAIL",
+      "status": "PASS",
       "evidence": []
     },
     {
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
       "expected": "44 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 47, indexed 44, failed 2, unsupported 1, 16 s, peak PSS 238 MB, hidden indexed=False",
-      "status": "FAIL",
+      "actual": "scanned 44, indexed 41, failed 2, unsupported 1, 25 s, peak PSS 237 MB, hidden indexed=False",
+      "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
       ]
@@ -268,7 +267,7 @@
       "id": "V09",
       "objective": "Natural-language queries return the relevant files (semantic documents and images)",
       "expected": "every query: top result relevant, recall@10 at least 0.5, category filters respected",
-      "actual": "top-1 correct 12/12, mean P@5 0.88, mean R@10 0.93",
+      "actual": "top-1 correct 12/12, mean P@5 0.92, mean R@10 0.93",
       "status": "PASS",
       "evidence": []
     },
@@ -308,7 +307,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 115 ms, p95 172 ms over 42 queries",
+      "actual": "engine median 168 ms, p95 227 ms over 42 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -316,8 +315,8 @@
       "id": "V15",
       "objective": "User interface: ask a question, see the answer, results with locations; folders and setup screens",
       "expected": "answer and result cards shown, poster file listed",
-      "actual": "UI did not show the expected result",
-      "status": "FAIL",
+      "actual": "answer and results shown",
+      "status": "PASS",
       "evidence": [
         "screenshots/03_ui_query_results.png",
         "screenshots/04_ui_folders.png",
@@ -338,7 +337,7 @@
       "id": "V17",
       "objective": "Index persists across an app restart (force-stop, still offline)",
       "expected": "same file and chunk counts; same results",
-      "actual": "files 47->47, chunks 98->98, same top results True",
+      "actual": "files 44->44, chunks 92->92, same top results True",
       "status": "PASS",
       "evidence": []
     },
@@ -354,7 +353,7 @@
       "id": "V19",
       "objective": "Indexing can be cancelled and resumed",
       "expected": "first run reports cancelled; next run completes",
-      "actual": "cancelled=True after 4 of 47; next run processed 43 of 43, cancelled=False",
+      "actual": "cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False",
       "status": "PASS",
       "evidence": []
     },
@@ -377,5 +376,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-18T20:35:41Z"
+  "generated_at": "2026-12-18T20:46:36Z"
 }

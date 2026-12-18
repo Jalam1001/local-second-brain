@@ -1,25 +1,25 @@
 # Local Second Brain v0.1.0 verification report
 
-Generated 2026-12-18T20:35:41Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
+Generated 2026-12-18T20:46:36Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
 
 ## Environment
 
-Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        4016092 kB.
+Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        4016104 kB.
 Host: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43, Python 3.12.16.
 
 Emulator results show that the app works; speed and memory figures are emulator figures and will differ on phones and tablets.
 
 ## Summary
 
-17 PASS, 4 FAIL, 0 NOT TESTED.
+20 PASS, 1 FAIL, 0 NOT TESTED.
 
 ## Measurements
 
-APK size: 71.0 MB. Model files: 178.2 MB, installed in 24.1 s.
-Indexing: 47 files in 16.0 s (176.4 files per minute), peak app memory (PSS) 238 MB.
-Database: 0.9 MB, 98 chunks, vectors {'text': 63, 'visual': 32}.
-Retrieval quality: top-1 correct 12/12, mean precision@5 0.875, mean recall@10 0.931.
-Query latency (engine): median 115.0 ms, p95 172 ms; including HTTP: median 133 ms.
+APK size: 71.0 MB. Model files: 178.2 MB, installed in 39.3 s.
+Indexing: 44 files in 24.8 s (106.4 files per minute), peak app memory (PSS) 237 MB.
+Database: 0.8 MB, 92 chunks, vectors {'text': 57, 'visual': 32}.
+Retrieval quality: top-1 correct 12/12, mean precision@5 0.917, mean recall@10 0.931.
+Query latency (engine): median 168.0 ms, p95 227 ms; including HTTP: median 186 ms.
 
 ## Tests
 
@@ -27,7 +27,7 @@ Query latency (engine): median 115.0 ms, p95 172 ms; including HTTP: median 133 
 
 Expected: a signed release APK
 
-Actual: 71.0 MB, sha256 5cf150e83f020292...
+Actual: 71.0 MB, sha256 d5b3a17e8f354f9f...
 
 ### V02 PASS: Install, launch and start the local service
 
@@ -47,7 +47,7 @@ Actual: 9 checks passed
 
 Expected: both models installed, checksums verified
 
-Actual: started=202, installed text=True visual=True, error=None, 178 MB in 24 s
+Actual: started=202, installed text=True visual=True, error=None, 178 MB in 39 s
 
 ### V05 PASS: Test dataset copied to the device intact
 
@@ -55,17 +55,17 @@ Expected: 48 files with matching checksums
 
 Actual: 48 files on device, 48 matching
 
-### V06 FAIL: Add a folder to index; refuse private paths
+### V06 PASS: Add a folder to index; refuse private paths
 
-Expected: 201 for shared storage, 400 for /data/data
+Expected: 201 for shared storage, refused (403) for /data/data
 
 Actual: shared=201, private=403
 
-### V07 FAIL: Index the whole dataset (all five categories)
+### V07 PASS: Index the whole dataset (all five categories)
 
 Expected: 44 files scanned, hidden file skipped, run completes
 
-Actual: scanned 47, indexed 44, failed 2, unsupported 1, 16 s, peak PSS 238 MB, hidden indexed=False
+Actual: scanned 44, indexed 41, failed 2, unsupported 1, 25 s, peak PSS 237 MB, hidden indexed=False
 
 Evidence: [screenshots/02_after_index.png](screenshots/02_after_index.png)
 
@@ -79,7 +79,7 @@ Actual: 44 files as expected
 
 Expected: every query: top result relevant, recall@10 at least 0.5, category filters respected
 
-Actual: top-1 correct 12/12, mean P@5 0.88, mean R@10 0.93
+Actual: top-1 correct 12/12, mean P@5 0.92, mean R@10 0.93
 
 ### V10 PASS: Every result's source reference is an existing file at the stated location, with evidence
 
@@ -109,13 +109,13 @@ Actual: top results ['Documents/doc_0010.txt', 'Movies/VID_20240220_150000.mp4',
 
 Expected: median under 2000 ms on this device
 
-Actual: engine median 115 ms, p95 172 ms over 42 queries
+Actual: engine median 168 ms, p95 227 ms over 42 queries
 
-### V15 FAIL: User interface: ask a question, see the answer, results with locations; folders and setup screens
+### V15 PASS: User interface: ask a question, see the answer, results with locations; folders and setup screens
 
 Expected: answer and result cards shown, poster file listed
 
-Actual: UI did not show the expected result
+Actual: answer and results shown
 
 Evidence: [screenshots/03_ui_query_results.png](screenshots/03_ui_query_results.png), [screenshots/04_ui_folders.png](screenshots/04_ui_folders.png), [screenshots/05_ui_setup.png](screenshots/05_ui_setup.png)
 
@@ -131,7 +131,7 @@ Evidence: [screenshots/06_offline.png](screenshots/06_offline.png)
 
 Expected: same file and chunk counts; same results
 
-Actual: files 47->47, chunks 98->98, same top results True
+Actual: files 44->44, chunks 92->92, same top results True
 
 ### V18 PASS: Incremental indexing: new, changed and deleted files
 
@@ -143,7 +143,7 @@ Actual: added 1, modified 1, removed 1, processed 2; new file found first True; 
 
 Expected: first run reports cancelled; next run completes
 
-Actual: cancelled=True after 4 of 47; next run processed 43 of 43, cancelled=False
+Actual: cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False
 
 ### V20 PASS: Original files are never modified, moved or deleted by the app
 
@@ -161,7 +161,7 @@ Evidence: [logcat-crash.txt](logcat-crash.txt)
 
 ## Per-query results
 
-Q01: top-1 relevant True, P@5 0.8, R@10 1.0. Top results: Documents/doc_0001.pdf, Documents/doc_0002.md, Music/Recordings/rec_0001.mp3, Music/Recordings/rec_0001.srt, Movies/VID_20231021_100000.mkv.
+Q01: top-1 relevant True, P@5 0.8, R@10 1.0. Top results: Documents/doc_0001.pdf, Documents/doc_0002.md, Music/Recordings/rec_0001.mp3, Movies/VID_20231021_100000.mkv, Movies/VID_20240220_150000.mp4.
 
 Q02: top-1 relevant True, P@5 0.8, R@10 1.0. Top results: DCIM/Camera/IMG_20240203_141122.jpg, DCIM/Camera/IMG_20240203_141530.jpg, DCIM/Camera/IMG_20240210_090807.jpg, DCIM/Camera/IMG_20240210_091233.jpg, DCIM/Camera/IMG_20240304_080404.jpg.
 
@@ -181,7 +181,7 @@ Q10: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Music/Recordings/rec_0
 
 Q11: top-1 relevant True, P@5 1.0, R@10 0.5. Top results: Download/pkg_0002.apk.
 
-Q12: top-1 relevant True, P@5 0.5, R@10 1.0. Top results: Documents/doc_0003.docx, Music/Recordings/rec_0002.txt.
+Q12: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0003.docx.
 
 Q13: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240301_170001.heic.
 

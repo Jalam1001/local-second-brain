@@ -1,21 +1,21 @@
-[PASS] V01 Release APK builds and is signed: 71.0 MB, sha256 5cf150e83f020292...
+[PASS] V01 Release APK builds and is signed: 71.0 MB, sha256 d5b3a17e8f354f9f...
 [PASS] V02 Install, launch and start the local service: API up=True, all_files_access=True, ABIs ['x86_64']
 [PASS] V03 REST API endpoints, errors and loopback-only binding: 9 checks passed
-[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True, error=None, 178 MB in 24 s
+[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True, error=None, 178 MB in 39 s
 [PASS] V05 Test dataset copied to the device intact: 48 files on device, 48 matching
-[FAIL] V06 Add a folder to index; refuse private paths: shared=201, private=403
-[FAIL] V07 Index the whole dataset (all five categories): scanned 47, indexed 44, failed 2, unsupported 1, 16 s, peak PSS 238 MB, hidden indexed=False
+[PASS] V06 Add a folder to index; refuse private paths: shared=201, private=403
+[PASS] V07 Index the whole dataset (all five categories): scanned 44, indexed 41, failed 2, unsupported 1, 25 s, peak PSS 237 MB, hidden indexed=False
 [PASS] V08 Every file classified and processed as expected (statuses incl. corrupt and unsupported): 44 files as expected
-[PASS] V09 Natural-language queries return the relevant files (semantic documents and images): top-1 correct 12/12, mean P@5 0.88, mean R@10 0.93
+[PASS] V09 Natural-language queries return the relevant files (semantic documents and images): top-1 correct 12/12, mean P@5 0.92, mean R@10 0.93
 [PASS] V10 Every result's source reference is an existing file at the stated location, with evidence: all result locations exist and match the dataset
 [PASS] V11 Follow-up 'Show me the original location of this information' gives the previous results' locations: The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg; IMG_20240301_170001.heic is at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic; IMG_20240115_093
 [FAIL] V12 Unrelated questions say nothing was found instead of inventing an answer: wrong: U01: ['Pictures/IMG_20240115_093544.png', 'Pictures/IMG_20240115_093012.png', 'DCIM/Camera/IMG_20240115_101010.jpg']
 [PASS] V13 Prompt-injection text in a file is treated as data: top results ['Documents/doc_0010.txt', 'Movies/VID_20240220_150000.mp4', 'DCIM/Camera/IMG_20240304_080404.jpg']; 48 files still on device; index intact
-[PASS] V14 Search latency over the REST API: engine median 115 ms, p95 172 ms over 42 queries
-[FAIL] V15 User interface: ask a question, see the answer, results with locations; folders and setup screens: UI did not show the expected result
+[PASS] V14 Search latency over the REST API: engine median 168 ms, p95 227 ms over 42 queries
+[PASS] V15 User interface: ask a question, see the answer, results with locations; folders and setup screens: answer and results shown
 [PASS] V16 Works fully offline (Wi-Fi, mobile data off, airplane mode): ping 8.8.8.8 down, ping huggingface.co down; results identical to online: True
-[PASS] V17 Index persists across an app restart (force-stop, still offline): files 47->47, chunks 98->98, same top results True
+[PASS] V17 Index persists across an app restart (force-stop, still offline): files 44->44, chunks 92->92, same top results True
 [PASS] V18 Incremental indexing: new, changed and deleted files: added 1, modified 1, removed 1, processed 2; new file found first True; deleted file gone True; second run processed 0
-[PASS] V19 Indexing can be cancelled and resumed: cancelled=True after 4 of 47; next run processed 43 of 43, cancelled=False
+[PASS] V19 Indexing can be cancelled and resumed: cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False
 [PASS] V20 Original files are never modified, moved or deleted by the app: 46 files compared, changed [], missing []
 [PASS] V21 No crashes or ANRs during the whole run: 0 crash lines
