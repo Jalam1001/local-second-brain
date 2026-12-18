@@ -24,6 +24,11 @@ jobs:
           key: models-${{ hashFiles('models/pins.json') }}
       - name: Download pinned models and verify checksums
         run: python3 tools/fetch_models.py fetch ~/lsb-models
+      - name: Build release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Python reference outputs (tokenizers, preprocessing, ONNX)
         run: |
           python3 -m pip install --quiet onnxruntime==1.20.1 "transformers==4.47.1" pillow numpy
@@ -34,8 +39,6 @@ jobs:
           LSB_REFERENCE_DIR: /home/runner/lsb-reference
           LSB_REPORT_DIR: /home/runner/lsb-report
         run: ./gradlew --no-daemon :core:test :api:test
-      - name: Build release APK
-        run: ./gradlew --no-daemon :app:assembleRelease
       - name: Summary
         if: always()
         run: |
