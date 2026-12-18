@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
       - name: Python reference outputs (tokenizers, preprocessing, ONNX)
         run: |
-          python3 -m pip install --quiet onnxruntime==1.20.1 "transformers==4.47.1" pillow numpy
+          python3 -m pip install --quiet onnxruntime==1.20.0 "transformers==4.47.1" ftfy pillow numpy
           python3 tools/reference.py ~/lsb-models ~/lsb-reference
       - name: Unit, persistence and model parity tests
         env:

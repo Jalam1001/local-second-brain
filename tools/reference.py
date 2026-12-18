@@ -43,6 +43,9 @@ def minilm(texts):
     return ids, embs
 
 def clip_text(texts):
+    # With ftfy installed the slow CLIPTokenizer follows OpenAI's original cleaning and regex, which is what
+    # the Kotlin tokenizer implements. Without ftfy it falls back to BERT's BasicTokenizer and splits CJK characters.
+    import ftfy  # noqa: F401  (fail loudly if missing)
     tok = CLIPTokenizer(os.path.join(models, "clip/vocab.json"), os.path.join(models, "clip/merges.txt"))
     sess = ort.InferenceSession(os.path.join(models, "clip/text_model.onnx"))
     names = [i.name for i in sess.get_inputs()]
