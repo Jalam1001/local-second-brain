@@ -187,6 +187,20 @@ class ApiServer(
                 ok(JSONObject().put("file", Json.file(f)).put("exists_on_storage", exists)
                     .put("chunks", JSONArray(brain.store.chunksOf(id).map { Json.chunk(it) })))
             }
+            // Raw per-file similarities before thresholds, for calibration and diagnosis (read-only).
+            path == "/debug/scores" && method == "POST" -> {
+                val q = io.github.jalam1001.lsb.retrieval.QueryParser.parse(requireQuery(body, params))
+                val sc = brain.retriever.scores(q)
+                val out = JSONArray()
+                for (fid in (sc.text.keys + sc.visual.keys + sc.keyword.keys)) {
+                    val f = brain.store.file(fid) ?: continue
+                    out.put(JSONObject().put("location", f.location).put("category", f.category.label)
+                        .put("text", sc.text[fid]?.second?.toDouble()).put("visual", sc.visual[fid]?.second?.toDouble())
+                        .put("keyword", sc.keyword[fid]?.second?.toDouble()))
+                }
+                ok(JSONObject().put("subject", q.subject).put("visual_phrase", q.visualPhrase)
+                    .put("categories", JSONArray(q.categories.map { it.label })).put("files", out))
+            }
             path in setOf("/status", "/stats", "/categories", "/roots", "/index", "/index/progress", "/index/cancel", "/search", "/query", "/files") ->
                 throw ApiError(405, "method_not_allowed", "$method is not allowed on $path")
             else -> throw ApiError(404, "not_found", "no endpoint $method $path")

@@ -229,7 +229,7 @@ def main():
     def v06():
         st_bad, _ = api("POST", "/roots", {"path": "/data/data"})
         st, r = api("POST", "/roots", {"path": DEV_ROOT, "label": "Verification dataset"})
-        record("V06", "Add a folder to index; refuse private paths", "201 for shared storage, 400 for /data/data", f"shared={st}, private={st_bad}", st == 201 and st_bad == 400)
+        record("V06", "Add a folder to index; refuse private paths", "201 for shared storage, refused (403) for /data/data", f"shared={st}, private={st_bad}", st == 201 and st_bad == 403)
     check("V06", "Add a folder to index", "201", v06)
 
     # ---------------------------------------------------------------- V07 full index
@@ -273,6 +273,9 @@ def main():
     def v09():
         res = run_queries("online")
         online.update(res)
+        # Raw similarities for every query, kept as evidence and for threshold calibration (tools/verify/calibrate.py).
+        raw = {q["id"]: api("POST", "/debug/scores", {"query": q["text"]})[1] for q in queries}
+        json.dump(raw, open(os.path.join(OUT, "scores.json"), "w"), indent=1)
         per, fails = {}, []
         for q in queries:
             st, r = res[q["id"]]
@@ -349,6 +352,8 @@ def main():
         xml = ui_dump(); tap_id(xml, "ask")
         time.sleep(6)
         xml = ui_dump()
+        if 'resource-id="result_0"' not in xml:  # small screens: the first result may sit below the answer
+            sh("input swipe 500 1500 500 700 300", check=False); time.sleep(1); xml = ui_dump()
         ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml
         ev = [shot("03_ui_query_results")]
         tap_id(xml, "tab_folders"); time.sleep(1.5); ev.append(shot("04_ui_folders"))

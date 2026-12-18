@@ -22,6 +22,20 @@ object Classifier {
     /** Extensions whose files are read as text documents. */
     val documentFormats: Set<String> get() = byExt.filterValues { it.category == Category.DOCUMENT }.keys
 
+    /** Extensions of transcript and subtitle files that belong to a recording or video with the same base name. */
+    val sidecarFormats = setOf("srt", "vtt", "lrc", "txt")
+
+    /** True for a transcript or subtitle file whose recording or video sits in the same folder under the same base name. */
+    fun isSidecar(name: String, siblings: Collection<String>): Boolean {
+        val ext = extensionOf(name)
+        if (ext !in sidecarFormats) return false
+        val stem = name.substring(0, name.length - ext.length - 1)
+        return siblings.any { sib ->
+            sib != name && sib.startsWith("$stem.") && extensionOf(sib).length == sib.length - stem.length - 1 &&
+                byExt[extensionOf(sib)]?.category.let { it == Category.AUDIO || it == Category.VIDEO }
+        }
+    }
+
     fun extensionOf(name: String): String {
         val dot = name.lastIndexOf('.')
         return if (dot <= 0 || dot == name.length - 1) "" else name.substring(dot + 1).lowercase()

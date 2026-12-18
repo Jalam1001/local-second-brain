@@ -15,6 +15,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -25,6 +26,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -99,9 +102,13 @@ private fun AskScreen() {
     var result by remember { mutableStateOf<QueryResult?>(null) }
     var busy by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
 
     fun run() {
         if (text.isBlank() || busy) return
+        // Hide the keyboard so the answer and results are visible.
+        focus.clearFocus(); keyboard?.hide()
         busy = true
         scope.launch {
             val cats = filter?.let { Category.parse(it) }?.let { setOf(it) }
@@ -120,9 +127,9 @@ private fun AskScreen() {
             keyboardActions = KeyboardActions(onSearch = { run() }),
             singleLine = false, maxLines = 3,
         )
-        Row(Modifier.padding(top = 8.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.padding(top = 8.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Images", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
-                FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp) },
+                FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp, maxLines = 1, softWrap = false) },
                     modifier = Modifier.testTag("filter_${key ?: "all"}"))
             }
         }

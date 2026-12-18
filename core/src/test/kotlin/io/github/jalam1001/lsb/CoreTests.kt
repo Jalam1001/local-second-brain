@@ -50,10 +50,13 @@ class DiscoveryTest {
         File(dir, "sub").mkdirs(); File(dir, "sub/b.md").writeText("# beta")
         File(dir, ".hidden.txt").writeText("x")
         File(dir, ".thumbnails").mkdirs(); File(dir, ".thumbnails/t.jpg").writeText("x")
+        // A transcript next to its recording belongs to the recording; a lone .srt is an ordinary document.
+        File(dir, "sub/talk.mp3").writeText("x"); File(dir, "sub/talk.srt").writeText("x"); File(dir, "sub/lone.srt").writeText("x")
         val src = LocalFileSource(dir)
         val found = ArrayList<DiscoveredFile>()
         src.walk({ false }) { found += it }
-        assertEquals(listOf("a.txt", "b.md"), found.map { it.name })
+        assertEquals(listOf("a.txt", "b.md", "lone.srt", "talk.mp3"), found.map { it.name })
+        found.removeAll { it.name == "lone.srt" || it.name == "talk.mp3" }
         val a = found[0]; val b = found[1]
         val known = mapOf(
             a.location to KnownState(a.size, a.modifiedMillis, false),

@@ -27,6 +27,8 @@ data class WalkOptions(
     /** Directory names that are never entered (app caches, thumbnails, trash). */
     val skipDirs: Set<String> = setOf(".thumbnails", ".trash", ".Trash", "Android", "LOST.DIR", ".cache", "cache"),
     val maxDepth: Int = 32,
+    /** Skip transcript/subtitle files of a recording or video; they are indexed as part of that media file. */
+    val skipSidecars: Boolean = true,
 )
 
 /** A directory tree on a locally mounted file system (internal storage, SD card). */
@@ -43,6 +45,13 @@ class LocalFileSource(
             if (cancelled() || depth > options.maxDepth) return
             val children = dir.listFiles() ?: return
             children.sortBy { it.name }
+            val names = if (options.skipSidecars) children.filter { it.isFile }.map { it.name } else emptyList()
+            // A changed transcript must make its recording look changed, so fold the sidecar's time into the media file's.
+            val sidecarTime = HashMap<String, Long>()
+            if (options.skipSidecars) for (c in children) if (c.isFile && io.github.jalam1001.lsb.classification.Classifier.isSidecar(c.name, names)) {
+                val stem = c.name.substringBeforeLast('.')
+                sidecarTime[stem] = maxOf(sidecarTime[stem] ?: 0L, c.lastModified())
+            }
             for (f in children) {
                 if (cancelled()) return
                 if (options.skipHidden && f.name.startsWith(".")) continue
@@ -53,7 +62,9 @@ class LocalFileSource(
                     if (f.name in options.skipDirs) continue
                     recurse(f, depth + 1)
                 } else if (f.isFile) {
-                    visit(DiscoveredFile(f.absolutePath, f.name, f.length(), f.lastModified(), id))
+                    if (options.skipSidecars && io.github.jalam1001.lsb.classification.Classifier.isSidecar(f.name, names)) continue
+                    val modified = maxOf(f.lastModified(), sidecarTime[f.name.substringBeforeLast('.')] ?: 0L)
+                    visit(DiscoveredFile(f.absolutePath, f.name, f.length(), modified, id))
                 }
             }
         }
