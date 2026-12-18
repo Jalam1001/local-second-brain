@@ -12,16 +12,23 @@ import io.github.jalam1001.lsb.model.FileRecord
 import io.github.jalam1001.lsb.model.IndexStatus
 import io.github.jalam1001.lsb.model.Spaces
 
-/** Thresholds for deciding relevance. Defaults were calibrated on the controlled test collection (docs/benchmarks.md). */
+/** Thresholds for deciding relevance. Defaults were calibrated with tools/verify/calibrate.py on raw scores from the emulator run over the controlled test collection (docs/benchmarks.md). */
 data class RetrievalConfig(
     /** Text (MiniLM) cosine at which a passage starts to count as relevant, and at which it is certainly relevant. */
     val textLow: Float = 0.30f,
     val textHigh: Float = 0.55f,
-    /** CLIP text-to-image cosine bounds. */
-    val visualLow: Float = 0.22f,
+    /** CLIP text-to-image cosine bounds when the request is about pictures or video ("photos of ...", "screenshots ..."). */
+    val visualLow: Float = 0.24f,
     val visualHigh: Float = 0.30f,
+    /**
+     * Stricter bounds for requests that name only a topic ("what do I have about X"). CLIP gives every
+     * picture a similarity of 0.2 to 0.28 with almost any phrase, so a topic-only request should match a
+     * picture only when the picture clearly shows the topic.
+     */
+    val visualLowPlain: Float = 0.32f,
+    val visualHighPlain: Float = 0.38f,
     /** A visual hit must also be within this margin of the best visual hit for the query. */
-    val visualMargin: Float = 0.04f,
+    val visualMargin: Float = 0.045f,
     /** Minimum share of query terms a keyword-only hit must contain. */
     val keywordCoverage: Float = 0.99f,
     val maxResults: Int = 20,
@@ -129,6 +136,7 @@ class Retriever(
         val sc = scores(q)
         val c = config
         val bestVisual = sc.visual.values.maxOfOrNull { it.second } ?: 0f
+        val (vLow, vHigh) = if (q.visualIntent) c.visualLow to c.visualHigh else c.visualLowPlain to c.visualHighPlain
         val fileIds = sc.text.keys + sc.visual.keys + sc.keyword.keys
         val chunkIds = (sc.text.values + sc.visual.values + sc.keyword.values).map { it.first }
         val chunks = store.chunks(chunkIds)
@@ -144,7 +152,7 @@ class Retriever(
                 if (conf > 0f) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "semantic_text", s) } }
             }
             sc.visual[fid]?.let { (cid, s) ->
-                val conf = conf(s, c.visualLow, c.visualHigh)
+                val conf = conf(s, vLow, vHigh)
                 if (conf > 0f && s >= bestVisual - c.visualMargin) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "visual", s) } }
             }
             sc.keyword[fid]?.let { (cid, cov) ->

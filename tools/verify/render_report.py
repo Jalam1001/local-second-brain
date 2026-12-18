@@ -25,6 +25,7 @@ lines += [
     f"Indexing: {m.get('index_files')} files in {m.get('index_seconds')} s ({m.get('files_per_minute')} files per minute), peak app memory (PSS) {m.get('peak_pss_mb')} MB.",
     f"Database: {mb(m.get('database_bytes'))}, {m.get('chunks')} chunks, vectors {m.get('vectors')}.",
     f"Retrieval quality: top-1 correct {m.get('top1_correct')}, mean precision@5 {m.get('mean_precision_at_5')}, mean recall@10 {m.get('mean_recall_at_10')}.",
+    f"Held-out queries (written after calibration, not used to tune it): top-1 correct {m.get('heldout_top1_correct')}, mean precision@5 {m.get('heldout_mean_precision_at_5')}, mean recall@10 {m.get('heldout_mean_recall_at_10')}.",
     f"Query latency (engine): median {m.get('query_ms_median')} ms, p95 {m.get('query_ms_p95')} ms; including HTTP: median {m.get('query_wall_ms_median')} ms.",
     "", "## Tests", "",
 ]

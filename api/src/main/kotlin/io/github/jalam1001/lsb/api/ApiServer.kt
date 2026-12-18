@@ -163,7 +163,8 @@ class ApiServer(
                 ok(JSONObject()
                     .put("query", r.query)
                     .put("interpreted", JSONObject().put("subject", r.parsed.subject).put("visual_phrase", r.parsed.visualPhrase)
-                        .put("categories", JSONArray(r.parsed.categories.map { it.label })).put("refers_to_previous", r.parsed.refersToPrevious))
+                        .put("categories", JSONArray(r.parsed.categories.map { it.label })).put("refers_to_previous", r.parsed.refersToPrevious)
+                        .put("visual_intent", r.parsed.visualIntent))
                     .put("answer", JSONObject().put("text", r.answer).put("kind", "generated_summary")
                         .put("note", "The answer sentence is assembled by the system from the results below; only the evidence is file content."))
                     .put("found", r.found)
@@ -199,7 +200,7 @@ class ApiServer(
                         .put("keyword", sc.keyword[fid]?.second?.toDouble()))
                 }
                 ok(JSONObject().put("subject", q.subject).put("visual_phrase", q.visualPhrase)
-                    .put("categories", JSONArray(q.categories.map { it.label })).put("files", out))
+                    .put("categories", JSONArray(q.categories.map { it.label })).put("visual_intent", q.visualIntent).put("files", out))
             }
             path in setOf("/status", "/stats", "/categories", "/roots", "/index", "/index/progress", "/index/cancel", "/search", "/query", "/files") ->
                 throw ApiError(405, "method_not_allowed", "$method is not allowed on $path")

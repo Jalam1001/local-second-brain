@@ -132,8 +132,11 @@ class TextExtractionTest {
 class QueryParserTest {
     @Test fun representativeQueries() {
         QueryParser.parse("Find everything I have about neural networks").let {
-            assertEquals("neural networks", it.subject); assertTrue(it.categories.isEmpty())
+            assertEquals("neural networks", it.subject); assertTrue(it.categories.isEmpty()); assertTrue(!it.visualIntent)
         }
+        assertTrue(QueryParser.parse("Find screenshots containing programming code").visualIntent)
+        assertTrue(QueryParser.parse("Find videos showing electronic circuit boards").visualIntent)
+        assertTrue(!QueryParser.parse("What do I have about quantum chromodynamics?").visualIntent)
         QueryParser.parse("Show me all photographs of electronic equipment").let {
             assertEquals("electronic equipment", it.subject); assertEquals(setOf(Category.IMAGE), it.categories)
             assertEquals("photographs of electronic equipment", it.visualPhrase)

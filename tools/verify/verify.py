@@ -291,6 +291,12 @@ def main():
         p5 = statistics.mean(v["precision_at_5"] for v in per.values()); r10 = statistics.mean(v["recall_at_10"] for v in per.values())
         top1 = sum(v["top1_relevant"] for v in per.values())
         metrics.update({"mean_precision_at_5": round(p5, 3), "mean_recall_at_10": round(r10, 3), "top1_correct": f"{top1}/{len(per)}"})
+        # Held-out queries were written after the thresholds were calibrated and never used to tune them.
+        held = {k: v for k, v in per.items() if any(q["id"] == k and q.get("heldout") for q in queries)}
+        if held:
+            metrics.update({"heldout_top1_correct": f"{sum(v['top1_relevant'] for v in held.values())}/{len(held)}",
+                            "heldout_mean_precision_at_5": round(statistics.mean(v["precision_at_5"] for v in held.values()), 3),
+                            "heldout_mean_recall_at_10": round(statistics.mean(v["recall_at_10"] for v in held.values()), 3)})
         record("V09", "Natural-language queries return the relevant files (semantic documents and images)",
                "every query: top result relevant, recall@10 at least 0.5, category filters respected",
                f"top-1 correct {top1}/{len(per)}, mean P@5 {p5:.2f}, mean R@10 {r10:.2f}" + ("; problems: " + "; ".join(fails) if fails else ""), not fails)
@@ -314,7 +320,7 @@ def main():
 
         bad = [q["id"] for q in queries if q.get("unrelated") and (res[q["id"]][1].get("found") or res[q["id"]][1].get("results"))]
         record("V12", "Unrelated questions say nothing was found instead of inventing an answer", "found=false and no results",
-               "wrong: " + ", ".join(f"{b}: {[rel_of(h['file']['location']) for h in res[b][1].get('results', [])][:3]}" for b in bad) if bad else "both unrelated queries answered 'could not find'", not bad)
+               "wrong: " + ", ".join(f"{b}: {[rel_of(h['file']['location']) for h in res[b][1].get('results', [])][:3]}" for b in bad) if bad else f"all {sum(1 for q in queries if q.get('unrelated'))} unrelated queries answered 'could not find'", not bad)
     check("V09", "Natural-language queries", "relevant results", v09)
 
     def v13():

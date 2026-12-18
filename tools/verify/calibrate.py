@@ -18,6 +18,10 @@ def search(raw, c):
     files = raw.get("files", [])
     cats = set(raw.get("categories") or [])
     best_vis = max([f["visual"] for f in files if f.get("visual") is not None] or [0])
+    intent = raw.get("visual_intent")
+    if intent is None:  # older runs: derive it the way QueryParser does
+        intent = not raw.get("visual_phrase", "").startswith("a photo of ") or bool(cats & {"image", "video"})
+    vlo, vhi = (c["visualLow"], c["visualHigh"]) if intent else (c["visualLowPlain"], c["visualHighPlain"])
     hits = []
     for f in files:
         if cats and f["category"] not in cats:
@@ -27,7 +31,7 @@ def search(raw, c):
         if t > 0: sc, ev = max(sc, t), True
         v = f.get("visual")
         if v is not None:
-            vc = conf(v, c["visualLow"], c["visualHigh"])
+            vc = conf(v, vlo, vhi)
             if vc > 0 and v >= best_vis - c["visualMargin"]: sc, ev = max(sc, vc), True
         k = f.get("keyword")
         if k is not None and k >= 0.99: sc, ev = max(sc, 0.35) + 0.1, True
@@ -38,7 +42,7 @@ def search(raw, c):
 def evaluate(c, verbose=False):
     bad_unrelated, recalls, precisions, top1 = 0, [], [], 0
     for q in queries:
-        if q["id"] not in scores or q["id"].startswith("Q05"):
+        if q["id"] not in scores or q["id"].startswith("Q05") or q.get("heldout"):
             continue
         res = search(scores[q["id"]], c)
         if q.get("unrelated"):
@@ -54,14 +58,14 @@ def evaluate(c, verbose=False):
     n = len(recalls)
     return bad_unrelated, sum(recalls) / n, sum(precisions) / n, top1, n
 
-current = {"textLow": 0.30, "textHigh": 0.55, "visualLow": 0.22, "visualHigh": 0.30, "visualMargin": 0.04}
+current = {"textLow": 0.30, "textHigh": 0.55, "visualLow": 0.22, "visualHigh": 0.30, "visualMargin": 0.04, "visualLowPlain": 0.22, "visualHighPlain": 0.30}
 print("current", current, evaluate(current, verbose=True))
 best = None
-for tl, th, vl, vh, vm in itertools.product([0.25, 0.28, 0.30, 0.33, 0.36, 0.40], [0.50, 0.55, 0.60], [0.20, 0.22, 0.24, 0.25, 0.26, 0.27, 0.28], [0.30, 0.32, 0.34], [0.02, 0.03, 0.04, 0.06]):
+for tl, th, vl, vh, vm, vp in itertools.product([0.25, 0.28, 0.30, 0.33, 0.36], [0.50, 0.55, 0.60], [0.20, 0.22, 0.24], [0.30, 0.32], [0.03, 0.04, 0.045, 0.05, 0.06], [0.26, 0.28, 0.29, 0.30, 0.32]):
     if vh <= vl: continue
-    c = {"textLow": tl, "textHigh": th, "visualLow": vl, "visualHigh": vh, "visualMargin": vm}
+    c = {"textLow": tl, "textHigh": th, "visualLow": vl, "visualHigh": vh, "visualMargin": vm, "visualLowPlain": vp, "visualHighPlain": vp + 0.06}
     bad, r, p, t1, n = evaluate(c)
-    key = (-bad, round(r, 3), round(p, 3), t1, -abs(tl - 0.30) - abs(vl - 0.22))
+    key = (-bad, round(r, 3), round(p, 3), t1, -abs(tl - 0.30) - abs(vl - 0.22) - abs(vm - 0.04) + vp / 10)
     if best is None or key > best[0]:
         best = (key, c, (bad, r, p, t1, n))
 print("best", best[1], best[2])

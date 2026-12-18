@@ -31,7 +31,7 @@ class PipelineTest {
     private fun brain(store: IndexStore): SecondBrain {
         val te = HashTextEncoder(); val ve = ColourVisualEncoder()
         val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(ColourImages)), { te }, { ve }, LocalAccess)
-        val retriever = Retriever(store, { te }, { ve }, RetrievalConfig(textLow = 0.2f, textHigh = 0.6f, visualLow = 0.7f, visualHigh = 0.9f))
+        val retriever = Retriever(store, { te }, { ve }, RetrievalConfig(textLow = 0.2f, textHigh = 0.6f, visualLow = 0.7f, visualHigh = 0.9f, visualLowPlain = 0.8f, visualHighPlain = 0.95f))
         return SecondBrain(store, indexer, retriever, object : ModelStatus {
             override fun textReady() = true; override fun visualReady() = true; override fun describe() = emptyMap<String, Any?>()
         })

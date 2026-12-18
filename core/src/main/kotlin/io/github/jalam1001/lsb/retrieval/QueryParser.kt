@@ -13,6 +13,8 @@ data class ParsedQuery(
     val categories: Set<Category>,
     /** "Show me the original location of this information": refers to the previous results. */
     val refersToPrevious: Boolean,
+    /** The request is about how something looks (names a kind of picture or asks for images or video). */
+    val visualIntent: Boolean = false,
 )
 
 /**
@@ -86,6 +88,7 @@ object QueryParser {
         val visualPhrase = if (firstVisual >= 0) {
             lower.drop(firstVisual).filter { it !in setOf("my", "all", "every", "the") }.joinToString(" ")
         } else "a photo of $subject"
-        return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious)
+        val visualIntent = firstVisual >= 0 || Category.IMAGE in categories || Category.VIDEO in categories
+        return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious, visualIntent)
     }
 }
