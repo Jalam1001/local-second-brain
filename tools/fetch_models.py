@@ -63,6 +63,7 @@ def main():
             digest, size = download(url, os.path.join(out, path))
             files.append({"path": path, "repo": REPOS[k], "revision": revs[k], "file": name, "url": url, "sha256": digest, "bytes": size})
             print(path, size, digest)
+        os.makedirs(os.path.dirname(PINS), exist_ok=True)
         with open(PINS, "w") as f:
             json.dump({"repos": {REPOS[k]: revs[k] for k in REPOS}, "files": files}, f, indent=2)
             f.write("\n")
