@@ -1,0 +1,18 @@
+name: Pin models
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_models.py pin /tmp/models
+      - name: Commit pins
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/pins.json
+          git commit -m "Pin model files [skip ci]" || echo "no change"
+          git push
