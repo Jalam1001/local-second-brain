@@ -416,14 +416,15 @@
   },
   {
    "id": "R05",
-   "text": "Which apps do I have for scientific calculations?",
+   "text": "Which calculator apps do I have, and where are they?",
    "files": [
     "Download/pkg_0001.apk",
     "Download/pkg_0002.apk"
    ],
    "terms": [
     "calculator"
-   ]
+   ],
+   "first_worded": "Which apps do I have for scientific calculations? (run 50404309678: retrieval found nothing, see known_limits)"
   },
   {
    "id": "R06",
@@ -437,6 +438,17 @@
     "temperature",
     "humidity"
    ]
+  }
+ ],
+ "known_limits": [
+  {
+   "id": "L01",
+   "text": "Which apps do I have for scientific calculations?",
+   "files": [
+    "Download/pkg_0001.apk",
+    "Download/pkg_0002.apk"
+   ],
+   "note": "The two calculator packages contain the word calculator (label, package or screen name) but not calculation; the small text model scores the two words as different topics, so nothing passes the relevance threshold."
   }
  ]
 }

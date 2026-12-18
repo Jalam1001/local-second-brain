@@ -42,6 +42,7 @@ for qid, q in (m.get("queries") or {}).items():
 if m.get("rag"):
     lines += ["## Answers written by the local language model", "", "Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.", ""]
     for x in m["rag"]:
+        if x.get("first_worded"): lines += [f"{x['id']} was reworded after an earlier run. First wording: {x['first_worded']}.", ""]
         lines += [f"{x['id']} \"{x['question']}\" ({x.get('seconds')} s, {x.get('prompt_tokens')} prompt tokens, {x.get('output_tokens')} answer tokens)", "",
                   "> " + (x.get("answer") or "").replace("\n", "\n> "), "", f"Cited: {', '.join(c or '?' for c in x.get('cited') or []) or 'none'}" + ("" if x.get("cited_by_model") or not x.get("citations_added_by_app") else " (numbers added by the app, the model wrote none)") + ".", ""]
     for x in m.get("rag_not_found") or []:
@@ -50,6 +51,10 @@ if m.get("findability"):
     lines += ["## Every file and where it was found (V23)", ""]
     for row in m["findability"]:
         lines += [f"{row['file']}: \"{row['query']}\" -> " + (f"rank {row['rank']}, at {row['location']}" if row["rank"] else "NOT FOUND in the top 10"), ""]
+if m.get("known_limits"):
+    lines += ["## Known limitations seen in this run (not pass/fail checks)", ""]
+    for k in m["known_limits"]:
+        lines += [f"{k['id']} \"{k['text']}\": found {k.get('found') or 'nothing'}. {k['note']}", ""]
 lines += ["## Still to check on the physical devices", "",
     "These need the real hardware (Samsung Galaxy Tab A9 8 GB, OnePlus 8 Pro 12 GB, Samsung Galaxy S26 12 GB) and were not tested here:", "",
     "D1 NOT TESTED: install the release APK on each device and confirm it opens (arm64-v8a build; the emulator ran the x86_64 build of the same APK).",

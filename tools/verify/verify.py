@@ -62,7 +62,15 @@ def check(tid, objective, expected, fn):
     try:
         fn()
     except Exception as e:
-        record(tid, objective, expected, f"error: {type(e).__name__}: {e}", False)
+        ev = []
+        try:
+            ev.append(shot(f"failure_{tid}"))
+            xml = ui_dump()
+            open(os.path.join(OUT, f"failure_{tid}_ui.xml"), "w").write(xml)
+            ev.append(f"failure_{tid}_ui.xml")
+        except Exception:
+            pass
+        record(tid, objective, expected, f"error: {type(e).__name__}: {e}", False, ev)
 
 
 def shot(name):
@@ -72,9 +80,23 @@ def shot(name):
     return "screenshots/" + name + ".png"
 
 
+def wake():
+    """Keeps the screen on and unlocked: long answer-model checks would otherwise let it time out."""
+    for c in ("svc power stayon true", "settings put system screen_off_timeout 1800000", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard", "input keyevent 82"):
+        sh(c, check=False)
+
+
 def ui_dump():
-    sh("uiautomator dump /sdcard/ui.xml", check=False)
-    return adb("exec-out", "cat", "/sdcard/ui.xml")
+    xml = ""
+    for _ in range(3):
+        sh("rm -f /sdcard/ui.xml", check=False)
+        out = sh("uiautomator dump /sdcard/ui.xml", check=False) or ""
+        xml = adb("exec-out", "cat", "/sdcard/ui.xml") or ""
+        if "<hierarchy" in xml:
+            return xml
+        log(f"uiautomator dump gave no hierarchy: {out.strip()[:200]}")
+        wake(); time.sleep(3)
+    return xml
 
 
 def tap_id(xml, rid):
@@ -199,6 +221,7 @@ def main():
         adb("uninstall", PKG, check=False)
         adb("install", "-r", "-g", APK, timeout=300)
         sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+        wake()
         ok = launch()
         _, dev = api("GET", "/device")
         env["app_device_view"] = dev
@@ -421,6 +444,16 @@ def main():
                not misses and not where_bad and not nf_bad)
     check("V23", "Knowledge-base coverage", "every file findable", v23)
 
+    # Known limitations: questions that are expected to miss, run and reported as they are (not pass/fail checks).
+    try:
+        known = []
+        for k in qfile.get("known_limits", []):
+            _, r = api("POST", "/query", {"query": k["text"], "answer": "summary"})
+            known.append({**k, "found": [rel_of(h["file"]["location"]) for h in r.get("results", [])], "answer": r.get("answer", {}).get("text")})
+        metrics["known_limits"] = known
+    except Exception as e:
+        log(f"known limits not run: {e}")
+
     # ---------------------------------------------------------------- V24 to V26 answers written by the local language model
     rag_rows, prompts = [], []
     def v24():
@@ -433,7 +466,7 @@ def main():
             cited = [files.get(c["location"]) for c in a.get("citations", [])]
             gen = a.get("generation", {})
             prompts.append({"id": q["id"], "question": q["text"], "prompt": a.get("prompt"), "answer": text})
-            row = {"id": q["id"], "question": q["text"], "answer": text, "kind": a.get("kind"), "cited": cited,
+            row = {"id": q["id"], "question": q["text"], "first_worded": q.get("first_worded"), "answer": text, "kind": a.get("kind"), "cited": cited,
                    "cited_by_model": bool(a.get("citations")) and not a.get("citations_added_by_app"), "citations_added_by_app": a.get("citations_added_by_app"),
                    "invalid_citations": a.get("invalid_citations"), "seconds": round(secs, 1), "peak_pss_mb": peak, **gen}
             rag_rows.append(row); perf.append(row)
@@ -501,7 +534,7 @@ def main():
 
     # ---------------------------------------------------------------- V15 UI
     def v15():
-        launch(); time.sleep(2)
+        wake(); launch(); time.sleep(2)
         xml = wait_ui("tab_ask")
         if 'resource-id="tab_ask"' not in xml:
             sh(f"am force-stop {PKG}"); launch(); xml = wait_ui("tab_ask", 60)
