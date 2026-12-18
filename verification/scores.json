@@ -3,6 +3,7 @@
   "subject": "neural networks",
   "visual_phrase": "a photo of neural networks",
   "categories": [],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -241,6 +242,7 @@
   "categories": [
    "image"
   ],
+  "visual_intent": true,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -475,6 +477,7 @@
   "categories": [
    "document"
   ],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -709,6 +712,7 @@
   "subject": "carl jung",
   "visual_phrase": "a photo of carl jung",
   "categories": [],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -943,6 +947,7 @@
   "subject": "original location this information",
   "visual_phrase": "a photo of original location this information",
   "categories": [],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -1177,6 +1182,7 @@
   "categories": [
    "image"
   ],
+  "visual_intent": true,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -1412,6 +1418,7 @@
   "categories": [
    "image"
   ],
+  "visual_intent": true,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -1648,6 +1655,7 @@
   "categories": [
    "image"
   ],
+  "visual_intent": true,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -1884,6 +1892,7 @@
   "categories": [
    "video"
   ],
+  "visual_intent": true,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -2118,6 +2127,7 @@
   "categories": [
    "audio"
   ],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -2354,6 +2364,7 @@
   "categories": [
    "apk"
   ],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -2590,6 +2601,7 @@
   "categories": [
    "document"
   ],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -2826,6 +2838,7 @@
   "categories": [
    "image"
   ],
+  "visual_intent": true,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -3058,6 +3071,7 @@
   "subject": "quantum chromodynamics lattice gauge theory",
   "visual_phrase": "a photo of quantum chromodynamics lattice gauge theory",
   "categories": [],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -3294,6 +3308,7 @@
   "categories": [
    "document"
   ],
+  "visual_intent": false,
   "files": [
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
@@ -3519,6 +3534,1650 @@
     "category": "image",
     "text": 0.050870660692453384,
     "visual": 0.22844305634498596
+   }
+  ]
+ },
+ "H01": {
+  "subject": "mountains",
+  "visual_phrase": "photos of mountains",
+  "categories": [
+   "image"
+  ],
+  "visual_intent": true,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.1654060035943985,
+    "visual": 0.17059646546840668
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.21791130304336548,
+    "visual": 0.19053825736045837
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.1610509306192398,
+    "visual": 0.19300830364227295
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.1672670692205429,
+    "visual": 0.2033066302537918
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.16823934018611908,
+    "visual": 0.17481695115566254
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.10768093168735504,
+    "visual": 0.19410772621631622
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.06882188469171524,
+    "visual": 0.26379746198654175
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.16099469363689423,
+    "visual": 0.16558408737182617
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.17606689035892487,
+    "visual": 0.1953166276216507
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.07020068168640137
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.05267921835184097
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.011710630729794502
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.0018611643463373184
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.08383956551551819
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.09826406091451645
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.015516528859734535
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.05013221874833107
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.05772511288523674
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.05958118289709091
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": -0.013105572201311588
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.016797954216599464
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.015417281538248062
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.0923725962638855
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.027493033558130264
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.1519700139760971,
+    "visual": 0.14067897200584412
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.09270748496055603,
+    "visual": 0.20968087017536163
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.09420781582593918,
+    "visual": 0.2686738073825836
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.15061382949352264,
+    "visual": 0.16663514077663422
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.15252485871315002
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.09651835262775421
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.16125252842903137
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.05461585894227028
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.06222321093082428
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.15460489690303802
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.16194503009319305,
+    "visual": 0.13644343614578247
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.1984408050775528,
+    "visual": 0.19118168950080872
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.18354810774326324,
+    "visual": 0.1825779229402542
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.14137780666351318,
+    "visual": 0.188461571931839
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.18781299889087677,
+    "visual": 0.17693953216075897
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.18724983930587769,
+    "visual": 0.1815330982208252
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.19573773443698883,
+    "visual": 0.22614750266075134
+   }
+  ]
+ },
+ "H02": {
+  "subject": "food",
+  "visual_phrase": "pictures of food",
+  "categories": [
+   "image"
+  ],
+  "visual_intent": true,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.17486873269081116,
+    "visual": 0.17592103779315948
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.19418884813785553,
+    "visual": 0.1831388622522354
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.17015133798122406,
+    "visual": 0.18606483936309814
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.17435047030448914,
+    "visual": 0.1771109700202942
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.17787086963653564,
+    "visual": 0.16670958697795868
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.07867056876420975,
+    "visual": 0.19962850213050842
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.08129329979419708,
+    "visual": 0.1920667439699173
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.14936387538909912,
+    "visual": 0.24245207011699677
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.17066094279289246,
+    "visual": 0.21411150693893433
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.1294909417629242
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.08908391743898392
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.06079345941543579
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.06962256133556366
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.018944663926959038
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.10066952556371689
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.06140343099832535
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.12950842082500458
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.10708067566156387
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.18871106207370758
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": -0.0058060819283127785
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.036649901419878006
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.031366825103759766
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.05655255541205406
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.14468351006507874
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.12059412896633148,
+    "visual": 0.15238915383815765
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.06229989975690842,
+    "visual": 0.2176464945077896
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.04459483548998833,
+    "visual": 0.19523771107196808
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.05102066323161125,
+    "visual": 0.2522624731063843
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.1291254162788391
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.0812981128692627
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.08649607002735138
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.02029367908835411
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.007959133014082909
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.08979279547929764
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.09818538278341293,
+    "visual": 0.14301949739456177
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.1209937110543251,
+    "visual": 0.21248957514762878
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.11163974553346634,
+    "visual": 0.20198358595371246
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.06659497320652008,
+    "visual": 0.17749330401420593
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.13548904657363892,
+    "visual": 0.1919034868478775
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.15202775597572327,
+    "visual": 0.19812306761741638
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.09160321205854416,
+    "visual": 0.2280074506998062
+   }
+  ]
+ },
+ "H03": {
+  "subject": "bread recipes",
+  "visual_phrase": "a photo of bread recipes",
+  "categories": [],
+  "visual_intent": false,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.16936884820461273,
+    "visual": 0.18557077646255493
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.14818353950977325,
+    "visual": 0.18760935962200165
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.14991478621959686,
+    "visual": 0.19108204543590546
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.14069929718971252,
+    "visual": 0.17492325603961945
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.13836932182312012,
+    "visual": 0.16658392548561096
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.09566425532102585,
+    "visual": 0.19908903539180756
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.0548408105969429,
+    "visual": 0.1927567422389984
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.1524706333875656,
+    "visual": 0.24711225926876068
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.14607921242713928,
+    "visual": 0.21771354973316193
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.16588468849658966
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.1367582380771637
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.10862108319997787
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.08474285155534744
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.08693085610866547
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.16665032505989075
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.06952996551990509
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.15511460602283478
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.6321826577186584,
+    "keyword": 0.5
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.05866846814751625
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": 0.03838169574737549
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.09658084064722061
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.0075853001326322556
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.09738349169492722
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.13119250535964966
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.1065250113606453,
+    "visual": 0.15145228803157806
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.010791261680424213,
+    "visual": 0.20946037769317627
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.006048538256436586,
+    "visual": 0.1960170716047287
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.044254813343286514,
+    "visual": 0.25140058994293213
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.1303422898054123
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.08676847815513611
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.1205233782529831
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.06818066537380219
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.07083668559789658
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.1406797617673874
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.11812777817249298,
+    "visual": 0.14258208870887756
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.11656840890645981,
+    "visual": 0.2132723480463028
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.10411176830530167,
+    "visual": 0.21316084265708923
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.11220187693834305,
+    "visual": 0.1728171408176422
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.11376189440488815,
+    "visual": 0.19144457578659058
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.12292229384183884,
+    "visual": 0.20342569053173065
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.051776934415102005,
+    "visual": 0.21845431625843048
+   }
+  ]
+ },
+ "H04": {
+  "subject": "bar chart",
+  "visual_phrase": "image",
+  "categories": [
+   "image"
+  ],
+  "visual_intent": true,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.14857789874076843,
+    "visual": 0.21076864004135132
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.20102737843990326,
+    "visual": 0.19993028044700623
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.16935943067073822,
+    "visual": 0.2083570957183838
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.14159761369228363,
+    "visual": 0.2090170681476593
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.14910931885242462,
+    "visual": 0.20009496808052063
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.09525088220834732,
+    "visual": 0.20590919256210327
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.06511189043521881,
+    "visual": 0.21046726405620575
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.14744822680950165,
+    "visual": 0.1956871747970581
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.15504834055900574,
+    "visual": 0.22592777013778687
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.1136222630739212
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.046277109533548355
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.16364683210849762
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.11698749661445618
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.007259127218276262
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.3050362765789032
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.07702608406543732
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": -0.01697501912713051
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.0340544730424881
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.012473656795918941
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": -0.0008289675461128354
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.04803194850683212
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.1411709040403366
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.05167730525135994
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.10357779264450073
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.16044801473617554,
+    "visual": 0.18118001520633698
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.14599011838436127,
+    "visual": 0.23488937318325043
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.19392825663089752,
+    "visual": 0.2158789336681366
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.14508745074272156,
+    "visual": 0.20663055777549744
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.12651875615119934
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.08185736835002899
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.05660317838191986
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.13859307765960693
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.10714234411716461
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.12006683647632599
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.10376797616481781,
+    "visual": 0.18345843255519867
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.11830483376979828,
+    "visual": 0.23842617869377136
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.12690383195877075,
+    "visual": 0.23499727249145508
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.06951675564050674,
+    "visual": 0.2365054339170456
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.1429750770330429,
+    "visual": 0.21118728816509247
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.1573367714881897,
+    "visual": 0.21737553179264069
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.07685177028179169,
+    "visual": 0.2384544014930725
+   }
+  ]
+ },
+ "H05": {
+  "subject": "gardening",
+  "visual_phrase": "a photo of gardening",
+  "categories": [
+   "document"
+  ],
+  "visual_intent": false,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.17005009949207306,
+    "visual": 0.1775738000869751
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.16700182855129242,
+    "visual": 0.1917882114648819
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.14565220475196838,
+    "visual": 0.1911635398864746
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.15837207436561584,
+    "visual": 0.1655433028936386
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.16790302097797394,
+    "visual": 0.17510274052619934
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.09996776282787323,
+    "visual": 0.20862402021884918
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.05953877419233322,
+    "visual": 0.2030715048313141
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.16029776632785797,
+    "visual": 0.19031184911727905
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.16256843507289886,
+    "visual": 0.2112935334444046
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.09013201296329498
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.06710582226514816
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": -0.005130387376993895
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.040401898324489594
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.05199790373444557
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.2763955593109131
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.046809785068035126
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.4767564535140991
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.10370395332574844
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.03895626589655876
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": 0.028470251709222794
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.05894036963582039
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.07282382994890213
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.07235661894083023
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.12588822841644287
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.06036224961280823,
+    "visual": 0.16012237966060638
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.07499808073043823,
+    "visual": 0.2312500774860382
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.03245321288704872,
+    "visual": 0.2069217711687088
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.042159147560596466,
+    "visual": 0.19937820732593536
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.13856109976768494
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.05478566139936447
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.1055193766951561
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.018924767151474953
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": -0.012323661707341671
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.06580662727355957
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.12639975547790527,
+    "visual": 0.14878496527671814
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.14800411462783813,
+    "visual": 0.1917005032300949
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.13761426508426666,
+    "visual": 0.18886877596378326
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.10815761238336563,
+    "visual": 0.19623669981956482
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.13245931267738342,
+    "visual": 0.19464907050132751
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.14410480856895447,
+    "visual": 0.20454522967338562
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.17136843502521515,
+    "visual": 0.2126799076795578
+   }
+  ]
+ },
+ "U03": {
+  "subject": "eiffel tower",
+  "visual_phrase": "photos of eiffel tower",
+  "categories": [
+   "image"
+  ],
+  "visual_intent": true,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.20228880643844604,
+    "visual": 0.16121211647987366
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.2539169192314148,
+    "visual": 0.1824236512184143
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.17487645149230957,
+    "visual": 0.17842799425125122
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.21170145273208618,
+    "visual": 0.155115008354187
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.22144608199596405,
+    "visual": 0.16361257433891296
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.18399861454963684,
+    "visual": 0.18872377276420593
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.2038605958223343,
+    "visual": 0.17946307361125946
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.20365163683891296,
+    "visual": 0.1702575385570526
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.20591242611408234,
+    "visual": 0.17383511364459991
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.042990393936634064
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": -0.03359612450003624
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": -0.027501286938786507
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.02558240294456482
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.05796143412590027
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.06031612679362297
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.05089159309864044
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": -0.011355000548064709
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": -0.013591479510068893
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.025798868387937546
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": -0.041795261204242706
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": -0.02714514546096325
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.01825859397649765
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.023324616253376007
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.04126983508467674
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.002184688113629818,
+    "visual": 0.12743797898292542
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.10434050112962723,
+    "visual": 0.20713338255882263
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.1325579732656479,
+    "visual": 0.18256735801696777
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.03752368688583374,
+    "visual": 0.17971552908420563
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.04627985507249832
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.004940390586853027
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.04530324786901474
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": -0.08967757225036621
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": -0.06308943033218384
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": -0.04604990780353546
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.236952006816864,
+    "visual": 0.13373874127864838
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.2426963746547699,
+    "visual": 0.17054158449172974
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.2564893066883087,
+    "visual": 0.1573222577571869
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.21542656421661377,
+    "visual": 0.1443629264831543
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.21392859518527985,
+    "visual": 0.13974298536777496
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.22638985514640808,
+    "visual": 0.1580851823091507
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.16813406348228455,
+    "visual": 0.19647713005542755
+   }
+  ]
+ },
+ "U04": {
+  "subject": "football match",
+  "visual_phrase": "videos of a football match",
+  "categories": [
+   "video"
+  ],
+  "visual_intent": true,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.22228525578975677,
+    "visual": 0.18122221529483795
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.23046204447746277,
+    "visual": 0.20860005915164948
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.19206075370311737,
+    "visual": 0.20354630053043365
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.2309805154800415,
+    "visual": 0.1881496161222458
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.23043251037597656,
+    "visual": 0.18466369807720184
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.15710793435573578,
+    "visual": 0.1829206943511963
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.13555121421813965,
+    "visual": 0.1902717500925064
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.2240487039089203,
+    "visual": 0.1667182594537735
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.22814902663230896,
+    "visual": 0.19459493458271027
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.09069816768169403
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.018816793337464333
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.08795597404241562
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.08951696753501892
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.08958204090595245
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.06594812870025635
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.08209506422281265
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.08803121745586395
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.04651704430580139
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.09228406846523285
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": 0.11208844184875488
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": -0.01574232056736946
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.0239383764564991
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.06683004647493362
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.04997079446911812
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.1699530929327011,
+    "visual": 0.17061348259449005
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.1614062488079071,
+    "visual": 0.2357570081949234
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.13643506169319153,
+    "visual": 0.19246403872966766
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.1324034184217453,
+    "visual": 0.1788298338651657
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.09563152492046356
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.06128017604351044
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.07950004935264587
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.034835442900657654
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.034757304936647415
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.07867584377527237
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.15079167485237122,
+    "visual": 0.15925215184688568
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.1858939677476883,
+    "visual": 0.20705574750900269
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.1897885501384735,
+    "visual": 0.20365481078624725
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.14576329290866852,
+    "visual": 0.1592704951763153
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.20556238293647766,
+    "visual": 0.18699070811271667
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.21760720014572144,
+    "visual": 0.2078857272863388
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.15263310074806213,
+    "visual": 0.22530516982078552
    }
   ]
  }

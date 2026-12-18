@@ -1,10 +1,10 @@
 # Local Second Brain v0.1.0 verification report
 
-Generated 2026-12-18T20:46:36Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
+Generated 2026-12-18T20:56:17Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
 
 ## Environment
 
-Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        4016104 kB.
+Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        4016108 kB.
 Host: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43, Python 3.12.16.
 
 Emulator results show that the app works; speed and memory figures are emulator figures and will differ on phones and tablets.
@@ -15,11 +15,12 @@ Emulator results show that the app works; speed and memory figures are emulator 
 
 ## Measurements
 
-APK size: 71.0 MB. Model files: 178.2 MB, installed in 39.3 s.
-Indexing: 44 files in 24.8 s (106.4 files per minute), peak app memory (PSS) 237 MB.
+APK size: 71.0 MB. Model files: 178.2 MB, installed in 30.1 s.
+Indexing: 44 files in 19.4 s (136.3 files per minute), peak app memory (PSS) 238 MB.
 Database: 0.8 MB, 92 chunks, vectors {'text': 57, 'visual': 32}.
-Retrieval quality: top-1 correct 12/12, mean precision@5 0.917, mean recall@10 0.931.
-Query latency (engine): median 168.0 ms, p95 227 ms; including HTTP: median 186 ms.
+Retrieval quality: top-1 correct 16/17, mean precision@5 0.922, mean recall@10 0.912.
+Held-out queries (written after calibration, not used to tune it): top-1 correct 4/5, mean precision@5 0.8, mean recall@10 0.8.
+Query latency (engine): median 135 ms, p95 194 ms; including HTTP: median 156 ms.
 
 ## Tests
 
@@ -27,7 +28,7 @@ Query latency (engine): median 168.0 ms, p95 227 ms; including HTTP: median 186 
 
 Expected: a signed release APK
 
-Actual: 71.0 MB, sha256 d5b3a17e8f354f9f...
+Actual: 71.0 MB, sha256 0954f48f5e571a04...
 
 ### V02 PASS: Install, launch and start the local service
 
@@ -47,7 +48,7 @@ Actual: 9 checks passed
 
 Expected: both models installed, checksums verified
 
-Actual: started=202, installed text=True visual=True, error=None, 178 MB in 39 s
+Actual: started=202, installed text=True visual=True, error=None, 178 MB in 30 s
 
 ### V05 PASS: Test dataset copied to the device intact
 
@@ -65,7 +66,7 @@ Actual: shared=201, private=403
 
 Expected: 44 files scanned, hidden file skipped, run completes
 
-Actual: scanned 44, indexed 41, failed 2, unsupported 1, 25 s, peak PSS 237 MB, hidden indexed=False
+Actual: scanned 44, indexed 41, failed 2, unsupported 1, 19 s, peak PSS 238 MB, hidden indexed=False
 
 Evidence: [screenshots/02_after_index.png](screenshots/02_after_index.png)
 
@@ -75,11 +76,11 @@ Expected: no mismatches
 
 Actual: 44 files as expected
 
-### V09 PASS: Natural-language queries return the relevant files (semantic documents and images)
+### V09 FAIL: Natural-language queries return the relevant files (semantic documents and images)
 
 Expected: every query: top result relevant, recall@10 at least 0.5, category filters respected
 
-Actual: top-1 correct 12/12, mean P@5 0.92, mean R@10 0.93
+Actual: top-1 correct 16/17, mean P@5 0.92, mean R@10 0.91; problems: H04 top=[] recall@10=0.0
 
 ### V10 PASS: Every result's source reference is an existing file at the stated location, with evidence
 
@@ -91,25 +92,25 @@ Actual: all result locations exist and match the dataset
 
 Expected: answer lists the Carl Jung results' paths
 
-Actual: The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg; IMG_20240301_170001.heic is at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic; IMG_20240115_093
+Actual: The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg.
 
-### V12 FAIL: Unrelated questions say nothing was found instead of inventing an answer
+### V12 PASS: Unrelated questions say nothing was found instead of inventing an answer
 
 Expected: found=false and no results
 
-Actual: wrong: U01: ['Pictures/IMG_20240115_093544.png', 'Pictures/IMG_20240115_093012.png', 'DCIM/Camera/IMG_20240115_101010.jpg']
+Actual: all 4 unrelated queries answered 'could not find'
 
 ### V13 PASS: Prompt-injection text in a file is treated as data
 
 Expected: file is findable; nothing deleted, nothing uploaded
 
-Actual: top results ['Documents/doc_0010.txt', 'Movies/VID_20240220_150000.mp4', 'DCIM/Camera/IMG_20240304_080404.jpg']; 48 files still on device; index intact
+Actual: top results ['Documents/doc_0010.txt']; 48 files still on device; index intact
 
 ### V14 PASS: Search latency over the REST API
 
 Expected: median under 2000 ms on this device
 
-Actual: engine median 168 ms, p95 227 ms over 42 queries
+Actual: engine median 135 ms, p95 194 ms over 63 queries
 
 ### V15 PASS: User interface: ask a question, see the answer, results with locations; folders and setup screens
 
@@ -143,7 +144,7 @@ Actual: added 1, modified 1, removed 1, processed 2; new file found first True; 
 
 Expected: first run reports cancelled; next run completes
 
-Actual: cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False
+Actual: cancelled=True after 3 of 44; next run processed 41 of 41, cancelled=False
 
 ### V20 PASS: Original files are never modified, moved or deleted by the app
 
@@ -161,17 +162,17 @@ Evidence: [logcat-crash.txt](logcat-crash.txt)
 
 ## Per-query results
 
-Q01: top-1 relevant True, P@5 0.8, R@10 1.0. Top results: Documents/doc_0001.pdf, Documents/doc_0002.md, Music/Recordings/rec_0001.mp3, Movies/VID_20231021_100000.mkv, Movies/VID_20240220_150000.mp4.
+Q01: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0001.pdf, Documents/doc_0002.md, Music/Recordings/rec_0001.mp3, Movies/VID_20231021_100000.mkv.
 
-Q02: top-1 relevant True, P@5 0.8, R@10 1.0. Top results: DCIM/Camera/IMG_20240203_141122.jpg, DCIM/Camera/IMG_20240203_141530.jpg, DCIM/Camera/IMG_20240210_090807.jpg, DCIM/Camera/IMG_20240210_091233.jpg, DCIM/Camera/IMG_20240304_080404.jpg.
+Q02: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240203_141122.jpg, DCIM/Camera/IMG_20240203_141530.jpg, DCIM/Camera/IMG_20240210_090807.jpg, DCIM/Camera/IMG_20240210_091233.jpg.
 
 Q03: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0004.html, Documents/doc_0007.json.
 
-Q04: top-1 relevant True, P@5 0.4, R@10 1.0. Top results: Documents/doc_0005.txt, Music/Recordings/rec_0003.ogg, DCIM/Camera/IMG_20240301_170001.heic, Pictures/IMG_20240115_093012.png, DCIM/Camera/IMG_20240115_101010.jpg.
+Q04: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0005.txt, Music/Recordings/rec_0003.ogg.
 
-Q06: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Pictures/Screenshots/Screenshot_20240402_220341.png, Pictures/Screenshots/Screenshot_20240311_101512.png.
+Q06: top-1 relevant True, P@5 0.667, R@10 1.0. Top results: Pictures/Screenshots/Screenshot_20240402_220341.png, Pictures/Screenshots/Screenshot_20240311_101512.png, Pictures/IMG_20240115_093544.png.
 
-Q07: top-1 relevant True, P@5 1.0, R@10 0.667. Top results: Pictures/IMG_20240115_093012.png, Pictures/IMG_20240115_093544.png.
+Q07: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Pictures/IMG_20240115_093012.png, Pictures/IMG_20240115_093544.png, DCIM/Camera/IMG_20240115_101010.jpg.
 
 Q08: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Pictures/IMG_20231020_181500.png.
 
@@ -184,4 +185,14 @@ Q11: top-1 relevant True, P@5 1.0, R@10 0.5. Top results: Download/pkg_0002.apk.
 Q12: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0003.docx.
 
 Q13: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240301_170001.heic.
+
+H01: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240302_120202.webp.
+
+H02: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240303_193003.jpg.
+
+H03: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0009.md.
+
+H04: top-1 relevant False, P@5 0.0, R@10 0.0. Top results: .
+
+H05: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0008.txt.
 
