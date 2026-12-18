@@ -1,6 +1,8 @@
 package io.github.jalam1001.lsb
 
+import io.github.jalam1001.lsb.database.IndexStore
 import io.github.jalam1001.lsb.database.MemoryIndexStore
+import io.github.jalam1001.lsb.database.SqlIndexStore
 import io.github.jalam1001.lsb.engine.ModelStatus
 import io.github.jalam1001.lsb.engine.SecondBrain
 import io.github.jalam1001.lsb.extraction.Rgb
@@ -26,7 +28,7 @@ object ColourImages : ImagePlatform {
 }
 
 class PipelineTest {
-    private fun brain(store: MemoryIndexStore): SecondBrain {
+    private fun brain(store: IndexStore): SecondBrain {
         val te = HashTextEncoder(); val ve = ColourVisualEncoder()
         val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(ColourImages)), { te }, { ve }, LocalAccess)
         val retriever = Retriever(store, { te }, { ve }, RetrievalConfig(textLow = 0.2f, textHigh = 0.6f, visualLow = 0.7f, visualHigh = 0.9f))
@@ -35,7 +37,34 @@ class PipelineTest {
         })
     }
 
-    @Test fun indexSearchIncrementalAndPreservation() {
+    @Test fun memoryStore() = indexSearchIncrementalAndPreservation { MemoryIndexStore() }
+
+    @Test fun sqliteStore() {
+        val db = File.createTempFile("lsb", ".db"); db.delete()
+        indexSearchIncrementalAndPreservation { SqlIndexStore(JdbcSqlDb(db)) }
+    }
+
+    @Test fun sqlitePersistsAcrossRestart() {
+        val dir = Files.createTempDirectory("lsb").toFile()
+        File(dir, "a.txt").writeText("Claude Shannon founded information theory with the entropy of a source.")
+        File(dir, "b.txt").writeText("Sourdough bread needs a starter and a long proof.")
+        val dbFile = File.createTempFile("lsb", ".db"); dbFile.delete()
+        JdbcSqlDb(dbFile).use { db ->
+            val store = SqlIndexStore(db); store.addRoot(dir.absolutePath, "t")
+            brain(store).indexBlocking()
+        }
+        JdbcSqlDb(dbFile).use { db ->
+            val store = SqlIndexStore(db)
+            val b = brain(store)
+            assertEquals(2, store.stats().files)
+            assertEquals("a.txt", b.query("Find documents discussing information theory").hits.first().file.name)
+            assertTrue(store.keywordSearch(listOf("entrop"), 5).isNotEmpty())
+            b.indexBlocking()
+            assertEquals(0, b.progress().added); assertEquals(2, b.progress().unchanged)
+        }
+    }
+
+    private fun indexSearchIncrementalAndPreservation(newStore: () -> IndexStore) {
         val dir = Files.createTempDirectory("lsb").toFile()
         File(dir, "n1.txt").writeText("Backpropagation trains neural networks by gradient descent over layers of neurons.")
         File(dir, "n2.md").writeText("# Garden\nTomatoes need sun and water.")
@@ -45,7 +74,7 @@ class PipelineTest {
         File(dir, "x.xyz").writeText("?")
         val before = dir.listFiles()!!.associate { it.name to it.readBytes().contentHashCode() }
 
-        val store = MemoryIndexStore()
+        val store = newStore()
         store.addRoot(dir.absolutePath, "test")
         val b = brain(store)
         b.indexBlocking()

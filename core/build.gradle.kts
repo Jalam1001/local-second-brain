@@ -19,6 +19,7 @@ dependencies {
     testImplementation("com.microsoft.onnxruntime:onnxruntime:$ortVersion")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.1.0")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.xerial:sqlite-jdbc:3.47.1.0")
 }
 
 tasks.test {
