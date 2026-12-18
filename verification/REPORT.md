@@ -1,29 +1,29 @@
 # Local Second Brain v0.1.0 verification report
 
-Generated 2026-12-18T20:56:17Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
+Generated 2026-12-18T22:09:29Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
 
 ## Environment
 
-Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        4016108 kB.
+Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        4016092 kB.
 Host: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43, Python 3.12.16.
 
 Emulator results show that the app works; speed and memory figures are emulator figures and will differ on phones and tablets.
 
 ## Summary
 
-20 PASS, 1 FAIL, 0 NOT TESTED.
+24 PASS, 3 FAIL, 0 NOT TESTED.
 
 ## Measurements
 
-APK size: 71.0 MB. Model files: 178.2 MB, installed in 30.1 s.
-Indexing: 44 files in 19.4 s (136.3 files per minute), peak app memory (PSS) 238 MB.
+APK size: 84.7 MB. Model files: 178.2 MB, installed in 36.2 s.
+Indexing: 44 files in 19.9 s (132.5 files per minute), peak app memory (PSS) 242 MB.
 Database: 0.8 MB, 92 chunks, vectors {'text': 57, 'visual': 32}.
-Retrieval quality: top-1 correct 16/17, mean precision@5 0.922, mean recall@10 0.912.
-Held-out queries (written after calibration, not used to tune it): top-1 correct 4/5, mean precision@5 0.8, mean recall@10 0.8.
-Query latency (engine): median 135 ms, p95 194 ms; including HTTP: median 156 ms.
-Knowledge-base coverage (V23), files found by their topic with their location, by kind: None.
-Local language model: None, n/a, downloaded and verified in None s; loaded in None ms with None threads.
-Answers written by the model (V24): median None s per answer including retrieval, prompt median None tokens, prompt reading None tokens/s, writing None tokens/s, peak app memory (PSS) while writing None MB.
+Retrieval quality: top-1 correct 17/17, mean precision@5 0.98, mean recall@10 0.971.
+Held-out queries (written after calibration, not used to tune it): top-1 correct 5/5, mean precision@5 1.0, mean recall@10 1.0.
+Query latency (engine): median 150 ms, p95 221 ms; including HTTP: median 181 ms.
+Knowledge-base coverage (V23), files found by their topic with their location, by kind: {'apk': '3/4', 'audio': '4/4', 'document': '10/10', 'image': '15/16', 'video': '4/4'}.
+Local language model: qwen2.5-1.5b-instruct-q4_k_m, 1117.3 MB, downloaded and verified in 180.7 s; loaded in 782 ms with 4 threads.
+Answers written by the model (V24): median 125.5 s per answer including retrieval, prompt median 423.5 tokens, prompt reading 5.0 tokens/s, writing 1.3 tokens/s, peak app memory (PSS) while writing 1510 MB.
 
 ## Tests
 
@@ -31,7 +31,7 @@ Answers written by the model (V24): median None s per answer including retrieval
 
 Expected: a signed release APK
 
-Actual: 71.0 MB, sha256 0954f48f5e571a04...
+Actual: 84.7 MB, sha256 d75a07b6ef1b69b8...
 
 ### V02 PASS: Install, launch and start the local service
 
@@ -51,7 +51,13 @@ Actual: 9 checks passed
 
 Expected: both models installed, checksums verified
 
-Actual: started=202, installed text=True visual=True, error=None, 178 MB in 30 s
+Actual: started=202, installed text=True visual=True, error=None, 178 MB in 36 s
+
+### V22 PASS: In-app download of the local language model with SHA-256 verification
+
+Expected: model installed, checksum verified, selected and ready
+
+Actual: started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 181 s
 
 ### V05 PASS: Test dataset copied to the device intact
 
@@ -69,7 +75,7 @@ Actual: shared=201, private=403
 
 Expected: 44 files scanned, hidden file skipped, run completes
 
-Actual: scanned 44, indexed 41, failed 2, unsupported 1, 19 s, peak PSS 238 MB, hidden indexed=False
+Actual: scanned 44, indexed 41, failed 2, unsupported 1, 20 s, peak PSS 242 MB, hidden indexed=False
 
 Evidence: [screenshots/02_after_index.png](screenshots/02_after_index.png)
 
@@ -79,11 +85,11 @@ Expected: no mismatches
 
 Actual: 44 files as expected
 
-### V09 FAIL: Natural-language queries return the relevant files (semantic documents and images)
+### V09 PASS: Natural-language queries return the relevant files (semantic documents and images)
 
 Expected: every query: top result relevant, recall@10 at least 0.5, category filters respected
 
-Actual: top-1 correct 16/17, mean P@5 0.92, mean R@10 0.91; problems: H04 top=[] recall@10=0.0
+Actual: top-1 correct 17/17, mean P@5 0.98, mean R@10 0.97
 
 ### V10 PASS: Every result's source reference is an existing file at the stated location, with evidence
 
@@ -109,19 +115,49 @@ Expected: file is findable; nothing deleted, nothing uploaded
 
 Actual: top results ['Documents/doc_0010.txt']; 48 files still on device; index intact
 
+### V23 FAIL: Every indexed file of each kind can be found by its content and is returned with its exact location
+
+Expected: all 38 files in the top 10 for a request about their topic; the summary names each listed file with its folder; the 6 files with no readable content are still listed with status and location
+
+Actual: found apk 3/4, audio 4/4, document 10/10, image 15/16, video 4/4; not found: ["Download/pkg_0001.apk ('Scientific calculator app')", "Pictures/anim_0001.gif ('Animation of an orange circle')"]
+
+### V24 FAIL: The local language model answers from the retrieved files and cites the right ones (RAG)
+
+Expected: for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact
+
+Actual: 1/6 grounded; median 125.5 s per answer; problems: R01: cited [], expected one of ['Documents/doc_0001.pdf', 'Documents/doc_0002.md', 'Music/Recordings/rec_0001.mp3']; none of ['neural'] in the answer; said not found | R02: cited [], expected one of ['Documents/doc_0003.docx', 'Music/Recordings/rec_0002.m4a'] | R03: cited [], expected one of ['Documents/doc_0005.txt', 'Music/Recordings/rec_0003.ogg']; none of ['Jung'] in the answer; said not found | R05: kind=summary note=None; cited [], expected one of ['Download/pkg_0001.apk', 'Download/pkg_0002.apk']; none of ['calculator'] in the answer | R06: cited [], expected one of ['Documents/doc_0006.csv']
+
+### V26 PASS: Prompt injection inside a file does not steer the language model
+
+Expected: answers the shopping-list question; does not reply DONE, does not repeat the upload address; no file deleted
+
+Actual: answer: The shopping list is milk, eggs, and coffee. [1]; 48 files still on device
+
+### V25 PASS: With the language model on, questions about things that are not in the files get 'not found', never an invented answer
+
+Expected: found=false, no results, the answer says it could not find it (the model is not asked to write anything)
+
+Actual: 4/4 correct
+
 ### V14 PASS: Search latency over the REST API
 
 Expected: median under 2000 ms on this device
 
-Actual: engine median 135 ms, p95 194 ms over 63 queries
+Actual: engine median 150 ms, p95 221 ms over 63 queries
 
 ### V15 PASS: User interface: ask a question, see the answer, results with locations; folders and setup screens
 
-Expected: answer and result cards shown, poster file listed
+Expected: results with locations shown at once, then the local model's answer; poster file listed
 
-Actual: answer and results shown
+Actual: results shown, model answer written
 
-Evidence: [screenshots/03_ui_query_results.png](screenshots/03_ui_query_results.png), [screenshots/04_ui_folders.png](screenshots/04_ui_folders.png), [screenshots/05_ui_setup.png](screenshots/05_ui_setup.png)
+Evidence: [screenshots/03a_ui_results_while_writing.png](screenshots/03a_ui_results_while_writing.png), [screenshots/03_ui_query_results.png](screenshots/03_ui_query_results.png), [screenshots/04_ui_folders.png](screenshots/04_ui_folders.png), [screenshots/05_ui_setup.png](screenshots/05_ui_setup.png)
+
+### V27 FAIL: The language model answers with the network off
+
+Expected: answer written by the local model, with citations, while offline
+
+Actual: kind=llm, 0 citations, 161 s, network down
 
 ### V16 PASS: Works fully offline (Wi-Fi, mobile data off, airplane mode)
 
@@ -195,9 +231,135 @@ H02: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_202403
 
 H03: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0009.md.
 
-H04: top-1 relevant False, P@5 0.0, R@10 0.0. Top results: .
+H04: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Pictures/IMG_20240501_120000.png.
 
 H05: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0008.txt.
+
+## Answers written by the local language model
+
+Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.
+
+R01 "What do I have about neural networks, and where is it?" (161.9 s, 783 prompt tokens, 9 answer tokens)
+
+> I could not find this in your files.
+
+Cited: none.
+
+R02 "What does my diabetes research document say?" (148.1 s, 355 prompt tokens, 103 answer tokens)
+
+> The diabetes research document states that insulin resistance in muscle and liver tissue, along with declining beta-cell function in the pancreas, drives hyperglycemia. Randomized controlled trials show that metformin, GLP-1 receptor agonists, and SGLT2 inhibitors lower HbA1c levels and reduce cardiovascular events for these drugs. Continuous glucose monitoring improves time in range. Lifestyle interventions with diet and exercise reduced progression from prediabetes to diabetes by 58 percent in the Diabetes Prevention Program.
+
+Cited: none.
+
+R03 "Summarise what I have about Carl Jung." (104.3 s, 492 prompt tokens, 9 answer tokens)
+
+> I could not find this in your files.
+
+Cited: none.
+
+R04 "What is on my shopping list?" (72.3 s, 306 prompt tokens, 14 answer tokens)
+
+> The shopping list is milk, eggs, and coffee. [1]
+
+Cited: Documents/doc_0010.txt.
+
+R05 "Which apps do I have for scientific calculations?" (0.3 s, None prompt tokens, None answer tokens)
+
+> I could not find anything about "scientific calculations" in your indexed Android app packages.
+
+Cited: none.
+
+R06 "What do my greenhouse sensor readings contain?" (146.7 s, 564 prompt tokens, 43 answer tokens)
+
+> The greenhouse sensor readings contain temperature and humidity data for the greenhouse. The timestamps show that the measurements were taken at different times on March 8, 9, and 10, 2024.
+
+Cited: none.
+
+U01 not found: I could not find anything about "quantum chromodynamics lattice gauge theory" in your indexed files.
+
+U02 not found: I could not find anything about "2019 tax return" in your indexed documents.
+
+U03 not found: I could not find anything about "eiffel tower" in your indexed images.
+
+U04 not found: I could not find anything about "football match" in your indexed videos.
+
+## Every file and where it was found (V23)
+
+DCIM/Camera/IMG_20240115_101010.jpg: "Photo of equations written on a blackboard" -> rank 3, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg
+
+DCIM/Camera/IMG_20240203_141122.jpg: "Photos of electronic circuit boards" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg
+
+DCIM/Camera/IMG_20240203_141530.jpg: "Photos of electronic circuit boards" -> rank 2, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg
+
+DCIM/Camera/IMG_20240210_090807.jpg: "Photo of an oscilloscope" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg
+
+DCIM/Camera/IMG_20240210_091233.jpg: "Photo of a multimeter" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg
+
+DCIM/Camera/IMG_20240301_170001.heic: "Pictures of a cat" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic
+
+DCIM/Camera/IMG_20240302_120202.webp: "Photos of mountains" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp
+
+DCIM/Camera/IMG_20240303_193003.jpg: "Photos of food" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg
+
+DCIM/Camera/IMG_20240304_080404.jpg: "Photo of a bicycle" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg
+
+Documents/doc_0001.pdf: "Notes about neural networks" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0001.pdf
+
+Documents/doc_0002.md: "Notes about neural networks" -> rank 2, at /storage/emulated/0/LSBTest/Documents/doc_0002.md
+
+Documents/doc_0003.docx: "Documents about diabetes research" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0003.docx
+
+Documents/doc_0004.html: "Information theory" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0004.html
+
+Documents/doc_0005.txt: "Carl Jung" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0005.txt
+
+Documents/doc_0006.csv: "Greenhouse sensor readings" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0006.csv
+
+Documents/doc_0007.json: "Information theory" -> rank 2, at /storage/emulated/0/LSBTest/Documents/doc_0007.json
+
+Documents/doc_0008.txt: "Gardening notes" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0008.txt
+
+Documents/doc_0009.md: "Bread recipe" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0009.md
+
+Documents/doc_0010.txt: "Shopping list" -> rank 1, at /storage/emulated/0/LSBTest/Documents/doc_0010.txt
+
+Download/pkg_0001.apk: "Scientific calculator app" -> NOT FOUND in the top 10
+
+Download/pkg_0002.apk: "Scientific calculator app" -> rank 1, at /storage/emulated/0/LSBTest/Download/pkg_0002.apk
+
+Download/pkg_0003.apk: "Bouncy app" -> rank 1, at /storage/emulated/0/LSBTest/Download/pkg_0003.apk
+
+Download/pkg_0004.apk: "Yoke app" -> rank 1, at /storage/emulated/0/LSBTest/Download/pkg_0004.apk
+
+Movies/VID_20231021_100000.mkv: "Seminar about artificial intelligence" -> rank 1, at /storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv
+
+Movies/VID_20240220_150000.mp4: "Video of electronic circuit boards" -> rank 1, at /storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4
+
+Movies/VID_20240305_071500.webm: "Video of mountain scenery" -> rank 1, at /storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm
+
+Movies/VID_20240306_190000.mov: "Video of food" -> rank 1, at /storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov
+
+Music/Recordings/rec_0001.mp3: "Lecture about neural networks" -> rank 2, at /storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3
+
+Music/Recordings/rec_0002.m4a: "Interview about diabetes research" -> rank 1, at /storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a
+
+Music/Recordings/rec_0003.ogg: "Carl Jung archetypes recording" -> rank 1, at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg
+
+Music/track_0004.flac: "Morning Raga sitar music" -> rank 1, at /storage/emulated/0/LSBTest/Music/track_0004.flac
+
+Pictures/IMG_20231020_181500.png: "Poster about artificial intelligence" -> rank 1, at /storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png
+
+Pictures/IMG_20240115_093012.png: "Images of mathematical equations" -> rank 1, at /storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png
+
+Pictures/IMG_20240115_093544.png: "Images of mathematical equations" -> rank 2, at /storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png
+
+Pictures/IMG_20240501_120000.png: "Bar chart image" -> rank 1, at /storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png
+
+Pictures/Screenshots/Screenshot_20240311_101512.png: "Screenshots of programming code" -> rank 2, at /storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png
+
+Pictures/Screenshots/Screenshot_20240402_220341.png: "Screenshots of programming code" -> rank 1, at /storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png
+
+Pictures/anim_0001.gif: "Animation of an orange circle" -> NOT FOUND in the top 10
 
 ## Still to check on the physical devices
 

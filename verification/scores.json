@@ -4243,7 +4243,7 @@
  },
  "H04": {
   "subject": "bar chart",
-  "visual_phrase": "image",
+  "visual_phrase": "image of bar chart",
   "categories": [
    "image"
   ],
@@ -4253,55 +4253,55 @@
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
     "text": 0.14857789874076843,
-    "visual": 0.21076864004135132
+    "visual": 0.20818500220775604
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
     "category": "image",
     "text": 0.20102737843990326,
-    "visual": 0.19993028044700623
+    "visual": 0.18855023384094238
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
     "text": 0.16935943067073822,
-    "visual": 0.2083570957183838
+    "visual": 0.20543409883975983
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
     "text": 0.14159761369228363,
-    "visual": 0.2090170681476593
+    "visual": 0.20769836008548737
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
     "text": 0.14910931885242462,
-    "visual": 0.20009496808052063
+    "visual": 0.19859439134597778
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
     "text": 0.09525088220834732,
-    "visual": 0.20590919256210327
+    "visual": 0.18440546095371246
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
     "text": 0.06511189043521881,
-    "visual": 0.21046726405620575
+    "visual": 0.20026975870132446
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
     "text": 0.14744822680950165,
-    "visual": 0.1956871747970581
+    "visual": 0.18718449771404266
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
     "category": "image",
     "text": 0.15504834055900574,
-    "visual": 0.22592777013778687
+    "visual": 0.2196163833141327
    },
    {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
@@ -4382,25 +4382,25 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
     "category": "video",
     "text": 0.16044801473617554,
-    "visual": 0.18118001520633698
+    "visual": 0.1714373230934143
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.14599011838436127,
-    "visual": 0.23488937318325043
+    "visual": 0.24278785288333893
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
     "category": "video",
     "text": 0.19392825663089752,
-    "visual": 0.2158789336681366
+    "visual": 0.2059522569179535
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
     "category": "video",
     "text": 0.14508745074272156,
-    "visual": 0.20663055777549744
+    "visual": 0.19827166199684143
    },
    {
     "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
@@ -4436,43 +4436,43 @@
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
     "text": 0.10376797616481781,
-    "visual": 0.18345843255519867
+    "visual": 0.17468738555908203
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
     "text": 0.11830483376979828,
-    "visual": 0.23842617869377136
+    "visual": 0.23986108601093292
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
     "text": 0.12690383195877075,
-    "visual": 0.23499727249145508
+    "visual": 0.23715972900390625
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
     "category": "image",
     "text": 0.06951675564050674,
-    "visual": 0.2365054339170456
+    "visual": 0.2695564031600952
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
     "text": 0.1429750770330429,
-    "visual": 0.21118728816509247
+    "visual": 0.20660360157489777
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
     "text": 0.1573367714881897,
-    "visual": 0.21737553179264069
+    "visual": 0.2077738493680954
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
     "text": 0.07685177028179169,
-    "visual": 0.2384544014930725
+    "visual": 0.23300738632678986
    }
   ]
  },

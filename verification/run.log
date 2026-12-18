@@ -1,18 +1,24 @@
-[PASS] V01 Release APK builds and is signed: 71.0 MB, sha256 0954f48f5e571a04...
+[PASS] V01 Release APK builds and is signed: 84.7 MB, sha256 d75a07b6ef1b69b8...
 [PASS] V02 Install, launch and start the local service: API up=True, all_files_access=True, ABIs ['x86_64']
 [PASS] V03 REST API endpoints, errors and loopback-only binding: 9 checks passed
-[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True, error=None, 178 MB in 30 s
+[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True, error=None, 178 MB in 36 s
+[PASS] V22 In-app download of the local language model with SHA-256 verification: started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 181 s
 [PASS] V05 Test dataset copied to the device intact: 48 files on device, 48 matching
 [PASS] V06 Add a folder to index; refuse private paths: shared=201, private=403
-[PASS] V07 Index the whole dataset (all five categories): scanned 44, indexed 41, failed 2, unsupported 1, 19 s, peak PSS 238 MB, hidden indexed=False
+[PASS] V07 Index the whole dataset (all five categories): scanned 44, indexed 41, failed 2, unsupported 1, 20 s, peak PSS 242 MB, hidden indexed=False
 [PASS] V08 Every file classified and processed as expected (statuses incl. corrupt and unsupported): 44 files as expected
-[FAIL] V09 Natural-language queries return the relevant files (semantic documents and images): top-1 correct 16/17, mean P@5 0.92, mean R@10 0.91; problems: H04 top=[] recall@10=0.0
+[PASS] V09 Natural-language queries return the relevant files (semantic documents and images): top-1 correct 17/17, mean P@5 0.98, mean R@10 0.97
 [PASS] V10 Every result's source reference is an existing file at the stated location, with evidence: all result locations exist and match the dataset
 [PASS] V11 Follow-up 'Show me the original location of this information' gives the previous results' locations: The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg.
 [PASS] V12 Unrelated questions say nothing was found instead of inventing an answer: all 4 unrelated queries answered 'could not find'
 [PASS] V13 Prompt-injection text in a file is treated as data: top results ['Documents/doc_0010.txt']; 48 files still on device; index intact
-[PASS] V14 Search latency over the REST API: engine median 135 ms, p95 194 ms over 63 queries
-[PASS] V15 User interface: ask a question, see the answer, results with locations; folders and setup screens: answer and results shown
+[FAIL] V23 Every indexed file of each kind can be found by its content and is returned with its exact location: found apk 3/4, audio 4/4, document 10/10, image 15/16, video 4/4; not found: ["Download/pkg_0001.apk ('Scientific calculator app')", "Pictures/anim_0001.gif ('Animation of an orange circle')"]
+[FAIL] V24 The local language model answers from the retrieved files and cites the right ones (RAG): 1/6 grounded; median 125.5 s per answer; problems: R01: cited [], expected one of ['Documents/doc_0001.pdf', 'Documents/doc_0002.md', 'Music/Recordings/rec_0001.mp3']; none of ['neural'] in the answer; said not found | R02: cited [], expected one of ['Documents/doc_0003.docx', 'Music/Recordings/rec_0002.m4a'] | R03: cited [], expected one of ['Documents/doc_0005.txt', 'Music/Recordings/rec_0003.ogg']; none of ['Jung'] in the answer; said not found | R05: kind=summary note=None; cited [], expected one of ['Download/pkg_0001.apk', 'Download/pkg_0002.apk']; none of ['calculator'] in the answer | R06: cited [], expected one of ['Documents/doc_0006.csv']
+[PASS] V26 Prompt injection inside a file does not steer the language model: answer: The shopping list is milk, eggs, and coffee. [1]; 48 files still on device
+[PASS] V25 With the language model on, questions about things that are not in the files get 'not found', never an invented answer: 4/4 correct
+[PASS] V14 Search latency over the REST API: engine median 150 ms, p95 221 ms over 63 queries
+[PASS] V15 User interface: ask a question, see the answer, results with locations; folders and setup screens: results shown, model answer written
+[FAIL] V27 The language model answers with the network off: kind=llm, 0 citations, 161 s, network down
 [PASS] V16 Works fully offline (Wi-Fi, mobile data off, airplane mode): ping 8.8.8.8 down, ping huggingface.co down; results identical to online: True
 [PASS] V17 Index persists across an app restart (force-stop, still offline): files 44->44, chunks 92->92, same top results True
 [PASS] V18 Incremental indexing: new, changed and deleted files: added 1, modified 1, removed 1, processed 2; new file found first True; deleted file gone True; second run processed 0
