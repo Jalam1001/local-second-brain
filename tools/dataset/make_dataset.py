@@ -12,7 +12,7 @@ generated here.
 Needs: python3 with pillow, pillow-heif, matplotlib, reportlab; ffmpeg; espeak-ng.
 Writes OUT_DIR/files/... (the dataset), OUT_DIR/manifest.json and OUT_DIR/ATTRIBUTION.md.
 """
-import io, json, os, random, shutil, subprocess, sys, textwrap, time, urllib.parse, urllib.request, zipfile
+import io, json, os, random, re, shutil, subprocess, sys, textwrap, time, urllib.parse, urllib.request, zipfile
 
 OUT = sys.argv[1]
 FILES = os.path.join(OUT, "files")
@@ -165,28 +165,34 @@ OK_LICENSES = ("cc0", "public domain", "cc by", "cc-by", "pd")
 
 
 def commons(query, n, exclude=()):
-    params = {"action": "query", "generator": "search", "gsrnamespace": "6", "gsrsearch": f"{query} filetype:bitmap",
-              "gsrlimit": "30", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1024", "format": "json"}
-    data = json.loads(get(COMMONS + "?" + urllib.parse.urlencode(params)))
-    pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
-    out = []
-    for p in pages:
-        ii = (p.get("imageinfo") or [{}])[0]
-        meta = ii.get("extmetadata", {})
-        lic = meta.get("LicenseShortName", {}).get("value", "")
-        if ii.get("mime") != "image/jpeg" or p["title"] in exclude or ii.get("width", 0) < 800:
-            continue
-        if not any(lic.lower().startswith(k) for k in OK_LICENSES):
-            continue
-        artist = meta.get("Artist", {}).get("value", "unknown")
-        import re
-        artist = re.sub("<[^>]+>", "", artist).strip()[:120]
-        out.append({"title": p["title"], "url": ii.get("thumburl") or ii["url"], "page": ii.get("descriptionurl"), "license": lic, "artist": artist, "query": query})
-        if len(out) == n:
-            break
-    if len(out) < n:
-        raise SystemExit(f"not enough freely licensed photos for {query}")
-    return out
+    """Freely licensed photos from Wikimedia Commons for one subject. `query` may be a list of fallback wordings."""
+    queries = [query] if isinstance(query, str) else list(query)
+    out, seen, reasons = [], set(exclude), {}
+    for q in queries:
+        for search in (f"{q} filetype:bitmap", q):
+            params = {"action": "query", "generator": "search", "gsrnamespace": "6", "gsrsearch": search,
+                      "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1024", "format": "json"}
+            data = json.loads(get(COMMONS + "?" + urllib.parse.urlencode(params)))
+            pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+            for p in pages:
+                if p["title"] in seen:
+                    continue
+                ii = (p.get("imageinfo") or [{}])[0]
+                meta = ii.get("extmetadata", {})
+                lic = meta.get("LicenseShortName", {}).get("value", "")
+                if ii.get("mime") not in ("image/jpeg", "image/png"):
+                    reasons["mime"] = reasons.get("mime", 0) + 1; continue
+                if ii.get("width", 0) < 640:
+                    reasons["small"] = reasons.get("small", 0) + 1; continue
+                if not any(lic.lower().startswith(k) for k in OK_LICENSES):
+                    reasons["licence " + lic[:20]] = reasons.get("licence " + lic[:20], 0) + 1; continue
+                artist = re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", "unknown")).strip()[:120]
+                seen.add(p["title"])
+                out.append({"title": p["title"], "url": ii.get("thumburl") or ii["url"], "page": ii.get("descriptionurl"), "license": lic, "artist": artist, "query": q})
+                if len(out) == n:
+                    return out
+            print(f"commons: '{search}' gave {len(pages)} pages, kept {len(out)} so far, skipped {reasons}", file=sys.stderr)
+    raise SystemExit(f"not enough freely licensed photos for {queries[0]} (found {len(out)} of {n}; skipped {reasons})")
 
 
 def photo(rel, info, topic, fmt=None):
@@ -291,17 +297,17 @@ class Cache<K, V>(private val max: Int) {
 
 
 def photos():
-    boards = commons("printed circuit board electronics", 4)
+    boards = commons(["printed circuit board", "circuit board", "PCB electronics", "motherboard"], 4)
     photo("DCIM/Camera/IMG_20240203_141122.jpg", boards[0], "photo of a circuit board (electronic equipment)")
     photo("DCIM/Camera/IMG_20240203_141530.jpg", boards[1], "photo of a circuit board (electronic equipment)")
     manifest["video_boards"] = boards[2:4]
-    photo("DCIM/Camera/IMG_20240210_090807.jpg", commons("oscilloscope", 1)[0], "photo of an oscilloscope (electronic equipment)")
-    photo("DCIM/Camera/IMG_20240210_091233.jpg", commons("digital multimeter", 1)[0], "photo of a multimeter (electronic equipment)")
-    photo("DCIM/Camera/IMG_20240115_101010.jpg", commons("blackboard mathematics equations", 1)[0], "photo of equations on a blackboard")
-    photo("DCIM/Camera/IMG_20240301_170001.heic", commons("domestic cat portrait", 1)[0], "photo of a cat (distractor)", fmt="heic")
-    photo("DCIM/Camera/IMG_20240302_120202.webp", commons("mountain landscape snow peak", 1)[0], "photo of mountains (distractor)", fmt="webp")
-    photo("DCIM/Camera/IMG_20240303_193003.jpg", commons("pizza food plate", 1)[0], "photo of food (distractor)")
-    photo("DCIM/Camera/IMG_20240304_080404.jpg", commons("bicycle parked street", 1)[0], "photo of a bicycle (distractor)")
+    photo("DCIM/Camera/IMG_20240210_090807.jpg", commons(["oscilloscope", "oscilloscope screen"], 1)[0], "photo of an oscilloscope (electronic equipment)")
+    photo("DCIM/Camera/IMG_20240210_091233.jpg", commons(["digital multimeter", "multimeter"], 1)[0], "photo of a multimeter (electronic equipment)")
+    photo("DCIM/Camera/IMG_20240115_101010.jpg", commons(["blackboard equations", "mathematics blackboard", "chalkboard formula"], 1)[0], "photo of equations on a blackboard")
+    photo("DCIM/Camera/IMG_20240301_170001.heic", commons(["domestic cat", "cat portrait", "cat"], 1)[0], "photo of a cat (distractor)", fmt="heic")
+    photo("DCIM/Camera/IMG_20240302_120202.webp", commons(["mountain landscape", "snow mountain peak", "mountains"], 1)[0], "photo of mountains (distractor)", fmt="webp")
+    photo("DCIM/Camera/IMG_20240303_193003.jpg", commons(["pizza", "pizza margherita", "food plate"], 1)[0], "photo of food (distractor)")
+    photo("DCIM/Camera/IMG_20240304_080404.jpg", commons(["bicycle", "parked bicycle", "bicycle street"], 1)[0], "photo of a bicycle (distractor)")
 
 
 # ---------------------------------------------------------------- audio

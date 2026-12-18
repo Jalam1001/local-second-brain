@@ -1,0 +1,17 @@
+Local Second Brain
+Copyright 2026 Javed and contributors. Licensed under the Apache License 2.0 (see LICENSE).
+
+This product includes or downloads the following third-party components:
+
+ONNX Runtime (Microsoft), MIT License.
+Apache PDFBox via pdfbox-android (Tom Roush), Apache License 2.0.
+jsoup (Jonathan Hedley), MIT License.
+NanoHTTPD, BSD 3-Clause License.
+org.json (JSON-java), Public Domain.
+AndroidX and Jetpack Compose (Google), Apache License 2.0.
+
+Models, downloaded at run time and not distributed with this app:
+sentence-transformers/all-MiniLM-L6-v2, Apache License 2.0 (ONNX export by Xenova).
+openai/clip-vit-base-patch32, MIT License (ONNX export by Xenova).
+
+Test dataset (tools/dataset) uses Wikimedia Commons photos and F-Droid apps under their own licenses, listed in the generated ATTRIBUTION.md; none of it is shipped in the app.
