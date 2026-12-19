@@ -1,53 +1,72 @@
 {
   "gemma-4-e2b": {
+    "probed_at": "2026-12-19T17:01:56Z",
     "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{%- macro format_parameters(properties, required, filter_keys=false) -%}\n    {%- set standard_keys = ['description', 'type', 'properties', 'required', 'nullable'] -%}\n    {%- set ns = namespace(found_first=false) -%}\n    {%- for key, value in properties | dictsort -%}\n        {%- set add_comma = false -%}\n        {%- if not filter_keys or key not in standard_keys -%}\n            {%- if ns.found_first %},{% endif -%}\n            {%- set ns.found_first = true -%}\n            {{ key }}:{\n            {%- if value['description'] -%}\n                description:<|\"|>{{ value['description'] }}<|\"|>\n                {%- set add_comma = true -%}\n            {%- endif -%}\n            {%- if value['type'] | upper == 'STRING' -%}\n                {%- if value['enum'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    enum:{{ format_argument(value['enum']) }}\n                {%- endif -%}\n            {%- elif value['type'] | upper == 'ARRAY' -%}\n                {%- if value['items'] is mapping and value['items'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    items:{\n                    {%- set ns_items = namespace(found_first=false) -%}\n                    {%- for item_key, item_value in value['items'] | dictsort -%}\n                        {%- if item_value is not none -%}\n                            {%- if ns_items.found_first %},{% endif -%}\n                            {%- set ns_items.found_first = true -%}\n                            {%- if item_key == 'properties' -%}\n                                properties:{\n                                {%- if item_value is mapping -%}\n                                    {{- format_parameters(item_value, value['items']['required'] | default([])) -}}\n                                {%- endif -%}\n                                }\n                            {%- elif item_key == 'required' -%}\n                                required:[\n                                {%- for req_item in item_value -%}\n                                    <|\"|>{{- req_item -}}<|\"|>\n                                    {%- if not loop.last %},{% endif -%}\n                                {%- endfor -%}\n                                ]\n                            {%- elif item_key == 'type' -%}\n                                {%- if item_value is string -%}\n                                    type:{{ format_argument(item_value | upper) }}\n                                {%- else -%}\n                                    type:{{ format_argument(item_value | map('upper') | list) }}\n                                {%- endif -%}\n                            {%- else -%}\n                                {{ item_key }}:{{ format_argument(item_value) }}\n                            {%- endif -%}\n                        {%- endif -%}\n                    {%- endfor -%}\n                    }\n                {%- endif"
+      },
       {
         "mode": "describe",
         "input": "/tmp/photo.ppm",
         "ok": true,
-        "reply": "This is a scanned image of an old newspaper front page from \"The New York Times,\" featuring a headline about \"MEN WALK ON MOON\" and an accompanying article about astronauts landing on the moon. The page has a vintage, aged appearance with visible texture and some minor imperfections typical of old print.\n<|im_end|>",
+        "reply": "This is a scan of an old newspaper page featuring a headline about \"MEN WALK ON MOON\" and an article about astronauts landing on the moon. The page has a vintage, aged appearance with visible texture and some handwritten notes on the edges.\n",
         "prompt_tokens": 185,
         "image_tokens": 130,
-        "output_tokens": 67,
-        "prefill_ms": 4457,
-        "generate_ms": 5374
+        "output_tokens": 56,
+        "prefill_ms": 4765,
+        "generate_ms": 3201
       },
       {
         "mode": "describe",
         "input": "/tmp/text.ppm",
         "ok": true,
-        "reply": "This image displays an invoice for a greenhouse heater repair, totaling $245.80 USD, with a payment due date of March 15, 2024. The invoice number is 2024-117.\n<|im_end|>",
+        "reply": "This image displays an invoice for a greenhouse heater repair, totaling $245.80 USD, with a payment due date of March 15, 2024. The invoice number is 2024-117.\n",
         "prompt_tokens": 245,
         "image_tokens": 190,
         "output_tokens": 59,
-        "prefill_ms": 6664,
-        "generate_ms": 4758
+        "prefill_ms": 7206,
+        "generate_ms": 3009
       },
       {
         "mode": "ask",
         "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
         "ok": true,
-        "reply": "Based on the notes, you owe $245.80 for the greenhouse heater repair, and it is due on March 15, 2024 [1].<|im_end|>",
+        "reply": "Based on the notes, you owe $245.80 USD for the greenhouse heater repair, due on March 15, 2024 [1].",
         "prompt_tokens": 124,
         "image_tokens": 0,
-        "output_tokens": 44,
-        "prefill_ms": 358,
-        "generate_ms": 3707
+        "output_tokens": 42,
+        "prefill_ms": 556,
+        "generate_ms": 2057
+      },
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{%- macro format_parameters(properties, required, filter_keys=false) -%}\n    {%- set standard_keys = ['description', 'type', 'properties', 'required', 'nullable'] -%}\n    {%- set ns = namespace(found_first=false) -%}\n    {%- for key, value in properties | dictsort -%}\n        {%- set add_comma = false -%}\n        {%- if not filter_keys or key not in standard_keys -%}\n            {%- if ns.found_first %},{% endif -%}\n            {%- set ns.found_first = true -%}\n            {{ key }}:{\n            {%- if value['description'] -%}\n                description:<|\"|>{{ value['description'] }}<|\"|>\n                {%- set add_comma = true -%}\n            {%- endif -%}\n            {%- if value['type'] | upper == 'STRING' -%}\n                {%- if value['enum'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    enum:{{ format_argument(value['enum']) }}\n                {%- endif -%}\n            {%- elif value['type'] | upper == 'ARRAY' -%}\n                {%- if value['items'] is mapping and value['items'] -%}\n                    {%- if add_comma %},{%- else -%} {%- set add_comma = true -%} {% endif -%}\n                    items:{\n                    {%- set ns_items = namespace(found_first=false) -%}\n                    {%- for item_key, item_value in value['items'] | dictsort -%}\n                        {%- if item_value is not none -%}\n                            {%- if ns_items.found_first %},{% endif -%}\n                            {%- set ns_items.found_first = true -%}\n                            {%- if item_key == 'properties' -%}\n                                properties:{\n                                {%- if item_value is mapping -%}\n                                    {{- format_parameters(item_value, value['items']['required'] | default([])) -}}\n                                {%- endif -%}\n                                }\n                            {%- elif item_key == 'required' -%}\n                                required:[\n                                {%- for req_item in item_value -%}\n                                    <|\"|>{{- req_item -}}<|\"|>\n                                    {%- if not loop.last %},{% endif -%}\n                                {%- endfor -%}\n                                ]\n                            {%- elif item_key == 'type' -%}\n                                {%- if item_value is string -%}\n                                    type:{{ format_argument(item_value | upper) }}\n                                {%- else -%}\n                                    type:{{ format_argument(item_value | map('upper') | list) }}\n                                {%- endif -%}\n                            {%- else -%}\n                                {{ item_key }}:{{ format_argument(item_value) }}\n                            {%- endif -%}\n                        {%- endif -%}\n                    {%- endfor -%}\n                    }\n                {%- endif"
       },
       {
         "mode": "describe",
         "input": "/tmp/text.ppm",
         "ok": true,
-        "reply": "Invoice 2024-117\nGreenhouse heater repair\nTotal due: 245.80 USD\nPay by 15 March 2024\n<|im_end|>",
+        "reply": "Invoice 2024-117\nGreenhouse heater repair\nTotal due: 245.80 USD\nPay by 15 March 2024",
         "prompt_tokens": 245,
         "image_tokens": 190,
-        "output_tokens": 46,
-        "prefill_ms": 6243,
-        "generate_ms": 3888
+        "output_tokens": 45,
+        "prefill_ms": 7118,
+        "generate_ms": 2268
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
       }
     ],
     "ok": true,
-    "peak_rss_mb": 5560,
+    "peak_rss_mb": 5325,
     "log_tail": ""
   },
   "gemma-4-e4b": {
@@ -102,17 +121,24 @@
     "log_tail": ""
   },
   "lfm2.5-vl-1.6b": {
+    "probed_at": "2026-12-19T17:01:56Z",
     "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token -}}\n{%- set keep_past_thinking = keep_past_thinking | default(false) -%}\n{%- set ns = namespace(system_prompt=\"\") -%}\n{%- if messages[0][\"role\"] == \"system\" -%}\n    {%- set sys_content = messages[0][\"content\"] -%}\n    {%- if sys_content is not string -%}\n        {%- for item in sys_content -%}\n            {%- if item[\"type\"] == \"text\" -%}\n                {%- set ns.system_prompt = ns.system_prompt + item[\"text\"] -%}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- else -%}\n        {%- set ns.system_prompt = sys_content -%}\n    {%- endif -%}\n    {%- set messages = messages[1:] -%}\n{%- endif -%}\n{%- if tools -%}\n    {%- set ns.system_prompt = ns.system_prompt + (\"\\n\" if ns.system_prompt else \"\") + \"List of tools: [\" -%}\n    {%- for tool in tools -%}\n        {%- if tool is not string -%}\n            {%- set tool = tool | tojson -%}\n        {%- endif -%}\n        {%- set ns.system_prompt = ns.system_prompt + tool -%}\n        {%- if not loop.last -%}\n            {%- set ns.system_prompt = ns.system_prompt + \", \" -%}\n        {%- endif -%}\n    {%- endfor -%}\n    {%- set ns.system_prompt = ns.system_prompt + \"]\" -%}\n{%- endif -%}\n{%- if ns.system_prompt -%}\n    {{- \"<|im_start|>system\\n\" + ns.system_prompt + \"<|im_end|>\\n\" -}}\n{%- endif -%}\n{%- set ns.last_assistant_index = -1 -%}\n{%- for message in messages -%}\n    {%- if message[\"role\"] == \"assistant\" -%}\n        {%- set ns.last_assistant_index = loop.index0 -%}\n    {%- endif -%}\n{%- endfor -%}\n{%- for message in messages -%}\n    {{- \"<|im_start|>\" + message[\"role\"] + \"\\n\" -}}\n    {%- if message[\"content\"] is not string -%}\n        {%- set ns.content = \"\" -%}\n        {%- for item in message[\"content\"] -%}\n            {%- if item[\"type\"] == \"image\" -%}\n                {%- set ns.content = ns.content + \"<image>\" -%}\n            {%- elif item[\"type\"] == \"text\" -%}\n                {%- set ns.content = ns.content + item[\"text\"] -%}\n            {%- else -%}\n                {%- set ns.content = ns.content + item | tojson -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {%- set content = ns.content -%}\n    {%- else -%}\n        {%- set content = message[\"content\"] -%}\n    {%- endif -%}\n    {%- if message[\"role\"] == \"assistant\" and not keep_past_thinking and loop.index0 != ns.last_assistant_index -%}\n        {%- if \"</think>\" in content -%}\n            {%- set content = content.split(\"</think>\")[-1] | trim -%}\n        {%- endif -%}\n    {%- endif -%}\n    {{- content + \"<|im_end|>\\n\" -}}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- \"<|im_start|>assistant\\n\" -}}\n{%- endif -%}"
+      },
       {
         "mode": "describe",
         "input": "/tmp/photo.ppm",
         "ok": true,
-        "reply": "This is a picture of a newspaper. In this picture there is an image and text on the paper.",
+        "reply": "This is a picture of a newspaper. In this picture there is an image and there is text.",
         "prompt_tokens": 267,
         "image_tokens": 234,
-        "output_tokens": 21,
-        "prefill_ms": 8461,
-        "generate_ms": 804
+        "output_tokens": 20,
+        "prefill_ms": 5440,
+        "generate_ms": 388
       },
       {
         "mode": "describe",
@@ -122,8 +148,8 @@
         "prompt_tokens": 264,
         "image_tokens": 231,
         "output_tokens": 6,
-        "prefill_ms": 8146,
-        "generate_ms": 223
+        "prefill_ms": 5218,
+        "generate_ms": 110
       },
       {
         "mode": "ask",
@@ -133,8 +159,14 @@
         "prompt_tokens": 92,
         "image_tokens": 0,
         "output_tokens": 27,
-        "prefill_ms": 307,
-        "generate_ms": 1014
+        "prefill_ms": 320,
+        "generate_ms": 486
+      },
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token -}}\n{%- set keep_past_thinking = keep_past_thinking | default(false) -%}\n{%- set ns = namespace(system_prompt=\"\") -%}\n{%- if messages[0][\"role\"] == \"system\" -%}\n    {%- set sys_content = messages[0][\"content\"] -%}\n    {%- if sys_content is not string -%}\n        {%- for item in sys_content -%}\n            {%- if item[\"type\"] == \"text\" -%}\n                {%- set ns.system_prompt = ns.system_prompt + item[\"text\"] -%}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- else -%}\n        {%- set ns.system_prompt = sys_content -%}\n    {%- endif -%}\n    {%- set messages = messages[1:] -%}\n{%- endif -%}\n{%- if tools -%}\n    {%- set ns.system_prompt = ns.system_prompt + (\"\\n\" if ns.system_prompt else \"\") + \"List of tools: [\" -%}\n    {%- for tool in tools -%}\n        {%- if tool is not string -%}\n            {%- set tool = tool | tojson -%}\n        {%- endif -%}\n        {%- set ns.system_prompt = ns.system_prompt + tool -%}\n        {%- if not loop.last -%}\n            {%- set ns.system_prompt = ns.system_prompt + \", \" -%}\n        {%- endif -%}\n    {%- endfor -%}\n    {%- set ns.system_prompt = ns.system_prompt + \"]\" -%}\n{%- endif -%}\n{%- if ns.system_prompt -%}\n    {{- \"<|im_start|>system\\n\" + ns.system_prompt + \"<|im_end|>\\n\" -}}\n{%- endif -%}\n{%- set ns.last_assistant_index = -1 -%}\n{%- for message in messages -%}\n    {%- if message[\"role\"] == \"assistant\" -%}\n        {%- set ns.last_assistant_index = loop.index0 -%}\n    {%- endif -%}\n{%- endfor -%}\n{%- for message in messages -%}\n    {{- \"<|im_start|>\" + message[\"role\"] + \"\\n\" -}}\n    {%- if message[\"content\"] is not string -%}\n        {%- set ns.content = \"\" -%}\n        {%- for item in message[\"content\"] -%}\n            {%- if item[\"type\"] == \"image\" -%}\n                {%- set ns.content = ns.content + \"<image>\" -%}\n            {%- elif item[\"type\"] == \"text\" -%}\n                {%- set ns.content = ns.content + item[\"text\"] -%}\n            {%- else -%}\n                {%- set ns.content = ns.content + item | tojson -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {%- set content = ns.content -%}\n    {%- else -%}\n        {%- set content = message[\"content\"] -%}\n    {%- endif -%}\n    {%- if message[\"role\"] == \"assistant\" and not keep_past_thinking and loop.index0 != ns.last_assistant_index -%}\n        {%- if \"</think>\" in content -%}\n            {%- set content = content.split(\"</think>\")[-1] | trim -%}\n        {%- endif -%}\n    {%- endif -%}\n    {{- content + \"<|im_end|>\\n\" -}}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- \"<|im_start|>assistant\\n\" -}}\n{%- endif -%}"
       },
       {
         "mode": "describe",
@@ -144,12 +176,18 @@
         "prompt_tokens": 263,
         "image_tokens": 231,
         "output_tokens": 30,
-        "prefill_ms": 8756,
-        "generate_ms": 1126
+        "prefill_ms": 5166,
+        "generate_ms": 549
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
       }
     ],
     "ok": true,
-    "peak_rss_mb": 2385,
+    "peak_rss_mb": 2161,
     "log_tail": ""
   },
   "lfm2.5-vl-3b": {
@@ -204,28 +242,41 @@
     "log_tail": ""
   },
   "lfm3-1.7b": {
+    "probed_at": "2026-12-19T17:01:56Z",
     "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token -}}\n{%- set preserve_thinking = preserve_thinking | default(false) -%}\n{%- set enable_thinking = enable_thinking | default(true) -%}\n\n{%- macro render_value(v) -%}\n    {%- if v is string -%}\n        {{- v -}}\n    {%- elif v is boolean -%}\n        {{- \"true\" if v else \"false\" -}}\n    {%- elif v is none -%}\n        {{- \"null\" -}}\n    {%- elif v is mapping or (v is sequence and v is not string) -%}\n        {{- v | tojson -}}\n    {%- else -%}\n        {{- v -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro parse_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is mapping and content.get(\"type\") == \"image\" -%}\n        {{- \"<|vision_start|><|image|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"video\" -%}\n        {{- \"<|vision_start|><|video|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"text\" -%}\n        {{- (content.get(\"text\") or \"\") | string -}}\n    {%- elif content is mapping -%}\n        {{- content | tojson -}}\n    {%- elif content is iterable -%}\n        {%- set _ns = namespace(result=\"\") -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {%- set _ns.result = _ns.result + item -%}\n            {%- elif item is mapping and item.get(\"type\") == \"image\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|image|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"video\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|video|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"text\" -%}\n                {%- set _ns.result = _ns.result + ((item.get(\"text\") or \"\") | string) -%}\n            {%- else -%}\n                {%- set _ns.result = _ns.result + (item | tojson) -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {{- _ns.result -}}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if not loop.first -%}{{- \"\\n\\n\" -}}{%- endif -%}\n        {%- set func = tool_call[\"function\"] if \"function\" in tool_call else tool_call -%}\n        {%- set func_args = func.get(\"arguments\") -%}\n        {%- if func_args is string and (func_args | trim) not in [\"\", \"{}\", \"null\"] -%}\n            {{- raise_exception(\"Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before applying the chat template\") -}}\n        {%- endif -%}\n        {{- \"<tool_call>\\n<function=\" + func[\"name\"] + \">\\n\" -}}\n        {%- if func_args is mapping -%}\n            {%- for arg_name, arg_value in func_args.items() -%}\n                {{- \"<parameter=\" + arg_name + \">\\n\" + render_value(arg_value) + \"\\n</parameter>\\n\" -}}\n            {%- endfor -%}\n        {%- endif -%}\n        {{- \"</function>\\n</tool_call>\" -}}\n    {%- end"
+      },
       {
         "mode": "ask",
         "input": "In one sentence, what is a greenhouse used for?",
         "ok": true,
-        "reply": "<think>The user asks for a one-sentence answer about what a greenhouse is used for. This is straightforward: a greenhouse is an enclosed structure that traps heat and warms the interior, typically for growing plants or crops. I need to condense that into exactly one sentence. Let me craft it concisely: \"A greenhouse is an enclosed building designed to trap heat and maintain a warmer internal environment for growing plants or crops.\" That covers the primary purpose. No need for extra details.</think>A greenhouse is an enclosed structure built to trap heat and create a warm, controlled indoor environment for growing plants or crops.",
-        "prompt_tokens": 30,
+        "reply": "A greenhouse is used to trap and retain heat, creating a warm indoor environment for plants or other organisms.</think>A greenhouse traps solar radiation and retains heat within its structure to create a warmer, controlled interior environment for growing plants or other sensitive organisms.",
+        "prompt_tokens": 34,
         "image_tokens": 0,
-        "output_tokens": 121,
-        "prefill_ms": 597,
-        "generate_ms": 4136
+        "output_tokens": 49,
+        "prefill_ms": 218,
+        "generate_ms": 1481
       },
       {
         "mode": "ask",
         "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
         "ok": true,
-        "reply": "<think>We need to answer from the notes only. The question: \"how much do I owe for the heater and by when?\" Looking at note [1]: Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. That gives amount (245.80 USD) and due date (15 March 2024). Note [2] is about bakery receipt from 16 March lists bread and coffee, which is irrelevant to heater.\n\nThus answer: You owe 245.80 USD for the greenhouse heater repair, and it's due by 15 March 2024. Cite as [1].\n\nWe should format citation like (see [1]) or just [n]. The instruction says \"Answer from these notes only and cite them as [n].\" So we can write: You owe 245.80 USD for the heater, and it is due on 15 March 2024 [1].\n\nLet's produce final answer.</think>You owe **245.80 USD** for the greenhouse heater repair, and it is due by **15 March 2024** [1].",
-        "prompt_tokens": 91,
+        "reply": "From the notes:\n\n- [1] Invoice 2024-117: greenhouse heater repair, total **245.80 USD**, due **15 March 2024** [1].\n- [2] The bakery receipt from 16 March lists bread and coffee (irrelevant to the heater) [2].\n\nThus, for the greenhouse heater repair you owe **$245.80 USD**, and it is due by **15 March 2024**.",
+        "prompt_tokens": 95,
         "image_tokens": 0,
-        "output_tokens": 233,
-        "prefill_ms": 1596,
-        "generate_ms": 8907
+        "output_tokens": 92,
+        "prefill_ms": 552,
+        "generate_ms": 3156
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=1"
       }
     ],
     "ok": true,
@@ -233,68 +284,94 @@
     "log_tail": ""
   },
   "lfm3-vl-2b": {
+    "probed_at": "2026-12-19T17:01:56Z",
     "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token -}}\n{%- set preserve_thinking = preserve_thinking | default(false) -%}\n{%- set enable_thinking = enable_thinking | default(true) -%}\n\n{%- macro render_value(v) -%}\n    {%- if v is string -%}\n        {{- v -}}\n    {%- elif v is boolean -%}\n        {{- \"true\" if v else \"false\" -}}\n    {%- elif v is none -%}\n        {{- \"null\" -}}\n    {%- elif v is mapping or (v is sequence and v is not string) -%}\n        {{- v | tojson -}}\n    {%- else -%}\n        {{- v -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro parse_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is mapping and content.get(\"type\") == \"image\" -%}\n        {{- \"<|vision_start|><|image|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"video\" -%}\n        {{- \"<|vision_start|><|video|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"text\" -%}\n        {{- (content.get(\"text\") or \"\") | string -}}\n    {%- elif content is mapping -%}\n        {{- content | tojson -}}\n    {%- elif content is iterable -%}\n        {%- set _ns = namespace(result=\"\") -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {%- set _ns.result = _ns.result + item -%}\n            {%- elif item is mapping and item.get(\"type\") == \"image\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|image|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"video\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|video|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"text\" -%}\n                {%- set _ns.result = _ns.result + ((item.get(\"text\") or \"\") | string) -%}\n            {%- else -%}\n                {%- set _ns.result = _ns.result + (item | tojson) -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {{- _ns.result -}}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if not loop.first -%}{{- \"\\n\\n\" -}}{%- endif -%}\n        {%- set func = tool_call[\"function\"] if \"function\" in tool_call else tool_call -%}\n        {%- set func_args = func.get(\"arguments\") -%}\n        {%- if func_args is string and (func_args | trim) not in [\"\", \"{}\", \"null\"] -%}\n            {{- raise_exception(\"Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before applying the chat template\") -}}\n        {%- endif -%}\n        {{- \"<tool_call>\\n<function=\" + func[\"name\"] + \">\\n\" -}}\n        {%- if func_args is mapping -%}\n            {%- for arg_name, arg_value in func_args.items() -%}\n                {{- \"<parameter=\" + arg_name + \">\\n\" + render_value(arg_value) + \"\\n</parameter>\\n\" -}}\n            {%- endfor -%}\n        {%- endif -%}\n        {{- \"</function>\\n</tool_call>\" -}}\n    {%- end"
+      },
       {
         "mode": "describe",
         "input": "/tmp/photo.ppm",
         "ok": true,
-        "reply": "[{\"image_id\": 0, \"caption\": \"A New York Times newspaper from July 2, 1969, with the headline 'Men Walk on Moon' and a photo of an astronaut in space.\", \"source\": \"https://www.sciencedaily.com/english/newspaper/1969/07/02/new_york_times/1969-07-02-new-york-times-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-",
-        "prompt_tokens": 265,
+        "reply": "This picture shows a New York Times newspaper from July 2, 1969, with the headline \"Men Walk on Moon,\" referring to the Apollo 11 moon landing. The paper features a black-and-white photo of astronauts on the lunar surface and subheadlines like \"Astronauts Land on Plain; Collect Rocks, Plant Flag.\"",
+        "prompt_tokens": 269,
         "image_tokens": 234,
-        "output_tokens": 160,
-        "prefill_ms": 5229,
-        "generate_ms": 5425
+        "output_tokens": 70,
+        "prefill_ms": 11134,
+        "generate_ms": 2585
       },
       {
         "mode": "describe",
         "input": "/tmp/text.ppm",
         "ok": true,
-        "reply": "This picture contains an invoice. The total amount due is 245.80 USD and it must be paid by March 15, 2024.",
-        "prompt_tokens": 262,
+        "reply": "This image shows a receipt for a greenhouse heater repair. The total amount due is 245.80 USD, payable by March 15, 2024.",
+        "prompt_tokens": 266,
         "image_tokens": 231,
-        "output_tokens": 30,
-        "prefill_ms": 4952,
-        "generate_ms": 1032
+        "output_tokens": 32,
+        "prefill_ms": 10939,
+        "generate_ms": 1217
       },
       {
         "mode": "ask",
         "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
         "ok": true,
-        "reply": "[1].",
-        "prompt_tokens": 91,
+        "reply": "You owe 245.80 USD for the greenhouse heater repair, and it is due on 15 March 2024 [1].",
+        "prompt_tokens": 95,
         "image_tokens": 0,
-        "output_tokens": 3,
-        "prefill_ms": 886,
-        "generate_ms": 95
+        "output_tokens": 27,
+        "prefill_ms": 1484,
+        "generate_ms": 1013
+      },
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token -}}\n{%- set preserve_thinking = preserve_thinking | default(false) -%}\n{%- set enable_thinking = enable_thinking | default(true) -%}\n\n{%- macro render_value(v) -%}\n    {%- if v is string -%}\n        {{- v -}}\n    {%- elif v is boolean -%}\n        {{- \"true\" if v else \"false\" -}}\n    {%- elif v is none -%}\n        {{- \"null\" -}}\n    {%- elif v is mapping or (v is sequence and v is not string) -%}\n        {{- v | tojson -}}\n    {%- else -%}\n        {{- v -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro parse_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is mapping and content.get(\"type\") == \"image\" -%}\n        {{- \"<|vision_start|><|image|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"video\" -%}\n        {{- \"<|vision_start|><|video|><|vision_end|>\" -}}\n    {%- elif content is mapping and content.get(\"type\") == \"text\" -%}\n        {{- (content.get(\"text\") or \"\") | string -}}\n    {%- elif content is mapping -%}\n        {{- content | tojson -}}\n    {%- elif content is iterable -%}\n        {%- set _ns = namespace(result=\"\") -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {%- set _ns.result = _ns.result + item -%}\n            {%- elif item is mapping and item.get(\"type\") == \"image\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|image|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"video\" -%}\n                {%- set _ns.result = _ns.result + \"<|vision_start|><|video|><|vision_end|>\" -%}\n            {%- elif item is mapping and item.get(\"type\") == \"text\" -%}\n                {%- set _ns.result = _ns.result + ((item.get(\"text\") or \"\") | string) -%}\n            {%- else -%}\n                {%- set _ns.result = _ns.result + (item | tojson) -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {{- _ns.result -}}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if not loop.first -%}{{- \"\\n\\n\" -}}{%- endif -%}\n        {%- set func = tool_call[\"function\"] if \"function\" in tool_call else tool_call -%}\n        {%- set func_args = func.get(\"arguments\") -%}\n        {%- if func_args is string and (func_args | trim) not in [\"\", \"{}\", \"null\"] -%}\n            {{- raise_exception(\"Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before applying the chat template\") -}}\n        {%- endif -%}\n        {{- \"<tool_call>\\n<function=\" + func[\"name\"] + \">\\n\" -}}\n        {%- if func_args is mapping -%}\n            {%- for arg_name, arg_value in func_args.items() -%}\n                {{- \"<parameter=\" + arg_name + \">\\n\" + render_value(arg_value) + \"\\n</parameter>\\n\" -}}\n            {%- endfor -%}\n        {%- endif -%}\n        {{- \"</function>\\n</tool_call>\" -}}\n    {%- end"
       },
       {
         "mode": "describe",
         "input": "/tmp/text.ppm",
         "ok": true,
-        "reply": "Here is the text from the image:\n\nInvoice 2024-117\n\nGreenhouse heater repair\n\nTotal due: 245.80 USD\n\nPay by 15 March 2024",
-        "prompt_tokens": 262,
+        "reply": "Invoice 2024-117\n\nGreenhouse heater repair\n\nTotal due: 245.80 USD\n\nPay by 15 March 2024",
+        "prompt_tokens": 266,
         "image_tokens": 231,
-        "output_tokens": 38,
-        "prefill_ms": 4915,
-        "generate_ms": 1280
+        "output_tokens": 30,
+        "prefill_ms": 10888,
+        "generate_ms": 1127
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=1"
       }
     ],
     "ok": true,
-    "peak_rss_mb": 2355,
+    "peak_rss_mb": 2354,
     "log_tail": ""
   },
   "minicpm-v-4.6": {
+    "probed_at": "2026-12-19T17:01:56Z",
     "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{%- if enable_thinking is not defined -%}\n    {%- set enable_thinking = false -%}\n{%- endif -%}\n{%- macro render_content(content, is_system_content=false) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is iterable and content is not mapping -%}\n        {%- set ns = namespace(parts=[]) -%}\n        {%- for item in content -%}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' -%}\n                {%- if is_system_content -%}\n                    {{- raise_exception('System message cannot contain images.') -}}\n                {%- endif -%}\n                {%- set ns.parts = ns.parts + ['<|image_pad|>'] -%}\n            {%- elif 'video' in item or item.type == 'video' -%}\n                {%- if is_system_content -%}\n                    {{- raise_exception('System message cannot contain videos.') -}}\n                {%- endif -%}\n                {%- set ns.parts = ns.parts + ['<|video_pad|>'] -%}\n            {%- elif 'text' in item -%}\n                {%- set ns.parts = ns.parts + [item.text] -%}\n            {%- else -%}\n                {{- raise_exception('Unexpected item type in content.') -}}\n            {%- endif -%}\n        {%- endfor -%}\n        {{- ns.parts | join('\\n') -}}\n    {%- elif content is none or content is undefined -%}\n        {{- '' -}}\n    {%- else -%}\n        {{- raise_exception('Unexpected content type.') -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set "
+      },
       {
         "mode": "describe",
         "input": "/tmp/photo.ppm",
         "ok": true,
-        "reply": "The image shows a newspaper front page with the headline 'Men Walk on Moon,' detailing stories about astronauts landing, collecting rocks, and planting flags.",
+        "reply": "The image shows a newspaper front page with the headline 'Men Walk on Moon,' detailing news about astronauts landing and collecting rocks, as well as plant flags.",
         "prompt_tokens": 221,
         "image_tokens": 183,
-        "output_tokens": 29,
-        "prefill_ms": 18970,
-        "generate_ms": 1133
+        "output_tokens": 31,
+        "prefill_ms": 11985,
+        "generate_ms": 903
       },
       {
         "mode": "describe",
@@ -304,19 +381,25 @@
         "prompt_tokens": 232,
         "image_tokens": 194,
         "output_tokens": 40,
-        "prefill_ms": 20268,
-        "generate_ms": 885
+        "prefill_ms": 12615,
+        "generate_ms": 1170
       },
       {
         "mode": "ask",
         "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
         "ok": true,
-        "reply": "I need to check the invoice details for the greenhouse heater repair. The total amount is 245.80 USD and it's due on 15 March 2024. Therefore, you owe 245.80 USD by 15 March 2024.",
+        "reply": "I need to check the invoice details for the greenhouse heater repair. According to [1], the total amount owed for the heater is 245.80 USD, and it is due by 15 March 2024. Therefore, you owe 245.80 USD for the heater and it is due by 15 March 2024.",
         "prompt_tokens": 100,
         "image_tokens": 0,
-        "output_tokens": 63,
-        "prefill_ms": 658,
-        "generate_ms": 1362
+        "output_tokens": 80,
+        "prefill_ms": 320,
+        "generate_ms": 2331
+      },
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{%- if enable_thinking is not defined -%}\n    {%- set enable_thinking = false -%}\n{%- endif -%}\n{%- macro render_content(content, is_system_content=false) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is iterable and content is not mapping -%}\n        {%- set ns = namespace(parts=[]) -%}\n        {%- for item in content -%}\n            {%- if 'image' in item or 'image_url' in item or item.type == 'image' -%}\n                {%- if is_system_content -%}\n                    {{- raise_exception('System message cannot contain images.') -}}\n                {%- endif -%}\n                {%- set ns.parts = ns.parts + ['<|image_pad|>'] -%}\n            {%- elif 'video' in item or item.type == 'video' -%}\n                {%- if is_system_content -%}\n                    {{- raise_exception('System message cannot contain videos.') -}}\n                {%- endif -%}\n                {%- set ns.parts = ns.parts + ['<|video_pad|>'] -%}\n            {%- elif 'text' in item -%}\n                {%- set ns.parts = ns.parts + [item.text] -%}\n            {%- else -%}\n                {{- raise_exception('Unexpected item type in content.') -}}\n            {%- endif -%}\n        {%- endfor -%}\n        {{- ns.parts | join('\\n') -}}\n    {%- elif content is none or content is undefined -%}\n        {{- '' -}}\n    {%- else -%}\n        {{- raise_exception('Unexpected content type.') -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- if not messages %}\n    {{- raise_exception('No messages provided.') }}\n{%- endif %}\n{%- if tools and tools is iterable and tools is not mapping %}\n    {{- '<|im_start|>system\\n' }}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters MUST be specified\\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\\n</IMPORTANT>' }}\n    {%- if messages[0].role == 'system' %}\n        {%- set content = render_content(messages[0].content, true)|trim %}\n        {%- if content %}\n            {{- '\\n\\n' + content }}\n        {%- endif %}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {%- set "
       },
       {
         "mode": "describe",
@@ -326,12 +409,18 @@
         "prompt_tokens": 232,
         "image_tokens": 194,
         "output_tokens": 67,
-        "prefill_ms": 19950,
-        "generate_ms": 1500
+        "prefill_ms": 12549,
+        "generate_ms": 1969
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
       }
     ],
     "ok": true,
-    "peak_rss_mb": 2019,
+    "peak_rss_mb": 2108,
     "log_tail": ""
   },
   "minicpm-v-4": {
@@ -386,28 +475,41 @@
     "log_tail": ""
   },
   "minicpm5-2b": {
+    "probed_at": "2026-12-19T17:01:56Z",
     "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token }}{%- if tools %}\n    {%- set tool_definitions %}\n        {{- \"# Tools\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n        {%- for tool in tools %}\n            {{- \"\\n\" }}\n            {{- tool | tojson(ensure_ascii=False) }}\n        {%- endfor %}\n        {{- '\\n</tools>\\n\\nTool usage guidelines:\\n- You may call zero or more functions. If no function calls are needed, just answer normally and do not include any <function ... </function>.\\n- When calling a function, return an XML object within <function ... </function> using:\\n<function name=\"function-name\"><param name=\"param-name\">param-value</param></function>\\n- param-value may be multi-line. If it contains <, & or newline characters, wrap it in a CDATA block: <param name=\"param-name\"><![CDATA[...multi-line value...]]></param>' }}\n    {%- endset %}\n    \n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {%- if '<tool_def_sep>' in messages[0].content %}\n            {{- messages[0].content.replace('<tool_def_sep>', tool_definitions) }}\n        {%- else %}\n            {{- messages[0].content + '\\n\\n' + tool_definitions }}\n        {%- endif %}\n    {%- else %}\n        {{- tool_definitions.lstrip() }}\n    {%- endif %}\n    {{- '<|im_end|>\\n' }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        \n        {%- if message.tool_calls %}\n            {%- set content_parts = content.split('<tool_sep>') %}\n            {%- set processed_content = content"
+      },
       {
         "mode": "ask",
         "input": "In one sentence, what is a greenhouse used for?",
         "ok": true,
-        "reply": "<think>\nWe are asked: \"In one sentence, what is a greenhouse used for?\" We need to answer in one sentence.\n The question is about the purpose of a greenhouse. A greenhouse is typically used for growing plants, especially in controlled environments like indoors or in cooler climates.\n So we can say: A greenhouse is used for growing plants in a controlled environment.\n But we must keep it concise and within one sentence.\n</think>\n\nA greenhouse is used to grow plants in a controlled environment.",
-        "prompt_tokens": 30,
+        "reply": "A greenhouse is used to protect plants from the elements.",
+        "prompt_tokens": 34,
         "image_tokens": 0,
-        "output_tokens": 98,
-        "prefill_ms": 495,
-        "generate_ms": 4443
+        "output_tokens": 11,
+        "prefill_ms": 473,
+        "generate_ms": 527
       },
       {
         "mode": "ask",
         "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
         "ok": true,
-        "reply": "<think>\nWe are given notes [1] and [2]. The question is: \"how much do I owe for the heater and by when?\" We need to answer based only on these notes.\n\nFrom note [1]: Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024.\nSo we owe $245.80 for the heater, and it is due on 15 March 2024.\n\nFrom note [2]: The bakery receipt from 16 March lists bread and coffee. This seems unrelated to the question about the heater.\n\nThus, answer: I owe $245.80 by 15 March 2024.\n</think>\n\nBased on the notes provided:\n\n- From [1], Invoice 2024-117 details a greenhouse heater repair with a total of $245.80 USD due on 15 March 2024.\n- Note [2] does not provide information relevant to this question.\n\nTherefore, I owe $245.80 for the heater by 15 March 2024.",
-        "prompt_tokens": 90,
+        "reply": "According to the notes, you owe $245.80 for the greenhouse heater repair by 15 March 2024 [1].",
+        "prompt_tokens": 94,
         "image_tokens": 0,
-        "output_tokens": 221,
-        "prefill_ms": 1201,
-        "generate_ms": 9738
+        "output_tokens": 26,
+        "prefill_ms": 1326,
+        "generate_ms": 1234
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=1"
       }
     ],
     "ok": true,
