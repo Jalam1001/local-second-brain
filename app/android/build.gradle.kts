@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersion = "0.1.1"
+val appVersion = "0.2.0"
 
 android {
     namespace = "io.github.jalam1001.lsb.app"

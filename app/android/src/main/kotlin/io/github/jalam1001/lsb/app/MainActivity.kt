@@ -86,7 +86,8 @@ private fun App() {
                     TabRow(selectedTabIndex = tab) {
                         listOf("Ask", "Folders", "Compare", "Setup").forEachIndexed { i, label ->
                             Tab(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${label.lowercase()}"),
-                                text = { Text(label, fontSize = 19.sp) })
+                                // One line per tab: with four tabs, 19 sp wrapped "Folders" and "Compare" on a phone.
+                                text = { Text(label, fontSize = 16.sp, maxLines = 1, softWrap = false) })
                         }
                     }
                 }
@@ -280,11 +281,30 @@ private fun FoldersScreen() {
                 TextButton(onClick = { app.brain.store.removeRoot(r.id); tick++ }) { Text("Remove") }
             }
         }
+        // Android's own folder picker refuses Download and the top of internal storage ("Can't use this
+        // folder", phone test of v0.1.1). The app has All files access, so it lists folders itself.
+        if (granted) {
+            Text("Common folders", style = MaterialTheme.typography.titleMedium)
+            val base = Environment.getExternalStorageDirectory()
+            val common = listOf("Download", "Documents", "DCIM", "Pictures", "Movies", "Music").map { File(base, it) }.filter { it.isDirectory }
+            val have = roots.map { it.location }.toSet()
+            common.chunked(3).forEach { rowDirs ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    rowDirs.forEach { d ->
+                        val added = d.absolutePath in have
+                        OutlinedButton(onClick = { if (!added) add(d.absolutePath) }, enabled = !added, modifier = Modifier.testTag("quick_${d.name}")) {
+                            Text(if (added) "${d.name} added" else d.name)
+                        }
+                    }
+                }
+            }
+            FolderBrowser(app.storageRoots(), have, onAdd = { add(it) })
+        }
         OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Folder path") },
             placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
-            OutlinedButton(onClick = { picker.launch(null) }) { Text("Choose folder") }
+            OutlinedButton(onClick = { picker.launch(null) }) { Text("Android's folder picker") }
         }
         message?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
         HorizontalDivider()
@@ -560,6 +580,35 @@ private fun CompareScreen() {
             if (reports.size > 1) {
                 Text("Earlier runs", style = MaterialTheme.typography.titleSmall)
                 reports.forEach { id -> TextButton(onClick = { shownId = id; refresh++ }) { Text(id) } }
+            }
+        }
+    }
+}
+
+/** Browses shared storage with the app's All files access, so any folder, Download included, can be added. */
+@Composable
+private fun FolderBrowser(volumes: List<String>, added: Set<String>, onAdd: (String) -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    var dir by rememberSaveable { mutableStateOf(volumes.firstOrNull() ?: "/storage/emulated/0") }
+    OutlinedButton(onClick = { open = !open }, modifier = Modifier.testTag("browse_folders")) { Text(if (open) "Close folder list" else "Browse all folders") }
+    if (!open) return
+    val here = File(dir)
+    val subdirs = remember(dir) { here.listFiles()?.filter { it.isDirectory && !it.name.startsWith(".") && it.name != "Android" }?.sortedBy { it.name.lowercase() } ?: emptyList() }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(dir, style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("browse_here"))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val isVolume = dir in volumes
+                if (!isVolume) OutlinedButton(onClick = { dir = here.parent ?: dir }, modifier = Modifier.testTag("browse_up")) { Text("Up") }
+                Button(onClick = { onAdd(dir) }, enabled = dir !in added, modifier = Modifier.testTag("browse_add")) { Text(if (dir in added) "Added" else "Add this folder") }
+            }
+            if (volumes.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                volumes.forEach { v -> TextButton(onClick = { dir = v }) { Text(if (v.startsWith("/storage/emulated")) "Internal storage" else File(v).name) } }
+            }
+            if (subdirs.isEmpty()) Text("No folders inside.", style = MaterialTheme.typography.bodyMedium)
+            subdirs.forEach { d ->
+                Text("\u25B8 " + d.name + (if (d.absolutePath in added) "  (added)" else ""), style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.fillMaxWidth().clickable { dir = d.absolutePath }.padding(vertical = 8.dp).testTag("browse_dir_${d.name}"))
             }
         }
     }

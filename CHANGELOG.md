@@ -1,6 +1,22 @@
 # Changelog
 
-## 0.1.1 (not released yet)
+## 0.2.0 (not released yet)
+
+Replaces 0.1.1, which was never released; everything listed under 0.1.1 is part of 0.2.0.
+
+Model library. Answer models from four makers, grouped by maker in Setup: Qwen (Qwen3.5 4B with picture reading, Qwen2.5 1.5B and 0.5B), Liquid AI (LFM3-VL 2B with picture reading, LFM3 1.7B), OpenBMB (MiniCPM-V 4.6 with picture reading, MiniCPM5 2B) and Google (Gemma 4 E2B with picture reading). Every file is pinned to a commit and a SHA-256 checksum and was checked with the app's llama.cpp before it was added. The model list opens in place, below its field, and marks each model In use, Available (on the phone) or Download from source, with its size; Remove frees its space, and the screen shows how much the models use.
+
+Models are kept. With All files access, downloaded models are stored in the LocalSecondBrain folder on the phone, so an update or a reinstall finds them instead of downloading again. Each kept file is checked against its checksum once before it is used. Models that 0.1.0 or earlier test builds stored in app storage are moved there. The folder is not indexed.
+
+Compare tab. Runs the same questions and pictures through the models you choose and records time, tokens per second and memory for each answer and description, on the phone. You can rate each answer Good, So-so or Wrong; every run is kept in LocalSecondBrain/bench.
+
+Tokens per second are shown under each written answer. Thinking that some models write before the answer is left out.
+
+Every build gets a higher version number, so a newer APK installs as an update over an older one.
+
+First phone results (OnePlus 8 Pro, measured by the tester; the picture had been described at indexing time by Qwen3.5 4B, and each model then wrote the answer from that description): for "find rose image describe it", each model found only the right rose and described it correctly. Qwen3.5 4B 74 s, LFM3-VL 2B 51.8 s at 9.8 tokens per second, MiniCPM-V 4.6 33.6 s at 12.9 tokens per second.
+
+## 0.1.1 (never released; included in 0.2.0)
 
 Reads text that exists only as pixels. PP-OCRv5 mobile (about 21 MB, ONNX) runs on the device and reads screenshots, photos of papers and receipts, posters, and PDF pages that have no text layer (scanned pages), up to 50 scanned pages per PDF. The text it reads is searchable, shown on the result card as "Text in the picture" or "page N (read from the page image)", and given to the answer model. Tilted text lines in photos are straightened before reading.
 

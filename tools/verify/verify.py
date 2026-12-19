@@ -836,6 +836,42 @@ def main():
         record("V21", "No crashes or ANRs during the whole run", "no crash lines for the app", f"{len(crashes)} crash lines", not crashes, ["logcat-crash.txt"])
     check("V21", "Crashes", "none", v21)
 
+    # ---------------------------------------------------------------- V36 Download folder can be added (phone test of v0.1.1)
+    def v36():
+        # Without All files access the Folders tab offers the permission screen.
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny", check=False)
+        sh(f"am force-stop {PKG}"); launch()
+        xml = ui_dump(); tap_id(xml, "tab_folders"); xml = wait_ui("grant_access", 20)
+        offered = 'resource-id="grant_access"' in xml
+        opened = False
+        if offered:
+            tap_id(xml, "grant_access"); time.sleep(4)
+            focus = sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", check=False)
+            opened = "settings" in focus.lower()
+            sh("input keyevent KEYCODE_BACK"); time.sleep(2)
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow", check=False)
+        sh(f"am force-stop {PKG}"); launch()
+        sh("mkdir -p /sdcard/Download/LSBDownloadTest", check=False)
+        sh("echo 'Quarterly snowplough contract for the Wexford depot, renewal due in April.' > /sdcard/Download/LSBDownloadTest/snowplough_contract.txt", check=False)
+        xml = ui_dump(); tap_id(xml, "tab_folders"); xml = wait_ui("quick_Download", 20)
+        quick = 'resource-id="quick_Download"' in xml
+        if quick: tap_id(xml, "quick_Download"); time.sleep(2)
+        _, rs = api("GET", "/roots")
+        added = any(r.get("location") == "/storage/emulated/0/Download" for r in rs.get("roots", []))
+        xml = ui_dump(); browse = False
+        try:
+            tap_id(xml, "browse_folders"); time.sleep(2); xml = ui_dump(); browse = 'resource-id="browse_dir_Download"' in xml
+        except Exception as e:
+            log("browse:", e)
+        ev = [shot("36_folders_download")]
+        api("POST", "/index"); poll_index(timeout=5400)
+        _, r = api("POST", "/search", {"query": "snowplough contract Wexford depot"})
+        top = ((r.get("results") or [{}])[0].get("file") or {}).get("location", "")
+        found = top.endswith("Download/LSBDownloadTest/snowplough_contract.txt")
+        record("V36", "The Download folder can be added and indexed", "permission screen offered without All files access; Download added with one tap; the folder list shows Download; a file in it is found",
+               f"permission button={offered}, opened settings={opened}; quick Download button={quick}; root added={added}; folder list shows Download={browse}; top result {top}", offered and opened and quick and added and browse and found, ev)
+    check("V36", "Download folder", "added", v36)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.
