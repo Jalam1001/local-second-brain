@@ -20,6 +20,20 @@ PP-OCRv5 mobile from PaddleOCR (PaddlePaddle/PP-OCRv5_mobile_det_onnx and PP-OCR
 
 Qwen3.5 4B, Q4_K_M GGUF with its image part (mmproj F16) from unsloth/Qwen3.5-4B-GGUF (revision e87f176479d0855a907a41277aca2f8ee7a09523), 2.74 GB plus 0.67 GB, Apache-2.0. Qwen does not publish GGUF files for Qwen3.5; Unsloth's conversion is pinned by SHA-256. It is natively multimodal (Qwen reports OCRBench 85.0 and MMMU 77.6), so one model both describes pictures while indexing and writes the answers, and only one model is in memory. llama.cpp b13468 runs it with its mtmd library (tools/vlm-probe checks this on every change). Thinking is turned off with an empty think block, so answers stay short. Suggested for phones with 12 GB of memory; on smaller devices the app suggests Qwen2.5 1.5B. Considered: LFM2-VL and LFM3-VL from Liquid AI (strong OCR scores, but the LFM Open License limits commercial use above a revenue threshold), MiniCPM-V 4.6 (0.8B, Apache-2.0, fast, but its 1.1 GB F16 image part and weaker answers), Qwen3-VL 4B (good, older), SmolVLM 256M and 500M (very small, descriptions too vague to search by).
 
+## Model library (v0.2.0)
+
+From v0.2.0 the app offers answer models from four makers so they can be compared on the same phone (Compare tab). Each was pinned (models/llm-pins.json) and run with the app's own llama.cpp build on a photo, a picture of an invoice and a question from numbered notes before it was added (tools/vlm-probe/results/latest.json, made by the Model library probe workflow).
+
+Qwen: Qwen3.5 4B with picture reading, Qwen2.5 1.5B and 0.5B (above).
+
+Liquid AI: LFM3-VL 2B with picture reading (LiquidAI/LFM3-VL-2B-GGUF, Q4_K_M 1.10 GB plus BF16 image part 0.38 GB) and LFM3 1.7B, text only (1.10 GB). LFM Open License v1.0. Both think before answering by default; the app asks for an answer without thinking, and drops any thinking LFM3 1.7B still writes.
+
+OpenBMB: MiniCPM-V 4.6 with picture reading (openbmb/MiniCPM-V-4.6-gguf, Q4_K_M 0.53 GB plus F16 image part 1.11 GB, Apache-2.0) and MiniCPM5 2B, text only (openbmb/MiniCPM5-2B-GGUF, Q4_K_M 1.56 GB, Apache-2.0).
+
+Google: Gemma 4 E2B with picture reading (unsloth/gemma-4-E2B-it-GGUF, Q4_K_M 3.11 GB plus F16 image part 0.99 GB, Gemma Terms of Use). "E2B" means about 2B parameters do the work per token; the file also holds per-layer embeddings, which is why it is larger than other 2B models. It needed about 5.3 GB of memory in the probe.
+
+Probed and left out: LFM2.5-VL 1.6B and 3B (their descriptions were too vague; one called the invoice a blank image), MiniCPM-V 4 (reading one picture took 46 s on the CI machine, ten times the others) and Gemma 4 E4B (its model file is 5 GB, over the 4 GB limit).
+
 ## Answer model (optional download)
 
 Lighter choice (the default before v0.1.1, and the suggestion for 8 GB devices): Qwen2.5 1.5B Instruct, Q4_K_M GGUF from Qwen/Qwen2.5-1.5B-Instruct-GGUF (revision 91cad51170dc346986eccefdc2dd33a9da36ead9), 1.12 GB, Apache-2.0. Smaller choice for tight memory: Qwen2.5 0.5B Instruct, Q4_K_M (revision 9217f5db79a29953eb74d5343926648285ec7e67), 0.49 GB, Apache-2.0. Pins and checksums are in models/llm-pins.json. Both run in llama.cpp b13468 on the CPU.

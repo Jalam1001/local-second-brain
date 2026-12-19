@@ -22,6 +22,14 @@ Everything quoted under a result comes word for word from your file.
 
 Add or remove folders on the Folders tab. "Index now" processes only new and changed files and drops deleted ones, so it is cheap to run again. You can cancel a run; the next run continues where it stopped. The Index panel shows how many files of each kind are indexed and lists files that failed (for example a damaged PDF) or are not supported.
 
+Adding a folder: tap Download, Documents, DCIM or another common folder on the Folders tab, or Browse all folders to pick any folder on the phone or an SD card. Android's own folder picker is still there, but it refuses Download and the top of internal storage, so the app lists folders itself with its All files access. The LocalSecondBrain folder, where models and comparison results are kept, is never indexed.
+
+## Answer models and the Compare tab
+
+Setup lists every answer model by maker (Qwen, Liquid AI, OpenBMB, Google), marked In use, Available (on the phone) or Download from source. Tap an available model to use it; Remove frees its space. Downloaded models are kept in the LocalSecondBrain folder and survive updates and reinstalls.
+
+The Compare tab gives the models you tick the same questions and pictures, and shows for each answer and description the time, tokens per second and memory used. Rate each answer Good, So-so or Wrong; runs and ratings are kept in LocalSecondBrain/bench, so you can compare phones too.
+
 ## Search inside pictures, audio and video
 
 Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. v0.1.0 does not read text inside pictures or recognise speech; see limitations.md.

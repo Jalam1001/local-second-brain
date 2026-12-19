@@ -154,6 +154,7 @@ def main():
         _, dev = api("GET", "/device")
         version = dev.get("app_version")
         # Watch the app for six minutes: same process, no crash, models taken up without a download.
+        # (The first runs stopped watching after one quiet minute; now the whole six minutes are watched.)
         pids, states, t0 = set(), [], time.time()
         while time.time() - t0 < 360:
             p = pid()
@@ -163,7 +164,6 @@ def main():
             si = mm.get("install", {}) if sc == 200 else {}
             states.append({"t": round(time.time() - t0), "pid": p, "api": sc, "search": [si.get("running"), si.get("source"), si.get("error")],
                            "answer": [li.get("running"), li.get("source"), li.get("phase"), li.get("bytes_done"), li.get("error")]})
-            if time.time() - t0 > 60 and sc == 200 and not li.get("running") and not si.get("running"): break
             time.sleep(5)
         cr = crashes_since(mark)
         anr = sh("ls /data/anr").split()
