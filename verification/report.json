@@ -10,7 +10,7 @@
       "ro.product.cpu.abi": "x86_64",
       "ro.kernel.qemu": "1"
     },
-    "device_memory": "MemTotal:        4016536 kB",
+    "device_memory": "MemTotal:        4016524 kB",
     "device_cpus": "2",
     "is_emulator": true,
     "app_device_view": {
@@ -31,14 +31,14 @@
   "metrics": {
     "apk_bytes": 84719202,
     "model_bytes": 178212333,
-    "model_install_seconds": 24.2,
+    "model_install_seconds": 36.3,
     "llm_model": "qwen2.5-1.5b-instruct-q4_k_m",
     "llm_bytes": 1117320736,
-    "llm_install_seconds": 115.2,
-    "index_seconds": 21.9,
+    "llm_install_seconds": 190.6,
+    "index_seconds": 31.3,
     "index_files": 44,
-    "peak_pss_mb": 238,
-    "files_per_minute": 120.6,
+    "peak_pss_mb": 244,
+    "files_per_minute": 84.4,
     "database_bytes": 842352,
     "chunks": 96,
     "vectors": {
@@ -500,14 +500,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 135.4,
-        "peak_pss_mb": 1510,
+        "seconds": 210.6,
+        "peak_pss_mb": 1509,
         "prompt_tokens": 850,
         "output_tokens": 37,
-        "prefill_ms": 126024,
-        "generate_ms": 8787,
-        "prefill_tokens_per_s": 6.7447,
-        "output_tokens_per_s": 4.2108
+        "prefill_ms": 195723,
+        "generate_ms": 14095,
+        "prefill_tokens_per_s": 4.3429,
+        "output_tokens_per_s": 2.625
       },
       {
         "id": "R02",
@@ -521,14 +521,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 85.3,
+        "seconds": 133.0,
         "peak_pss_mb": 1509,
         "prompt_tokens": 538,
         "output_tokens": 28,
-        "prefill_ms": 78701,
-        "generate_ms": 6384,
-        "prefill_tokens_per_s": 6.836,
-        "output_tokens_per_s": 4.386
+        "prefill_ms": 123300,
+        "generate_ms": 9393,
+        "prefill_tokens_per_s": 4.3633,
+        "output_tokens_per_s": 2.9809
       },
       {
         "id": "R03",
@@ -546,14 +546,14 @@
           2
         ],
         "invalid_citations": [],
-        "seconds": 140.7,
+        "seconds": 213.8,
         "peak_pss_mb": 1508,
         "prompt_tokens": 675,
         "output_tokens": 170,
-        "prefill_ms": 99087,
-        "generate_ms": 41450,
-        "prefill_tokens_per_s": 6.8122,
-        "output_tokens_per_s": 4.1013
+        "prefill_ms": 153919,
+        "generate_ms": 59528,
+        "prefill_tokens_per_s": 4.3854,
+        "output_tokens_per_s": 2.8558
       },
       {
         "id": "R04",
@@ -567,14 +567,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 78.5,
-        "peak_pss_mb": 1508,
+        "seconds": 119.8,
+        "peak_pss_mb": 1507,
         "prompt_tokens": 489,
         "output_tokens": 25,
-        "prefill_ms": 72425,
-        "generate_ms": 5863,
-        "prefill_tokens_per_s": 6.7518,
-        "output_tokens_per_s": 4.264
+        "prefill_ms": 111437,
+        "generate_ms": 8062,
+        "prefill_tokens_per_s": 4.3881,
+        "output_tokens_per_s": 3.101
       },
       {
         "id": "R05",
@@ -589,14 +589,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 123.6,
-        "peak_pss_mb": 1508,
+        "seconds": 189.1,
+        "peak_pss_mb": 1507,
         "prompt_tokens": 748,
         "output_tokens": 48,
-        "prefill_ms": 111734,
-        "generate_ms": 11666,
-        "prefill_tokens_per_s": 6.6945,
-        "output_tokens_per_s": 4.1145
+        "prefill_ms": 171230,
+        "generate_ms": 17675,
+        "prefill_tokens_per_s": 4.3684,
+        "output_tokens_per_s": 2.7157
       },
       {
         "id": "R06",
@@ -610,23 +610,23 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 118.0,
-        "peak_pss_mb": 1508,
+        "seconds": 180.2,
+        "peak_pss_mb": 1507,
         "prompt_tokens": 747,
         "output_tokens": 25,
-        "prefill_ms": 111624,
-        "generate_ms": 6105,
-        "prefill_tokens_per_s": 6.6921,
-        "output_tokens_per_s": 4.095
+        "prefill_ms": 170295,
+        "generate_ms": 9592,
+        "prefill_tokens_per_s": 4.3865,
+        "output_tokens_per_s": 2.6063
       }
     ],
     "rag_cited_by_model": "5/6",
-    "llm_answer_seconds_median": 120.8,
-    "llm_prefill_tokens_per_s_median": 6.7,
-    "llm_output_tokens_per_s_median": 4.2,
+    "llm_answer_seconds_median": 184.6,
+    "llm_prefill_tokens_per_s_median": 4.4,
+    "llm_output_tokens_per_s_median": 2.8,
     "llm_prompt_tokens_median": 711.0,
-    "llm_peak_pss_mb": 1510,
-    "llm_load_ms": 302,
+    "llm_peak_pss_mb": 1509,
+    "llm_load_ms": 494,
     "llm_threads": 2,
     "rag_not_found": [
       {
@@ -650,16 +650,16 @@
         "kind": "summary"
       }
     ],
-    "query_ms_median": 136,
-    "query_ms_p95": 179,
-    "query_wall_ms_median": 152
+    "query_ms_median": 185,
+    "query_ms_p95": 227,
+    "query_wall_ms_median": 199
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "84.7 MB, sha256 d4b5aa51809f4e9b...",
+      "actual": "84.7 MB, sha256 92207276cf46f2be...",
       "status": "PASS",
       "evidence": []
     },
@@ -685,7 +685,7 @@
       "id": "V04",
       "objective": "In-app model download with SHA-256 verification",
       "expected": "both models installed, checksums verified",
-      "actual": "started=202, installed text=True visual=True, error=None, 178 MB in 24 s",
+      "actual": "started=202, installed text=True visual=True, error=None, 178 MB in 36 s",
       "status": "PASS",
       "evidence": []
     },
@@ -693,7 +693,7 @@
       "id": "V22",
       "objective": "In-app download of the local language model with SHA-256 verification",
       "expected": "model installed, checksum verified, selected and ready",
-      "actual": "started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 115 s",
+      "actual": "started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 191 s",
       "status": "PASS",
       "evidence": []
     },
@@ -717,7 +717,7 @@
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
       "expected": "44 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 44, indexed 41, failed 2, unsupported 1, 22 s, peak PSS 238 MB, hidden indexed=False",
+      "actual": "scanned 44, indexed 41, failed 2, unsupported 1, 31 s, peak PSS 244 MB, hidden indexed=False",
       "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
@@ -783,7 +783,7 @@
       "id": "V24",
       "objective": "The local language model answers from the retrieved files and cites the right ones (RAG)",
       "expected": "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-      "actual": "6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 120.8 s per answer",
+      "actual": "6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 184.6 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -807,7 +807,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 136 ms, p95 179 ms over 63 queries",
+      "actual": "engine median 185 ms, p95 227 ms over 63 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -815,7 +815,7 @@
       "id": "V15",
       "objective": "User interface: ask a question, see the answer, results with locations; folders and setup screens",
       "expected": "poster question: results with locations and the summary at once; Carl Jung question: the local model's answer with the source file",
-      "actual": "poster question shown correctly: True; model answer shown for Carl Jung: True",
+      "actual": "poster question shown correctly: True; model answer shown for Carl Jung: True; question fields held ['Find a poster about artificial intelligence', 'What do I have about Carl Jung']",
       "status": "PASS",
       "evidence": [
         "screenshots/03_ui_query_results.png",
@@ -829,7 +829,7 @@
       "id": "V27",
       "objective": "The language model answers with the network off",
       "expected": "answer written by the local model, with citations, while offline",
-      "actual": "kind=llm, 2 citations, 137 s, network down",
+      "actual": "kind=llm, 2 citations, 210 s, network down",
       "status": "PASS",
       "evidence": []
     },
@@ -863,7 +863,7 @@
       "id": "V19",
       "objective": "Indexing can be cancelled and resumed",
       "expected": "first run reports cancelled; next run completes",
-      "actual": "cancelled=True after 3 of 44; next run processed 41 of 41, cancelled=False",
+      "actual": "cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False",
       "status": "PASS",
       "evidence": []
     },
@@ -886,5 +886,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-19T02:57:05Z"
+  "generated_at": "2026-12-19T03:42:25Z"
 }
