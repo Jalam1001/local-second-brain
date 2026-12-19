@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (released 2026-12-19)
+## 0.1.1 (not released yet)
 
 Reads text that exists only as pixels. PP-OCRv5 mobile (about 21 MB, ONNX) runs on the device and reads screenshots, photos of papers and receipts, posters, and PDF pages that have no text layer (scanned pages), up to 50 scanned pages per PDF. The text it reads is searchable, shown on the result card as "Text in the picture" or "page N (read from the page image)", and given to the answer model. Tilted text lines in photos are straightened before reading.
 
