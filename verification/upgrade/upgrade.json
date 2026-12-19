@@ -9,7 +9,7 @@
     "states_2": [
       {
         "t": 0,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -26,7 +26,7 @@
       },
       {
         "t": 5,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -43,7 +43,7 @@
       },
       {
         "t": 10,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -60,7 +60,7 @@
       },
       {
         "t": 15,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -77,7 +77,7 @@
       },
       {
         "t": 20,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -94,7 +94,7 @@
       },
       {
         "t": 25,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -111,7 +111,7 @@
       },
       {
         "t": 30,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -128,7 +128,7 @@
       },
       {
         "t": 35,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -145,7 +145,7 @@
       },
       {
         "t": 41,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -162,7 +162,7 @@
       },
       {
         "t": 46,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -179,7 +179,7 @@
       },
       {
         "t": 51,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -196,7 +196,7 @@
       },
       {
         "t": 56,
-        "pid": "3245",
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -213,7 +213,1010 @@
       },
       {
         "t": 61,
-        "pid": "3245",
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 66,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 71,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 76,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 81,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 86,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 91,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 96,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 101,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 106,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 111,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 116,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 121,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 126,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 131,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 137,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 142,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 147,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 152,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 157,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 162,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 167,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 172,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 177,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 182,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 187,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 192,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 197,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 202,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 207,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 212,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 217,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 222,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 227,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 233,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 238,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 243,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 248,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 253,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 258,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 263,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 268,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 273,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 278,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 283,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 288,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 293,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 298,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 303,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 308,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 313,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 318,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 323,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 329,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 334,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 339,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 344,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 349,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 354,
+        "pid": "3219",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 359,
+        "pid": "3219",
         "api": 200,
         "search": [
           false,
@@ -236,14 +1239,14 @@
       "id": "U01",
       "check": "First build 0.1.1 installs, downloads models and indexes",
       "expected": "models installed, index done",
-      "actual": "API up=True, search models in 21 s, qwen3.5-4b-q4_k_m in 179 s, query 200 with 1 results",
+      "actual": "API up=True, search models in 21 s, qwen3.5-4b-q4_k_m in 185 s, query 200 with 1 results",
       "status": "PASS"
     },
     {
       "id": "U02",
       "check": "Update to 0.2.0 keeps running with its models",
       "expected": "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
-      "actual": "install Success; API up=True; processes ['3245']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 61, 'pid': '3245', 'api': 200, 'search': [False, None, None], 'answer': [False, None, None, 0, None]}",
+      "actual": "install Success; API up=True; processes ['3219']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 359, 'pid': '3219', 'api': 200, 'search': [False, None, None], 'answer': [False, None, None, 0, None]}",
       "status": "PASS"
     },
     {
@@ -261,5 +1264,5 @@
       "status": "PASS"
     }
   ],
-  "generated_at": "2026-12-19T18:35:18Z"
+  "generated_at": "2026-12-19T21:37:32Z"
 }
