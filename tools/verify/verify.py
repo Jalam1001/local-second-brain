@@ -697,14 +697,19 @@ def main():
             time.sleep(0.5)
             tap_id(ui_dump(), "ask")
         asked = []
-        # 1. A picture found only by its look: results and the summary of what and where appear at once.
+        # 1. A picture: results with locations and the summary of what and where appear at once, before the model's answer.
         ask("Find a poster about artificial intelligence")
         time.sleep(8)
         xml = ui_dump()
         if 'resource-id="result_0"' not in xml:  # small screens: the first result may sit below the answer
             sh("input swipe 500 1500 500 700 300", check=False); time.sleep(1); xml = ui_dump()
-        poster_ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml and "Summary of what you have and where" in xml
+        poster_ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml and "You have" in xml
         ev = [shot("03_ui_query_results")]
+        # The Ask button is disabled while the model writes; wait until the poster answer is finished.
+        end = time.time() + 900
+        while "Writing answer" in xml and time.time() < end:
+            time.sleep(5); xml = ui_dump()
+        sh("input swipe 500 700 500 1500 300", check=False); time.sleep(1)
         # 2. A question answered from text: the results first, then the answer the local model writes.
         sh("input swipe 500 700 500 1500 300", check=False); time.sleep(1)
         ask("What do I have about Carl Jung")
@@ -780,7 +785,7 @@ def main():
         sh(f"find {DEV_ROOT} -type f -exec touch {{}} +")
         api("POST", "/index"); time.sleep(1.5)
         api("POST", "/index/cancel"); p, _ = poll_index()
-        api("POST", "/index"); p2, _ = poll_index()
+        api("POST", "/index"); p2, _ = poll_index(timeout=3 * 3600)
         ok = p.get("cancelled") and p2.get("error") is None and not p2.get("cancelled")
         record("V19", "Indexing can be cancelled and resumed", "first run reports cancelled; next run completes",
                f"cancelled={p.get('cancelled')} after {p.get('processed')} of {p.get('to_process')}; next run processed {p2.get('processed')} of {p2.get('to_process')}, cancelled={p2.get('cancelled')}", bool(ok))

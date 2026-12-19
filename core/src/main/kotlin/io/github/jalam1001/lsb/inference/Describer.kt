@@ -17,8 +17,23 @@ interface PictureDescriber {
     companion object {
         /** Kept short so a picture costs few output tokens on a phone; text in the picture is read by OCR separately. */
         const val PROMPT = "Describe this picture in one or two plain sentences: what it shows, where, and any notable objects, people or animals. " +
-            "Mention the kind of picture (photo, screenshot, drawing, chart, document). Do not guess names you cannot see."
+            "Mention the kind of picture (photo, screenshot, drawing, chart, document). Say only what is there, not what is missing. Do not guess names you cannot see."
         const val SYSTEM = "You describe pictures from a person's phone so they can find them later by searching. Be factual and brief."
+
+        /**
+         * The words a description is searched by: without sentences about what is absent
+         * ("There are no people or animals visible"), which would match requests about people or animals.
+         */
+        fun forSearch(desc: String): String {
+            val absent = Regex(",?\\s*(with |and )?(there (are|is) )?(no|without) (visible )?(people|persons?|animals?|humans?|text)( or (animals?|people|text))?( are| is)?( visible| present| shown)?( in the (picture|image|photo|scene))?(?=[,.;!?]|$)",
+                RegexOption.IGNORE_CASE)
+            val kept = desc.split(Regex("(?<=[.!?])\\s+")).mapNotNull { sentence ->
+                val t = sentence.trim()
+                if (Regex("^(there (are|is) no|no (people|persons?|animals?|humans?|text)\\b)", RegexOption.IGNORE_CASE).containsMatchIn(t)) null
+                else t.replace(absent, "").trim().takeIf { it.any(Char::isLetter) }
+            }.joinToString(" ").trim()
+            return kept.ifEmpty { desc }
+        }
 
         /** Removes thinking blocks, chat markers and line noise from a model's description. */
         fun clean(raw: String): String = raw.replace(Regex("(?s)<think>.*?</think>"), " ").replace(Regex("<\\|[^|>]*\\|>"), " ")

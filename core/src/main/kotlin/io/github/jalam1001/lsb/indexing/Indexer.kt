@@ -73,6 +73,7 @@ class Indexer(
 ) {
     companion object {
         const val DESCRIPTION = "description"
+        const val FINGERPRINT = "fingerprint"
     }
     private val cancel = AtomicBoolean(false)
     @Volatile var progress = IndexProgress(); private set
@@ -165,7 +166,7 @@ class Indexer(
             if (desc == null || clean.length < 3) { p = p.copy(describeFailed = p.describeFailed + 1); update(p); continue }
             val ordinal = (store.chunksOf(f.id).maxOfOrNull { it.ordinal } ?: -1) + 1
             val chunk = Chunk(ordinal = ordinal, sourceType = SourceType.GENERATED, locator = DESCRIPTION, text = clean)
-            val vecs = text?.encode(listOf(clean))?.let { listOf(PendingVector(ordinal, Spaces.TEXT, it[0])) } ?: emptyList()
+            val vecs = text?.encode(listOf(io.github.jalam1001.lsb.inference.PictureDescriber.forSearch(clean)))?.let { listOf(PendingVector(ordinal, Spaces.TEXT, it[0])) } ?: emptyList()
             store.appendChunks(f.id, listOf(chunk), vecs)
             p = p.copy(described = p.described + 1, lastDescribeMillis = desc.millis, describeMillisTotal = p.describeMillisTotal + desc.millis)
             update(p)
@@ -211,7 +212,22 @@ class Indexer(
                 }
                 if (decoded == 0 && file.category == Category.IMAGE) throw UnsupportedFormatException("image pixels could not be decoded")
             }
-            val meta = ex.metadata + (if (ex.warnings.isNotEmpty()) mapOf("warnings" to ex.warnings.joinToString("; ")) else emptyMap())
+            var meta = ex.metadata + (if (ex.warnings.isNotEmpty()) mapOf("warnings" to ex.warnings.joinToString("; ")) else emptyMap())
+            if (file.category == Category.IMAGE) {
+                // A picture whose bytes did not change (only its date, e.g. after a copy) keeps its description,
+                // which is slow to write again.
+                val fp = runCatching { fingerprint(file) }.getOrNull()
+                if (fp != null) {
+                    meta = meta + (FINGERPRINT to fp)
+                    if (file.metadata[FINGERPRINT] == fp) {
+                        store.chunksOf(fileId).firstOrNull { it.locator == DESCRIPTION && it.text.isNotBlank() }?.let { old ->
+                            val ord = (chunks.maxOfOrNull { it.ordinal } ?: -1) + 1
+                            chunks += Chunk(ordinal = ord, sourceType = SourceType.GENERATED, locator = DESCRIPTION, text = old.text)
+                            text?.encode(listOf(io.github.jalam1001.lsb.inference.PictureDescriber.forSearch(old.text)))?.let { vectors += PendingVector(ord, Spaces.TEXT, it[0]) }
+                        }
+                    }
+                }
+            }
             store.storeResult(fileId, IndexStatus.INDEXED, null, meta, chunks, vectors)
             IndexStatus.INDEXED to null
         } catch (e: UnsupportedFormatException) {
@@ -225,6 +241,25 @@ class Indexer(
             store.storeResult(fileId, IndexStatus.FAILED, "ran out of memory", emptyMap(), listOf(nameChunk(file.name, file.format)), emptyList())
             IndexStatus.FAILED to "ran out of memory"
         }
+    }
+
+    /** SHA-256 of the size, the first 256 KB and the last 64 KB: cheap, and changes when the picture is edited. */
+    private fun fingerprint(file: io.github.jalam1001.lsb.model.FileRecord): String {
+        val md = java.security.MessageDigest.getInstance("SHA-256")
+        md.update(file.size.toString().toByteArray())
+        access.open(file.location).use { s ->
+            val buf = ByteArray(1 shl 16); var total = 0L; var n: Int
+            val tail = ByteArray(1 shl 16); var tailLen = 0
+            while (s.read(buf).also { n = it } > 0) {
+                if (total < (1 shl 18)) md.update(buf, 0, minOf(n.toLong(), (1L shl 18) - total).toInt())
+                total += n
+                // keep the last 64 KB seen
+                if (n >= tail.size) { System.arraycopy(buf, n - tail.size, tail, 0, tail.size); tailLen = tail.size }
+                else { val keep = minOf(tailLen, tail.size - n); System.arraycopy(tail, tailLen - keep, tail, 0, keep); System.arraycopy(buf, 0, tail, keep, n); tailLen = keep + n }
+            }
+            md.update(tail, 0, tailLen)
+        }
+        return md.digest().joinToString("") { "%02x".format(it) }.take(32)
     }
 
     private fun nameChunk(name: String, format: String) =

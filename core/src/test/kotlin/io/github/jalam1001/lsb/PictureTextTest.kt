@@ -130,6 +130,22 @@ class PictureTextTest {
         b.indexBlocking()
         assertEquals(1, d.calls - before)
         assertEquals(0, b.progress().added)
+
+        // Only the date changed: the picture is read again but keeps its description, so it is not described again.
+        val lakeFile = File(lake.file.location)
+        lakeFile.setLastModified(lakeFile.lastModified() + 60_000)
+        val before2 = d.calls
+        b.indexBlocking()
+        assertEquals(1, b.progress().modified)
+        assertEquals(1, d.calls - before2, "only the picture that never got a description is tried")
+        assertTrue(store.chunksOf(lake.file.id).any { it.locator == Indexer.DESCRIPTION && "mountain lake" in it.text })
+        assertEquals("lake.jpg", b.search("mountain lake with a boat").first().file.name)
+
+        // The picture itself changed: its description is written again.
+        lakeFile.writeText("blue ")
+        val before3 = d.calls
+        b.indexBlocking()
+        assertEquals(2, d.calls - before3)
     }
 
     @Test fun withoutModelsNothingChanges() {
@@ -153,5 +169,16 @@ class PictureTextTest {
         assertTrue(store.chunksOf(f.id).any { it.locator == ImageExtractor.TEXT_IN_PICTURE && "128.50" in it.text })
         later.run(sources)
         assertEquals(0, later.progress.processed)
+    }
+}
+
+class DescriptionTextTest {
+    @Test fun absencesAreNotSearched() {
+        val d = "This is a photo of a single red rose centered against a black background, with no people or animals visible. There are no people or animals in the picture."
+        assertEquals("This is a photo of a single red rose centered against a black background.",
+            io.github.jalam1001.lsb.inference.PictureDescriber.forSearch(d))
+        val e = "This photo shows a brown tabby cat on a stone ledge. No people are visible."
+        assertEquals("This photo shows a brown tabby cat on a stone ledge.", io.github.jalam1001.lsb.inference.PictureDescriber.forSearch(e))
+        assertEquals("There are no people.", io.github.jalam1001.lsb.inference.PictureDescriber.forSearch("There are no people."))
     }
 }

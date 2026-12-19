@@ -19,6 +19,12 @@ data class RetrievalConfig(
     /** Text (MiniLM) cosine at which a passage starts to count as relevant, and at which it is certainly relevant. */
     val textLow: Float = 0.30f,
     val textHigh: Float = 0.55f,
+    /**
+     * Lower bound for descriptions the app wrote itself (pictures). They all share wording such as
+     * "a photo of", which lifts every picture a little toward any request, so they must match more
+     * closely than text taken from the file (v0.1.1 run: an unrelated "Eiffel Tower" request reached 0.30).
+     */
+    val generatedLow: Float = 0.33f,
     /** CLIP text-to-image cosine bounds when the request is about pictures or video ("photos of ...", "screenshots ..."). */
     val visualLow: Float = 0.24f,
     val visualHigh: Float = 0.30f,
@@ -152,7 +158,8 @@ class Retriever(
             val ev = ArrayList<Evidence>()
             var score = 0f
             sc.text[fid]?.let { (cid, s) ->
-                val conf = conf(s, c.textLow, c.textHigh)
+                val low = if (chunks[cid]?.sourceType == io.github.jalam1001.lsb.model.SourceType.GENERATED) c.generatedLow else c.textLow
+                val conf = conf(s, low, c.textHigh)
                 if (conf > 0f) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "semantic_text", s) } }
             }
             sc.visual[fid]?.let { (cid, s) ->
