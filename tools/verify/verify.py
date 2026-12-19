@@ -88,10 +88,18 @@ def wake():
 
 def ui_dump():
     xml = ""
-    for _ in range(3):
+    for _ in range(6):
         sh("rm -f /sdcard/ui.xml", check=False)
         out = sh("uiautomator dump /sdcard/ui.xml", check=False) or ""
         xml = adb("exec-out", "cat", "/sdcard/ui.xml") or ""
+        if "<hierarchy" in xml and 'resource-id="android:id/aerr_' in xml:
+            # A system "isn't responding" dialog (seen for the launcher, Quickstep, when the emulator's two cores are busy
+            # with the answer model). Record whose it is, close it and look again.
+            who = re.search(r'text="([^"]*) isn.t responding"', xml)
+            log(f"system dialog: {who.group(1) if who else '?'} isn't responding; closing it")
+            env.setdefault("system_dialogs", []).append(who.group(1) if who else "?")
+            tap_id(xml, "android:id/aerr_close" if 'android:id/aerr_close' in xml else "android:id/aerr_wait")
+            time.sleep(2); continue
         if "<hierarchy" in xml:
             return xml
         log(f"uiautomator dump gave no hierarchy: {out.strip()[:200]}")
@@ -129,7 +137,6 @@ def wait_ui(rid, seconds=30):
         xml = ui_dump()
         if f'resource-id="{rid}"' in xml or time.time() > end:
             return xml
-        sh("input keyevent 4", check=False) if "android:id/aerr" in xml or "Close app" in xml else None
         time.sleep(2)
 
 

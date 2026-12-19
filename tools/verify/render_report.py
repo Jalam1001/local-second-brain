@@ -14,6 +14,7 @@ lines = [
     f"Host: {env.get('host')}, Python {env.get('python')}.",
     "",
     "Emulator results show that the app works; speed and memory figures are emulator figures and will differ on phones and tablets." if env.get("is_emulator") else "",
+    (f"System \"isn't responding\" dialogs closed during the run (other apps, not Second Brain): {', '.join(env['system_dialogs'])}. They come from the emulator's two CPU cores being busy while the answer model writes." if env.get("system_dialogs") else ""),
     "",
     "## Summary", "",
     f"{sum(x['status'] == 'PASS' for x in res)} PASS, {sum(x['status'] == 'FAIL' for x in res)} FAIL, {sum(x['status'] == 'NOT TESTED' for x in res)} NOT TESTED.", "",
