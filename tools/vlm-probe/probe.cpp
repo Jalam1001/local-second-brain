@@ -35,6 +35,9 @@ int main(int argc, char **argv) {
     if (!s) { std::fprintf(stderr, "model did not load\n"); return 1; }
     if (std::string(argv[2]) != "-" && !lsb::load_vision(s, argv[2], max_img)) { std::fprintf(stderr, "image part did not load\n"); return 1; }
     const std::string system = std::getenv("SYSTEM") ? std::getenv("SYSTEM") : "You are a helpful assistant.";
+    // NO_THINK=1 (default) writes the prompt as ChatML with an empty think block, as the app does for Qwen3.5;
+    // NO_THINK=0 uses the chat template stored in the model file.
+    const bool no_think = !std::getenv("NO_THINK") || std::string(std::getenv("NO_THINK")) != "0";
     for (int i = 3; i + 1 < argc; i += 2) {
         std::string mode = argv[i], arg = argv[i + 1], out;
         lsb::Rgb img;
@@ -42,9 +45,9 @@ int main(int argc, char **argv) {
         if (mode == "describe") {
             if (!read_ppm(arg, img)) { std::fprintf(stderr, "cannot read %s\n", arg.c_str()); return 1; }
             const char *prompt = std::getenv("DESCRIBE_PROMPT") ? std::getenv("DESCRIBE_PROMPT") : "Describe this picture in one or two sentences.";
-            ok = lsb::generate(s, system, prompt, &img, true, 160, nullptr, out);
+            ok = lsb::generate(s, system, prompt, &img, no_think, 160, nullptr, out);
         } else {
-            ok = lsb::generate(s, system, arg, nullptr, true, 320, nullptr, out);
+            ok = lsb::generate(s, system, arg, nullptr, no_think, 320, nullptr, out);
         }
         const lsb::Stats &st = s->stats;
         std::cout << "{\"mode\":\"" << mode << "\",\"input\":\"" << esc(arg) << "\",\"ok\":" << (ok ? "true" : "false")

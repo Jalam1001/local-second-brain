@@ -1,0 +1,152 @@
+name: Model library probe
+# For each candidate model: pin its files (commit and SHA-256), build the app's native core
+# with our llama.cpp version, and check that it loads, describes a photo, reads text in a
+# picture and answers a question from numbered notes. Pins and results are committed to
+# models/llm-pins.json and tools/vlm-probe/results/ so the app's catalog can use them.
+on:
+  workflow_dispatch:
+    inputs:
+      families:
+        description: "Space-separated families to probe (empty: all)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { family: lfm3-vl-2b, main: lfm3-vl-2b-q4_k_m, proj: lfm3-vl-2b-mmproj }
+          - { family: lfm2.5-vl-3b, main: lfm2.5-vl-3b-q4_k_m, proj: lfm2.5-vl-3b-mmproj }
+          - { family: lfm2.5-vl-1.6b, main: lfm2.5-vl-1.6b-q4_k_m, proj: lfm2.5-vl-1.6b-mmproj }
+          - { family: lfm3-1.7b, main: lfm3-1.7b-q4_k_m, proj: "" }
+          - { family: minicpm-v-4, main: minicpm-v-4-q4_k_m, proj: minicpm-v-4-mmproj }
+          - { family: minicpm-v-4.6, main: minicpm-v-4.6-q4_k_m, proj: minicpm-v-4.6-mmproj }
+          - { family: minicpm5-2b, main: minicpm5-2b-q4_k_m, proj: "" }
+          - { family: gemma-4-e2b, main: gemma-4-e2b-q4_k_m, proj: gemma-4-e2b-mmproj }
+          - { family: gemma-4-e4b, main: gemma-4-e4b-q4_k_m, proj: gemma-4-e4b-mmproj }
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.families == '' || contains(format(' {0} ', inputs.families), format(' {0} ', matrix.family))
+      - name: Skip
+        id: go
+        run: echo "run=${{ inputs.families == '' || contains(format(' {0} ', inputs.families), format(' {0} ', matrix.family)) }}" >> "$GITHUB_OUTPUT"
+      - name: Pin and download
+        if: steps.go.outputs.run == 'true'
+        env:
+          PIN_KEEP: /tmp/m
+        run: |
+          df -h / | tail -1
+          python3 tools/pin_llm.py pin ${{ matrix.main }} ${{ matrix.proj }}
+          mkdir -p /tmp/out && python3 - <<'EOF'
+          import json
+          want = {"${{ matrix.main }}", "${{ matrix.proj }}"}
+          pins = [m for m in json.load(open("models/llm-pins.json"))["models"] if m["id"] in want]
+          json.dump(pins, open("/tmp/out/pins-${{ matrix.family }}.json", "w"), indent=2)
+          for m in pins: print(m["id"], m["file"], m["bytes"])
+          EOF
+          ls -la /tmp/m
+      - name: llama.cpp at the pinned commit
+        if: steps.go.outputs.run == 'true'
+        run: |
+          tag=$(sed -n 's/.*set(LLAMA_CPP_TAG "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          commit=$(sed -n 's/.*set(LLAMA_CPP_COMMIT "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          git clone --depth 1 --branch "$tag" https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
+          test "$(git -C /tmp/llama.cpp rev-parse HEAD)" = "$commit"
+          echo "llama.cpp $tag"
+      - name: Build the probe
+        if: steps.go.outputs.run == 'true'
+        run: |
+          cmake -S tools/vlm-probe -B /tmp/probe -DLLAMA_SRC=/tmp/llama.cpp -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON
+          cmake --build /tmp/probe -j4 --target vlm-probe
+      - name: Test pictures
+        if: steps.go.outputs.run == 'true'
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'EOF'
+          from PIL import Image, ImageDraw, ImageFont
+          Image.open("/tmp/llama.cpp/tools/mtmd/test-1.jpeg").convert("RGB").save("/tmp/photo.ppm")
+          img = Image.new("RGB", (900, 500), "white"); d = ImageDraw.Draw(img)
+          f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
+          for i, line in enumerate(["Invoice 2024-117", "Greenhouse heater repair", "Total due: 245.80 USD", "Pay by 15 March 2024"]):
+              d.text((40, 40 + i * 90), line, fill="black", font=f)
+          img.save("/tmp/text.ppm")
+          EOF
+      - name: Run
+        if: steps.go.outputs.run == 'true'
+        env:
+          THREADS: "4"
+          MAX_IMAGE_TOKENS: "256"
+          NO_THINK: "0"
+        run: |
+          main=$(python3 -c "import json;print(json.load(open('/tmp/out/pins-${{ matrix.family }}.json'))[0]['file'])")
+          proj=-
+          if [ -n "${{ matrix.proj }}" ]; then proj=/tmp/m/$(python3 -c "import json;print(json.load(open('/tmp/out/pins-${{ matrix.family }}.json'))[1]['file'])"); fi
+          q='Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?'
+          set +e
+          start=$(date +%s%N)
+          if [ "$proj" = "-" ]; then
+            /usr/bin/time -v /tmp/probe/vlm-probe /tmp/m/$main - ask "In one sentence, what is a greenhouse used for?" ask "$q" > /tmp/out/probe-${{ matrix.family }}.jsonl 2> /tmp/out/stderr-${{ matrix.family }}.txt
+          else
+            /usr/bin/time -v /tmp/probe/vlm-probe /tmp/m/$main $proj describe /tmp/photo.ppm describe /tmp/text.ppm ask "$q" > /tmp/out/probe-${{ matrix.family }}.jsonl 2> /tmp/out/stderr-${{ matrix.family }}.txt
+            DESCRIBE_PROMPT="Write out all the text in this picture." /tmp/probe/vlm-probe /tmp/m/$main $proj describe /tmp/text.ppm >> /tmp/out/probe-${{ matrix.family }}.jsonl 2>> /tmp/out/stderr-${{ matrix.family }}.txt
+          fi
+          echo "exit $?"
+          set -e
+          cat /tmp/out/probe-${{ matrix.family }}.jsonl
+          grep -E "Maximum resident|Elapsed|did not load|unknown model architecture|error" /tmp/out/stderr-${{ matrix.family }}.txt | head -20
+          tail -c 3000 /tmp/out/stderr-${{ matrix.family }}.txt > /tmp/out/stderr-tail-${{ matrix.family }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.go.outputs.run == 'true'
+        with:
+          name: probe-${{ matrix.family }}
+          path: |
+            /tmp/out/pins-*.json
+            /tmp/out/probe-*.jsonl
+            /tmp/out/stderr-tail-*.txt
+  collect:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/in
+          pattern: probe-*
+          merge-multiple: true
+      - name: Merge pins and results
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os, re, time
+          pins_path = "models/llm-pins.json"
+          pins = json.load(open(pins_path))
+          have = {m["id"] for m in pins["models"]}
+          for f in sorted(glob.glob("/tmp/in/pins-*.json")):
+              for m in json.load(open(f)):
+                  if m["id"] not in have:
+                      pins["models"].append(m); have.add(m["id"])
+          json.dump(pins, open(pins_path, "w"), indent=2); open(pins_path, "a").write("\n")
+          os.makedirs("tools/vlm-probe/results", exist_ok=True)
+          out = {}
+          for f in sorted(glob.glob("/tmp/in/probe-*.jsonl")):
+              fam = re.sub(r"^probe-|\.jsonl$", "", os.path.basename(f))
+              lines = [json.loads(l) for l in open(f) if l.strip().startswith("{")]
+              tail = open(f"/tmp/in/stderr-tail-{fam}.txt", errors="replace").read() if os.path.exists(f"/tmp/in/stderr-tail-{fam}.txt") else ""
+              rss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", tail)
+              out[fam] = {"requests": lines, "ok": bool(lines) and all(l.get("ok") for l in lines),
+                          "peak_rss_mb": int(rss.group(1)) // 1024 if rss else None, "log_tail": tail[-1500:] if not lines else ""}
+          json.dump(out, open("tools/vlm-probe/results/latest.json", "w"), indent=2)
+          for k, v in out.items(): print(k, "ok" if v["ok"] else "FAILED", v["peak_rss_mb"], "MB")
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/llm-pins.json tools/vlm-probe/results
+          git commit -m "Model library probe: pins and results [skip ci]" || echo "no change"
+          git pull --rebase -q origin main && git push
