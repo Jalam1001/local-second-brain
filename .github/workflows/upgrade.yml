@@ -84,6 +84,8 @@ jobs:
           img.save("/tmp/uptest/Screenshot_invoice.png")
           open("/tmp/uptest/notes.txt", "w").write("The greenhouse heater was repaired in March; the invoice is 245.80 USD.\n")
           EOF
+      - name: Clear an earlier result
+        run: rm -rf verification/upgrade
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
