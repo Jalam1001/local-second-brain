@@ -836,6 +836,39 @@ def main():
         record("V21", "No crashes or ANRs during the whole run", "no crash lines for the app", f"{len(crashes)} crash lines", not crashes, ["logcat-crash.txt"])
     check("V21", "Crashes", "none", v21)
 
+    # ---------------------------------------------------------------- V34 models survive an uninstall (v0.1.1 phone test)
+    def v34():
+        _, m0 = api("GET", "/models")
+        l0 = m0["language_model"]
+        before = sorted(x["id"] for x in l0["models"] if x["installed"])
+        kept_ok = str(l0.get("kept_in", "")).endswith("LocalSecondBrain/models/answer") and str(m0.get("kept_in", "")).endswith("LocalSecondBrain/models/search")
+        adb("uninstall", PKG)
+        adb("install", "-r", "-g", APK, timeout=300)
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+        wake()
+        up = launch()
+        api("POST", "/models/adopt")
+        t0 = time.time()
+        while True:
+            _, m = api("GET", "/models")
+            if not m.get("install", {}).get("running") and not m["language_model"].get("install", {}).get("running"):
+                break
+            if time.time() - t0 > 1800:
+                raise RuntimeError("checking kept models timed out")
+            time.sleep(3)
+        secs = time.time() - t0
+        l = m["language_model"]
+        after = sorted(x["id"] for x in l["models"] if x["installed"])
+        search_ok = m["text_model"]["installed"] and m["visual_model"]["installed"] and (m.get("ocr_model") or {}).get("installed")
+        li, si = l.get("install", {}), m.get("install", {})
+        no_download = li.get("source") == "found on phone" and si.get("source") == "found on phone" and not li.get("error") and not si.get("error")
+        metrics["models_kept_check_seconds"] = round(secs, 1)
+        ok = up and kept_ok and before and after == before and search_ok and no_download and l.get("ready")
+        record("V34", "Downloaded models survive an uninstall and reinstall", "models kept in LocalSecondBrain/models, found and checked after reinstall without downloading, answer model ready",
+               f"kept in shared folder={kept_ok}; installed before {before}, after {after}; search models={bool(search_ok)}; sources search={si.get('source')} answer={li.get('source')}; "
+               f"errors {si.get('error')}/{li.get('error')}; checked in {secs:.0f} s; selected {l.get('selected')}, ready={l.get('ready')}", bool(ok))
+    check("V34", "Models survive reinstall", "kept", v34)
+
     sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
     adb("logcat", "-d", "-s", "LSB:*", check=False)
     open(os.path.join(OUT, "logcat-app.txt"), "w").write(adb("logcat", "-d", "--pid=" + sh(f"pidof {PKG}", check=False).strip(), check=False) if sh(f"pidof {PKG}", check=False).strip() else "")
