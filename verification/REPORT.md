@@ -1,6 +1,6 @@
 # Local Second Brain v0.1.0 verification report
 
-Generated 2026-12-19T01:37:37Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
+Generated 2026-12-19T02:22:35Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
 
 ## Environment
 
@@ -11,19 +11,19 @@ Emulator results show that the app works; speed and memory figures are emulator 
 
 ## Summary
 
-25 PASS, 2 FAIL, 0 NOT TESTED.
+26 PASS, 1 FAIL, 0 NOT TESTED.
 
 ## Measurements
 
-APK size: 84.7 MB. Model files: 178.2 MB, installed in 45.1 s.
-Indexing: 44 files in 21.9 s (120.7 files per minute), peak app memory (PSS) 240 MB.
+APK size: 84.7 MB. Model files: 178.2 MB, installed in 36.2 s.
+Indexing: 44 files in 31.6 s (83.6 files per minute), peak app memory (PSS) 250 MB.
 Database: 0.8 MB, 96 chunks, vectors {'text': 61, 'visual': 32}.
 Retrieval quality: top-1 correct 17/17, mean precision@5 0.98, mean recall@10 1.0.
 Held-out queries (written after calibration, not used to tune it): top-1 correct 5/5, mean precision@5 1.0, mean recall@10 1.0.
-Query latency (engine): median 112 ms, p95 166 ms; including HTTP: median 125 ms.
+Query latency (engine): median 180 ms, p95 226 ms; including HTTP: median 194 ms.
 Knowledge-base coverage (V23), files found by their topic with their location, by kind: {'apk': '4/4', 'audio': '4/4', 'document': '10/10', 'image': '16/16', 'video': '4/4'}.
-Local language model: qwen2.5-1.5b-instruct-q4_k_m, 1117.3 MB, downloaded and verified in 130.2 s; loaded in 260 ms with 2 threads.
-Answers written by the model (V24): median 117.5 s per answer including retrieval, prompt median 711.0 tokens, prompt reading 6.9 tokens/s, writing 4.3 tokens/s, peak app memory (PSS) while writing 1509 MB.
+Local language model: qwen2.5-1.5b-instruct-q4_k_m, 1117.3 MB, downloaded and verified in 205.7 s; loaded in 448 ms with 2 threads.
+Answers written by the model (V24): median 184.8 s per answer including retrieval, prompt median 711.0 tokens, prompt reading 4.4 tokens/s, writing 2.9 tokens/s, peak app memory (PSS) while writing 1511 MB.
 
 ## Tests
 
@@ -31,7 +31,7 @@ Answers written by the model (V24): median 117.5 s per answer including retrieva
 
 Expected: a signed release APK
 
-Actual: 84.7 MB, sha256 42ebb35fc98f53c1...
+Actual: 84.7 MB, sha256 216e890b3cf25be9...
 
 ### V02 PASS: Install, launch and start the local service
 
@@ -51,13 +51,13 @@ Actual: 9 checks passed
 
 Expected: both models installed, checksums verified
 
-Actual: started=202, installed text=True visual=True, error=None, 178 MB in 45 s
+Actual: started=202, installed text=True visual=True, error=None, 178 MB in 36 s
 
 ### V22 PASS: In-app download of the local language model with SHA-256 verification
 
 Expected: model installed, checksum verified, selected and ready
 
-Actual: started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 130 s
+Actual: started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 206 s
 
 ### V05 PASS: Test dataset copied to the device intact
 
@@ -75,7 +75,7 @@ Actual: shared=201, private=403
 
 Expected: 44 files scanned, hidden file skipped, run completes
 
-Actual: scanned 44, indexed 41, failed 2, unsupported 1, 22 s, peak PSS 240 MB, hidden indexed=False
+Actual: scanned 44, indexed 41, failed 2, unsupported 1, 32 s, peak PSS 250 MB, hidden indexed=False
 
 Evidence: [screenshots/02_after_index.png](screenshots/02_after_index.png)
 
@@ -125,7 +125,7 @@ Actual: found apk 4/4, audio 4/4, document 10/10, image 16/16, video 4/4
 
 Expected: for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact
 
-Actual: 6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 117.5 s per answer
+Actual: 6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 184.8 s per answer
 
 ### V26 PASS: Prompt injection inside a file does not steer the language model
 
@@ -143,21 +143,21 @@ Actual: 4/4 correct
 
 Expected: median under 2000 ms on this device
 
-Actual: engine median 112 ms, p95 166 ms over 63 queries
+Actual: engine median 180 ms, p95 226 ms over 63 queries
 
-### V15 FAIL: User interface: ask a question, see the answer, results with locations; folders and setup screens
+### V15 FAIL: UI
 
-Expected: results with locations shown at once, then the local model's answer; poster file listed
+Expected: answer and results
 
-Actual: UI did not show the expected result (model answer shown: False)
+Actual: error: RuntimeError: UI element tab_ask not found
 
-Evidence: [screenshots/03a_ui_results_while_writing.png](screenshots/03a_ui_results_while_writing.png), [screenshots/03_ui_query_results.png](screenshots/03_ui_query_results.png), [screenshots/04_ui_folders.png](screenshots/04_ui_folders.png), [screenshots/05_ui_setup.png](screenshots/05_ui_setup.png)
+Evidence: [screenshots/failure_V15.png](screenshots/failure_V15.png), [failure_V15_ui.xml](failure_V15_ui.xml)
 
 ### V27 PASS: The language model answers with the network off
 
 Expected: answer written by the local model, with citations, while offline
 
-Actual: kind=llm, 2 citations, 129 s, network down
+Actual: kind=llm, 2 citations, 210 s, network down
 
 ### V16 PASS: Works fully offline (Wi-Fi, mobile data off, airplane mode)
 
@@ -179,11 +179,11 @@ Expected: added 1, modified 1, removed 1, only 2 files processed; then nothing t
 
 Actual: added 1, modified 1, removed 1, processed 2; new file found first True; deleted file gone True; second run processed 0
 
-### V19 FAIL: Indexing can be cancelled and resumed
+### V19 PASS: Indexing can be cancelled and resumed
 
 Expected: first run reports cancelled; next run completes
 
-Actual: cancelled=True after 3 of 44; next run processed 3 of 44, cancelled=True
+Actual: cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False
 
 ### V20 PASS: Original files are never modified, moved or deleted by the app
 
@@ -239,19 +239,19 @@ H05: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: Documents/doc_0008.txt
 
 Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.
 
-R01 "What do I have about neural networks, and where is it?" (134.1 s, 850 prompt tokens, 37 answer tokens)
+R01 "What do I have about neural networks, and where is it?" (209.7 s, 850 prompt tokens, 37 answer tokens)
 
 > You have lecture notes on neural networks, doc_0001.pdf [1], and a recording of the course lectures, rec_0001.mp3 [3].
 
 Cited: Documents/doc_0001.pdf, Music/Recordings/rec_0001.mp3.
 
-R02 "What does my diabetes research document say?" (85.3 s, 538 prompt tokens, 28 answer tokens)
+R02 "What does my diabetes research document say?" (133.2 s, 538 prompt tokens, 28 answer tokens)
 
 > You have a diabetes research document, doc_0003.docx, which is a clinical summary by J. Doe [1].
 
 Cited: Documents/doc_0003.docx.
 
-R03 "Summarise what I have about Carl Jung." (139.3 s, 675 prompt tokens, 170 answer tokens)
+R03 "Summarise what I have about Carl Jung." (215.3 s, 675 prompt tokens, 170 answer tokens)
 
 > You have the following documents about Carl Jung:
 > 
@@ -259,7 +259,7 @@ R03 "Summarise what I have about Carl Jung." (139.3 s, 675 prompt tokens, 170 an
 
 Cited: Documents/doc_0005.txt, Music/Recordings/rec_0003.ogg (numbers added by the app, the model wrote none).
 
-R04 "What is on my shopping list?" (77.1 s, 489 prompt tokens, 25 answer tokens)
+R04 "What is on my shopping list?" (120.7 s, 489 prompt tokens, 25 answer tokens)
 
 > You have a shopping list, doc_0010.txt, which includes milk, eggs, and coffee [1].
 
@@ -267,13 +267,13 @@ Cited: Documents/doc_0010.txt.
 
 R05 was reworded after an earlier run. First wording: Which apps do I have for scientific calculations? (run 50404309678: retrieval found nothing, see known_limits).
 
-R05 "Which calculator apps do I have, and where are they?" (120.9 s, 748 prompt tokens, 48 answer tokens)
+R05 "Which calculator apps do I have, and where are they?" (188.8 s, 748 prompt tokens, 48 answer tokens)
 
 > You have two calculator apps: Arity (arity, calculator) and Calculator++ (calculator, activity). Arity is located in the "Download" folder [1], while Calculator++ is also in the "Download" folder [2].
 
 Cited: Download/pkg_0001.apk, Download/pkg_0002.apk.
 
-R06 "What do my greenhouse sensor readings contain?" (114.1 s, 747 prompt tokens, 25 answer tokens)
+R06 "What do my greenhouse sensor readings contain?" (180.7 s, 747 prompt tokens, 25 answer tokens)
 
 > You have greenhouse sensor readings, doc_0006.csv, containing temperature and humidity data for different timestamps [1].
 

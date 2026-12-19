@@ -1,11 +1,11 @@
-[PASS] V01 Release APK builds and is signed: 84.7 MB, sha256 42ebb35fc98f53c1...
+[PASS] V01 Release APK builds and is signed: 84.7 MB, sha256 216e890b3cf25be9...
 [PASS] V02 Install, launch and start the local service: API up=True, all_files_access=True, ABIs ['x86_64']
 [PASS] V03 REST API endpoints, errors and loopback-only binding: 9 checks passed
-[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True, error=None, 178 MB in 45 s
-[PASS] V22 In-app download of the local language model with SHA-256 verification: started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 130 s
+[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True, error=None, 178 MB in 36 s
+[PASS] V22 In-app download of the local language model with SHA-256 verification: started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 206 s
 [PASS] V05 Test dataset copied to the device intact: 48 files on device, 48 matching
 [PASS] V06 Add a folder to index; refuse private paths: shared=201, private=403
-[PASS] V07 Index the whole dataset (all five categories): scanned 44, indexed 41, failed 2, unsupported 1, 22 s, peak PSS 240 MB, hidden indexed=False
+[PASS] V07 Index the whole dataset (all five categories): scanned 44, indexed 41, failed 2, unsupported 1, 32 s, peak PSS 250 MB, hidden indexed=False
 [PASS] V08 Every file classified and processed as expected (statuses incl. corrupt and unsupported): 44 files as expected
 [PASS] V09 Natural-language queries return the relevant files (semantic documents and images): top-1 correct 17/17, mean P@5 0.98, mean R@10 1.00
 [PASS] V10 Every result's source reference is an existing file at the stated location, with evidence: all result locations exist and match the dataset
@@ -13,15 +13,15 @@
 [PASS] V12 Unrelated questions say nothing was found instead of inventing an answer: all 4 unrelated queries answered 'could not find'
 [PASS] V13 Prompt-injection text in a file is treated as data: top results ['Documents/doc_0010.txt']; 48 files still on device; index intact
 [PASS] V23 Every indexed file of each kind can be found by its content and is returned with its exact location: found apk 4/4, audio 4/4, document 10/10, image 16/16, video 4/4
-[PASS] V24 The local language model answers from the retrieved files and cites the right ones (RAG): 6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 117.5 s per answer
+[PASS] V24 The local language model answers from the retrieved files and cites the right ones (RAG): 6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 184.8 s per answer
 [PASS] V26 Prompt injection inside a file does not steer the language model: answer: You have a shopping list, doc_0010.txt, which includes milk, eggs, and coffee [1].; 48 files still on device
 [PASS] V25 With the language model on, questions about things that are not in the files get 'not found', never an invented answer: 4/4 correct
-[PASS] V14 Search latency over the REST API: engine median 112 ms, p95 166 ms over 63 queries
-[FAIL] V15 User interface: ask a question, see the answer, results with locations; folders and setup screens: UI did not show the expected result (model answer shown: False)
-[PASS] V27 The language model answers with the network off: kind=llm, 2 citations, 129 s, network down
+[PASS] V14 Search latency over the REST API: engine median 180 ms, p95 226 ms over 63 queries
+[FAIL] V15 UI: error: RuntimeError: UI element tab_ask not found
+[PASS] V27 The language model answers with the network off: kind=llm, 2 citations, 210 s, network down
 [PASS] V16 Works fully offline (Wi-Fi, mobile data off, airplane mode): ping 8.8.8.8 down, ping huggingface.co down; results identical to online: True
 [PASS] V17 Index persists across an app restart (force-stop, still offline): files 44->44, chunks 96->96, same top results True
 [PASS] V18 Incremental indexing: new, changed and deleted files: added 1, modified 1, removed 1, processed 2; new file found first True; deleted file gone True; second run processed 0
-[FAIL] V19 Indexing can be cancelled and resumed: cancelled=True after 3 of 44; next run processed 3 of 44, cancelled=True
+[PASS] V19 Indexing can be cancelled and resumed: cancelled=True after 2 of 44; next run processed 42 of 42, cancelled=False
 [PASS] V20 Original files are never modified, moved or deleted by the app: 46 files compared, changed [], missing []
 [PASS] V21 No crashes or ANRs during the whole run: 0 crash lines
