@@ -185,21 +185,44 @@ def main():
         xml = ui()
         tabs[t] = tapped and PKG in xml and "isn't responding" not in xml and "keeps stopping" not in xml
         shot("tab_" + t)
-    # Open the answer-model drop-down in Setup, where the model list is drawn.
+    # The model list in Setup opens downward, below its field, and every model can be seen by scrolling.
+    _, lm = api("GET", "/llm")
+    want = [m["id"] for m in lm.get("models", [])]
     xml = ui(); tap(xml, "tab_setup"); time.sleep(3)
-    for _ in range(6):
+    anchor_y = None
+    for _ in range(12):
         xml = ui()
-        if tap(xml, "llm_menu"): break
-        sh("input swipe 500 1600 500 600 400"); time.sleep(1)
-    time.sleep(3); xml = ui(); menu_ok = "llm_item_" in xml; shot("setup_menu")
+        mm = re.search(r'resource-id="llm_menu"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if mm:
+            anchor_y = int(mm.group(4)); tap(xml, "llm_menu"); break
+        sh("input swipe 500 1500 500 700 400"); time.sleep(1)
+    time.sleep(2)
+    seen, above, shots = {}, [], 0
+    for k in range(12):
+        xml = ui()
+        if k == 0:
+            shot("model_list_open"); shots += 1
+            menu = re.search(r'resource-id="llm_menu"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+            menu_bottom = int(menu.group(4)) if menu else None
+            for mid, y1 in re.findall(r'resource-id="llm_item_([^"]+)"[^>]*bounds="\[\d+,(\d+)\]', xml):
+                if menu_bottom is not None and int(y1) < menu_bottom: above.append(mid)
+        for mid in re.findall(r'resource-id="llm_item_([^"]+)"', xml):
+            seen[mid] = True
+        if all(w in seen for w in want): break
+        sh("input swipe 500 1500 500 900 500"); time.sleep(1.5)
+        if k in (2, 5): shot(f"model_list_scrolled_{k}"); shots += 1
+    missing = [w for w in want if w not in seen]
+    menu_ok = anchor_y is not None and not missing and not above
+    record("U80", "The model list opens downward and every model in it can be seen", f"all {len(want)} models listed below the field, none above it",
+           f"field found={anchor_y is not None}; seen {len(seen)} of {len(want)}; missing {missing}; drawn above the field {above}; screenshots {shots}", menu_ok)
     sh("input keyevent KEYCODE_BACK")
     t0 = time.time()
     st, r = api("POST", "/query", {"query": "find a picture of a flower", "answer": "llm"}, timeout=1800)
     secs = time.time() - t0
     cr = crashes_since(mark)
     a = r.get("answer", {}) if isinstance(r, dict) else {}
-    record("U90", "After the update every tab opens, the model list opens, and the answer model still answers", "no crash, tabs and drop-down open, answer kind llm",
-           f"tabs {tabs}; model list open={menu_ok}; query {st} kind={a.get('kind')} in {secs:.0f} s; crash lines {len(cr)}", all(tabs.values()) and menu_ok and st == 200 and a.get("kind") == "llm" and not cr)
+    record("U90", "After the update every tab opens and the answer model still answers", "no crash, every tab opens, answer kind llm",
+           f"tabs {tabs}; query {st} kind={a.get('kind')} in {secs:.0f} s; crash lines {len(cr)}", all(tabs.values()) and st == 200 and a.get("kind") == "llm" and not cr)
     full = adb("logcat", "-d", check=False)
     open(os.path.join(OUT, "logcat-app.txt"), "w").write("\n".join(l for l in full.splitlines() if "LSB" in l or "AndroidRuntime" in l or "lsb" in l or "ActivityManager" in l)[-200000:])
     env["crash_buffer"] = adb("logcat", "-d", "-b", "crash", check=False)[-20000:]

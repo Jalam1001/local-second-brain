@@ -12,6 +12,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -406,31 +407,38 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
     var expanded by remember { mutableStateOf(false) }
     var shown by rememberSaveable { mutableStateOf(selected) }
     val sm = LlmCatalog.byId(shown) ?: LlmCatalog.models.first()
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value = sm.displayName + " (" + standing(sm) + ")", onValueChange = {}, readOnly = true, label = { Text("Answer model") },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag("llm_menu"),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            LlmCatalog.families.forEach { fam ->
-            Text(fam, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp))
-            LlmCatalog.models.filter { it.family == fam }.forEach { m ->
-                DropdownMenuItem(
-                    text = {
-                        Column {
-                            Text(m.displayName, style = MaterialTheme.typography.titleMedium)
-                            Text(standing(m) + if (m.id !in installed) ", ${m.bytes / 1_000_000} MB" else "", style = MaterialTheme.typography.bodyMedium)
-                        }
-                    },
-                    onClick = {
-                        expanded = false; shown = m.id
-                        // Picking a model that is on the phone puts it in use; one to download is shown below with its Download button.
-                        if (m.id in installed && m.id != selected) { selected = m.id; app.llm.selectedId = m.id }
-                    },
-                    modifier = Modifier.testTag("llm_item_${m.id}"),
-                )
+    // The model list opens in place, downward, and pushes the rest of the page down, so every
+    // model is visible and the page scrolls through them (a pop-up menu opened upward on phones
+    // and covered models: phone test of v0.1.1).
+    OutlinedCard(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().testTag("llm_menu")) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Answer model", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(sm.displayName + " (" + standing(sm) + ")", style = MaterialTheme.typography.bodyLarge)
             }
+            Text(if (expanded) "\u25B2" else "\u25BC", style = MaterialTheme.typography.titleMedium)
+        }
+    }
+    if (expanded) {
+        Card(Modifier.fillMaxWidth().testTag("llm_list")) {
+            Column(Modifier.padding(vertical = 6.dp)) {
+                LlmCatalog.families.forEach { fam ->
+                    Text(fam, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp).testTag("llm_family_$fam"))
+                    LlmCatalog.models.filter { it.family == fam }.forEach { m ->
+                        Column(
+                            Modifier.fillMaxWidth().clickable {
+                                expanded = false; shown = m.id
+                                // Picking a model that is on the phone puts it in use; one to download is shown below with its Download button.
+                                if (m.id in installed && m.id != selected) { selected = m.id; app.llm.selectedId = m.id }
+                            }.padding(horizontal = 16.dp, vertical = 8.dp).testTag("llm_item_${m.id}"),
+                        ) {
+                            Text(m.displayName, style = MaterialTheme.typography.bodyLarge, fontWeight = if (m.id == sm.id) FontWeight.Bold else FontWeight.Normal)
+                            Text(standing(m) + if (m.id !in installed) ", ${m.bytes / 1_000_000} MB" else "", style = MaterialTheme.typography.bodyMedium,
+                                color = if (m.id in installed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
             }
         }
     }
