@@ -1,0 +1,59 @@
+name: Vision model probe
+# Builds the app's native core for this machine and runs the pinned Qwen3.5 4B on a photo,
+# a screenshot of text and a question, to check that our llama.cpp version loads the model
+# and to see what it writes. Run by hand; results are in the job log and the artifact.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: llama.cpp at the pinned commit
+        run: |
+          tag=$(sed -n 's/.*set(LLAMA_CPP_TAG "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          commit=$(sed -n 's/.*set(LLAMA_CPP_COMMIT "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          git clone --depth 1 --branch "$tag" https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
+          test "$(git -C /tmp/llama.cpp rev-parse HEAD)" = "$commit"
+      - name: Build the probe
+        run: |
+          cmake -S tools/vlm-probe -B /tmp/probe -DLLAMA_SRC=/tmp/llama.cpp -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON
+          cmake --build /tmp/probe -j4 --target vlm-probe
+      - name: Model files
+        run: |
+          python3 tools/pin_llm.py fetch /tmp/m qwen3.5-4b-q4_k_m
+          python3 tools/pin_llm.py fetch /tmp/m qwen3.5-4b-mmproj-f16
+      - name: Test pictures
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'EOF'
+          from PIL import Image, ImageDraw, ImageFont
+          Image.open("/tmp/llama.cpp/tools/mtmd/test-1.jpeg").convert("RGB").save("/tmp/photo.ppm")
+          img = Image.new("RGB", (900, 500), "white"); d = ImageDraw.Draw(img)
+          f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
+          for i, line in enumerate(["Invoice 2024-117", "Greenhouse heater repair", "Total due: 245.80 USD", "Pay by 15 March 2024"]):
+              d.text((40, 40 + i * 90), line, fill="black", font=f)
+          img.save("/tmp/text.ppm")
+          EOF
+      - name: Run
+        env:
+          THREADS: "4"
+          MAX_IMAGE_TOKENS: "256"
+        run: |
+          /tmp/probe/vlm-probe /tmp/m/Qwen3.5-4B-Q4_K_M.gguf /tmp/m/mmproj-F16.gguf \
+            describe /tmp/photo.ppm describe /tmp/text.ppm \
+            ask "In one sentence, what is a greenhouse used for?" | tee /tmp/probe.jsonl
+          DESCRIBE_PROMPT="Write out all the text in this picture." /tmp/probe/vlm-probe /tmp/m/Qwen3.5-4B-Q4_K_M.gguf /tmp/m/mmproj-F16.gguf \
+            describe /tmp/text.ppm | tee -a /tmp/probe.jsonl
+          grep -c '"ok":true' /tmp/probe.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vlm-probe
+          path: /tmp/probe.jsonl

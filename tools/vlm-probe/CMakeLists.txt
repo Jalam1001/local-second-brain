@@ -1,0 +1,17 @@
+# Host build of the app's native core (app/android/src/main/cpp/lsb_core.cpp) with a small
+# command-line driver, used in CI to check that a model loads and to time it on a fast CPU.
+cmake_minimum_required(VERSION 3.22)
+project(lsb_vlm_probe C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+foreach(o LLAMA_BUILD_COMMON LLAMA_BUILD_TESTS LLAMA_BUILD_TOOLS LLAMA_BUILD_EXAMPLES LLAMA_BUILD_SERVER LLAMA_BUILD_APP LLAMA_BUILD_UI LLAMA_OPENSSL LLAMA_CONNECT GGML_OPENMP GGML_LLAMAFILE MTMD_VIDEO)
+  set(${o} OFF CACHE BOOL "" FORCE)
+endforeach()
+set(LLAMA_BUILD_MTMD ON CACHE BOOL "" FORCE)
+set(LLAMA_SRC "" CACHE PATH "llama.cpp checkout at the pinned commit")
+add_subdirectory(${LLAMA_SRC} llama)
+set(CORE ${CMAKE_CURRENT_SOURCE_DIR}/../../app/android/src/main/cpp)
+add_executable(vlm-probe probe.cpp ${CORE}/lsb_core.cpp)
+target_include_directories(vlm-probe PRIVATE ${CORE} ${LLAMA_SRC}/tools/mtmd)
+target_link_libraries(vlm-probe PRIVATE mtmd llama ggml)

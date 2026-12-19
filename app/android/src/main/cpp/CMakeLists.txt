@@ -1,4 +1,4 @@
-# Native part of Local Second Brain: llama.cpp for the local language model (RAG answers).
+# Native part of Local Second Brain: llama.cpp for the local language model (answers and photo descriptions).
 cmake_minimum_required(VERSION 3.22.1)
 project(lsb_llm C CXX)
 
@@ -31,6 +31,9 @@ set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
 set(GGML_BACKEND_DL OFF CACHE BOOL "" FORCE)
+# The image part of vision models (mtmd), built on its own without the rest of the tools.
+set(LLAMA_BUILD_MTMD ON CACHE BOOL "" FORCE)
+set(MTMD_VIDEO OFF CACHE BOOL "" FORCE)
 if(ANDROID_ABI STREQUAL "arm64-v8a")
     # Dot-product instructions: every phone this release targets has them (Cortex-A55/A76/A77 and newer).
     set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
@@ -44,6 +47,7 @@ if(NOT LLAMA_CPP_HEAD STREQUAL LLAMA_CPP_COMMIT)
     message(FATAL_ERROR "llama.cpp ${LLAMA_CPP_TAG} is at ${LLAMA_CPP_HEAD}, expected ${LLAMA_CPP_COMMIT}")
 endif()
 
-add_library(lsb_llm SHARED lsb_llm.cpp)
-target_link_libraries(lsb_llm PRIVATE llama ggml android log)
+add_library(lsb_llm SHARED lsb_llm.cpp lsb_core.cpp)
+target_include_directories(lsb_llm PRIVATE ${llama_cpp_SOURCE_DIR}/tools/mtmd)
+target_link_libraries(lsb_llm PRIVATE mtmd llama ggml android log)
 target_compile_options(lsb_llm PRIVATE -Wno-deprecated-declarations)
