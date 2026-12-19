@@ -32,7 +32,7 @@
   "metrics": {
     "apk_bytes": 89503330,
     "model_bytes": 199721978,
-    "model_install_seconds": 33.1,
+    "model_install_seconds": 24.1,
     "llm_files": [
       {
         "file": "Qwen3.5-4B-Q4_K_M.gguf",
@@ -49,17 +49,17 @@
     "describe_status": "on",
     "llm_model": "qwen3.5-4b-q4_k_m",
     "llm_bytes": 3413361504,
-    "llm_install_seconds": 441.0,
+    "llm_install_seconds": 310.9,
     "describe_total": 19,
     "described": 19,
     "describe_failed": 0,
-    "describe_seconds_total": 3914.8,
-    "describe_seconds_per_picture": 206.0,
-    "index_seconds": 34.2,
+    "describe_seconds_total": 4364.1,
+    "describe_seconds_per_picture": 229.7,
+    "index_seconds": 44.4,
     "index_files": 49,
-    "peak_pss_mb": 4424,
-    "files_per_minute": 85.9,
-    "database_bytes": 998024,
+    "peak_pss_mb": 4430,
+    "files_per_minute": 66.3,
+    "database_bytes": 994048,
     "chunks": 142,
     "vectors": {
       "text": 104,
@@ -72,14 +72,13 @@
           "Documents/doc_0002.md",
           "Music/Recordings/rec_0001.mp3",
           "Pictures/IMG_20231020_181500.png",
-          "Movies/VID_20231021_100000.mkv",
-          "Pictures/Screenshots/Screenshot_20240311_101512.png"
+          "Movies/VID_20231021_100000.mkv"
         ],
         "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 6 files about \"neural networks\": 2 documents, 2 images, 1 audio file and 1 video. In /storage/emulated/0/LSBTest/Documents: doc_0001.pdf and doc_0002.md. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0001.mp3. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png. In /storage/emulated/0/LSBTest/Movies: VID_20231021_100000.mkv. There is 1 more result below."
+        "answer": "You have 5 files about \"neural networks\": 2 documents, 1 image, 1 audio file and 1 video. In /storage/emulated/0/LSBTest/Documents: doc_0001.pdf and doc_0002.md. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0001.mp3. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png. In /storage/emulated/0/LSBTest/Movies: VID_20231021_100000.mkv."
       },
       "Q02": {
         "top": [
@@ -108,14 +107,13 @@
       "Q04": {
         "top": [
           "Documents/doc_0005.txt",
-          "Music/Recordings/rec_0003.ogg",
-          "DCIM/Camera/IMG_20240115_101010.jpg"
+          "Music/Recordings/rec_0003.ogg"
         ],
-        "precision_at_5": 0.667,
+        "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 3 files about \"carl jung\": 1 document, 1 image and 1 audio file. In /storage/emulated/0/LSBTest/Documents: doc_0005.txt. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0003.ogg. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240115_101010.jpg."
+        "answer": "You have 2 files about \"carl jung\": 1 document and 1 audio file. In /storage/emulated/0/LSBTest/Documents: doc_0005.txt. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0003.ogg."
       },
       "Q06": {
         "top": [
@@ -143,14 +141,13 @@
       },
       "Q08": {
         "top": [
-          "Pictures/IMG_20231020_181500.png",
-          "Pictures/Screenshots/Screenshot_20240311_101512.png"
+          "Pictures/IMG_20231020_181500.png"
         ],
-        "precision_at_5": 0.5,
+        "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 2 files about \"artificial intelligence\": 2 images. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240311_101512.png."
+        "answer": "You have 1 file about \"artificial intelligence\": 1 image. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png."
       },
       "Q09": {
         "top": [
@@ -222,7 +219,7 @@
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 1 file about \"food\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240303_193003.jpg."
+        "answer": "Nothing clearly matches \"food\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240303_193003.jpg."
       },
       "H03": {
         "top": [
@@ -279,7 +276,7 @@
         "answer": "You have 1 file about \"red rose\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240307_101500.jpg."
       }
     },
-    "mean_precision_at_5": 0.842,
+    "mean_precision_at_5": 0.886,
     "mean_recall_at_10": 1.0,
     "top1_correct": "19/19",
     "heldout_top1_correct": "5/5",
@@ -289,7 +286,7 @@
       {
         "file": "DCIM/Camera/IMG_20240115_101010.jpg",
         "query": "Photo of equations written on a blackboard",
-        "rank": 3,
+        "rank": 1,
         "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg"
       },
       {
@@ -570,27 +567,26 @@
         "id": "R01",
         "question": "What do I have about neural networks, and where is it?",
         "first_worded": null,
-        "answer": "You have several files about neural networks in your Documents, Recordings, Pictures, Movies, and Screenshots folders. You have a lecture handout [1] that defines neural networks as layered function approximators trained with backpropagation. You also have study notes [2] covering perceptrons to deep learning concepts like weight initialization and the Adam optimiser. Additionally, you have an audio recording [3], a poster image [4], and a video clip [5] that all discuss or feature neural networks in the context of artificial intelligence. Finally, there is a screenshot [6] showing Python code for training a machine learning model using PyTorch.",
+        "answer": "You have several files about neural networks in your Documents, Recordings, Pictures, and Movies folders. You have a lecture handout [1] that explains how neurons compute weighted sums using activation functions like ReLU or sigmoid, and describes training via backpropagation and stochastic gradient descent. You also have study notes [2] covering perceptrons, multi-layer architectures, weight initialization methods such as Xavier or He, and optimizers like Adam. Additionally, you have an audio recording [3] titled \"Lecture 4\" that discusses neural networks learning through backpropagation and gradient descent.\n\nYou also possess a digital graphic [4] showing a poster for an artificial intelligence symposium featuring interconnected nodes resembling a neural network diagram, and a video file [5] introducing artificial intelligence with coverage of neural networks and robotics.",
         "kind": "llm",
         "cited": [
           "Documents/doc_0001.pdf",
           "Documents/doc_0002.md",
           "Music/Recordings/rec_0001.mp3",
           "Pictures/IMG_20231020_181500.png",
-          "Movies/VID_20231021_100000.mkv",
-          "Pictures/Screenshots/Screenshot_20240311_101512.png"
+          "Movies/VID_20231021_100000.mkv"
         ],
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 449.2,
-        "peak_pss_mb": 4430,
-        "prompt_tokens": 1253,
-        "output_tokens": 132,
-        "prefill_ms": 387556,
-        "generate_ms": 61550,
-        "prefill_tokens_per_s": 3.2331,
-        "output_tokens_per_s": 2.1446
+        "seconds": 489.0,
+        "peak_pss_mb": 4435,
+        "prompt_tokens": 1065,
+        "output_tokens": 165,
+        "prefill_ms": 397710,
+        "generate_ms": 91104,
+        "prefill_tokens_per_s": 2.6778,
+        "output_tokens_per_s": 1.8111
       },
       {
         "id": "R02",
@@ -604,20 +600,20 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 216.9,
-        "peak_pss_mb": 4429,
+        "seconds": 261.4,
+        "peak_pss_mb": 4435,
         "prompt_tokens": 563,
         "output_tokens": 96,
-        "prefill_ms": 174026,
-        "generate_ms": 42729,
-        "prefill_tokens_per_s": 3.2351,
-        "output_tokens_per_s": 2.2467
+        "prefill_ms": 209649,
+        "generate_ms": 51636,
+        "prefill_tokens_per_s": 2.6854,
+        "output_tokens_per_s": 1.8592
       },
       {
         "id": "R03",
         "question": "Summarise what I have about Carl Jung.",
         "first_worded": null,
-        "answer": "You have a document, doc_0005.txt, which describes Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled \"Carl Jung - Archetypes\" from a Psychology podcast [2]. I could not find any files in your sources that specifically summarize his work or provide additional details beyond these descriptions.",
+        "answer": "You have a document, doc_0005.txt, describing Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled \"Carl Jung - Archetypes\" from a Psychology podcast [2].",
         "kind": "llm",
         "cited": [
           "Documents/doc_0005.txt",
@@ -626,14 +622,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 303.7,
-        "peak_pss_mb": 4429,
-        "prompt_tokens": 855,
-        "output_tokens": 87,
-        "prefill_ms": 263609,
-        "generate_ms": 39952,
-        "prefill_tokens_per_s": 3.2434,
-        "output_tokens_per_s": 2.1776
+        "seconds": 295.5,
+        "peak_pss_mb": 4435,
+        "prompt_tokens": 703,
+        "output_tokens": 64,
+        "prefill_ms": 260527,
+        "generate_ms": 34804,
+        "prefill_tokens_per_s": 2.6984,
+        "output_tokens_per_s": 1.8389
       },
       {
         "id": "R04",
@@ -647,14 +643,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 169.7,
-        "peak_pss_mb": 4429,
+        "seconds": 206.6,
+        "peak_pss_mb": 4435,
         "prompt_tokens": 513,
         "output_tokens": 28,
-        "prefill_ms": 157556,
-        "generate_ms": 12077,
-        "prefill_tokens_per_s": 3.256,
-        "output_tokens_per_s": 2.3185
+        "prefill_ms": 191511,
+        "generate_ms": 14925,
+        "prefill_tokens_per_s": 2.6787,
+        "output_tokens_per_s": 1.876
       },
       {
         "id": "R05",
@@ -669,20 +665,20 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 256.4,
-        "peak_pss_mb": 4429,
+        "seconds": 308.7,
+        "peak_pss_mb": 4435,
         "prompt_tokens": 775,
         "output_tokens": 38,
-        "prefill_ms": 238578,
-        "generate_ms": 17697,
-        "prefill_tokens_per_s": 3.2484,
-        "output_tokens_per_s": 2.1473
+        "prefill_ms": 287845,
+        "generate_ms": 20681,
+        "prefill_tokens_per_s": 2.6924,
+        "output_tokens_per_s": 1.8374
       },
       {
         "id": "R06",
         "question": "What do my greenhouse sensor readings contain?",
         "first_worded": null,
-        "answer": "You have a CSV file, doc_0006.csv, containing greenhouse sensor readings with temperature and humidity data from March 8th to March 10th [1], and a PDF document, doc_0014.pdf, which outlines a winter plan for the greenhouse and mentions a heater repair in March [2].",
+        "answer": "You have a CSV file, doc_0006.csv [1], containing greenhouse sensor readings with temperature and humidity data recorded from March 8 to March 10. You also have a PDF document, doc_0014.pdf [2], which outlines a winter plan for the greenhouse and mentions that the heater broke in March.",
         "kind": "llm",
         "cited": [
           "Documents/doc_0006.csv",
@@ -691,23 +687,23 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 291.6,
-        "peak_pss_mb": 4429,
-        "prompt_tokens": 846,
-        "output_tokens": 68,
-        "prefill_ms": 260678,
-        "generate_ms": 30836,
-        "prefill_tokens_per_s": 3.2454,
-        "output_tokens_per_s": 2.2052
+        "seconds": 443.7,
+        "peak_pss_mb": 4435,
+        "prompt_tokens": 1089,
+        "output_tokens": 70,
+        "prefill_ms": 404848,
+        "generate_ms": 38667,
+        "prefill_tokens_per_s": 2.6899,
+        "output_tokens_per_s": 1.8103
       }
     ],
     "rag_cited_by_model": "6/6",
-    "llm_answer_seconds_median": 274.0,
-    "llm_prefill_tokens_per_s_median": 3.2,
-    "llm_output_tokens_per_s_median": 2.2,
-    "llm_prompt_tokens_median": 810.5,
-    "llm_peak_pss_mb": 4430,
-    "llm_load_ms": 514,
+    "llm_answer_seconds_median": 302.1,
+    "llm_prefill_tokens_per_s_median": 2.7,
+    "llm_output_tokens_per_s_median": 1.8,
+    "llm_prompt_tokens_median": 739.0,
+    "llm_peak_pss_mb": 4435,
+    "llm_load_ms": 689,
     "llm_threads": 4,
     "rag_not_found": [
       {
@@ -722,7 +718,7 @@
       },
       {
         "id": "U03",
-        "answer": "Nothing clearly matches \"eiffel tower\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240409_183015.png.",
+        "answer": "I could not find anything about \"eiffel tower\" in your indexed images.",
         "kind": "summary"
       },
       {
@@ -781,7 +777,7 @@
     "descriptions": [
       {
         "file": "DCIM/Camera/IMG_20240307_101500.jpg",
-        "description": "This is a photo of a single red rose centered against a black background, with no people or animals visible.",
+        "description": "This is a photo of a single red rose centered against a solid black background, with no other objects or people visible.",
         "expected_any": [
           "rose",
           "flower"
@@ -792,7 +788,7 @@
       },
       {
         "file": "DCIM/Camera/IMG_20240301_170001.heic",
-        "description": "This photo shows a brown tabby cat sitting on a textured stone ledge, with bare tree branches and sky in the background.",
+        "description": "This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the background.",
         "expected_any": [
           "cat",
           "kitten"
@@ -803,7 +799,7 @@
       },
       {
         "file": "DCIM/Camera/IMG_20240303_193003.jpg",
-        "description": "This is a photo showing a single slice of vegetable-topped flatbread on a white plate, placed on a light-colored textured tablecloth. Notable objects include sliced tomatoes, broccoli florets, olives, and what appears to be cheese or feta; no people or animals are visible.",
+        "description": "This is a photo showing a rectangular flatbread topped with sliced tomatoes, broccoli florets, olives, and other vegetables, served on a white plate against a light textured background.",
         "expected_any": [
           "pizza",
           "food",
@@ -817,19 +813,18 @@
       },
       {
         "file": "DCIM/Camera/IMG_20240304_080404.jpg",
-        "description": "This photo shows a bicycle parked in front of a graffiti-covered building facade with three dark doors and windows, likely located in an urban European setting such as Amsterdam. The scene includes colorful street art tags and large bubble-letter graffiti on the wall behind the bike, which is leaning against it.",
+        "description": "This photo shows a bicycle parked in front of a graffiti-covered building facade with three dark doors and windows, located in an urban setting. The scene includes colorful street art on the walls and no visible people or animals.",
         "expected_any": [
           "bicycle",
           "bike"
         ],
         "matched": [
-          "bicycle",
-          "bike"
+          "bicycle"
         ]
       },
       {
         "file": "DCIM/Camera/IMG_20240302_120202.webp",
-        "description": "This photo shows a serene alpine lake nestled among green, rocky mountains under a partly cloudy sky. There are no people or animals visible; the scene is dominated by natural elements like grassy slopes, scattered boulders, and towering peaks in the background.",
+        "description": "This photo shows a serene alpine lake nestled among green, rocky mountains under a partly cloudy sky. There are no people or animals visible; the scene is dominated by natural elements like water, grassy slopes, and rugged peaks.",
         "expected_any": [
           "mountain",
           "peak",
@@ -842,7 +837,7 @@
       },
       {
         "file": "DCIM/Camera/IMG_20240203_141122.jpg",
-        "description": "This is a close-up photograph of an electronic circuit board, showing various components like capacitors and integrated circuits. There are no people or animals visible in the image.",
+        "description": "This photo shows a close-up of an electronic circuit board with various components like capacitors, resistors, and integrated circuits. Notable objects include orange and blue cylindrical capacitors, black rectangular chips labeled \"MS220,\" and smaller resistors scattered across the green PCB surface.",
         "expected_any": [
           "circuit",
           "board",
@@ -854,12 +849,13 @@
           "circuit",
           "board",
           "electronic",
+          "chip",
           "component"
         ]
       },
       {
         "file": "DCIM/Camera/IMG_20240203_141530.jpg",
-        "description": "This is a photo of an electronic circuit board, likely from a vehicle or industrial device, featuring various components like capacitors, resistors, and integrated circuits. The board has labels indicating part numbers such as \"9AB2075E01B-PT\" and includes connectors on one side for interfacing with other systems.",
+        "description": "This photo shows a green printed circuit board (PCB) with various electronic components like capacitors, resistors, and integrated circuits. The PCB has labels such as \"9AB2075E018-PT\" and \"SK MPS Driver IC,\" indicating it's likely part of an industrial or automotive control system.",
         "expected_any": [
           "circuit",
           "board",
@@ -876,7 +872,7 @@
       },
       {
         "file": "DCIM/Camera/IMG_20240210_090807.jpg",
-        "description": "This photo shows two digital oscilloscopes placed side by side on a surface, likely in a lab or electronics testing environment. The top device is an older Tektronix model with analog-style controls and a CRT screen displaying a sine wave; the bottom one is a newer Tektronix TDS 2014B with a color LCD screen showing multiple channels of signal data. No people or animals are visible \u2014 it\u2019s a product-focused technical photograph used for documentation or comparison purposes.",
+        "description": "This photo shows two digital oscilloscopes placed side by side on a flat surface, displaying waveforms on their screens. The top device is an older model with analog-style controls and knobs; the bottom one is a newer Tektronix TDS 2014B with more modern interface elements like color-coded buttons and touch-sensitive areas. Both devices are connected via cables to probes or other equipment not fully visible in frame.",
         "expected_any": [
           "oscilloscope",
           "screen",
@@ -890,13 +886,12 @@
           "oscilloscope",
           "screen",
           "device",
-          "electronic",
           "display"
         ]
       },
       {
         "file": "DCIM/Camera/IMG_20240210_091233.jpg",
-        "description": "This is a photo showing a red digital multimeter (model UT338) with its probes and cables, placed on a plain white surface. There are no people or animals visible; the focus is entirely on the electronic testing device and its accessories.",
+        "description": "This is a photo showing a red digital multimeter (model UT338) with its probes and cables, placed on a plain white surface. The device\u2019s display reads \u201c0.00,\u201d and the dial is set to an unspecified measurement mode. No people or animals are present; it's a product-style shot focused solely on the tool.",
         "expected_any": [
           "multimeter",
           "meter",
@@ -908,13 +903,12 @@
         "matched": [
           "multimeter",
           "meter",
-          "device",
-          "electronic"
+          "device"
         ]
       },
       {
         "file": "DCIM/Camera/IMG_20240115_101010.jpg",
-        "description": "This black-and-white photo shows a man in a herringbone-patterned jacket standing at a chalkboard, writing mathematical equations and drawing geometric diagrams. The board includes formulas involving constants like \u210f (h-bar), e (elementary charge), m (mass), and c (speed of light), along with an angle labeled \u03b8 \u2014 suggesting physics or quantum mechanics content.",
+        "description": "This black-and-white photo shows a man in a herringbone-patterned jacket standing at a chalkboard, writing mathematical equations and drawing geometric diagrams. The board contains formulas involving variables like $ \\hbar $, $ c $, $ e $, and symbols such as $ \\alpha $, along with circular and triangular sketches labeled with Greek letters.",
         "expected_any": [
           "blackboard",
           "chalkboard",
@@ -935,7 +929,7 @@
       },
       {
         "file": "DCIM/Camera/IMG_20240316_084210.jpg",
-        "description": "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (sourdough loaf and four cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes.",
+        "description": "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (Sourdough loaf and Cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes.",
         "expected_any": [
           "receipt",
           "bakery",
@@ -948,25 +942,25 @@
       }
     ],
     "descriptions_all": {
-      "DCIM/Camera/IMG_20240115_101010.jpg": "This black-and-white photo shows a man in a herringbone-patterned jacket standing at a chalkboard, writing mathematical equations and drawing geometric diagrams. The board includes formulas involving constants like \u210f (h-bar), e (elementary charge), m (mass), and c (speed of light), along with an angle labeled \u03b8 \u2014 suggesting physics or quantum mechanics content.",
-      "DCIM/Camera/IMG_20240203_141122.jpg": "This is a close-up photograph of an electronic circuit board, showing various components like capacitors and integrated circuits. There are no people or animals visible in the image.",
-      "DCIM/Camera/IMG_20240203_141530.jpg": "This is a photo of an electronic circuit board, likely from a vehicle or industrial device, featuring various components like capacitors, resistors, and integrated circuits. The board has labels indicating part numbers such as \"9AB2075E01B-PT\" and includes connectors on one side for interfacing with other systems.",
-      "DCIM/Camera/IMG_20240210_090807.jpg": "This photo shows two digital oscilloscopes placed side by side on a surface, likely in a lab or electronics testing environment. The top device is an older Tektronix model with analog-style controls and a CRT screen displaying a sine wave; the bottom one is a newer Tektronix TDS 2014B with a color LCD screen showing multiple channels of signal data. No people or animals are visible \u2014 it\u2019s a product-focused technical photograph used for documentation or comparison purposes.",
-      "DCIM/Camera/IMG_20240210_091233.jpg": "This is a photo showing a red digital multimeter (model UT338) with its probes and cables, placed on a plain white surface. There are no people or animals visible; the focus is entirely on the electronic testing device and its accessories.",
-      "DCIM/Camera/IMG_20240301_170001.heic": "This photo shows a brown tabby cat sitting on a textured stone ledge, with bare tree branches and sky in the background.",
-      "DCIM/Camera/IMG_20240302_120202.webp": "This photo shows a serene alpine lake nestled among green, rocky mountains under a partly cloudy sky. There are no people or animals visible; the scene is dominated by natural elements like grassy slopes, scattered boulders, and towering peaks in the background.",
-      "DCIM/Camera/IMG_20240303_193003.jpg": "This is a photo showing a single slice of vegetable-topped flatbread on a white plate, placed on a light-colored textured tablecloth. Notable objects include sliced tomatoes, broccoli florets, olives, and what appears to be cheese or feta; no people or animals are visible.",
-      "DCIM/Camera/IMG_20240304_080404.jpg": "This photo shows a bicycle parked in front of a graffiti-covered building facade with three dark doors and windows, likely located in an urban European setting such as Amsterdam. The scene includes colorful street art tags and large bubble-letter graffiti on the wall behind the bike, which is leaning against it.",
-      "DCIM/Camera/IMG_20240307_101500.jpg": "This is a photo of a single red rose centered against a black background, with no people or animals visible.",
-      "DCIM/Camera/IMG_20240316_084210.jpg": "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (sourdough loaf and four cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes.",
-      "Pictures/IMG_20231020_181500.png": "This is a screenshot of a poster or flyer for an \"Artificial Intelligence\" event, featuring a network diagram made of blue dots and lines on a dark background. It includes text indicating it\u2019s part of a machine learning symposium focused on robots, neural networks, and AI \u2014 no people or animals are visible.",
-      "Pictures/IMG_20240115_093012.png": "This is a screenshot of three mathematical equations displayed on a plain white background, likely from an educational or scientific document. The top equation is the time-dependent Schr\u00f6dinger equation in quantum mechanics; the middle one is Gauss\u2019s law for electricity in electromagnetism; and the bottom one appears to be Euler\u2019s formula applied at angle \u03c0 (since e^(i\u03c0) = -1). No people, animals, or physical objects are visible \u2014 it's purely symbolic content.",
-      "Pictures/IMG_20240115_093544.png": "This is a screenshot of a document displaying three mathematical equations: Bayes' theorem, the Gaussian integral result, and the Basel problem solution. There are no people or animals visible; it\u2019s purely text-based content on a white background with black math notation.",
-      "Pictures/IMG_20240501_120000.png": "This is a bar chart titled \u201cMonthly rainfall (mm)\u201d showing monthly precipitation data from January to May, with values ranging approximately from 7 mm in March to over 20 mm in May. The chart uses blue bars on a white background and includes labeled axes for months and millimeters of rain.",
-      "Pictures/Screenshots/Screenshot_20240311_101512.png": "This is a screenshot of Python code displayed on a computer screen, showing a training function for a machine learning model using PyTorch. The code includes steps like setting an optimizer, looping through epochs, computing loss with cross-entropy, and updating the model parameters \u2014 typical in deep learning workflows.",
-      "Pictures/Screenshots/Screenshot_20240402_220341.png": "This is a screenshot of a code editor displaying Kotlin programming code, including a function to generate prime numbers and the beginning of a custom Cache class definition. The interface shows syntax highlighting with line numbers on the left and file paths in the sidebar.",
-      "Pictures/Screenshots/Screenshot_20240409_183015.png": "This is a screenshot of a digital confirmation message for an indoor climbing class at Riverside Climbing Gym, scheduled for Saturday 13 April at 10:00, with confirmation code K7Q42 and a note to bring indoor shoes.",
-      "Pictures/anim_0001.gif": "This is a simple digital image showing an orange circle centered on a light beige background. It appears to be a screenshot or graphic design element, with no people, animals, or identifiable objects present."
+      "DCIM/Camera/IMG_20240115_101010.jpg": "This black-and-white photo shows a man in a herringbone-patterned jacket standing at a chalkboard, writing mathematical equations and drawing geometric diagrams. The board contains formulas involving variables like $ \\hbar $, $ c $, $ e $, and symbols such as $ \\alpha $, along with circular and triangular sketches labeled with Greek letters.",
+      "DCIM/Camera/IMG_20240203_141122.jpg": "This photo shows a close-up of an electronic circuit board with various components like capacitors, resistors, and integrated circuits. Notable objects include orange and blue cylindrical capacitors, black rectangular chips labeled \"MS220,\" and smaller resistors scattered across the green PCB surface.",
+      "DCIM/Camera/IMG_20240203_141530.jpg": "This photo shows a green printed circuit board (PCB) with various electronic components like capacitors, resistors, and integrated circuits. The PCB has labels such as \"9AB2075E018-PT\" and \"SK MPS Driver IC,\" indicating it's likely part of an industrial or automotive control system.",
+      "DCIM/Camera/IMG_20240210_090807.jpg": "This photo shows two digital oscilloscopes placed side by side on a flat surface, displaying waveforms on their screens. The top device is an older model with analog-style controls and knobs; the bottom one is a newer Tektronix TDS 2014B with more modern interface elements like color-coded buttons and touch-sensitive areas. Both devices are connected via cables to probes or other equipment not fully visible in frame.",
+      "DCIM/Camera/IMG_20240210_091233.jpg": "This is a photo showing a red digital multimeter (model UT338) with its probes and cables, placed on a plain white surface. The device\u2019s display reads \u201c0.00,\u201d and the dial is set to an unspecified measurement mode. No people or animals are present; it's a product-style shot focused solely on the tool.",
+      "DCIM/Camera/IMG_20240301_170001.heic": "This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the background.",
+      "DCIM/Camera/IMG_20240302_120202.webp": "This photo shows a serene alpine lake nestled among green, rocky mountains under a partly cloudy sky. There are no people or animals visible; the scene is dominated by natural elements like water, grassy slopes, and rugged peaks.",
+      "DCIM/Camera/IMG_20240303_193003.jpg": "This is a photo showing a rectangular flatbread topped with sliced tomatoes, broccoli florets, olives, and other vegetables, served on a white plate against a light textured background.",
+      "DCIM/Camera/IMG_20240304_080404.jpg": "This photo shows a bicycle parked in front of a graffiti-covered building facade with three dark doors and windows, located in an urban setting. The scene includes colorful street art on the walls and no visible people or animals.",
+      "DCIM/Camera/IMG_20240307_101500.jpg": "This is a photo of a single red rose centered against a solid black background, with no other objects or people visible.",
+      "DCIM/Camera/IMG_20240316_084210.jpg": "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (Sourdough loaf and Cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes.",
+      "Pictures/IMG_20231020_181500.png": "This is a digital graphic or poster with a dark blue background, featuring the title \u201cARTIFICIAL INTELLIGENCE\u201d in large white letters at the top. Below it is an abstract illustration of interconnected nodes and lines resembling a neural network diagram. At the bottom, text reads \u201cMachine learning symposium\u201d followed by \u201cRobots, neural networks, AI.\u201d There are no people, animals, or physical objects depicted \u2014 only graphical elements and typography on what appears to be a screen or printed document layout.",
+      "Pictures/IMG_20240115_093012.png": "This is a screenshot of three mathematical equations displayed on a plain white background: the Schr\u00f6dinger equation, Gauss\u2019s law in electrostatics, and Euler\u2019s formula evaluated at \u03c0. No people, animals, or additional objects are visible; it appears to be an educational or academic document focused on physics and mathematics.",
+      "Pictures/IMG_20240115_093544.png": "This is a screenshot of a document displaying three mathematical equations: the Bayes' theorem formula, an integral involving e^(-x\u00b2), and the Basel problem sum. The text is black on a white background with no people or animals present.",
+      "Pictures/IMG_20240501_120000.png": "This is a bar chart titled \"Monthly rainfall (mm)\" showing monthly precipitation data from January to May, with bars indicating approximately 12 mm in Jan, ~19 mm in Feb, ~7 mm in Mar, ~15 mm in Apr, and ~22 mm in May. No people, animals, or other objects are present \u2014 it\u2019s a statistical graphic on a plain white background.",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png": "This is a screenshot of Python code displayed on a dark-themed IDE, showing a `train` function that uses PyTorch for model training with Adam optimizer and cross-entropy loss. The left sidebar lists project files like `main.py`, `model.py`, etc., indicating this is part of a machine learning or deep learning development environment.",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png": "This is a screenshot of a code editor displaying Kotlin programming code, including a `main` function that generates prime numbers and the beginning of a `Cache` class definition. The interface shows syntax highlighting with green for strings, orange for keywords like `class`, and white for other elements against a dark background.",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png": "This is a screenshot of a booking confirmation message for an \u201cIntro to bouldering class\u201d at Riverside Climbing Gym, scheduled for Saturday 13 April at 10:00, with confirmation code K7Q42 and a note to bring indoor shoes.",
+      "Pictures/anim_0001.gif": "This is a simple digital image showing an orange circle centered on a light beige background. There are no people, animals, text, or additional objects visible \u2014 just the solid-colored shape against the plain backdrop."
     },
     "describe_searches": [
       {
@@ -1002,14 +996,14 @@
           "Documents/Scans/scan_0001.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 218.9,
-        "peak_pss_mb": 4438,
+        "seconds": 264.3,
+        "peak_pss_mb": 4444,
         "prompt_tokens": 625,
         "output_tokens": 60,
-        "prefill_ms": 192488,
-        "generate_ms": 26243,
-        "prefill_tokens_per_s": 3.247,
-        "output_tokens_per_s": 2.2863
+        "prefill_ms": 231645,
+        "generate_ms": 32430,
+        "prefill_tokens_per_s": 2.6981,
+        "output_tokens_per_s": 1.8501
       },
       {
         "id": "M02",
@@ -1021,71 +1015,71 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 321.6,
-        "peak_pss_mb": 4430,
+        "seconds": 389.6,
+        "peak_pss_mb": 4435,
         "prompt_tokens": 997,
         "output_tokens": 30,
-        "prefill_ms": 307200,
-        "generate_ms": 14224,
-        "prefill_tokens_per_s": 3.2454,
-        "output_tokens_per_s": 2.1091
+        "prefill_ms": 372845,
+        "generate_ms": 16584,
+        "prefill_tokens_per_s": 2.674,
+        "output_tokens_per_s": 1.809
       },
       {
         "id": "M03",
         "question": "What did I buy at Maple Street Bakery and what was the total?",
         "first_worded": null,
-        "answer": "You have a receipt photo, IMG_20240316_084210.jpg [1], which looks like it shows you bought one sourdough loaf and four cinnamon rolls for a total of $14.25.",
+        "answer": "You have a receipt photo, IMG_20240316_084210.jpg [1], which looks like it shows you bought a Sourdough loaf and four Cinnamon rolls for a total of $14.25 at Maple Street Bakery.",
         "kind": "llm",
         "cited": [
           "DCIM/Camera/IMG_20240316_084210.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 203.3,
-        "peak_pss_mb": 4430,
+        "seconds": 249.8,
+        "peak_pss_mb": 4435,
         "prompt_tokens": 583,
-        "output_tokens": 54,
-        "prefill_ms": 179473,
-        "generate_ms": 23661,
-        "prefill_tokens_per_s": 3.2484,
-        "output_tokens_per_s": 2.2822
+        "output_tokens": 59,
+        "prefill_ms": 217658,
+        "generate_ms": 31951,
+        "prefill_tokens_per_s": 2.6785,
+        "output_tokens_per_s": 1.8466
       },
       {
         "id": "M04",
         "question": "photo of rose. describe it",
         "first_worded": "Asked exactly like this on the first phone test (2026-12-19)",
-        "answer": "You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a black background. The file description identifies the flower as a \"Red rose (Kardinal)\" raised by R.Kordes in Germany in 1986.",
+        "answer": "You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a solid black background with no other objects or people visible.",
         "kind": "llm",
         "cited": [
           "DCIM/Camera/IMG_20240307_101500.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 208.0,
-        "peak_pss_mb": 4430,
-        "prompt_tokens": 572,
-        "output_tokens": 71,
-        "prefill_ms": 176828,
-        "generate_ms": 31057,
-        "prefill_tokens_per_s": 3.2348,
-        "output_tokens_per_s": 2.2861
+        "seconds": 210.9,
+        "peak_pss_mb": 4435,
+        "prompt_tokens": 495,
+        "output_tokens": 49,
+        "prefill_ms": 184583,
+        "generate_ms": 26182,
+        "prefill_tokens_per_s": 2.6817,
+        "output_tokens_per_s": 1.8715
       },
       {
         "id": "M05",
         "question": "What is the confirmation code for my climbing class?",
         "first_worded": null,
-        "answer": "You have a screenshot, Screenshot_20240409_183015.png [1], which looks like it shows a digital confirmation message for an indoor climbing class. The image contains the text stating your confirmation code is K7Q42.",
+        "answer": "You have a screenshot of a booking confirmation for an \"Intro to bouldering class\" at Riverside Climbing Gym [1]. The image shows that the confirmation code is K7Q42.",
         "kind": "llm",
         "cited": [
           "Pictures/Screenshots/Screenshot_20240409_183015.png"
         ],
         "cited_by_model": true,
-        "seconds": 206.4,
-        "peak_pss_mb": 4430,
-        "prompt_tokens": 584,
-        "output_tokens": 58,
-        "prefill_ms": 179970,
-        "generate_ms": 26296,
-        "prefill_tokens_per_s": 3.245,
-        "output_tokens_per_s": 2.2057
+        "seconds": 241.2,
+        "peak_pss_mb": 4435,
+        "prompt_tokens": 589,
+        "output_tokens": 40,
+        "prefill_ms": 219435,
+        "generate_ms": 21585,
+        "prefill_tokens_per_s": 2.6842,
+        "output_tokens_per_s": 1.8531
       },
       {
         "id": "M06",
@@ -1098,43 +1092,43 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 394.9,
-        "peak_pss_mb": 4430,
+        "seconds": 476.5,
+        "peak_pss_mb": 4435,
         "prompt_tokens": 1183,
         "output_tokens": 66,
-        "prefill_ms": 364886,
-        "generate_ms": 29893,
-        "prefill_tokens_per_s": 3.2421,
-        "output_tokens_per_s": 2.2079
+        "prefill_ms": 439956,
+        "generate_ms": 36383,
+        "prefill_tokens_per_s": 2.6889,
+        "output_tokens_per_s": 1.814
       }
     ],
     "light_model": {
       "model": "qwen2.5-1.5b-instruct-q4_k_m",
-      "seconds": 147.4,
-      "peak_pss_mb": 2107,
-      "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a screenshot that looks related to the topic of artificial intelligence and machine learning, Screenshot_20240311_101512.png [6].",
+      "seconds": 153.0,
+      "peak_pss_mb": 2111,
+      "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
       "cited": [
         "Documents/doc_0001.pdf",
-        "Pictures/Screenshots/Screenshot_20240311_101512.png"
+        "Pictures/IMG_20231020_181500.png"
       ],
       "describe_status_with_light_model": "selected model cannot see pictures",
-      "prompt_tokens": 1220,
-      "output_tokens": 56,
-      "prefill_ms": 136244,
-      "generate_ms": 10685,
-      "prefill_tokens_per_s": 8.9545,
-      "output_tokens_per_s": 5.241
+      "prompt_tokens": 1035,
+      "output_tokens": 49,
+      "prefill_ms": 141238,
+      "generate_ms": 11217,
+      "prefill_tokens_per_s": 7.3281,
+      "output_tokens_per_s": 4.3684
     },
-    "query_ms_median": 74,
-    "query_ms_p95": 125,
-    "query_wall_ms_median": 81
+    "query_ms_median": 68,
+    "query_ms_p95": 90,
+    "query_wall_ms_median": 74
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "89.5 MB, sha256 70c365efcf0d5d4e...",
+      "actual": "89.5 MB, sha256 65ed119dec415df3...",
       "status": "PASS",
       "evidence": []
     },
@@ -1160,7 +1154,7 @@
       "id": "V04",
       "objective": "In-app model download with SHA-256 verification",
       "expected": "text, image and text-reading (OCR) models installed, checksums verified",
-      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 33 s",
+      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 24 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1168,7 +1162,7 @@
       "id": "V22",
       "objective": "In-app download of the local language model with SHA-256 verification",
       "expected": "qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready",
-      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 441 s",
+      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 311 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1192,7 +1186,7 @@
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
       "expected": "49 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 34 s, peak PSS 4424 MB, hidden indexed=False",
+      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 44 s, peak PSS 4430 MB, hidden indexed=False",
       "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
@@ -1210,7 +1204,7 @@
       "id": "V09",
       "objective": "Natural-language queries return the relevant files (semantic documents and images)",
       "expected": "every query: top result relevant, recall@10 at least 0.5, category filters respected",
-      "actual": "top-1 correct 19/19, mean P@5 0.84, mean R@10 1.00",
+      "actual": "top-1 correct 19/19, mean P@5 0.89, mean R@10 1.00",
       "status": "PASS",
       "evidence": []
     },
@@ -1226,7 +1220,7 @@
       "id": "V11",
       "objective": "Follow-up 'Show me the original location of this information' gives the previous results' locations",
       "expected": "answer lists the Carl Jung results' paths",
-      "actual": "The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg; IMG_20240115_101010.jpg is at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg.",
+      "actual": "The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg.",
       "status": "PASS",
       "evidence": []
     },
@@ -1234,8 +1228,8 @@
       "id": "V12",
       "objective": "Unrelated questions say nothing was found instead of inventing an answer",
       "expected": "found=false and no results",
-      "actual": "wrong: U03: ['Pictures/Screenshots/Screenshot_20240409_183015.png']",
-      "status": "FAIL",
+      "actual": "all 4 unrelated queries answered 'could not find'",
+      "status": "PASS",
       "evidence": []
     },
     {
@@ -1266,7 +1260,7 @@
       "id": "V24",
       "objective": "The local language model answers from the retrieved files and cites the right ones (RAG)",
       "expected": "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 274.0 s per answer",
+      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 302.1 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1282,8 +1276,8 @@
       "id": "V25",
       "objective": "With the language model on, questions about things that are not in the files get 'not found', never an invented answer",
       "expected": "found=false, no results, the answer says it could not find it (the model is not asked to write anything)",
-      "actual": "3/4 correct; wrong: U03: Nothing clearly matches \"eiffel tower\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240409_183015.png.",
-      "status": "FAIL",
+      "actual": "4/4 correct",
+      "status": "PASS",
       "evidence": []
     },
     {
@@ -1300,7 +1294,7 @@
       "id": "V30",
       "objective": "Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable",
       "expected": "every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first",
-      "actual": "19/19 pictures described, 206.0 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
+      "actual": "19/19 pictures described, 229.7 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
       "status": "PASS",
       "evidence": [
         "report.json"
@@ -1310,7 +1304,7 @@
       "id": "V31",
       "objective": "Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model",
       "expected": "for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact",
-      "actual": "6/6 grounded; median 213.4 s per answer",
+      "actual": "6/6 grounded; median 257.1 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1318,7 +1312,7 @@
       "id": "V32",
       "objective": "The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead",
       "expected": "downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards",
-      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/Screenshots/Screenshot_20240311_101512.png'], 147 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
+      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 153 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
       "status": "PASS",
       "evidence": []
     },
@@ -1326,7 +1320,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 74 ms, p95 125 ms over 69 queries",
+      "actual": "engine median 68 ms, p95 90 ms over 69 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -1334,8 +1328,8 @@
       "id": "V15",
       "objective": "User interface: ask a question, see the answer, results with locations; folders and setup screens",
       "expected": "poster question: results with locations and the summary at once; Carl Jung question: the local model's answer with the source file",
-      "actual": "poster question shown correctly: False; model answer shown for Carl Jung: False; question fields held ['Find a poster about artificial intelligence', 'What do I have about Carl Jung']",
-      "status": "FAIL",
+      "actual": "poster question shown correctly: True; model answer shown for Carl Jung: True; question fields held ['Find a poster about artificial intelligence', 'What do I have about Carl Jung']",
+      "status": "PASS",
       "evidence": [
         "screenshots/03_ui_query_results.png",
         "screenshots/03a_ui_results_while_writing.png",
@@ -1348,7 +1342,7 @@
       "id": "V27",
       "objective": "The language model answers with the network off",
       "expected": "answer written by the local model, with citations, while offline",
-      "actual": "kind=llm, 6 citations, 449 s, network down",
+      "actual": "kind=llm, 5 citations, 488 s, network down",
       "status": "PASS",
       "evidence": []
     },
@@ -1380,14 +1374,11 @@
     },
     {
       "id": "V19",
-      "objective": "Cancel",
-      "expected": "cancelled",
-      "actual": "error: RuntimeError: indexing did not finish in time",
-      "status": "FAIL",
-      "evidence": [
-        "screenshots/failure_V19.png",
-        "failure_V19_ui.xml"
-      ]
+      "objective": "Indexing can be cancelled and resumed",
+      "expected": "first run reports cancelled; next run completes",
+      "actual": "cancelled=True after 1 of 49; next run processed 48 of 48, cancelled=False",
+      "status": "PASS",
+      "evidence": []
     },
     {
       "id": "V20",
@@ -1408,5 +1399,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-19T08:54:51Z"
+  "generated_at": "2026-12-19T11:56:46Z"
 }

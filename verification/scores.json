@@ -242,7 +242,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.32803016901016235,
+    "text": 0.2791702449321747,
     "visual": 0.24270275235176086
    },
    {
@@ -276,36 +276,35 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.2042941451072693,
+    "text": 0.21045540273189545,
     "visual": 0.2213929444551468
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
     "category": "image",
-    "text": 0.34811460971832275,
+    "text": 0.43585607409477234,
     "visual": 0.2701800763607025,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.3953305184841156,
+    "text": 0.3866962492465973,
     "visual": 0.26385360956192017,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
-    "text": 0.3064841628074646,
+    "text": 0.3326709568500519,
     "visual": 0.26249197125434875,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.3361956477165222,
-    "visual": 0.2574656009674072,
-    "keyword": 0.5
+    "text": 0.2870284914970398,
+    "visual": 0.2574656009674072
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
@@ -334,7 +333,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.03463422879576683,
+    "text": 0.04907697066664696,
     "visual": 0.21449688076972961
    },
    {
@@ -485,7 +484,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.15577419102191925,
+    "text": 0.20867425203323364,
     "visual": 0.19236452877521515
    },
    {
@@ -509,7 +508,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.14172765612602234,
+    "text": 0.1597553938627243,
     "visual": 0.20673756301403046
    },
    {
@@ -527,7 +526,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.1822882890701294,
+    "text": 0.1712343543767929,
     "visual": 0.2232867181301117
    }
   ]
@@ -543,7 +542,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.19399769604206085,
+    "text": 0.15767529606819153,
     "visual": 0.24915263056755066
    },
    {
@@ -597,7 +596,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.07881955057382584,
+    "text": 0.11237719655036926,
     "visual": 0.2176307588815689
    },
    {
@@ -750,19 +749,19 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.21293336153030396,
+    "text": 0.21278102695941925,
     "visual": 0.22599107027053833
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
-    "text": 0.15940910577774048,
+    "text": 0.09768705815076828,
     "visual": 0.25679197907447815
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.23724722862243652,
+    "text": 0.19599267840385437,
     "visual": 0.2634543478488922
    },
    {
@@ -774,7 +773,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.11858957260847092,
+    "text": 0.140291228890419,
     "visual": 0.21644417941570282
    },
    {
@@ -786,13 +785,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.0758853331208229,
+    "text": 0.08081251382827759,
     "visual": 0.2102135568857193
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.15707515180110931,
+    "text": 0.18593233823776245,
     "visual": 0.23432059586048126
    }
   ]
@@ -806,7 +805,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.30870315432548523,
+    "text": 0.2808982729911804,
     "visual": 0.22979997098445892
    },
    {
@@ -860,7 +859,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.11688525229692459,
+    "text": 0.12686407566070557,
     "visual": 0.21197856962680817
    },
    {
@@ -1013,19 +1012,19 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.24373047053813934,
+    "text": 0.248748779296875,
     "visual": 0.18789978325366974
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
-    "text": 0.2265748679637909,
+    "text": 0.16627249121665955,
     "visual": 0.23135757446289062
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.18984028697013855,
+    "text": 0.17130915820598602,
     "visual": 0.22413794696331024
    },
    {
@@ -1037,7 +1036,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.1532541960477829,
+    "text": 0.12644238770008087,
     "visual": 0.19721205532550812
    },
    {
@@ -1049,13 +1048,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.1250046044588089,
+    "text": 0.1203952431678772,
     "visual": 0.19056253135204315
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.1505892425775528,
+    "text": 0.12776696681976318,
     "visual": 0.22511322796344757
    }
   ]
@@ -1081,31 +1080,31 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.18900182843208313,
+    "text": 0.1647435575723648,
     "visual": 0.21249626576900482
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
-    "text": 0.20864887535572052,
+    "text": 0.1674077808856964,
     "visual": 0.20915137231349945
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.1810598373413086,
+    "text": 0.21048501133918762,
     "visual": 0.20541083812713623
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.16967864334583282,
+    "text": 0.17352882027626038,
     "visual": 0.21676121652126312
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.17273281514644623,
+    "text": 0.15408316254615784,
     "visual": 0.21645164489746094
    },
    {
@@ -1117,7 +1116,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
     "category": "image",
-    "text": 0.2766365110874176,
+    "text": 0.235732764005661,
     "visual": 0.2328268438577652
    },
    {
@@ -1129,7 +1128,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240316_084210.jpg",
     "category": "image",
-    "text": 0.16866891086101532,
+    "text": 0.17472660541534424,
     "visual": 0.23168864846229553
    },
    {
@@ -1274,7 +1273,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.16933663189411163,
+    "text": 0.12762770056724548,
     "visual": 0.17896915972232819
    },
    {
@@ -1310,13 +1309,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.2460532784461975,
+    "text": 0.23499897122383118,
     "visual": 0.2207895964384079
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.20508916676044464,
+    "text": 0.20823995769023895,
     "visual": 0.2327108532190323
    }
   ]
@@ -1332,7 +1331,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.21757423877716064,
+    "text": 0.26988911628723145,
     "visual": 0.22466379404067993
    },
    {
@@ -1344,14 +1343,15 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.22787022590637207,
+    "text": 0.20541366934776306,
     "visual": 0.2188151329755783
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
     "text": 0.23805460333824158,
-    "visual": 0.22546403110027313
+    "visual": 0.22546403110027313,
+    "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
@@ -1386,7 +1386,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.05701078101992607,
+    "text": 0.06689680367708206,
     "visual": 0.2137591391801834
    },
    {
@@ -1538,7 +1538,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.22797413170337677,
+    "text": 0.27379894256591797,
     "visual": 0.21853840351104736
    },
    {
@@ -1562,14 +1562,14 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.41710278391838074,
+    "text": 0.3729656934738159,
     "visual": 0.2832733988761902,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
-    "text": 0.4236327111721039,
+    "text": 0.47294944524765015,
     "visual": 0.2923853397369385,
     "keyword": 1
    },
@@ -1599,7 +1599,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.3908923268318176,
+    "text": 0.3813766539096832,
     "visual": 0.265497088432312,
     "keyword": 1
    },
@@ -1813,21 +1813,21 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
-    "text": 0.4777912497520447,
+    "text": 0.45748502016067505,
     "visual": 0.30591052770614624,
     "keyword": 1
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.44836026430130005,
+    "text": 0.33874747157096863,
     "visual": 0.30481916666030884,
     "keyword": 1
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
     "category": "image",
-    "text": 0.1613158881664276,
+    "text": 0.15536391735076904,
     "visual": 0.17388267815113068
    },
    {
@@ -1867,7 +1867,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.19425521790981293,
+    "text": 0.19445015490055084,
     "visual": 0.21933990716934204
    },
    {
@@ -1879,7 +1879,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.18944057822227478,
+    "text": 0.18933790922164917,
     "visual": 0.23072059452533722
    },
    {
@@ -2074,7 +2074,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.4701898396015167,
+    "text": 0.4957021474838257,
     "visual": 0.28400447964668274,
     "keyword": 1
    },
@@ -2087,7 +2087,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.23355647921562195,
+    "text": 0.19032840430736542,
     "visual": 0.23109062016010284
    },
    {
@@ -2099,7 +2099,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.30351948738098145,
+    "text": 0.23862959444522858,
     "visual": 0.24001096189022064
    },
    {
@@ -2117,7 +2117,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.16603459417819977,
+    "text": 0.17411844432353973,
     "visual": 0.23018667101860046
    }
   ]
@@ -2133,21 +2133,21 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.256706565618515,
+    "text": 0.23518550395965576,
     "visual": 0.21143539249897003,
     "keyword": 0.3333333432674408
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
     "category": "image",
-    "text": 0.49199578166007996,
+    "text": 0.6478085517883301,
     "visual": 0.2942675054073334,
     "keyword": 1
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.48116105794906616,
+    "text": 0.43920159339904785,
     "visual": 0.3049872815608978,
     "keyword": 1
    },
@@ -2155,15 +2155,13 @@
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
     "text": 0.2513861060142517,
-    "visual": 0.26666370034217834,
-    "keyword": 0.3333333432674408
+    "visual": 0.26666370034217834
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
     "text": 0.23213592171669006,
-    "visual": 0.24968834221363068,
-    "keyword": 0.3333333432674408
+    "visual": 0.24968834221363068
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
@@ -2343,13 +2341,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.16615667939186096,
+    "text": 0.20862217247486115,
     "visual": 0.1771600842475891
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
-    "text": 0.11373744904994965,
+    "text": 0.12008866667747498,
     "visual": 0.22028762102127075
    },
    {
@@ -2367,7 +2365,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.12756313383579254,
+    "text": 0.13158561289310455,
     "visual": 0.22551493346691132
    },
    {
@@ -2425,7 +2423,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.120941162109375,
+    "text": 0.09838247299194336,
     "visual": 0.21298100054264069
    },
    {
@@ -2437,7 +2435,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.08252530544996262,
+    "text": 0.08331359922885895,
     "visual": 0.20781631767749786
    },
    {
@@ -2455,7 +2453,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.12539519369602203,
+    "text": 0.12881869077682495,
     "visual": 0.2055424451828003
    },
    {
@@ -2608,7 +2606,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.06640692055225372,
+    "text": 0.04675782844424248,
     "visual": 0.1582818180322647
    },
    {
@@ -2650,7 +2648,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.02137608453631401,
+    "text": 0.06016980856657028,
     "visual": 0.21490199863910675
    }
   ]
@@ -2666,7 +2664,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.3071831464767456,
+    "text": 0.27120640873908997,
     "visual": 0.2589189410209656
    },
    {
@@ -2690,7 +2688,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.16727480292320251,
+    "text": 0.282137393951416,
     "visual": 0.2551714777946472
    },
    {
@@ -2879,20 +2877,19 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
-    "text": 0.2840087115764618,
-    "visual": 0.277219295501709,
-    "keyword": 0.5
+    "text": 0.28552141785621643,
+    "visual": 0.277219295501709
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.29529353976249695,
+    "text": 0.2110649049282074,
     "visual": 0.2866417169570923
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
     "category": "image",
-    "text": 0.13766984641551971,
+    "text": 0.1450558751821518,
     "visual": 0.21578159928321838
    },
    {
@@ -2956,7 +2953,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.120941162109375,
+    "text": 0.09838247299194336,
     "visual": 0.21298100054264069
    },
    {
@@ -2968,7 +2965,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.08252530544996262,
+    "text": 0.08331359922885895,
     "visual": 0.20781631767749786
    },
    {
@@ -2986,7 +2983,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.12539519369602203,
+    "text": 0.12881869077682495,
     "visual": 0.2055424451828003
    },
    {
@@ -3139,7 +3136,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.06640692055225372,
+    "text": 0.04675782844424248,
     "visual": 0.1582818180322647
    },
    {
@@ -3181,7 +3178,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.02137608453631401,
+    "text": 0.06016980856657028,
     "visual": 0.21490199863910675
    }
   ]
@@ -3203,7 +3200,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
     "category": "image",
-    "text": 0.24518585205078125,
+    "text": 0.2084108144044876,
     "visual": 0.17662256956100464
    },
    {
@@ -3215,20 +3212,20 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
-    "text": 0.18476775288581848,
+    "text": 0.15346649289131165,
     "visual": 0.1888647973537445
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.2952249348163605,
+    "text": 0.18924430012702942,
     "visual": 0.1660447120666504,
     "keyword": 1
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.4567943513393402,
+    "text": 0.4377163350582123,
     "visual": 0.2735481560230255,
     "keyword": 1
    },
@@ -3241,7 +3238,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.20294004678726196,
+    "text": 0.16687089204788208,
     "visual": 0.16734768450260162
    },
    {
@@ -3253,7 +3250,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.19539232552051544,
+    "text": 0.16658887267112732,
     "visual": 0.1943686604499817
    },
    {
@@ -3404,7 +3401,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.193632572889328,
+    "text": 0.17209504544734955,
     "visual": 0.1404874473810196
    },
    {
@@ -3428,13 +3425,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.17212946712970734,
+    "text": 0.16721157729625702,
     "visual": 0.19724948704242706
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
-    "text": 0.15801355242729187,
+    "text": 0.16252560913562775,
     "visual": 0.20541881024837494
    },
    {
@@ -3460,9 +3457,8 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.23983386158943176,
-    "visual": 0.24923035502433777,
-    "keyword": 0.20000000298023224
+    "text": 0.13345573842525482,
+    "visual": 0.24923035502433777
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
@@ -3473,7 +3469,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.054643139243125916,
+    "text": 0.06249192729592323,
     "visual": 0.2231874167919159
    },
    {
@@ -3485,13 +3481,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.09606556594371796,
+    "text": 0.10693317651748657,
     "visual": 0.20176911354064941
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.0692237839102745,
+    "text": 0.07060130685567856,
     "visual": 0.20406219363212585
    },
    {
@@ -3675,37 +3671,36 @@
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
     "text": 0.19336335361003876,
-    "visual": 0.2705906927585602,
-    "keyword": 0.20000000298023224
+    "visual": 0.2705906927585602
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.07214652001857758,
+    "text": 0.08661635220050812,
     "visual": 0.27547892928123474
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
     "category": "image",
-    "text": 0.03167736530303955,
+    "text": 0.041211895644664764,
     "visual": 0.19770406186580658
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.16880542039871216,
+    "text": 0.1539621502161026,
     "visual": 0.23844967782497406
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
-    "text": 0.08512288331985474,
+    "text": 0.07592697441577911,
     "visual": 0.2438940852880478
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.13363827764987946,
+    "text": 0.11998617649078369,
     "visual": 0.19035586714744568
    },
    {
@@ -3739,19 +3734,19 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.09677978605031967,
+    "text": 0.0900803655385971,
     "visual": 0.19763371348381042
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
     "category": "image",
-    "text": 0.12280954420566559,
+    "text": 0.10782597213983536,
     "visual": 0.18334174156188965
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.14781397581100464,
+    "text": 0.1578933298587799,
     "visual": 0.18996098637580872
    },
    {
@@ -3769,7 +3764,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.09706906974315643,
+    "text": 0.1018805280327797,
     "visual": 0.18318608403205872
    },
    {
@@ -3781,13 +3776,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
     "category": "image",
-    "text": 0.03031960502266884,
+    "text": 0.0372367724776268,
     "visual": 0.21762672066688538
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240316_084210.jpg",
     "category": "image",
-    "text": 0.2373260259628296,
+    "text": 0.24652740359306335,
     "visual": 0.22211237251758575
    },
    {
@@ -3956,7 +3951,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.11723888665437698,
+    "text": 0.11130539327859879,
     "visual": 0.1912888139486313,
     "keyword": 0.3333333432674408
    },
@@ -3975,7 +3970,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.1046307310461998,
+    "text": 0.0959789976477623,
     "visual": 0.22844305634498596
    }
   ]
@@ -4021,13 +4016,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.21623702347278595,
+    "text": 0.19952929019927979,
     "visual": 0.19410772621631622
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.4552042484283447,
+    "text": 0.4484664797782898,
     "visual": 0.26379746198654175,
     "keyword": 1
    },
@@ -4040,7 +4035,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
     "category": "image",
-    "text": 0.19726046919822693,
+    "text": 0.19319169223308563,
     "visual": 0.1953166276216507
    },
    {
@@ -4233,7 +4228,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.24906252324581146,
+    "text": 0.24306851625442505,
     "visual": 0.1563272774219513
    },
    {
@@ -4261,13 +4256,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
     "category": "image",
-    "text": 0.1917608678340912,
+    "text": 0.18868404626846313,
     "visual": 0.1831388622522354
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.1774814873933792,
+    "text": 0.20444054901599884,
     "visual": 0.18606483936309814
    },
    {
@@ -4279,13 +4274,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.21204185485839844,
+    "text": 0.1854162961244583,
     "visual": 0.16670958697795868
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.18481402099132538,
+    "text": 0.1812882423400879,
     "visual": 0.19962850213050842
    },
    {
@@ -4297,7 +4292,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.4437180459499359,
+    "text": 0.34129124879837036,
     "visual": 0.24245207011699677
    },
    {
@@ -4460,7 +4455,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.1315699964761734,
+    "text": 0.1318269670009613,
     "visual": 0.14301949739456177
    },
    {
@@ -4484,7 +4479,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.15106135606765747,
+    "text": 0.1474817544221878,
     "visual": 0.1919034868478775
    },
    {
@@ -4502,7 +4497,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.1783650517463684,
+    "text": 0.10770170390605927,
     "visual": 0.2280074506998062
    }
   ]
@@ -4516,7 +4511,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.16913361847400665,
+    "text": 0.2440483421087265,
     "visual": 0.18557077646255493
    },
    {
@@ -4546,19 +4541,19 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.16835692524909973,
+    "text": 0.16455517709255219,
     "visual": 0.19908903539180756
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.0548408105969429,
+    "text": 0.05500626191496849,
     "visual": 0.1927567422389984
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.4294404685497284,
+    "text": 0.43075865507125854,
     "visual": 0.24711225926876068
    },
    {
@@ -4780,9 +4775,8 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
     "category": "image",
-    "text": 0.2119298130273819,
-    "visual": 0.20818500220775604,
-    "keyword": 0.5
+    "text": 0.25906816124916077,
+    "visual": 0.20818500220775604
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
@@ -4805,13 +4799,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.15844132006168365,
+    "text": 0.23616905510425568,
     "visual": 0.19859439134597778
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.11022721976041794,
+    "text": 0.10232160240411758,
     "visual": 0.18440546095371246,
     "keyword": 0.5
    },
@@ -4824,7 +4818,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.1491125077009201,
+    "text": 0.16141852736473083,
     "visual": 0.18718449771404266
    },
    {
@@ -4987,25 +4981,25 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.1647912561893463,
+    "text": 0.12027738243341446,
     "visual": 0.17468738555908203
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
     "category": "image",
-    "text": 0.1185806542634964,
+    "text": 0.12066661566495895,
     "visual": 0.23986108601093292
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
     "category": "image",
-    "text": 0.19998541474342346,
+    "text": 0.15256798267364502,
     "visual": 0.23715972900390625
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
     "category": "image",
-    "text": 0.48241350054740906,
+    "text": 0.5524159669876099,
     "visual": 0.2695564031600952,
     "keyword": 1
    },
@@ -5018,7 +5012,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
-    "text": 0.2625879943370819,
+    "text": 0.22641023993492126,
     "visual": 0.2077738493680954
    },
    {
@@ -5030,7 +5024,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.15648722648620605,
+    "text": 0.17278839647769928,
     "visual": 0.23300738632678986
    }
   ]
@@ -5076,19 +5070,19 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.14514727890491486,
+    "text": 0.1399751603603363,
     "visual": 0.20862402021884918
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.17933529615402222,
+    "text": 0.14311431348323822,
     "visual": 0.2030715048313141
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.2041199803352356,
+    "text": 0.1912870705127716,
     "visual": 0.19031184911727905
    },
    {
@@ -5346,8 +5340,7 @@
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
     "text": 0.2038605958223343,
-    "visual": 0.17946307361125946,
-    "keyword": 0.5
+    "visual": 0.17946307361125946
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
@@ -5358,7 +5351,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
     "category": "image",
-    "text": 0.2444566786289215,
+    "text": 0.21756413578987122,
     "visual": 0.17383511364459991
    },
    {
@@ -5551,13 +5544,13 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.301587849855423,
+    "text": 0.25791385769844055,
     "visual": 0.15350857377052307
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.18771468102931976,
+    "text": 0.16754402220249176,
     "visual": 0.19647713005542755
    }
   ]
@@ -5858,25 +5851,25 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.12940247356891632,
+    "text": 0.10884357988834381,
     "visual": 0.189057394862175
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.09752393513917923,
+    "text": 0.09097301214933395,
     "visual": 0.2037990838289261
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.051154300570487976,
+    "text": 0.05735199153423309,
     "visual": 0.19865617156028748
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.1695556342601776,
+    "text": 0.15602830052375793,
     "visual": 0.18484339118003845
    },
    {
@@ -6066,25 +6059,25 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.13198517262935638,
+    "text": 0.09816161543130875,
     "visual": 0.1889074444770813
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
-    "text": 0.09939809143543243,
+    "text": 0.10038631409406662,
     "visual": 0.19299978017807007
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.12956684827804565,
+    "text": 0.1176987811923027,
     "visual": 0.17856915295124054
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.12283162027597427,
+    "text": 0.10637912154197693,
     "visual": 0.22796180844306946
    }
   ]
@@ -6112,7 +6105,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
     "category": "image",
-    "text": 0.1114785298705101,
+    "text": 0.12026577442884445,
     "visual": 0.19399099051952362
    },
    {
@@ -6124,32 +6117,32 @@
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
     "category": "image",
-    "text": 0.14626123011112213,
+    "text": 0.17058300971984863,
     "visual": 0.1922404021024704,
     "keyword": 0.5
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
     "category": "image",
-    "text": 0.12663452327251434,
+    "text": 0.13189104199409485,
     "visual": 0.19440020620822906
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
     "category": "image",
-    "text": 0.08998189121484756,
+    "text": 0.09819090366363525,
     "visual": 0.19193023443222046
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
     "category": "image",
-    "text": 0.21782170236110687,
+    "text": 0.2024853229522705,
     "visual": 0.1809672862291336
    },
    {
     "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
     "category": "image",
-    "text": 0.13154642283916473,
+    "text": 0.13405153155326843,
     "visual": 0.20844800770282745
    },
    {
@@ -6310,7 +6303,7 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
     "category": "image",
-    "text": 0.11441966891288757,
+    "text": 0.1326487958431244,
     "visual": 0.1262519210577011
    },
    {
@@ -6334,25 +6327,25 @@
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
     "category": "image",
-    "text": 0.12334827333688736,
+    "text": 0.12186874449253082,
     "visual": 0.18301227688789368
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
     "category": "image",
-    "text": 0.11783138662576675,
+    "text": 0.13598066568374634,
     "visual": 0.18278799951076508
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png",
     "category": "image",
-    "text": 0.14165091514587402,
+    "text": 0.1348857879638672,
     "visual": 0.16161637008190155
    },
    {
     "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
     "category": "image",
-    "text": 0.23017166554927826,
+    "text": 0.2570556402206421,
     "visual": 0.21243958175182343
    }
   ]
