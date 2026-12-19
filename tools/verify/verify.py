@@ -539,27 +539,38 @@ def main():
         if 'resource-id="tab_ask"' not in xml:
             sh(f"am force-stop {PKG}"); launch(); xml = wait_ui("tab_ask", 60)
         tap_id(xml, "tab_ask"); time.sleep(1)
-        xml = ui_dump(); tap_id(xml, "query"); time.sleep(0.5)
-        sh("input text 'Find%sa%sposter%sabout%sartificial%sintelligence'")
-        sh("input keyevent 111", check=False)  # hide keyboard
-        time.sleep(0.5)
-        xml = ui_dump(); tap_id(xml, "ask")
-        time.sleep(6)
+        def ask(words):
+            tap_id(ui_dump(), "query"); time.sleep(0.5)
+            sh("input keyevent 123 " + " ".join(["67"] * 70), check=False)  # end of field, then delete what was typed before
+            sh("input text '" + "%s".join(words.split()) + "'")
+            sh("input keyevent 111", check=False)  # hide keyboard
+            time.sleep(0.5)
+            tap_id(ui_dump(), "ask")
+        # 1. A picture found only by its look: results and the summary of what and where appear at once.
+        ask("Find a poster about artificial intelligence")
+        time.sleep(8)
         xml = ui_dump()
-        early = shot("03a_ui_results_while_writing")
-        end = time.time() + 600
-        while "Written on this device" not in xml and time.time() < end:
-            time.sleep(5); xml = ui_dump()
-        llm_ui = "Written on this device" in xml
         if 'resource-id="result_0"' not in xml:  # small screens: the first result may sit below the answer
             sh("input swipe 500 1500 500 700 300", check=False); time.sleep(1); xml = ui_dump()
-        ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml and llm_ui
-        ev = [early, shot("03_ui_query_results")]
+        poster_ok = 'resource-id="answer"' in xml and 'resource-id="result_0"' in xml and "IMG_20231020_181500.png" in xml and "Summary of what you have and where" in xml
+        ev = [shot("03_ui_query_results")]
+        # 2. A question answered from text: the results first, then the answer the local model writes.
+        sh("input swipe 500 700 500 1500 300", check=False); time.sleep(1)
+        ask("What do I have about Carl Jung")
+        time.sleep(6)
+        xml = ui_dump()
+        ev.append(shot("03a_ui_results_while_writing"))
+        end = time.time() + 900
+        while "Written on this device" not in xml and time.time() < end:
+            time.sleep(5); xml = ui_dump()
+        llm_ui = "Written on this device" in xml and "doc_0005.txt" in xml
+        ev.append(shot("03b_ui_model_answer"))
         tap_id(xml, "tab_folders"); time.sleep(1.5); ev.append(shot("04_ui_folders"))
         tap_id(ui_dump(), "tab_setup"); time.sleep(1.5); ev.append(shot("05_ui_setup"))
+        ok = poster_ok and llm_ui
         record("V15", "User interface: ask a question, see the answer, results with locations; folders and setup screens",
-               "results with locations shown at once, then the local model's answer; poster file listed",
-               "results shown, model answer written" if ok else f"UI did not show the expected result (model answer shown: {llm_ui})", ok, ev)
+               "poster question: results with locations and the summary at once; Carl Jung question: the local model's answer with the source file",
+               f"poster question shown correctly: {poster_ok}; model answer shown for Carl Jung: {llm_ui}", ok, ev)
     check("V15", "UI", "answer and results", v15)
 
     # ---------------------------------------------------------------- V16 offline

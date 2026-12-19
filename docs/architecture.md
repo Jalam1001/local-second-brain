@@ -31,7 +31,7 @@ The written answer comes from a local language model (retrieval-augmented genera
 
 The runtime is llama.cpp (tag b13468, built from source for arm64-v8a and x86_64 into the APK, CPU only, about 4 threads, 4,096-token context, greedy decoding with a light repeat penalty, at most 320 answer tokens). The model file is not in the APK: it is downloaded once from a pinned revision and checked against its SHA-256, or imported from a folder. If no model is installed, the model is switched off, or generation fails, the summary and results are shown on their own. The model is loaded on the first question and released when Android asks the app to free memory.
 
-When nothing passes the retrieval thresholds the app says it found nothing and does not call the model at all. When the model says it found nothing although retrieval found a close match (confidence 0.6 or more), the app treats that as the model's mistake and shows the summary of what you have and where, with a note.
+When nothing passes the retrieval thresholds the app says it found nothing and does not call the model at all. The model reads text only, so when every match is a picture or video found by its look with no readable text, the app shows the summary instead of asking the model. When the model says it found nothing although retrieval found a close match (confidence 0.6 or more), the app treats that as the model's mistake and shows the summary of what you have and where, with a note.
 
 ## Background work
 

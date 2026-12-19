@@ -67,9 +67,15 @@ class Indexer(
 
     fun cancel() = cancel.set(true)
 
-    /** Runs a full incremental pass over [sources]. Blocking; call from a worker thread. */
-    fun run(sources: List<StorageSource>) {
+    /** Shows a run as started before its worker thread picks it up, so a caller polling progress never reads the previous run's end state. */
+    fun markQueued() {
         cancel.set(false)
+        update(IndexProgress(running = true, phase = "starting", startedAtMillis = System.currentTimeMillis()))
+    }
+
+    /** Runs a full incremental pass over [sources]. Blocking; call from a worker thread. A cancel requested after [markQueued] still applies. */
+    fun run(sources: List<StorageSource>, queued: Boolean = false) {
+        if (!queued) cancel.set(false)
         val started = System.currentTimeMillis()
         var p = IndexProgress(running = true, phase = "scanning", startedAtMillis = started)
         update(p)
