@@ -87,6 +87,26 @@
       "topic": "corrupted JPEG",
       "expect_status": "FAILED"
     },
+    "Documents/Scans/scan_0001.pdf": {
+      "category": "document",
+      "topic": "scanned water heater warranty (no text layer)",
+      "ocr": true
+    },
+    "Documents/doc_0014.pdf": {
+      "category": "document",
+      "topic": "greenhouse heater invoice (typed page and a scanned page)",
+      "ocr": true
+    },
+    "Pictures/Screenshots/Screenshot_20240409_183015.png": {
+      "category": "image",
+      "topic": "screenshot of a climbing gym booking",
+      "ocr": true
+    },
+    "DCIM/Camera/IMG_20240316_084210.jpg": {
+      "category": "image",
+      "topic": "photo of a bakery receipt",
+      "ocr": true
+    },
     "DCIM/Camera/IMG_20240203_141122.jpg": {
       "category": "image",
       "topic": "photo of a circuit board (electronic equipment)",

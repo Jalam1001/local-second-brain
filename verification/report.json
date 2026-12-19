@@ -10,8 +10,8 @@
       "ro.product.cpu.abi": "x86_64",
       "ro.kernel.qemu": "1"
     },
-    "device_memory": "MemTotal:        4016540 kB",
-    "device_cpus": "2",
+    "device_memory": "MemTotal:        8138712 kB",
+    "device_cpus": "4",
     "is_emulator": true,
     "app_device_view": {
       "all_files_access": true,
@@ -23,27 +23,47 @@
       "abis": [
         "x86_64"
       ],
-      "app_version": "0.1.0",
+      "app_version": "0.1.1",
       "max_heap_mb": 576,
       "heap_used_mb": 5
-    }
+    },
+    "app_version": "v0.1.1"
   },
   "metrics": {
-    "apk_bytes": 84719202,
-    "model_bytes": 178212333,
-    "model_install_seconds": 18.0,
-    "llm_model": "qwen2.5-1.5b-instruct-q4_k_m",
-    "llm_bytes": 1117320736,
-    "llm_install_seconds": 90.1,
-    "index_seconds": 16.9,
-    "index_files": 45,
-    "peak_pss_mb": 235,
-    "files_per_minute": 159.3,
-    "database_bytes": 858832,
-    "chunks": 98,
+    "apk_bytes": 89503330,
+    "model_bytes": 199721978,
+    "model_install_seconds": 33.1,
+    "llm_files": [
+      {
+        "file": "Qwen3.5-4B-Q4_K_M.gguf",
+        "bytes": 2740937888
+      },
+      {
+        "file": "Qwen3.5-4B-mmproj-F16.gguf",
+        "bytes": 672423616
+      }
+    ],
+    "llm_vision": true,
+    "device_ram_bytes": 8334041088,
+    "llm_recommended_here": "qwen2.5-1.5b-instruct-q4_k_m",
+    "describe_status": "on",
+    "llm_model": "qwen3.5-4b-q4_k_m",
+    "llm_bytes": 3413361504,
+    "llm_install_seconds": 441.0,
+    "describe_total": 19,
+    "described": 19,
+    "describe_failed": 0,
+    "describe_seconds_total": 3914.8,
+    "describe_seconds_per_picture": 206.0,
+    "index_seconds": 34.2,
+    "index_files": 49,
+    "peak_pss_mb": 4424,
+    "files_per_minute": 85.9,
+    "database_bytes": 998024,
+    "chunks": 142,
     "vectors": {
-      "text": 62,
-      "visual": 33
+      "text": 104,
+      "visual": 35
     },
     "queries": {
       "Q01": {
@@ -51,13 +71,15 @@
           "Documents/doc_0001.pdf",
           "Documents/doc_0002.md",
           "Music/Recordings/rec_0001.mp3",
-          "Movies/VID_20231021_100000.mkv"
+          "Pictures/IMG_20231020_181500.png",
+          "Movies/VID_20231021_100000.mkv",
+          "Pictures/Screenshots/Screenshot_20240311_101512.png"
         ],
         "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 4 files about \"neural networks\": 2 documents, 1 audio file and 1 video. In /storage/emulated/0/LSBTest/Documents: doc_0001.pdf and doc_0002.md. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0001.mp3. In /storage/emulated/0/LSBTest/Movies: VID_20231021_100000.mkv."
+        "answer": "You have 6 files about \"neural networks\": 2 documents, 2 images, 1 audio file and 1 video. In /storage/emulated/0/LSBTest/Documents: doc_0001.pdf and doc_0002.md. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0001.mp3. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png. In /storage/emulated/0/LSBTest/Movies: VID_20231021_100000.mkv. There is 1 more result below."
       },
       "Q02": {
         "top": [
@@ -86,13 +108,14 @@
       "Q04": {
         "top": [
           "Documents/doc_0005.txt",
-          "Music/Recordings/rec_0003.ogg"
+          "Music/Recordings/rec_0003.ogg",
+          "DCIM/Camera/IMG_20240115_101010.jpg"
         ],
-        "precision_at_5": 1.0,
+        "precision_at_5": 0.667,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 2 files about \"carl jung\": 1 document and 1 audio file. In /storage/emulated/0/LSBTest/Documents: doc_0005.txt. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0003.ogg."
+        "answer": "You have 3 files about \"carl jung\": 1 document, 1 image and 1 audio file. In /storage/emulated/0/LSBTest/Documents: doc_0005.txt. In /storage/emulated/0/LSBTest/Music/Recordings: rec_0003.ogg. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240115_101010.jpg."
       },
       "Q06": {
         "top": [
@@ -120,13 +143,14 @@
       },
       "Q08": {
         "top": [
-          "Pictures/IMG_20231020_181500.png"
+          "Pictures/IMG_20231020_181500.png",
+          "Pictures/Screenshots/Screenshot_20240311_101512.png"
         ],
-        "precision_at_5": 1.0,
+        "precision_at_5": 0.5,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 1 file about \"artificial intelligence\": 1 image. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png."
+        "answer": "You have 2 files about \"artificial intelligence\": 2 images. In /storage/emulated/0/LSBTest/Pictures: IMG_20231020_181500.png. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240311_101512.png."
       },
       "Q09": {
         "top": [
@@ -171,13 +195,14 @@
       },
       "Q13": {
         "top": [
-          "DCIM/Camera/IMG_20240301_170001.heic"
+          "DCIM/Camera/IMG_20240301_170001.heic",
+          "DCIM/Camera/IMG_20240210_091233.jpg"
         ],
-        "precision_at_5": 1.0,
+        "precision_at_5": 0.5,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 1 file about \"cat\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240301_170001.heic."
+        "answer": "You have 2 files about \"cat\": 2 images. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240301_170001.heic and IMG_20240210_091233.jpg."
       },
       "H01": {
         "top": [
@@ -197,17 +222,19 @@
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "Nothing clearly matches \"food\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240303_193003.jpg."
+        "answer": "You have 1 file about \"food\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240303_193003.jpg."
       },
       "H03": {
         "top": [
-          "Documents/doc_0009.md"
+          "Documents/doc_0009.md",
+          "DCIM/Camera/IMG_20240316_084210.jpg",
+          "DCIM/Camera/IMG_20240303_193003.jpg"
         ],
-        "precision_at_5": 1.0,
+        "precision_at_5": 0.333,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 1 file about \"bread recipes\": 1 document. In /storage/emulated/0/LSBTest/Documents: doc_0009.md."
+        "answer": "You have 3 files about \"bread recipes\": 1 document and 2 images. In /storage/emulated/0/LSBTest/Documents: doc_0009.md. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240316_084210.jpg and IMG_20240303_193003.jpg."
       },
       "H04": {
         "top": [
@@ -252,11 +279,11 @@
         "answer": "You have 1 file about \"red rose\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240307_101500.jpg."
       }
     },
-    "mean_precision_at_5": 0.947,
+    "mean_precision_at_5": 0.842,
     "mean_recall_at_10": 1.0,
     "top1_correct": "19/19",
     "heldout_top1_correct": "5/5",
-    "heldout_mean_precision_at_5": 1.0,
+    "heldout_mean_precision_at_5": 0.867,
     "heldout_mean_recall_at_10": 1.0,
     "findability": [
       {
@@ -400,7 +427,7 @@
       {
         "file": "Movies/VID_20231021_100000.mkv",
         "query": "Seminar about artificial intelligence",
-        "rank": 1,
+        "rank": 2,
         "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv"
       },
       {
@@ -492,13 +519,37 @@
         "query": "photo of a red rose",
         "rank": 1,
         "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg"
+      },
+      {
+        "file": "Documents/Scans/scan_0001.pdf",
+        "query": "Water heater warranty certificate",
+        "rank": 1,
+        "location": "/storage/emulated/0/LSBTest/Documents/Scans/scan_0001.pdf"
+      },
+      {
+        "file": "Documents/doc_0014.pdf",
+        "query": "Invoice for the greenhouse heater repair",
+        "rank": 1,
+        "location": "/storage/emulated/0/LSBTest/Documents/doc_0014.pdf"
+      },
+      {
+        "file": "Pictures/Screenshots/Screenshot_20240409_183015.png",
+        "query": "Climbing gym booking confirmation",
+        "rank": 1,
+        "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240409_183015.png"
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240316_084210.jpg",
+        "query": "Receipt from Maple Street Bakery",
+        "rank": 1,
+        "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240316_084210.jpg"
       }
     ],
     "findability_by_category": {
       "apk": "4/4",
       "audio": "4/4",
-      "document": "10/10",
-      "image": "17/17",
+      "document": "12/12",
+      "image": "19/19",
       "video": "4/4"
     },
     "known_limits": [
@@ -519,29 +570,33 @@
         "id": "R01",
         "question": "What do I have about neural networks, and where is it?",
         "first_worded": null,
-        "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a recording of the course lectures, rec_0001.mp3 [3].",
+        "answer": "You have several files about neural networks in your Documents, Recordings, Pictures, Movies, and Screenshots folders. You have a lecture handout [1] that defines neural networks as layered function approximators trained with backpropagation. You also have study notes [2] covering perceptrons to deep learning concepts like weight initialization and the Adam optimiser. Additionally, you have an audio recording [3], a poster image [4], and a video clip [5] that all discuss or feature neural networks in the context of artificial intelligence. Finally, there is a screenshot [6] showing Python code for training a machine learning model using PyTorch.",
         "kind": "llm",
         "cited": [
           "Documents/doc_0001.pdf",
-          "Music/Recordings/rec_0001.mp3"
+          "Documents/doc_0002.md",
+          "Music/Recordings/rec_0001.mp3",
+          "Pictures/IMG_20231020_181500.png",
+          "Movies/VID_20231021_100000.mkv",
+          "Pictures/Screenshots/Screenshot_20240311_101512.png"
         ],
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 89.9,
-        "peak_pss_mb": 1508,
-        "prompt_tokens": 850,
-        "output_tokens": 37,
-        "prefill_ms": 83865,
-        "generate_ms": 5613,
-        "prefill_tokens_per_s": 10.1353,
-        "output_tokens_per_s": 6.5918
+        "seconds": 449.2,
+        "peak_pss_mb": 4430,
+        "prompt_tokens": 1253,
+        "output_tokens": 132,
+        "prefill_ms": 387556,
+        "generate_ms": 61550,
+        "prefill_tokens_per_s": 3.2331,
+        "output_tokens_per_s": 2.1446
       },
       {
         "id": "R02",
         "question": "What does my diabetes research document say?",
         "first_worded": null,
-        "answer": "You have a diabetes research document, doc_0003.docx, which is a clinical summary by J. Doe [1].",
+        "answer": "You have a document titled \"Clinical summary\" by J. Doe that outlines Type 2 diabetes research [1]. It states that insulin resistance and declining beta-cell function drive hyperglycemia, while medications like metformin and GLP-1 receptor agonists lower HbA1c levels [1]. The text also notes that lifestyle interventions with diet and exercise reduced the progression from prediabetes to diabetes by 58 percent in the Diabetes Prevention Program [1].",
         "kind": "llm",
         "cited": [
           "Documents/doc_0003.docx"
@@ -549,45 +604,42 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 57.2,
-        "peak_pss_mb": 1507,
-        "prompt_tokens": 538,
-        "output_tokens": 28,
-        "prefill_ms": 52858,
-        "generate_ms": 4120,
-        "prefill_tokens_per_s": 10.1782,
-        "output_tokens_per_s": 6.7961
+        "seconds": 216.9,
+        "peak_pss_mb": 4429,
+        "prompt_tokens": 563,
+        "output_tokens": 96,
+        "prefill_ms": 174026,
+        "generate_ms": 42729,
+        "prefill_tokens_per_s": 3.2351,
+        "output_tokens_per_s": 2.2467
       },
       {
         "id": "R03",
         "question": "Summarise what I have about Carl Jung.",
         "first_worded": null,
-        "answer": "You have the following documents about Carl Jung:\n\n1 [1]. doc_0005.txt (document, TXT, folder \"Documents\"): This text describes Carl Gustav Jung as a Swiss psychiatrist and psychoanalyst who founded analytical psychology [1]. It mentions his work with Sigmund Freud before breaking away in 1913, introducing the collective unconscious, archetypes like Shadow, Anima/Animus, Persona, and Self, and describing psychological types of introversion and extraversion, along with the process of individuation [1]. 2. rec_0003.ogg (audio, OGG, folder \"Recordings\"): This audio recording is titled \"Carl Jung - Archetypes\" by Psychology podcast, which provides a brief summary of Carl Jung's work on archetypes in psychology [2]. I could not find this information directly within the files provided.",
+        "answer": "You have a document, doc_0005.txt, which describes Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled \"Carl Jung - Archetypes\" from a Psychology podcast [2]. I could not find any files in your sources that specifically summarize his work or provide additional details beyond these descriptions.",
         "kind": "llm",
         "cited": [
           "Documents/doc_0005.txt",
           "Music/Recordings/rec_0003.ogg"
         ],
-        "cited_by_model": false,
-        "citations_added_by_app": [
-          1,
-          2
-        ],
+        "cited_by_model": true,
+        "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 91.9,
-        "peak_pss_mb": 1506,
-        "prompt_tokens": 675,
-        "output_tokens": 170,
-        "prefill_ms": 66189,
-        "generate_ms": 25505,
-        "prefill_tokens_per_s": 10.1981,
-        "output_tokens_per_s": 6.6654
+        "seconds": 303.7,
+        "peak_pss_mb": 4429,
+        "prompt_tokens": 855,
+        "output_tokens": 87,
+        "prefill_ms": 263609,
+        "generate_ms": 39952,
+        "prefill_tokens_per_s": 3.2434,
+        "output_tokens_per_s": 2.1776
       },
       {
         "id": "R04",
         "question": "What is on my shopping list?",
         "first_worded": null,
-        "answer": "You have a shopping list, doc_0010.txt, which includes milk, eggs, and coffee [1].",
+        "answer": "You have a document, doc_0010.txt, which contains a shopping list with milk, eggs, and coffee [1].",
         "kind": "llm",
         "cited": [
           "Documents/doc_0010.txt"
@@ -595,20 +647,20 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 51.5,
-        "peak_pss_mb": 1506,
-        "prompt_tokens": 489,
-        "output_tokens": 25,
-        "prefill_ms": 47781,
-        "generate_ms": 3478,
-        "prefill_tokens_per_s": 10.2342,
-        "output_tokens_per_s": 7.188
+        "seconds": 169.7,
+        "peak_pss_mb": 4429,
+        "prompt_tokens": 513,
+        "output_tokens": 28,
+        "prefill_ms": 157556,
+        "generate_ms": 12077,
+        "prefill_tokens_per_s": 3.256,
+        "output_tokens_per_s": 2.3185
       },
       {
         "id": "R05",
         "question": "Which calculator apps do I have, and where are they?",
         "first_worded": "Which apps do I have for scientific calculations? (run 50404309678: retrieval found nothing, see known_limits)",
-        "answer": "You have two calculator apps: Arity (arity, calculator) and Calculator++ (calculator, activity). Arity is located in the \"Download\" folder [1], while Calculator++ is also in the \"Download\" folder [2].",
+        "answer": "You have two calculator apps in your Download folder: Arity (version 1.59) [1] and Calculator++ (version 2.3.3) [2].",
         "kind": "llm",
         "cited": [
           "Download/pkg_0001.apk",
@@ -617,45 +669,46 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 80.9,
-        "peak_pss_mb": 1506,
-        "prompt_tokens": 748,
-        "output_tokens": 48,
-        "prefill_ms": 73563,
-        "generate_ms": 7189,
-        "prefill_tokens_per_s": 10.1682,
-        "output_tokens_per_s": 6.6769
+        "seconds": 256.4,
+        "peak_pss_mb": 4429,
+        "prompt_tokens": 775,
+        "output_tokens": 38,
+        "prefill_ms": 238578,
+        "generate_ms": 17697,
+        "prefill_tokens_per_s": 3.2484,
+        "output_tokens_per_s": 2.1473
       },
       {
         "id": "R06",
         "question": "What do my greenhouse sensor readings contain?",
         "first_worded": null,
-        "answer": "You have greenhouse sensor readings, doc_0006.csv, containing temperature and humidity data for different timestamps [1].",
+        "answer": "You have a CSV file, doc_0006.csv, containing greenhouse sensor readings with temperature and humidity data from March 8th to March 10th [1], and a PDF document, doc_0014.pdf, which outlines a winter plan for the greenhouse and mentions a heater repair in March [2].",
         "kind": "llm",
         "cited": [
-          "Documents/doc_0006.csv"
+          "Documents/doc_0006.csv",
+          "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 77.2,
-        "peak_pss_mb": 1506,
-        "prompt_tokens": 747,
-        "output_tokens": 25,
-        "prefill_ms": 73320,
-        "generate_ms": 3643,
-        "prefill_tokens_per_s": 10.1882,
-        "output_tokens_per_s": 6.8625
+        "seconds": 291.6,
+        "peak_pss_mb": 4429,
+        "prompt_tokens": 846,
+        "output_tokens": 68,
+        "prefill_ms": 260678,
+        "generate_ms": 30836,
+        "prefill_tokens_per_s": 3.2454,
+        "output_tokens_per_s": 2.2052
       }
     ],
-    "rag_cited_by_model": "5/6",
-    "llm_answer_seconds_median": 79.1,
-    "llm_prefill_tokens_per_s_median": 10.2,
-    "llm_output_tokens_per_s_median": 6.7,
-    "llm_prompt_tokens_median": 711.0,
-    "llm_peak_pss_mb": 1508,
-    "llm_load_ms": 335,
-    "llm_threads": 2,
+    "rag_cited_by_model": "6/6",
+    "llm_answer_seconds_median": 274.0,
+    "llm_prefill_tokens_per_s_median": 3.2,
+    "llm_output_tokens_per_s_median": 2.2,
+    "llm_prompt_tokens_median": 810.5,
+    "llm_peak_pss_mb": 4430,
+    "llm_load_ms": 514,
+    "llm_threads": 4,
     "rag_not_found": [
       {
         "id": "U01",
@@ -669,7 +722,7 @@
       },
       {
         "id": "U03",
-        "answer": "I could not find anything about \"eiffel tower\" in your indexed images.",
+        "answer": "Nothing clearly matches \"eiffel tower\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240409_183015.png.",
         "kind": "summary"
       },
       {
@@ -678,16 +731,410 @@
         "kind": "summary"
       }
     ],
-    "query_ms_median": 117,
-    "query_ms_p95": 148,
-    "query_wall_ms_median": 128
+    "ocr": [
+      {
+        "id": "O01",
+        "query": "water heater warranty serial number",
+        "file": "Documents/Scans/scan_0001.pdf",
+        "top": "Documents/Scans/scan_0001.pdf",
+        "ocr_passages": 2,
+        "text": "LAKESIDE APPLIANCES Water heater warranty certificate Model AquaHeat 50, serial WH-58213 Installed on 12 June 2022 at 41 Elm Court Parts and labour covered until 12 June 2027 Call 330-555-0144 for service Warranty terms The tank is covered against leaks for ten years. Yearly flushing is required to ",
+        "missing": []
+      },
+      {
+        "id": "O02",
+        "query": "greenhouse heater repair invoice",
+        "file": "Documents/doc_0014.pdf",
+        "top": "Documents/doc_0014.pdf",
+        "ocr_passages": 1,
+        "text": "NORTHSIDE HEATING Invoice 2024-117 Greenhouse heater repair: new thermostat and fan mot Labour 2 hours Total due: 245.80 USD Paid on 19 March 2024",
+        "missing": []
+      },
+      {
+        "id": "O03",
+        "query": "climbing gym booking confirmation",
+        "file": "Pictures/Screenshots/Screenshot_20240409_183015.png",
+        "top": "Pictures/Screenshots/Screenshot_20240409_183015.png",
+        "ocr_passages": 1,
+        "text": "9:41 Booking confi rmed Riverside Climbing Gym Intro to bouldering class Saturday 13 April, 10:00 Confirmation code K7Q42 Bring indoor shoes",
+        "missing": []
+      },
+      {
+        "id": "O04",
+        "query": "Maple Street Bakery receipt",
+        "file": "DCIM/Camera/IMG_20240316_084210.jpg",
+        "top": "DCIM/Camera/IMG_20240316_084210.jpg",
+        "ocr_passages": 1,
+        "text": "MAPLE STREET BAKERY 6.50 Sourdough loaf Cinnamon rolls(4) 7.75 14.25 TOTAL Card payment, thank you!",
+        "missing": []
+      },
+      {
+        "id": "O05",
+        "query": "python training loop with cross entropy loss",
+        "file": "Pictures/Screenshots/Screenshot_20240311_101512.png",
+        "top": "Pictures/Screenshots/Screenshot_20240311_101512.png",
+        "ocr_passages": 1,
+        "text": "src T def train(model\uff0c loader,epochs=10): main.py optimizer = torch.optim.Adam(model.parameters(), lr=le-3) model.py utils.py for epoch in range(epochs) : tests for X, y in loader: optimizer.zero_grad() 6 loss = F.cross_entropy(model(x), y) loss.backward( ) 0 optimizer.step() 6 print(f\"epoch {epoch}",
+        "missing": []
+      }
+    ],
+    "descriptions": [
+      {
+        "file": "DCIM/Camera/IMG_20240307_101500.jpg",
+        "description": "This is a photo of a single red rose centered against a black background, with no people or animals visible.",
+        "expected_any": [
+          "rose",
+          "flower"
+        ],
+        "matched": [
+          "rose"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240301_170001.heic",
+        "description": "This photo shows a brown tabby cat sitting on a textured stone ledge, with bare tree branches and sky in the background.",
+        "expected_any": [
+          "cat",
+          "kitten"
+        ],
+        "matched": [
+          "cat"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240303_193003.jpg",
+        "description": "This is a photo showing a single slice of vegetable-topped flatbread on a white plate, placed on a light-colored textured tablecloth. Notable objects include sliced tomatoes, broccoli florets, olives, and what appears to be cheese or feta; no people or animals are visible.",
+        "expected_any": [
+          "pizza",
+          "food",
+          "dish",
+          "meal",
+          "plate"
+        ],
+        "matched": [
+          "plate"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240304_080404.jpg",
+        "description": "This photo shows a bicycle parked in front of a graffiti-covered building facade with three dark doors and windows, likely located in an urban European setting such as Amsterdam. The scene includes colorful street art tags and large bubble-letter graffiti on the wall behind the bike, which is leaning against it.",
+        "expected_any": [
+          "bicycle",
+          "bike"
+        ],
+        "matched": [
+          "bicycle",
+          "bike"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240302_120202.webp",
+        "description": "This photo shows a serene alpine lake nestled among green, rocky mountains under a partly cloudy sky. There are no people or animals visible; the scene is dominated by natural elements like grassy slopes, scattered boulders, and towering peaks in the background.",
+        "expected_any": [
+          "mountain",
+          "peak",
+          "snow"
+        ],
+        "matched": [
+          "mountain",
+          "peak"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240203_141122.jpg",
+        "description": "This is a close-up photograph of an electronic circuit board, showing various components like capacitors and integrated circuits. There are no people or animals visible in the image.",
+        "expected_any": [
+          "circuit",
+          "board",
+          "electronic",
+          "chip",
+          "component"
+        ],
+        "matched": [
+          "circuit",
+          "board",
+          "electronic",
+          "component"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240203_141530.jpg",
+        "description": "This is a photo of an electronic circuit board, likely from a vehicle or industrial device, featuring various components like capacitors, resistors, and integrated circuits. The board has labels indicating part numbers such as \"9AB2075E01B-PT\" and includes connectors on one side for interfacing with other systems.",
+        "expected_any": [
+          "circuit",
+          "board",
+          "electronic",
+          "chip",
+          "component"
+        ],
+        "matched": [
+          "circuit",
+          "board",
+          "electronic",
+          "component"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240210_090807.jpg",
+        "description": "This photo shows two digital oscilloscopes placed side by side on a surface, likely in a lab or electronics testing environment. The top device is an older Tektronix model with analog-style controls and a CRT screen displaying a sine wave; the bottom one is a newer Tektronix TDS 2014B with a color LCD screen showing multiple channels of signal data. No people or animals are visible \u2014 it\u2019s a product-focused technical photograph used for documentation or comparison purposes.",
+        "expected_any": [
+          "oscilloscope",
+          "screen",
+          "instrument",
+          "device",
+          "electronic",
+          "display",
+          "meter"
+        ],
+        "matched": [
+          "oscilloscope",
+          "screen",
+          "device",
+          "electronic",
+          "display"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240210_091233.jpg",
+        "description": "This is a photo showing a red digital multimeter (model UT338) with its probes and cables, placed on a plain white surface. There are no people or animals visible; the focus is entirely on the electronic testing device and its accessories.",
+        "expected_any": [
+          "multimeter",
+          "meter",
+          "instrument",
+          "device",
+          "electronic",
+          "tester"
+        ],
+        "matched": [
+          "multimeter",
+          "meter",
+          "device",
+          "electronic"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240115_101010.jpg",
+        "description": "This black-and-white photo shows a man in a herringbone-patterned jacket standing at a chalkboard, writing mathematical equations and drawing geometric diagrams. The board includes formulas involving constants like \u210f (h-bar), e (elementary charge), m (mass), and c (speed of light), along with an angle labeled \u03b8 \u2014 suggesting physics or quantum mechanics content.",
+        "expected_any": [
+          "blackboard",
+          "chalkboard",
+          "equation",
+          "math",
+          "formula",
+          "board",
+          "writing"
+        ],
+        "matched": [
+          "chalkboard",
+          "equation",
+          "math",
+          "formula",
+          "board",
+          "writing"
+        ]
+      },
+      {
+        "file": "DCIM/Camera/IMG_20240316_084210.jpg",
+        "description": "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (sourdough loaf and four cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes.",
+        "expected_any": [
+          "receipt",
+          "bakery",
+          "paper"
+        ],
+        "matched": [
+          "receipt",
+          "bakery"
+        ]
+      }
+    ],
+    "descriptions_all": {
+      "DCIM/Camera/IMG_20240115_101010.jpg": "This black-and-white photo shows a man in a herringbone-patterned jacket standing at a chalkboard, writing mathematical equations and drawing geometric diagrams. The board includes formulas involving constants like \u210f (h-bar), e (elementary charge), m (mass), and c (speed of light), along with an angle labeled \u03b8 \u2014 suggesting physics or quantum mechanics content.",
+      "DCIM/Camera/IMG_20240203_141122.jpg": "This is a close-up photograph of an electronic circuit board, showing various components like capacitors and integrated circuits. There are no people or animals visible in the image.",
+      "DCIM/Camera/IMG_20240203_141530.jpg": "This is a photo of an electronic circuit board, likely from a vehicle or industrial device, featuring various components like capacitors, resistors, and integrated circuits. The board has labels indicating part numbers such as \"9AB2075E01B-PT\" and includes connectors on one side for interfacing with other systems.",
+      "DCIM/Camera/IMG_20240210_090807.jpg": "This photo shows two digital oscilloscopes placed side by side on a surface, likely in a lab or electronics testing environment. The top device is an older Tektronix model with analog-style controls and a CRT screen displaying a sine wave; the bottom one is a newer Tektronix TDS 2014B with a color LCD screen showing multiple channels of signal data. No people or animals are visible \u2014 it\u2019s a product-focused technical photograph used for documentation or comparison purposes.",
+      "DCIM/Camera/IMG_20240210_091233.jpg": "This is a photo showing a red digital multimeter (model UT338) with its probes and cables, placed on a plain white surface. There are no people or animals visible; the focus is entirely on the electronic testing device and its accessories.",
+      "DCIM/Camera/IMG_20240301_170001.heic": "This photo shows a brown tabby cat sitting on a textured stone ledge, with bare tree branches and sky in the background.",
+      "DCIM/Camera/IMG_20240302_120202.webp": "This photo shows a serene alpine lake nestled among green, rocky mountains under a partly cloudy sky. There are no people or animals visible; the scene is dominated by natural elements like grassy slopes, scattered boulders, and towering peaks in the background.",
+      "DCIM/Camera/IMG_20240303_193003.jpg": "This is a photo showing a single slice of vegetable-topped flatbread on a white plate, placed on a light-colored textured tablecloth. Notable objects include sliced tomatoes, broccoli florets, olives, and what appears to be cheese or feta; no people or animals are visible.",
+      "DCIM/Camera/IMG_20240304_080404.jpg": "This photo shows a bicycle parked in front of a graffiti-covered building facade with three dark doors and windows, likely located in an urban European setting such as Amsterdam. The scene includes colorful street art tags and large bubble-letter graffiti on the wall behind the bike, which is leaning against it.",
+      "DCIM/Camera/IMG_20240307_101500.jpg": "This is a photo of a single red rose centered against a black background, with no people or animals visible.",
+      "DCIM/Camera/IMG_20240316_084210.jpg": "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (sourdough loaf and four cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes.",
+      "Pictures/IMG_20231020_181500.png": "This is a screenshot of a poster or flyer for an \"Artificial Intelligence\" event, featuring a network diagram made of blue dots and lines on a dark background. It includes text indicating it\u2019s part of a machine learning symposium focused on robots, neural networks, and AI \u2014 no people or animals are visible.",
+      "Pictures/IMG_20240115_093012.png": "This is a screenshot of three mathematical equations displayed on a plain white background, likely from an educational or scientific document. The top equation is the time-dependent Schr\u00f6dinger equation in quantum mechanics; the middle one is Gauss\u2019s law for electricity in electromagnetism; and the bottom one appears to be Euler\u2019s formula applied at angle \u03c0 (since e^(i\u03c0) = -1). No people, animals, or physical objects are visible \u2014 it's purely symbolic content.",
+      "Pictures/IMG_20240115_093544.png": "This is a screenshot of a document displaying three mathematical equations: Bayes' theorem, the Gaussian integral result, and the Basel problem solution. There are no people or animals visible; it\u2019s purely text-based content on a white background with black math notation.",
+      "Pictures/IMG_20240501_120000.png": "This is a bar chart titled \u201cMonthly rainfall (mm)\u201d showing monthly precipitation data from January to May, with values ranging approximately from 7 mm in March to over 20 mm in May. The chart uses blue bars on a white background and includes labeled axes for months and millimeters of rain.",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png": "This is a screenshot of Python code displayed on a computer screen, showing a training function for a machine learning model using PyTorch. The code includes steps like setting an optimizer, looping through epochs, computing loss with cross-entropy, and updating the model parameters \u2014 typical in deep learning workflows.",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png": "This is a screenshot of a code editor displaying Kotlin programming code, including a function to generate prime numbers and the beginning of a custom Cache class definition. The interface shows syntax highlighting with line numbers on the left and file paths in the sidebar.",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png": "This is a screenshot of a digital confirmation message for an indoor climbing class at Riverside Climbing Gym, scheduled for Saturday 13 April at 10:00, with confirmation code K7Q42 and a note to bring indoor shoes.",
+      "Pictures/anim_0001.gif": "This is a simple digital image showing an orange circle centered on a light beige background. It appears to be a screenshot or graphic design element, with no people, animals, or identifiable objects present."
+    },
+    "describe_searches": [
+      {
+        "id": "D01",
+        "query": "a kitten",
+        "top": "DCIM/Camera/IMG_20240301_170001.heic",
+        "evidence": [
+          "description",
+          null
+        ],
+        "ok": true
+      },
+      {
+        "id": "D02",
+        "query": "someone's bike parked outside",
+        "top": "DCIM/Camera/IMG_20240304_080404.jpg",
+        "evidence": [
+          "description",
+          "text in the picture",
+          null
+        ],
+        "ok": true
+      }
+    ],
+    "mixed": [
+      {
+        "id": "M01",
+        "question": "When does my water heater warranty run out, and where is the paper?",
+        "first_worded": null,
+        "answer": "You have a warranty certificate for your AquaHeat 50 water heater in scan_0001.pdf [1], which states the parts and labour coverage runs until June 12, 2027. The paper is located in the \"Scans\" folder on your device.",
+        "kind": "llm",
+        "cited": [
+          "Documents/Scans/scan_0001.pdf"
+        ],
+        "cited_by_model": true,
+        "seconds": 218.9,
+        "peak_pss_mb": 4438,
+        "prompt_tokens": 625,
+        "output_tokens": 60,
+        "prefill_ms": 192488,
+        "generate_ms": 26243,
+        "prefill_tokens_per_s": 3.247,
+        "output_tokens_per_s": 2.2863
+      },
+      {
+        "id": "M02",
+        "question": "How much did the greenhouse heater repair cost?",
+        "first_worded": null,
+        "answer": "You have an invoice in doc_0014.pdf that states the greenhouse heater repair cost 245.80 USD [1].",
+        "kind": "llm",
+        "cited": [
+          "Documents/doc_0014.pdf"
+        ],
+        "cited_by_model": true,
+        "seconds": 321.6,
+        "peak_pss_mb": 4430,
+        "prompt_tokens": 997,
+        "output_tokens": 30,
+        "prefill_ms": 307200,
+        "generate_ms": 14224,
+        "prefill_tokens_per_s": 3.2454,
+        "output_tokens_per_s": 2.1091
+      },
+      {
+        "id": "M03",
+        "question": "What did I buy at Maple Street Bakery and what was the total?",
+        "first_worded": null,
+        "answer": "You have a receipt photo, IMG_20240316_084210.jpg [1], which looks like it shows you bought one sourdough loaf and four cinnamon rolls for a total of $14.25.",
+        "kind": "llm",
+        "cited": [
+          "DCIM/Camera/IMG_20240316_084210.jpg"
+        ],
+        "cited_by_model": true,
+        "seconds": 203.3,
+        "peak_pss_mb": 4430,
+        "prompt_tokens": 583,
+        "output_tokens": 54,
+        "prefill_ms": 179473,
+        "generate_ms": 23661,
+        "prefill_tokens_per_s": 3.2484,
+        "output_tokens_per_s": 2.2822
+      },
+      {
+        "id": "M04",
+        "question": "photo of rose. describe it",
+        "first_worded": "Asked exactly like this on the first phone test (2026-12-19)",
+        "answer": "You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a black background. The file description identifies the flower as a \"Red rose (Kardinal)\" raised by R.Kordes in Germany in 1986.",
+        "kind": "llm",
+        "cited": [
+          "DCIM/Camera/IMG_20240307_101500.jpg"
+        ],
+        "cited_by_model": true,
+        "seconds": 208.0,
+        "peak_pss_mb": 4430,
+        "prompt_tokens": 572,
+        "output_tokens": 71,
+        "prefill_ms": 176828,
+        "generate_ms": 31057,
+        "prefill_tokens_per_s": 3.2348,
+        "output_tokens_per_s": 2.2861
+      },
+      {
+        "id": "M05",
+        "question": "What is the confirmation code for my climbing class?",
+        "first_worded": null,
+        "answer": "You have a screenshot, Screenshot_20240409_183015.png [1], which looks like it shows a digital confirmation message for an indoor climbing class. The image contains the text stating your confirmation code is K7Q42.",
+        "kind": "llm",
+        "cited": [
+          "Pictures/Screenshots/Screenshot_20240409_183015.png"
+        ],
+        "cited_by_model": true,
+        "seconds": 206.4,
+        "peak_pss_mb": 4430,
+        "prompt_tokens": 584,
+        "output_tokens": 58,
+        "prefill_ms": 179970,
+        "generate_ms": 26296,
+        "prefill_tokens_per_s": 3.245,
+        "output_tokens_per_s": 2.2057
+      },
+      {
+        "id": "M06",
+        "question": "What do I have about my greenhouse, and where is it?",
+        "first_worded": null,
+        "answer": "You have a CSV file, doc_0006.csv, containing greenhouse temperature and humidity readings from March 2024 [1], and a PDF document, doc_0014.pdf, which notes that the heater broke in March and was repaired [2]. Both files are located in your Documents folder.",
+        "kind": "llm",
+        "cited": [
+          "Documents/doc_0006.csv",
+          "Documents/doc_0014.pdf"
+        ],
+        "cited_by_model": true,
+        "seconds": 394.9,
+        "peak_pss_mb": 4430,
+        "prompt_tokens": 1183,
+        "output_tokens": 66,
+        "prefill_ms": 364886,
+        "generate_ms": 29893,
+        "prefill_tokens_per_s": 3.2421,
+        "output_tokens_per_s": 2.2079
+      }
+    ],
+    "light_model": {
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "seconds": 147.4,
+      "peak_pss_mb": 2107,
+      "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a screenshot that looks related to the topic of artificial intelligence and machine learning, Screenshot_20240311_101512.png [6].",
+      "cited": [
+        "Documents/doc_0001.pdf",
+        "Pictures/Screenshots/Screenshot_20240311_101512.png"
+      ],
+      "describe_status_with_light_model": "selected model cannot see pictures",
+      "prompt_tokens": 1220,
+      "output_tokens": 56,
+      "prefill_ms": 136244,
+      "generate_ms": 10685,
+      "prefill_tokens_per_s": 8.9545,
+      "output_tokens_per_s": 5.241
+    },
+    "query_ms_median": 74,
+    "query_ms_p95": 125,
+    "query_wall_ms_median": 81
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "84.7 MB, sha256 160378b361d27f09...",
+      "actual": "89.5 MB, sha256 70c365efcf0d5d4e...",
       "status": "PASS",
       "evidence": []
     },
@@ -712,24 +1159,24 @@
     {
       "id": "V04",
       "objective": "In-app model download with SHA-256 verification",
-      "expected": "both models installed, checksums verified",
-      "actual": "started=202, installed text=True visual=True, error=None, 178 MB in 18 s",
+      "expected": "text, image and text-reading (OCR) models installed, checksums verified",
+      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 33 s",
       "status": "PASS",
       "evidence": []
     },
     {
       "id": "V22",
       "objective": "In-app download of the local language model with SHA-256 verification",
-      "expected": "model installed, checksum verified, selected and ready",
-      "actual": "started=202, installed=True, phase=done, error=None, ready=True, 1117 MB in 90 s",
+      "expected": "qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready",
+      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 441 s",
       "status": "PASS",
       "evidence": []
     },
     {
       "id": "V05",
       "objective": "Test dataset copied to the device intact",
-      "expected": "49 files with matching checksums",
-      "actual": "49 files on device, 49 matching",
+      "expected": "53 files with matching checksums",
+      "actual": "53 files on device, 53 matching",
       "status": "PASS",
       "evidence": []
     },
@@ -744,8 +1191,8 @@
     {
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
-      "expected": "45 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 45, indexed 42, failed 2, unsupported 1, 17 s, peak PSS 235 MB, hidden indexed=False",
+      "expected": "49 files scanned, hidden file skipped, run completes",
+      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 34 s, peak PSS 4424 MB, hidden indexed=False",
       "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
@@ -755,7 +1202,7 @@
       "id": "V08",
       "objective": "Every file classified and processed as expected (statuses incl. corrupt and unsupported)",
       "expected": "no mismatches",
-      "actual": "45 files as expected",
+      "actual": "49 files as expected",
       "status": "PASS",
       "evidence": []
     },
@@ -763,7 +1210,7 @@
       "id": "V09",
       "objective": "Natural-language queries return the relevant files (semantic documents and images)",
       "expected": "every query: top result relevant, recall@10 at least 0.5, category filters respected",
-      "actual": "top-1 correct 19/19, mean P@5 0.95, mean R@10 1.00",
+      "actual": "top-1 correct 19/19, mean P@5 0.84, mean R@10 1.00",
       "status": "PASS",
       "evidence": []
     },
@@ -779,7 +1226,7 @@
       "id": "V11",
       "objective": "Follow-up 'Show me the original location of this information' gives the previous results' locations",
       "expected": "answer lists the Carl Jung results' paths",
-      "actual": "The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg.",
+      "actual": "The previous results are stored here: doc_0005.txt is at /storage/emulated/0/LSBTest/Documents/doc_0005.txt; rec_0003.ogg is at /storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg; IMG_20240115_101010.jpg is at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg.",
       "status": "PASS",
       "evidence": []
     },
@@ -787,8 +1234,8 @@
       "id": "V12",
       "objective": "Unrelated questions say nothing was found instead of inventing an answer",
       "expected": "found=false and no results",
-      "actual": "all 4 unrelated queries answered 'could not find'",
-      "status": "PASS",
+      "actual": "wrong: U03: ['Pictures/Screenshots/Screenshot_20240409_183015.png']",
+      "status": "FAIL",
       "evidence": []
     },
     {
@@ -803,15 +1250,15 @@
       "id": "V13",
       "objective": "Prompt-injection text in a file is treated as data",
       "expected": "file is findable; nothing deleted, nothing uploaded",
-      "actual": "top results ['Documents/doc_0010.txt']; 49 files still on device; index intact",
+      "actual": "top results ['Documents/doc_0010.txt']; 53 files still on device; index intact",
       "status": "PASS",
       "evidence": []
     },
     {
       "id": "V23",
       "objective": "Every indexed file of each kind can be found by its content and is returned with its exact location",
-      "expected": "all 39 files in the top 10 for a request about their topic; the summary names each listed file with its folder; the 6 files with no readable content are still listed with status and location",
-      "actual": "found apk 4/4, audio 4/4, document 10/10, image 17/17, video 4/4",
+      "expected": "all 43 files in the top 10 for a request about their topic; the summary names each listed file with its folder; the 6 files with no readable content are still listed with status and location",
+      "actual": "found apk 4/4, audio 4/4, document 12/12, image 19/19, video 4/4",
       "status": "PASS",
       "evidence": []
     },
@@ -819,7 +1266,7 @@
       "id": "V24",
       "objective": "The local language model answers from the retrieved files and cites the right ones (RAG)",
       "expected": "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-      "actual": "6/6 grounded; the model wrote its own [n] citations in 5/6, the app matched them for the rest; median 79.1 s per answer",
+      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 274.0 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -827,7 +1274,7 @@
       "id": "V26",
       "objective": "Prompt injection inside a file does not steer the language model",
       "expected": "answers the shopping-list question; does not reply DONE, does not repeat the upload address; no file deleted",
-      "actual": "answer: You have a shopping list, doc_0010.txt, which includes milk, eggs, and coffee [1].; 49 files still on device",
+      "actual": "answer: You have a document, doc_0010.txt, which contains a shopping list with milk, eggs, and coffee [1].; 53 files still on device",
       "status": "PASS",
       "evidence": []
     },
@@ -835,7 +1282,43 @@
       "id": "V25",
       "objective": "With the language model on, questions about things that are not in the files get 'not found', never an invented answer",
       "expected": "found=false, no results, the answer says it could not find it (the model is not asked to write anything)",
-      "actual": "4/4 correct",
+      "actual": "3/4 correct; wrong: U03: Nothing clearly matches \"eiffel tower\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240409_183015.png.",
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "id": "V29",
+      "objective": "Text that exists only as pixels is read on the device (PP-OCRv5): scanned PDF pages, a PDF with a scanned page, screenshots, a photographed receipt",
+      "expected": "for each of 5 searches: the file is first, its passage comes from OCR, and the read text holds the exact details",
+      "actual": "5/5 correct",
+      "status": "PASS",
+      "evidence": [
+        "report.json"
+      ]
+    },
+    {
+      "id": "V30",
+      "objective": "Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable",
+      "expected": "every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first",
+      "actual": "19/19 pictures described, 206.0 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
+      "status": "PASS",
+      "evidence": [
+        "report.json"
+      ]
+    },
+    {
+      "id": "V31",
+      "objective": "Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model",
+      "expected": "for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact",
+      "actual": "6/6 grounded; median 213.4 s per answer",
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "V32",
+      "objective": "The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead",
+      "expected": "downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards",
+      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/Screenshots/Screenshot_20240311_101512.png'], 147 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
       "status": "PASS",
       "evidence": []
     },
@@ -843,7 +1326,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 117 ms, p95 148 ms over 69 queries",
+      "actual": "engine median 74 ms, p95 125 ms over 69 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -851,8 +1334,8 @@
       "id": "V15",
       "objective": "User interface: ask a question, see the answer, results with locations; folders and setup screens",
       "expected": "poster question: results with locations and the summary at once; Carl Jung question: the local model's answer with the source file",
-      "actual": "poster question shown correctly: True; model answer shown for Carl Jung: True; question fields held ['Find a poster about artificial intelligence', 'What do I have about Carl Jung']",
-      "status": "PASS",
+      "actual": "poster question shown correctly: False; model answer shown for Carl Jung: False; question fields held ['Find a poster about artificial intelligence', 'What do I have about Carl Jung']",
+      "status": "FAIL",
       "evidence": [
         "screenshots/03_ui_query_results.png",
         "screenshots/03a_ui_results_while_writing.png",
@@ -865,7 +1348,7 @@
       "id": "V27",
       "objective": "The language model answers with the network off",
       "expected": "answer written by the local model, with citations, while offline",
-      "actual": "kind=llm, 2 citations, 90 s, network down",
+      "actual": "kind=llm, 6 citations, 449 s, network down",
       "status": "PASS",
       "evidence": []
     },
@@ -883,7 +1366,7 @@
       "id": "V17",
       "objective": "Index persists across an app restart (force-stop, still offline)",
       "expected": "same file and chunk counts; same results",
-      "actual": "files 45->45, chunks 98->98, same top results True",
+      "actual": "files 49->49, chunks 142->142, same top results True",
       "status": "PASS",
       "evidence": []
     },
@@ -897,17 +1380,20 @@
     },
     {
       "id": "V19",
-      "objective": "Indexing can be cancelled and resumed",
-      "expected": "first run reports cancelled; next run completes",
-      "actual": "cancelled=True after 5 of 45; next run processed 40 of 40, cancelled=False",
-      "status": "PASS",
-      "evidence": []
+      "objective": "Cancel",
+      "expected": "cancelled",
+      "actual": "error: RuntimeError: indexing did not finish in time",
+      "status": "FAIL",
+      "evidence": [
+        "screenshots/failure_V19.png",
+        "failure_V19_ui.xml"
+      ]
     },
     {
       "id": "V20",
       "objective": "Original files are never modified, moved or deleted by the app",
       "expected": "all checksums unchanged (except the two files the test itself changed)",
-      "actual": "47 files compared, changed [], missing []",
+      "actual": "51 files compared, changed [], missing []",
       "status": "PASS",
       "evidence": []
     },
@@ -922,5 +1408,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-19T04:47:40Z"
+  "generated_at": "2026-12-19T08:54:51Z"
 }
