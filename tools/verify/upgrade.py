@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Update check: the path a person takes when a new build arrives.
+
+  upgrade.py OUT_DIR OLD_APK [OLDER_APK ...] -- NEW_APK
+
+Installs the first APK (fresh), grants All files access, downloads the search models
+and the answer model, indexes a few pictures and asks one question, exactly as on a
+phone. Then it installs each following APK over the previous one (an update, keeping
+data and models), and after the last one watches the app for several minutes: that it
+stays up, does not restart in a loop, does not crash or freeze, keeps its models
+without downloading again, opens every tab and still answers. Writes upgrade.json and
+upgrade.md, logcat and screenshots into OUT_DIR.
+
+Standard library only.
+"""
+import json, os, re, subprocess, sys, time, urllib.error, urllib.request
+
+OUT = sys.argv[1]
+rest = sys.argv[2:]
+sep = rest.index("--")
+CHAIN = rest[:sep] + rest[sep + 1:]
+PKG = "io.github.jalam1001.localsecondbrain"
+API = "http://127.0.0.1:8080"
+MODEL = os.environ.get("UPGRADE_MODEL", "qwen3.5-4b-q4_k_m")
+os.makedirs(os.path.join(OUT, "screenshots"), exist_ok=True)
+results, log_lines = [], []
+
+
+def log(*a):
+    line = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(line, flush=True); log_lines.append(line)
+
+
+def adb(*args, check=True, timeout=900):
+    r = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"adb {' '.join(args)} failed: {r.stderr.decode(errors='replace')[:400]} {r.stdout.decode(errors='replace')[:400]}")
+    return r.stdout.decode(errors="replace")
+
+
+def sh(cmd, check=False, timeout=600):
+    return adb("shell", cmd, check=check, timeout=timeout)
+
+
+def api(method, path, body=None, timeout=120):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(API + path, data=data, method=method, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        try: return e.code, json.loads(e.read() or b"{}")
+        except Exception: return e.code, {}
+    except Exception as e:
+        return 0, {"error": str(e)}
+
+
+def record(tid, what, expected, actual, ok):
+    results.append({"id": tid, "check": what, "expected": expected, "actual": actual, "status": "PASS" if ok else "FAIL"})
+    log(f"{tid} {'PASS' if ok else 'FAIL'}: {what} -- {actual}")
+
+
+def wake():
+    for c in ("svc power stayon true", "settings put system screen_off_timeout 1800000", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"):
+        sh(c)
+
+
+def shot(name):
+    p = os.path.join(OUT, "screenshots", name + ".png")
+    with open(p, "wb") as f:
+        f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+    return p
+
+
+def ui():
+    sh("rm -f /sdcard/ui.xml"); sh("uiautomator dump /sdcard/ui.xml")
+    return adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
+
+
+def tap(xml, rid):
+    m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+    if not m: return False
+    x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); return True
+
+
+def pid():
+    return sh(f"pidof {PKG}").strip()
+
+
+def launch():
+    sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity")
+    adb("forward", "tcp:8080", "tcp:8080", check=False)
+    end = time.time() + 120
+    while time.time() < end:
+        if api("GET", "/status")[0] == 200: return True
+        time.sleep(2)
+    return False
+
+
+def wait_install(path, key=None, timeout=3600):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        _, m = api("GET", path)
+        inst = (m.get(key) if key else m).get("install", {}) if m else {}
+        if not inst.get("running"): return m, time.time() - t0
+        time.sleep(5)
+    raise RuntimeError(f"{path} install timed out")
+
+
+def crashes_since(mark):
+    lc = adb("logcat", "-d", "-b", "crash", "-T", mark, check=False) if mark else adb("logcat", "-d", "-b", "crash", check=False)
+    return [l for l in lc.splitlines() if PKG in l or "io.github.jalam1001" in l or "FATAL" in l]
+
+
+def main():
+    env = {"chain": [os.path.basename(a) for a in CHAIN], "model": MODEL}
+    wake()
+    adb("uninstall", PKG, check=False)
+    sh("rm -rf /sdcard/LocalSecondBrain /sdcard/UpTest")
+    # A few pictures and a note to index, as on a phone.
+    adb("push", os.environ.get("UPGRADE_FILES", "/tmp/uptest"), "/sdcard/UpTest", check=False)
+    first = CHAIN[0]
+    adb("install", "-g", first)
+    sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    up = launch()
+    _, dev = api("GET", "/device")
+    env["first_version"] = dev.get("app_version")
+    api("POST", "/models/download"); m, s1 = wait_install("/models")
+    api("POST", "/llm/download", {"model": MODEL}); l, s2 = wait_install("/llm")
+    api("POST", "/llm/select", {"model": MODEL})
+    api("POST", "/roots", {"path": "/storage/emulated/0/UpTest", "label": "Update test"})
+    api("POST", "/index")
+    t0 = time.time()
+    while time.time() - t0 < 3600:
+        _, p = api("GET", "/index/progress")
+        if not p.get("running") and p.get("finished_at"): break
+        time.sleep(5)
+    st, before = api("POST", "/query", {"query": "find a picture of a flower", "answer": "summary"}, timeout=300)
+    ok = up and m.get("text_model", {}).get("installed") and any(x["id"] == MODEL and x["installed"] for x in l.get("models", []))
+    record("U01", f"First build {env['first_version']} installs, downloads models and indexes", "models installed, index done",
+           f"API up={up}, search models in {s1:.0f} s, {MODEL} in {s2:.0f} s, query {st} with {len(before.get('results', []))} results", bool(ok))
+    shot("u01_before_update")
+
+    for i, apk in enumerate(CHAIN[1:], start=2):
+        mark = time.strftime("%m-%d %H:%M:%S.000")
+        log(f"updating to {os.path.basename(apk)}")
+        out = adb("install", "-r", "-g", apk, check=False)
+        installed = "Success" in out
+        sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+        wake()
+        up = launch()
+        _, dev = api("GET", "/device")
+        version = dev.get("app_version")
+        # Watch the app for six minutes: same process, no crash, models taken up without a download.
+        pids, states, t0 = set(), [], time.time()
+        while time.time() - t0 < 360:
+            p = pid()
+            if p: pids.add(p)
+            sc, mm = api("GET", "/models", timeout=30)
+            li = (mm.get("language_model") or {}).get("install", {}) if sc == 200 else {}
+            si = mm.get("install", {}) if sc == 200 else {}
+            states.append({"t": round(time.time() - t0), "pid": p, "api": sc, "search": [si.get("running"), si.get("source"), si.get("error")],
+                           "answer": [li.get("running"), li.get("source"), li.get("phase"), li.get("bytes_done"), li.get("error")]})
+            if time.time() - t0 > 60 and sc == 200 and not li.get("running") and not si.get("running"): break
+            time.sleep(5)
+        cr = crashes_since(mark)
+        anr = sh("ls /data/anr").split()
+        _, mm = api("GET", "/models")
+        l = mm.get("language_model", {})
+        kept = any(x["id"] == MODEL and x["installed"] for x in l.get("models", []))
+        downloads = [s for s in states if (s["answer"][1] == "download") or (s["search"][1] == "download")]
+        stable = installed and up and len(pids) == 1 and not cr
+        record(f"U{i:02d}", f"Update to {version} keeps running with its models", "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
+               f"install {'Success' if installed else out.strip()[:200]}; API up={up}; processes {sorted(pids)}; crash lines {len(cr)}; ANR files {anr}; "
+               f"answer model kept={kept}; downloads seen={len(downloads)}; last state {states[-1] if states else None}", bool(stable and kept and not downloads))
+        env[f"states_{i}"] = states
+        open(os.path.join(OUT, f"logcat-crash-{i}.txt"), "w").write("\n".join(cr))
+        shot(f"u{i:02d}_after_update")
+
+    # Every tab opens without a crash, and an answer is still written.
+    mark = time.strftime("%m-%d %H:%M:%S.000")
+    tabs = {}
+    for t in ("tab_setup", "tab_compare", "tab_folders", "tab_ask"):
+        xml = ui(); tapped = tap(xml, t); time.sleep(4)
+        xml = ui()
+        tabs[t] = tapped and PKG in xml and "isn't responding" not in xml and "keeps stopping" not in xml
+        shot("tab_" + t)
+    # Open the answer-model drop-down in Setup, where the model list is drawn.
+    xml = ui(); tap(xml, "tab_setup"); time.sleep(3)
+    for _ in range(6):
+        xml = ui()
+        if tap(xml, "llm_menu"): break
+        sh("input swipe 500 1600 500 600 400"); time.sleep(1)
+    time.sleep(3); xml = ui(); menu_ok = "llm_item_" in xml; shot("setup_menu")
+    sh("input keyevent KEYCODE_BACK")
+    t0 = time.time()
+    st, r = api("POST", "/query", {"query": "find a picture of a flower", "answer": "llm"}, timeout=1800)
+    secs = time.time() - t0
+    cr = crashes_since(mark)
+    a = r.get("answer", {}) if isinstance(r, dict) else {}
+    record("U90", "After the update every tab opens, the model list opens, and the answer model still answers", "no crash, tabs and drop-down open, answer kind llm",
+           f"tabs {tabs}; model list open={menu_ok}; query {st} kind={a.get('kind')} in {secs:.0f} s; crash lines {len(cr)}", all(tabs.values()) and menu_ok and st == 200 and a.get("kind") == "llm" and not cr)
+    full = adb("logcat", "-d", check=False)
+    open(os.path.join(OUT, "logcat-app.txt"), "w").write("\n".join(l for l in full.splitlines() if "LSB" in l or "AndroidRuntime" in l or "lsb" in l or "ActivityManager" in l)[-200000:])
+    env["crash_buffer"] = adb("logcat", "-d", "-b", "crash", check=False)[-20000:]
+    json.dump({"environment": env, "results": results, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, open(os.path.join(OUT, "upgrade.json"), "w"), indent=2)
+    md = ["# Update check", "", f"Chain: {' -> '.join(env['chain'])}; answer model {MODEL}.", "", "| Check | Expected | Actual | Result |", "|---|---|---|---|"]
+    md += [f"| {r['id']} {r['check']} | {r['expected']} | {r['actual'].replace('|', '/')} | {r['status']} |" for r in results]
+    if env["crash_buffer"].strip():
+        md += ["", "## Crash log", "", "```", env["crash_buffer"][-6000:], "```"]
+    open(os.path.join(OUT, "upgrade.md"), "w").write("\n".join(md) + "\n")
+    print(env["crash_buffer"][-8000:])
+    fails = [r for r in results if r["status"] == "FAIL"]
+    log(f"SUMMARY: {len(results) - len(fails)} PASS, {len(fails)} FAIL")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        log("ERROR", repr(e))
+        print(adb("logcat", "-d", "-b", "crash", check=False)[-8000:])
+        raise

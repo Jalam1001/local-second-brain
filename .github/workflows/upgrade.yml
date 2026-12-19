@@ -1,0 +1,122 @@
+name: Update check on emulator
+# The path a tester takes: an older build with its models already downloaded, then the
+# new build installed over it as an update. On every push the older build is the test
+# APK last handed over (branch apk-drop); by hand, any commits can be given in order.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "Older builds to install first, in order: commits, or apk-drop for the last handed-over APK"
+        required: false
+        default: "apk-drop"
+      model:
+        description: "Answer model downloaded on the older build"
+        required: false
+        default: "qwen3.5-4b-q4_k_m"
+  push:
+    branches: [main]
+    paths-ignore: ["verification/**", "docs/**", "*.md"]
+permissions:
+  contents: write
+concurrency:
+  group: upgrade
+  cancel-in-progress: true
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift /opt/microsoft /opt/google/chrome
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Older builds
+        env:
+          FROM: ${{ inputs.from || 'apk-drop' }}
+        run: |
+          mkdir -p /tmp/apks; n=0
+          for ref in $FROM; do
+            n=$((n+1))
+            if [ "$ref" = "apk-drop" ]; then
+              git fetch -q origin apk-drop && git show origin/apk-drop:app-release.apk > /tmp/apks/old$n.apk
+            else
+              rm -rf /tmp/old && git worktree add -f /tmp/old "$ref"
+              # Older builds get lower version numbers than the new one, as on the phone.
+              (cd /tmp/old && GITHUB_RUN_NUMBER=$n ./gradlew --no-daemon -q :app:assembleRelease && cp app/android/build/outputs/apk/release/app-release.apk /tmp/apks/old$n.apk)
+              git worktree remove --force /tmp/old; rm -rf ~/.gradle/caches/transforms-* 2>/dev/null || true
+            fi
+            ls -la /tmp/apks/old$n.apk
+          done
+          echo "OLD=$(ls /tmp/apks/old*.apk | sort -V | tr '\n' ' ')" >> "$GITHUB_ENV"
+      - name: New build
+        run: |
+          ./gradlew --no-daemon :app:assembleRelease
+          cp app/android/build/outputs/apk/release/app-release.apk /tmp/apks/new.apk
+          rm -rf app/android/build/intermediates app/android/.cxx core/build api/build
+          df -h /
+      - name: Files to index
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'EOF'
+          import os
+          from PIL import Image, ImageDraw, ImageFont
+          os.makedirs("/tmp/uptest", exist_ok=True)
+          img = Image.new("RGB", (800, 800), (40, 120, 40)); d = ImageDraw.Draw(img)
+          for r, c in [(260, (180, 20, 40)), (190, (210, 30, 60)), (120, (230, 50, 80)), (60, (250, 90, 110))]:
+              d.ellipse((400 - r, 400 - r, 400 + r, 400 + r), fill=c)
+          img.save("/tmp/uptest/IMG_flower.jpg", quality=90)
+          img = Image.new("RGB", (900, 500), "white"); d = ImageDraw.Draw(img)
+          f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
+          for i, line in enumerate(["Invoice 2024-117", "Greenhouse heater repair", "Total due: 245.80 USD", "Pay by 15 March 2024"]):
+              d.text((40, 40 + i * 90), line, fill="black", font=f)
+          img.save("/tmp/uptest/Screenshot_invoice.png")
+          open("/tmp/uptest/notes.txt", "w").write("The greenhouse heater was repaired in March; the invoice is 245.80 USD.\n")
+          EOF
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Update on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          UPGRADE_MODEL: ${{ inputs.model || 'qwen3.5-4b-q4_k_m' }}
+          UPGRADE_FILES: /tmp/uptest
+        with:
+          api-level: 34
+          target: default
+          profile: pixel_6
+          arch: x86_64
+          ram-size: 8192M
+          heap-size: 576M
+          disk-size: 12000M
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: python3 tools/verify/upgrade.py verification/upgrade $OLD -- /tmp/apks/new.apk || touch verification/upgrade/FAILED
+      - name: Report
+        if: always()
+        run: |
+          cat verification/upgrade/upgrade.md || true
+          tail -c 20000 verification/upgrade/logcat-app.txt || true
+      - name: Commit report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verification/upgrade || true
+          git commit -m "Update check report [skip ci]" || echo "no change"
+          git pull --rebase -q origin main && git push || true
+          test ! -f verification/upgrade/FAILED
