@@ -169,6 +169,12 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
         int n = llama_token_to_piece(s->vocab, tok, piece, sizeof(piece), 0, false);
         if (n > 0) out.append(piece, static_cast<size_t>(n));
         produced++;
+        // Some models write another model family's turn markers as plain text when the prompt
+        // format is not their own: the answer ends there.
+        static const char *const stops[] = {"<|im_end|>", "<|im_start|>", "<end_of_turn>", "<start_of_turn>", "<turn|>", "<|turn>", "<|endoftext|>"};
+        size_t cut = std::string::npos;
+        for (const char *m : stops) { size_t at = out.find(m); if (at != std::string::npos && at < cut) cut = at; }
+        if (cut != std::string::npos) { out.erase(cut); break; }
         if (sink && !sink(out)) break;
         fill(batch, &tok, 0, 1, pos, true);
         if (llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) break;

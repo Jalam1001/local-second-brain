@@ -20,13 +20,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { family: lfm3-vl-2b, main: lfm3-vl-2b-q4_k_m, proj: lfm3-vl-2b-mmproj }
+          - { family: lfm3-vl-2b, nothink: '1', main: lfm3-vl-2b-q4_k_m, proj: lfm3-vl-2b-mmproj }
           - { family: lfm2.5-vl-3b, main: lfm2.5-vl-3b-q4_k_m, proj: lfm2.5-vl-3b-mmproj }
           - { family: lfm2.5-vl-1.6b, main: lfm2.5-vl-1.6b-q4_k_m, proj: lfm2.5-vl-1.6b-mmproj }
-          - { family: lfm3-1.7b, main: lfm3-1.7b-q4_k_m, proj: "" }
+          - { family: lfm3-1.7b, nothink: '1', main: lfm3-1.7b-q4_k_m, proj: "" }
           - { family: minicpm-v-4, main: minicpm-v-4-q4_k_m, proj: minicpm-v-4-mmproj }
           - { family: minicpm-v-4.6, main: minicpm-v-4.6-q4_k_m, proj: minicpm-v-4.6-mmproj }
-          - { family: minicpm5-2b, main: minicpm5-2b-q4_k_m, proj: "" }
+          - { family: minicpm5-2b, nothink: '1', main: minicpm5-2b-q4_k_m, proj: "" }
           - { family: gemma-4-e2b, main: gemma-4-e2b-q4_k_m, proj: gemma-4-e2b-mmproj }
           - { family: gemma-4-e4b, main: gemma-4-e4b-q4_k_m, proj: gemma-4-e4b-mmproj }
     steps:
@@ -81,7 +81,8 @@ jobs:
         env:
           THREADS: "4"
           MAX_IMAGE_TOKENS: "256"
-          NO_THINK: "0"
+          NO_THINK: ${{ matrix.nothink || '0' }}
+          PRINT_TEMPLATE: "1"
         run: |
           main=$(python3 -c "import json;print(json.load(open('/tmp/out/pins-${{ matrix.family }}.json'))[0]['file'])")
           proj=-
@@ -96,6 +97,7 @@ jobs:
             DESCRIBE_PROMPT="Write out all the text in this picture." /tmp/probe/vlm-probe /tmp/m/$main $proj describe /tmp/text.ppm >> /tmp/out/probe-${{ matrix.family }}.jsonl 2>> /tmp/out/stderr-${{ matrix.family }}.txt
           fi
           echo "exit $?"
+          echo '{"mode":"settings","input":"","ok":true,"reply":"no_think=${{ matrix.nothink || '0' }}"}' >> /tmp/out/probe-${{ matrix.family }}.jsonl
           set -e
           cat /tmp/out/probe-${{ matrix.family }}.jsonl
           grep -E "Maximum resident|Elapsed|did not load|unknown model architecture|error" /tmp/out/stderr-${{ matrix.family }}.txt | head -20
@@ -132,15 +134,16 @@ jobs:
                       pins["models"].append(m); have.add(m["id"])
           json.dump(pins, open(pins_path, "w"), indent=2); open(pins_path, "a").write("\n")
           os.makedirs("tools/vlm-probe/results", exist_ok=True)
-          out = {}
+          latest = "tools/vlm-probe/results/latest.json"
+          out = json.load(open(latest)) if os.path.exists(latest) else {}
           for f in sorted(glob.glob("/tmp/in/probe-*.jsonl")):
               fam = re.sub(r"^probe-|\.jsonl$", "", os.path.basename(f))
               lines = [json.loads(l) for l in open(f) if l.strip().startswith("{")]
               tail = open(f"/tmp/in/stderr-tail-{fam}.txt", errors="replace").read() if os.path.exists(f"/tmp/in/stderr-tail-{fam}.txt") else ""
               rss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", tail)
-              out[fam] = {"requests": lines, "ok": bool(lines) and all(l.get("ok") for l in lines),
+              out[fam] = {"probed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "requests": lines, "ok": bool(lines) and all(l.get("ok") for l in lines if l.get("mode") not in ("template", "settings")),
                           "peak_rss_mb": int(rss.group(1)) // 1024 if rss else None, "log_tail": tail[-1500:] if not lines else ""}
-          json.dump(out, open("tools/vlm-probe/results/latest.json", "w"), indent=2)
+          json.dump(out, open(latest, "w"), indent=2)
           for k, v in out.items(): print(k, "ok" if v["ok"] else "FAILED", v["peak_rss_mb"], "MB")
           EOF
       - name: Commit

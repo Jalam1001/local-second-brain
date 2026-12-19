@@ -34,6 +34,10 @@ int main(int argc, char **argv) {
     lsb::Session *s = lsb::load(argv[1], 4096, threads);
     if (!s) { std::fprintf(stderr, "model did not load\n"); return 1; }
     if (std::string(argv[2]) != "-" && !lsb::load_vision(s, argv[2], max_img)) { std::fprintf(stderr, "image part did not load\n"); return 1; }
+    if (std::getenv("PRINT_TEMPLATE")) {
+        const char *t = llama_model_chat_template(s->model, nullptr);
+        std::cout << "{\"mode\":\"template\",\"input\":\"\",\"ok\":true,\"reply\":\"" << esc(t ? std::string(t).substr(0, 3000) : std::string("(none)")) << "\"}" << std::endl;
+    }
     const std::string system = std::getenv("SYSTEM") ? std::getenv("SYSTEM") : "You are a helpful assistant.";
     // NO_THINK=1 (default) writes the prompt as ChatML with an empty think block, as the app does for Qwen3.5;
     // NO_THINK=0 uses the chat template stored in the model file.
