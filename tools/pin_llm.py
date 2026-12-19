@@ -58,9 +58,9 @@ def main():
         with open(PINS, "w") as f:
             json.dump({"models": out}, f, indent=2); f.write("\n")
     else:
-        dest_dir = sys.argv[2]; want = sys.argv[3] if len(sys.argv) > 3 else None
+        dest_dir = sys.argv[2]; want = set(sys.argv[3:])
         for m in json.load(open(PINS))["models"]:
-            if want and m["id"] != want:
+            if want and m["id"] not in want:
                 continue
             dest = os.path.join(dest_dir, m["file"])
             digest, size = download(m["url"], dest)
