@@ -49,6 +49,11 @@ jobs:
           json.dump(pins, open("/tmp/out/pins-${{ matrix.family }}.json", "w"), indent=2)
           for m in pins: print(m["id"], m["file"], m["bytes"])
           EOF
+          # Files pinned in an earlier run are fetched (and checked) from their pin.
+          for id in ${{ matrix.main }} ${{ matrix.proj }}; do
+            f=$(python3 -c "import json,sys;print(next(m['file'] for m in json.load(open('models/llm-pins.json'))['models'] if m['id']=='$id'))")
+            [ -f "/tmp/m/$f" ] || python3 tools/pin_llm.py fetch /tmp/m $id
+          done
           ls -la /tmp/m
       - name: llama.cpp at the pinned commit
         if: steps.go.outputs.run == 'true'
