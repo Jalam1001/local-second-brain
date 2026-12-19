@@ -1,0 +1,417 @@
+{
+  "gemma-4-e2b": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "This is a scanned image of an old newspaper front page from \"The New York Times,\" featuring a headline about \"MEN WALK ON MOON\" and an accompanying article about astronauts landing on the moon. The page has a vintage, aged appearance with visible texture and some minor imperfections typical of old print.\n<|im_end|>",
+        "prompt_tokens": 185,
+        "image_tokens": 130,
+        "output_tokens": 67,
+        "prefill_ms": 4457,
+        "generate_ms": 5374
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "This image displays an invoice for a greenhouse heater repair, totaling $245.80 USD, with a payment due date of March 15, 2024. The invoice number is 2024-117.\n<|im_end|>",
+        "prompt_tokens": 245,
+        "image_tokens": 190,
+        "output_tokens": 59,
+        "prefill_ms": 6664,
+        "generate_ms": 4758
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "Based on the notes, you owe $245.80 for the greenhouse heater repair, and it is due on March 15, 2024 [1].<|im_end|>",
+        "prompt_tokens": 124,
+        "image_tokens": 0,
+        "output_tokens": 44,
+        "prefill_ms": 358,
+        "generate_ms": 3707
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "Invoice 2024-117\nGreenhouse heater repair\nTotal due: 245.80 USD\nPay by 15 March 2024\n<|im_end|>",
+        "prompt_tokens": 245,
+        "image_tokens": 190,
+        "output_tokens": 46,
+        "prefill_ms": 6243,
+        "generate_ms": 3888
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 5560,
+    "log_tail": ""
+  },
+  "gemma-4-e4b": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "This image is a reproduction of the front page of *The New York Times* from July 21, 1969, featuring the headline \"MEN WALK ON MOON,\" which reports on the Apollo 11 mission. The prominent headline captures the historic moment when humans first walked on the Moon.\n<|im_end|>",
+        "prompt_tokens": 185,
+        "image_tokens": 130,
+        "output_tokens": 70,
+        "prefill_ms": 3660,
+        "generate_ms": 6051
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "This image displays a summary of an invoice, Invoice 2024-117. The total amount due for the greenhouse heater repair is $245.80, with a payment deadline of March 15, 2024.\n<|im_end|>",
+        "prompt_tokens": 245,
+        "image_tokens": 190,
+        "output_tokens": 61,
+        "prefill_ms": 5448,
+        "generate_ms": 5234
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "You owe 245.80 USD for the greenhouse heater repair [1]. The payment is due by 15 March 2024 [1].\n",
+        "prompt_tokens": 124,
+        "image_tokens": 0,
+        "output_tokens": 36,
+        "prefill_ms": 1106,
+        "generate_ms": 2876
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "Invoice 2024-117\nGreenhouse heater repair\nTotal due: 245.80 USD\nPay by 15 March 2024<|im_end|>",
+        "prompt_tokens": 245,
+        "image_tokens": 190,
+        "output_tokens": 45,
+        "prefill_ms": 5645,
+        "generate_ms": 3828
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 8368,
+    "log_tail": ""
+  },
+  "lfm2.5-vl-1.6b": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "This is a picture of a newspaper. In this picture there is an image and text on the paper.",
+        "prompt_tokens": 267,
+        "image_tokens": 234,
+        "output_tokens": 21,
+        "prefill_ms": 8461,
+        "generate_ms": 804
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "This is a blank image.",
+        "prompt_tokens": 264,
+        "image_tokens": 231,
+        "output_tokens": 6,
+        "prefill_ms": 8146,
+        "generate_ms": 223
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "You owe 245.80 USD for the heater repair, and it is due by 15 March 2024. [1]",
+        "prompt_tokens": 92,
+        "image_tokens": 0,
+        "output_tokens": 27,
+        "prefill_ms": 307,
+        "generate_ms": 1014
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "Invoice 2024-117\n\nGreenhouse heater repair\n\nTotal due: 245.80 USD\n\nPay by 15 March 2024",
+        "prompt_tokens": 263,
+        "image_tokens": 231,
+        "output_tokens": 30,
+        "prefill_ms": 8756,
+        "generate_ms": 1126
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 2385,
+    "log_tail": ""
+  },
+  "lfm2.5-vl-3b": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "In this picture we can see a newspaper, there is some text and an image on it.",
+        "prompt_tokens": 266,
+        "image_tokens": 234,
+        "output_tokens": 19,
+        "prefill_ms": 9286,
+        "generate_ms": 1536
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "In this picture we can see some text.",
+        "prompt_tokens": 263,
+        "image_tokens": 231,
+        "output_tokens": 9,
+        "prefill_ms": 9643,
+        "generate_ms": 753
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "You owe 245.80 USD for the heater, and it is due by 15 March 2024 [1].",
+        "prompt_tokens": 92,
+        "image_tokens": 0,
+        "output_tokens": 25,
+        "prefill_ms": 684,
+        "generate_ms": 2009
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "Invoice 2024-117\n\nGreenhouse heater repair\n\nTotal due: 245.80 USD\n\nPay by 15 March 2024",
+        "prompt_tokens": 263,
+        "image_tokens": 231,
+        "output_tokens": 30,
+        "prefill_ms": 9068,
+        "generate_ms": 2431
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 4258,
+    "log_tail": ""
+  },
+  "lfm3-1.7b": {
+    "requests": [
+      {
+        "mode": "ask",
+        "input": "In one sentence, what is a greenhouse used for?",
+        "ok": true,
+        "reply": "<think>The user asks for a one-sentence answer about what a greenhouse is used for. This is straightforward: a greenhouse is an enclosed structure that traps heat and warms the interior, typically for growing plants or crops. I need to condense that into exactly one sentence. Let me craft it concisely: \"A greenhouse is an enclosed building designed to trap heat and maintain a warmer internal environment for growing plants or crops.\" That covers the primary purpose. No need for extra details.</think>A greenhouse is an enclosed structure built to trap heat and create a warm, controlled indoor environment for growing plants or crops.",
+        "prompt_tokens": 30,
+        "image_tokens": 0,
+        "output_tokens": 121,
+        "prefill_ms": 597,
+        "generate_ms": 4136
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "<think>We need to answer from the notes only. The question: \"how much do I owe for the heater and by when?\" Looking at note [1]: Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. That gives amount (245.80 USD) and due date (15 March 2024). Note [2] is about bakery receipt from 16 March lists bread and coffee, which is irrelevant to heater.\n\nThus answer: You owe 245.80 USD for the greenhouse heater repair, and it's due by 15 March 2024. Cite as [1].\n\nWe should format citation like (see [1]) or just [n]. The instruction says \"Answer from these notes only and cite them as [n].\" So we can write: You owe 245.80 USD for the heater, and it is due on 15 March 2024 [1].\n\nLet's produce final answer.</think>You owe **245.80 USD** for the greenhouse heater repair, and it is due by **15 March 2024** [1].",
+        "prompt_tokens": 91,
+        "image_tokens": 0,
+        "output_tokens": 233,
+        "prefill_ms": 1596,
+        "generate_ms": 8907
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 1898,
+    "log_tail": ""
+  },
+  "lfm3-vl-2b": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "[{\"image_id\": 0, \"caption\": \"A New York Times newspaper from July 2, 1969, with the headline 'Men Walk on Moon' and a photo of an astronaut in space.\", \"source\": \"https://www.sciencedaily.com/english/newspaper/1969/07/02/new_york_times/1969-07-02-new-york-times-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-07-02-1969-",
+        "prompt_tokens": 265,
+        "image_tokens": 234,
+        "output_tokens": 160,
+        "prefill_ms": 5229,
+        "generate_ms": 5425
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "This picture contains an invoice. The total amount due is 245.80 USD and it must be paid by March 15, 2024.",
+        "prompt_tokens": 262,
+        "image_tokens": 231,
+        "output_tokens": 30,
+        "prefill_ms": 4952,
+        "generate_ms": 1032
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "[1].",
+        "prompt_tokens": 91,
+        "image_tokens": 0,
+        "output_tokens": 3,
+        "prefill_ms": 886,
+        "generate_ms": 95
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "Here is the text from the image:\n\nInvoice 2024-117\n\nGreenhouse heater repair\n\nTotal due: 245.80 USD\n\nPay by 15 March 2024",
+        "prompt_tokens": 262,
+        "image_tokens": 231,
+        "output_tokens": 38,
+        "prefill_ms": 4915,
+        "generate_ms": 1280
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 2355,
+    "log_tail": ""
+  },
+  "minicpm-v-4.6": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "The image shows a newspaper front page with the headline 'Men Walk on Moon,' detailing stories about astronauts landing, collecting rocks, and planting flags.",
+        "prompt_tokens": 221,
+        "image_tokens": 183,
+        "output_tokens": 29,
+        "prefill_ms": 18970,
+        "generate_ms": 1133
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "The image shows an invoice for a greenhouse heater repair with a total due of $245.80 USD, which needs to be paid by 15 March 2024.",
+        "prompt_tokens": 232,
+        "image_tokens": 194,
+        "output_tokens": 40,
+        "prefill_ms": 20268,
+        "generate_ms": 885
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "I need to check the invoice details for the greenhouse heater repair. The total amount is 245.80 USD and it's due on 15 March 2024. Therefore, you owe 245.80 USD by 15 March 2024.",
+        "prompt_tokens": 100,
+        "image_tokens": 0,
+        "output_tokens": 63,
+        "prefill_ms": 658,
+        "generate_ms": 1362
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "The image contains the following text: \"Invoice 2024-117 Greenhouse heater repair Total due: 245.80 USD Pay by 15 March 2024\". The text is presented in a simple, clear format, likely for easy reading and understanding of the invoice details.",
+        "prompt_tokens": 232,
+        "image_tokens": 194,
+        "output_tokens": 67,
+        "prefill_ms": 19950,
+        "generate_ms": 1500
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 2019,
+    "log_tail": ""
+  },
+  "minicpm-v-4": {
+    "requests": [
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "This is a newspaper front page with the headline \"MEN WALK ON MOON\".",
+        "prompt_tokens": 228,
+        "image_tokens": 192,
+        "output_tokens": 19,
+        "prefill_ms": 46290,
+        "generate_ms": 1352
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "This picture is an invoice for greenhouse heater repair.",
+        "prompt_tokens": 228,
+        "image_tokens": 192,
+        "output_tokens": 10,
+        "prefill_ms": 45811,
+        "generate_ms": 727
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "You owe 245.80 USD for the greenhouse heater repair, and you need to pay it by 15 March 2024.",
+        "prompt_tokens": 104,
+        "image_tokens": 0,
+        "output_tokens": 33,
+        "prefill_ms": 3622,
+        "generate_ms": 2261
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "Invoice 2024-117\nGreenhouse heater repair\nTotal due: 245.80 USD\nPay by 15 March 2024",
+        "prompt_tokens": 228,
+        "image_tokens": 192,
+        "output_tokens": 40,
+        "prefill_ms": 45321,
+        "generate_ms": 2836
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 4731,
+    "log_tail": ""
+  },
+  "minicpm5-2b": {
+    "requests": [
+      {
+        "mode": "ask",
+        "input": "In one sentence, what is a greenhouse used for?",
+        "ok": true,
+        "reply": "<think>\nWe are asked: \"In one sentence, what is a greenhouse used for?\" We need to answer in one sentence.\n The question is about the purpose of a greenhouse. A greenhouse is typically used for growing plants, especially in controlled environments like indoors or in cooler climates.\n So we can say: A greenhouse is used for growing plants in a controlled environment.\n But we must keep it concise and within one sentence.\n</think>\n\nA greenhouse is used to grow plants in a controlled environment.",
+        "prompt_tokens": 30,
+        "image_tokens": 0,
+        "output_tokens": 98,
+        "prefill_ms": 495,
+        "generate_ms": 4443
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "<think>\nWe are given notes [1] and [2]. The question is: \"how much do I owe for the heater and by when?\" We need to answer based only on these notes.\n\nFrom note [1]: Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024.\nSo we owe $245.80 for the heater, and it is due on 15 March 2024.\n\nFrom note [2]: The bakery receipt from 16 March lists bread and coffee. This seems unrelated to the question about the heater.\n\nThus, answer: I owe $245.80 by 15 March 2024.\n</think>\n\nBased on the notes provided:\n\n- From [1], Invoice 2024-117 details a greenhouse heater repair with a total of $245.80 USD due on 15 March 2024.\n- Note [2] does not provide information relevant to this question.\n\nTherefore, I owe $245.80 for the heater by 15 March 2024.",
+        "prompt_tokens": 90,
+        "image_tokens": 0,
+        "output_tokens": 221,
+        "prefill_ms": 1201,
+        "generate_ms": 9738
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 2633,
+    "log_tail": ""
+  }
+}
