@@ -4,10 +4,13 @@ import ai.onnxruntime.OnnxTensor
 import io.github.jalam1001.lsb.extraction.Rgb
 import java.io.File
 import java.nio.FloatBuffer
+import kotlin.math.atan2
 import kotlin.math.ceil
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 /** Reads printed text in pictures: screenshots, photos of signs or papers, scanned pages. */
 interface TextReader : AutoCloseable {
@@ -43,7 +46,10 @@ class PpOcr(dir: File, threads: Int = 4) : TextReader {
         val lines = ArrayList<OcrLine>()
         for (b in boxes) {
             val (text, conf) = recognise(img, b)
-            if (text.isNotBlank() && conf >= minLineConfidence) lines += OcrLine(text.trim(), conf, b[0], b[1], b[2], b[3])
+            if (text.isNotBlank() && conf >= minLineConfidence) {
+                val (l, t, r, bt) = b.bounds(img)
+                lines += OcrLine(text.trim(), conf, l, t, r, bt)
+            }
         }
         return OcrResult(order(lines))
     }
@@ -62,7 +68,25 @@ class PpOcr(dir: File, threads: Int = 4) : TextReader {
 
     // ---------------------------------------------------------------- detection
 
-    private fun detect(img: Rgb, maxSide: Int): List<IntArray> {
+    /**
+     * A text line as a rotated rectangle in detector coordinates: centre, the unit vector
+     * along the line, and the extents along it (u) and across it (v). [sx], [sy] scale
+     * detector coordinates to picture coordinates.
+     */
+    private class Box(val cx: Float, val cy: Float, val ex: Float, val ey: Float,
+                      val u0: Float, val u1: Float, val v0: Float, val v1: Float, val sx: Float, val sy: Float) {
+        val length get() = u1 - u0
+        val height get() = v1 - v0
+        /** Picture coordinates of the point at (u, v) along and across the line. */
+        fun at(u: Float, v: Float): Pair<Float, Float> = ((cx + u * ex - v * ey) * sx) to ((cy + u * ey + v * ex) * sy)
+        fun bounds(img: Rgb): List<Int> {
+            val pts = listOf(at(u0, v0), at(u1, v0), at(u0, v1), at(u1, v1))
+            return listOf(pts.minOf { it.first }.toInt().coerceIn(0, img.width - 1), pts.minOf { it.second }.toInt().coerceIn(0, img.height - 1),
+                pts.maxOf { it.first }.toInt().coerceIn(1, img.width), pts.maxOf { it.second }.toInt().coerceIn(1, img.height))
+        }
+    }
+
+    private fun detect(img: Rgb, maxSide: Int): List<Box> {
         val scale = min(1f, maxSide.toFloat() / max(img.width, img.height))
         val w = max(32, ((img.width * scale) / 32f).roundToInt() * 32)
         val h = max(32, ((img.height * scale) / 32f).roundToInt() * 32)
@@ -77,27 +101,26 @@ class PpOcr(dir: File, threads: Int = 4) : TextReader {
             }
         }
         val prob = run(det, input, longArrayOf(1, 3, h.toLong(), w.toLong())).first
-        return boxes(prob, w, h).map { b ->
-            // Back to the picture's own coordinates.
-            intArrayOf(
-                (b[0] * img.width / w).coerceIn(0, img.width - 1), (b[1] * img.height / h).coerceIn(0, img.height - 1),
-                (b[2] * img.width / w).coerceIn(1, img.width), (b[3] * img.height / h).coerceIn(1, img.height),
-            )
-        }.filter { it[2] - it[0] >= 4 && it[3] - it[1] >= 4 }
+        return boxes(prob, w, h, img.width.toFloat() / w, img.height.toFloat() / h)
     }
 
-    /** Connected regions of the probability map above the pixel threshold, scored and grown by the unclip ratio. */
-    private fun boxes(prob: FloatArray, w: Int, h: Int): List<IntArray> {
+    /**
+     * Connected regions of the probability map above the pixel threshold, kept when their mean
+     * probability passes [boxThreshold], fitted with a rotated rectangle (principal axes of the
+     * region, so tilted lines in photos are cut out straight) and grown by the unclip ratio.
+     */
+    private fun boxes(prob: FloatArray, w: Int, h: Int, sx: Float, sy: Float): List<Box> {
         val seen = BooleanArray(w * h)
-        val out = ArrayList<IntArray>()
+        val out = ArrayList<Box>()
         val stack = IntArray(w * h)
+        val members = IntArray(w * h)
         for (start in 0 until w * h) {
             if (seen[start] || prob[start] < pixelThreshold) continue
             var sp = 0; stack[sp++] = start; seen[start] = true
-            var x0 = w; var y0 = h; var x1 = 0; var y1 = 0; var sum = 0.0; var n = 0
+            var n = 0; var sum = 0.0; var mx = 0.0; var my = 0.0
             while (sp > 0) {
                 val i = stack[--sp]; val x = i % w; val y = i / w
-                x0 = min(x0, x); y0 = min(y0, y); x1 = max(x1, x); y1 = max(y1, y); sum += prob[i]; n++
+                members[n++] = i; sum += prob[i]; mx += x; my += y
                 for (d in intArrayOf(-1, 1, -w, w)) {
                     val j = i + d
                     if (j < 0 || j >= w * h || seen[j] || prob[j] < pixelThreshold) continue
@@ -105,25 +128,40 @@ class PpOcr(dir: File, threads: Int = 4) : TextReader {
                     seen[j] = true; stack[sp++] = j
                 }
             }
-            val bw = x1 - x0 + 1; val bh = y1 - y0 + 1
-            if (min(bw, bh) < 3 || sum / n < boxThreshold) continue
-            val offset = ceil((bw * bh) * 1.5 / (2.0 * (bw + bh))).toInt()
-            out += intArrayOf(max(0, x0 - offset), max(0, y0 - offset), min(w, x1 + 1 + offset), min(h, y1 + 1 + offset))
+            if (n < 6 || sum / n < boxThreshold) continue
+            mx /= n; my /= n
+            var sxx = 0.0; var syy = 0.0; var sxy = 0.0
+            for (k in 0 until n) { val dx = members[k] % w - mx; val dy = members[k] / w - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy }
+            val theta = 0.5 * atan2(2 * sxy, sxx - syy)
+            var ex = cos(theta).toFloat(); var ey = sin(theta).toFloat()
+            if (ex < 0) { ex = -ex; ey = -ey }
+            var u0 = Float.MAX_VALUE; var u1 = -Float.MAX_VALUE; var v0 = Float.MAX_VALUE; var v1 = -Float.MAX_VALUE
+            for (k in 0 until n) {
+                val dx = (members[k] % w - mx).toFloat(); val dy = (members[k] / w - my).toFloat()
+                val u = dx * ex + dy * ey; val v = -dx * ey + dy * ex
+                u0 = min(u0, u); u1 = max(u1, u); v0 = min(v0, v); v1 = max(v1, v)
+            }
+            u0 -= 0.5f; u1 += 0.5f; v0 -= 0.5f; v1 += 0.5f
+            val len = u1 - u0; val ht = v1 - v0
+            if (min(len, ht) < 3f) continue
+            val offset = (len * ht * 1.5f / (2f * (len + ht)))
+            out += Box(mx.toFloat(), my.toFloat(), ex, ey, u0 - offset, u1 + offset, v0 - offset, v1 + offset, sx, sy)
         }
         return out
     }
 
     // ---------------------------------------------------------------- recognition
 
-    private fun recognise(img: Rgb, b: IntArray): Pair<String, Float> {
-        val bw = b[2] - b[0]; val bh = b[3] - b[1]
+    private fun recognise(img: Rgb, b: Box): Pair<String, Float> {
         val h = 48
-        val w = min(1280, max(16, ceil(h * bw.toFloat() / bh).toInt()))
+        val w = min(1280, max(16, ceil(h * (b.length * b.sx) / (b.height * b.sy)).toInt()))
         val input = FloatArray(3 * w * h)
         for (y in 0 until h) {
-            val sy = b[1] + min(bh - 1, y * bh / h)
+            val v = b.v0 + (y + 0.5f) * b.height / h
             for (x in 0 until w) {
-                val p = img.argb[sy * img.width + b[0] + min(bw - 1, x * bw / w)]
+                val u = b.u0 + (x + 0.5f) * b.length / w
+                val (px, py) = b.at(u, v)
+                val p = sample(img, px, py)
                 val bgr = floatArrayOf((p and 0xff) / 255f, ((p shr 8) and 0xff) / 255f, ((p shr 16) and 0xff) / 255f)
                 for (c in 0..2) input[c * w * h + y * w + x] = (bgr[c] - 0.5f) / 0.5f
             }
@@ -142,6 +180,22 @@ class PpOcr(dir: File, threads: Int = 4) : TextReader {
             last = best
         }
         return sb.toString() to (if (confN > 0) confSum / confN else 0f)
+    }
+
+    /** Bilinear sample of the picture; points outside it read as the nearest edge pixel. */
+    private fun sample(img: Rgb, x: Float, y: Float): Int {
+        val fx = (x - 0.5f).coerceIn(0f, img.width - 1f); val fy = (y - 0.5f).coerceIn(0f, img.height - 1f)
+        val x0 = fx.toInt(); val y0 = fy.toInt(); val x1 = min(img.width - 1, x0 + 1); val y1 = min(img.height - 1, y0 + 1)
+        val ax = fx - x0; val ay = fy - y0
+        val p00 = img.argb[y0 * img.width + x0]; val p10 = img.argb[y0 * img.width + x1]
+        val p01 = img.argb[y1 * img.width + x0]; val p11 = img.argb[y1 * img.width + x1]
+        var out = 0xff shl 24
+        for (sh in intArrayOf(16, 8, 0)) {
+            val c = ((p00 shr sh) and 0xff) * (1 - ax) * (1 - ay) + ((p10 shr sh) and 0xff) * ax * (1 - ay) +
+                ((p01 shr sh) and 0xff) * (1 - ax) * ay + ((p11 shr sh) and 0xff) * ax * ay
+            out = out or (c.roundToInt().coerceIn(0, 255) shl sh)
+        }
+        return out
     }
 
     private fun run(session: ai.onnxruntime.OrtSession, input: FloatArray, shape: LongArray): Pair<FloatArray, LongArray> {

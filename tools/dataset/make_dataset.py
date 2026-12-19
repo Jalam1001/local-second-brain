@@ -304,6 +304,90 @@ class Cache<K, V>(private val max: Int) {
     note("Pictures/IMG_20240601_000000.jpg", "image", "corrupted JPEG", expect_status="FAILED")
 
 
+# Added for v0.1.1 (2026-12-19): text that only exists as pixels. Scanned PDF pages
+# (no text layer), a PDF with one typed and one scanned page, a phone screenshot of a
+# booking, and a photographed receipt. OCR has to read them.
+SCAN_WARRANTY = ["LAKESIDE APPLIANCES", "Water heater warranty certificate", "Model AquaHeat 50, serial WH-58213",
+                 "Installed on 12 June 2022 at 41 Elm Court", "Parts and labour covered until 12 June 2027",
+                 "Call 330-555-0144 for service"]
+SCAN_WARRANTY_2 = ["Warranty terms", "The tank is covered against leaks for ten years.", "Yearly flushing is required to keep the warranty."]
+HEATER_INVOICE = ["NORTHSIDE HEATING", "Invoice 2024-117", "Greenhouse heater repair: new thermostat and fan motor",
+                  "Labour 2 hours", "Total due: 245.80 USD", "Paid on 19 March 2024"]
+
+
+def paper(lines, size=(1240, 1754), font_px=40, tilt=0.6, seed=1, title_px=None):
+    """A page that looks scanned: off-white paper, speckle, a slight tilt, a little blur."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    rnd = random.Random(seed)
+    img = Image.new("RGB", size, (246, 243, 236))
+    d = ImageDraw.Draw(img)
+    for _ in range(size[0] * size[1] // 300):
+        x, y = rnd.randrange(size[0]), rnd.randrange(size[1]); g = rnd.randint(170, 225)
+        d.point((x, y), fill=(g, g, g - 6))
+    reg = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf", font_px)
+    bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", title_px or font_px + 8)
+    y = 140
+    for i, line in enumerate(lines):
+        d.text((110, y), line, font=bold if i == 0 else reg, fill=(28, 28, 32))
+        y += int((title_px or font_px) * 1.9) if i == 0 else int(font_px * 1.7)
+    img = img.rotate(tilt, resample=Image.BICUBIC, fillcolor=(246, 243, 236))
+    return img.filter(ImageFilter.GaussianBlur(0.6))
+
+
+def scanned_pdf(rel, pages, typed_first=None):
+    """A PDF whose pages are pictures only (typed_first: one normal text page before them)."""
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.utils import ImageReader
+    from reportlab.pdfgen import canvas
+    c = canvas.Canvas(path(rel), pagesize=A4)
+    if typed_first:
+        c.setFont("Helvetica-Bold", 14); c.drawString(60, 800, typed_first[0]); c.setFont("Helvetica", 11)
+        y = 770
+        for line in typed_first[1:]:
+            c.drawString(60, y, line); y -= 16
+        c.showPage()
+    for i, img in enumerate(pages):
+        buf = io.BytesIO(); img.save(buf, format="JPEG", quality=80); buf.seek(0)
+        c.drawImage(ImageReader(buf), 0, 0, width=A4[0], height=A4[1])
+        c.showPage()
+    c.save()
+
+
+def pixel_text():
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    scanned_pdf("Documents/Scans/scan_0001.pdf", [paper(SCAN_WARRANTY, seed=1), paper(SCAN_WARRANTY_2, seed=2, tilt=-0.4)])
+    note("Documents/Scans/scan_0001.pdf", "document", "scanned water heater warranty (no text layer)", ocr=True)
+    scanned_pdf("Documents/doc_0014.pdf", [paper(HEATER_INVOICE, seed=3, tilt=0.3)],
+                typed_first=["Greenhouse notes", "Winter plan: keep the greenhouse above 10 C.", "The heater broke in March and was repaired; the invoice is on the next page."])
+    note("Documents/doc_0014.pdf", "document", "greenhouse heater invoice (typed page and a scanned page)", ocr=True)
+
+    # A phone screenshot of a booking confirmation.
+    img = Image.new("RGB", (1080, 2340), (250, 250, 252)); d = ImageDraw.Draw(img)
+    sans = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 44)
+    bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 56)
+    small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 34)
+    d.rectangle([0, 0, 1080, 90], fill=(30, 30, 34)); d.text((40, 22), "9:41", font=small, fill=(255, 255, 255))
+    d.rounded_rectangle([50, 220, 1030, 1220], radius=40, fill=(255, 255, 255), outline=(220, 220, 228), width=3)
+    d.text((100, 280), "Booking confirmed", font=bold, fill=(20, 110, 60))
+    for i, line in enumerate(["Riverside Climbing Gym", "Intro to bouldering class", "Saturday 13 April, 10:00", "Confirmation code K7Q42", "Bring indoor shoes"]):
+        d.text((100, 420 + i * 120), line, font=sans, fill=(30, 30, 40))
+    img.save(path("Pictures/Screenshots/Screenshot_20240409_183015.png"))
+    note("Pictures/Screenshots/Screenshot_20240409_183015.png", "image", "screenshot of a climbing gym booking", ocr=True)
+
+    # A photographed receipt: a paper slip on a wooden table, at an angle, saved as a camera JPEG.
+    table = Image.new("RGB", (1600, 1200), (122, 84, 52)); td = ImageDraw.Draw(table)
+    rnd = random.Random(5)
+    for y in range(0, 1200, 3):
+        c = 110 + int(18 * ((y // 37) % 3)) + rnd.randint(-6, 6); td.line([(0, y), (1600, y)], fill=(c, int(c * 0.7), int(c * 0.45)))
+    slip = paper(["MAPLE STREET BAKERY", "Sourdough loaf      6.50", "Cinnamon rolls (4)  7.75", "TOTAL              14.25",
+                  "Card payment, thank you!"], size=(820, 1000), font_px=42, title_px=46, tilt=0, seed=6)
+    slip = slip.rotate(7, expand=True, resample=Image.BICUBIC, fillcolor=(122, 84, 52))
+    table.paste(slip, (360, 60))
+    table = table.filter(ImageFilter.GaussianBlur(0.8))
+    table.save(path("DCIM/Camera/IMG_20240316_084210.jpg"), quality=88)
+    note("DCIM/Camera/IMG_20240316_084210.jpg", "image", "photo of a bakery receipt", ocr=True)
+
+
 def photos():
     boards = commons(["printed circuit board", "circuit board", "PCB electronics", "motherboard"], 4)
     photo("DCIM/Camera/IMG_20240203_141122.jpg", boards[0], "photo of a circuit board (electronic equipment)")
@@ -438,7 +522,7 @@ def attribution():
 
 if __name__ == "__main__":
     os.makedirs(FILES, exist_ok=True)
-    documents(); rendered_images(); photos(); audio(); video(); apks()
+    documents(); rendered_images(); pixel_text(); photos(); audio(); video(); apks()
     shutil.rmtree(os.path.join(OUT, "tmp"), ignore_errors=True)
     json.dump(manifest, open(os.path.join(OUT, "manifest.json"), "w"), indent=2)
     attribution()

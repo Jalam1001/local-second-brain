@@ -78,6 +78,16 @@ class OcrTest {
         for (w in listOf("lease", "tenant", "1450", "deposit", "youngstown")) assertTrue(w in text, "'$w' not read: ${got.text}")
     }
 
+    @Test fun readsTiltedLines() {
+        ready()
+        val lines = listOf("MAPLE STREET BAKERY", "Sourdough loaf 6.50", "Cinnamon rolls 7.75", "TOTAL 14.25")
+        val got = ocr.read(picture(1200, 900, lines, 46, tilt = 0.12, noise = true), 1280)
+        report.append("tilted 7 degrees: ${got.lines.size} lines: %s\n".format(got.text.replace("\n", " | ")))
+        write()
+        val text = norm(got.text)
+        for (w in listOf("maple", "bakery", "sourdough", "6.50", "14.25")) assertTrue(w in text, "'$w' not read: ${got.text}")
+    }
+
     @Test fun picturesWithoutTextGiveLittle() {
         ready()
         val w = 800; val h = 600
