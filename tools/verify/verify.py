@@ -548,11 +548,15 @@ def main():
         tap_id(xml, "tab_ask"); time.sleep(1)
         def ask(words):
             tap_id(ui_dump(), "query"); time.sleep(0.5)
-            sh("input keyevent 123 " + " ".join(["67"] * 70), check=False)  # end of field, then delete what was typed before
+            # Clear the field wherever the tap put the cursor: delete backwards and forwards.
+            sh("input keyevent " + " ".join(["67"] * 90 + ["112"] * 90), check=False)
             sh("input text '" + "%s".join(words.split()) + "'")
             sh("input keyevent 111", check=False)  # hide keyboard
+            typed = re.search(r'text="([^"]*)"[^>]*resource-id="query"|resource-id="query"[^>]*text="([^"]*)"', ui_dump())
+            asked.append((words, (typed.group(1) or typed.group(2)) if typed else None))
             time.sleep(0.5)
             tap_id(ui_dump(), "ask")
+        asked = []
         # 1. A picture found only by its look: results and the summary of what and where appear at once.
         ask("Find a poster about artificial intelligence")
         time.sleep(8)
@@ -574,10 +578,11 @@ def main():
         ev.append(shot("03b_ui_model_answer"))
         tap_id(xml, "tab_folders"); time.sleep(1.5); ev.append(shot("04_ui_folders"))
         tap_id(ui_dump(), "tab_setup"); time.sleep(1.5); ev.append(shot("05_ui_setup"))
-        ok = poster_ok and llm_ui
+        typed_ok = all(t is None or t.strip() == w for w, t in asked)
+        ok = poster_ok and llm_ui and typed_ok
         record("V15", "User interface: ask a question, see the answer, results with locations; folders and setup screens",
                "poster question: results with locations and the summary at once; Carl Jung question: the local model's answer with the source file",
-               f"poster question shown correctly: {poster_ok}; model answer shown for Carl Jung: {llm_ui}", ok, ev)
+               f"poster question shown correctly: {poster_ok}; model answer shown for Carl Jung: {llm_ui}; question fields held {[t for _, t in asked]}", ok, ev)
     check("V15", "UI", "answer and results", v15)
 
     # ---------------------------------------------------------------- V16 offline
