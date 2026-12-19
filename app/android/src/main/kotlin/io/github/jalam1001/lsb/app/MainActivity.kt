@@ -338,9 +338,6 @@ private fun SetupScreen() {
         Text("Text model (all-MiniLM-L6-v2): " + if (textOk) "installed" else "not installed", modifier = Modifier.testTag("model_text"))
         Text("Image model (CLIP ViT-B/32): " + if (visOk) "installed" else "not installed", modifier = Modifier.testTag("model_visual"))
         Text("Text reader for pictures and scanned pages (PP-OCRv5): " + if (ocrOk) "installed" else "not installed, download the models again to add it", modifier = Modifier.testTag("model_ocr"))
-        val usedMb = remember(tick) { (LlmCatalog.models.filter { app.llm.isInstalled(it) }.sumOf { it.bytes } +
-            (if (app.models.missingFiles().isEmpty()) io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes else 0L)) / 1_000_000 }
-        Text("Models on this phone use $usedMb MB. Remove a model you no longer test to free its space.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("models_storage"))
         if (st.running && st.source == "found on phone") Text("Checking models kept on this phone from an earlier install")
         Text("They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
             style = MaterialTheme.typography.bodyMedium)
