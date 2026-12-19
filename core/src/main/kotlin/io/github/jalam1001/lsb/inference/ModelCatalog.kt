@@ -1,7 +1,7 @@
 package io.github.jalam1001.lsb.inference
 
 /**
- * The models v0.1 uses, pinned to exact files and SHA-256 checksums
+ * The search and text-reading models, pinned to exact files and SHA-256 checksums
  * (docs/model-selection.md explains the choice). Files are downloaded once
  * during setup, or imported from a folder; afterwards everything runs offline.
  */
@@ -31,6 +31,10 @@ object ModelCatalog {
         ModelFile("visual", "clip/vision_model.onnx", hf(CLIP_REPO, CLIP_REV, "onnx/vision_model_quantized.onnx"), "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299", 89117001L, "MIT"),
         ModelFile("visual", "clip/vocab.json", hf(CLIP_REPO, CLIP_REV, "vocab.json"), "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363", 862328L, "MIT"),
         ModelFile("visual", "clip/merges.txt", hf(CLIP_REPO, CLIP_REV, "merges.txt"), "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a", 524619L, "MIT"),
+        // PP-OCRv5 mobile (PaddleOCR): reads text in pictures and scanned pages.
+        ModelFile("ocr", "ocr/det.onnx", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/e6f4fa85f00e168c862bc462aebca69eef9b3d3d/inference.onnx", "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d", 4826518L, "Apache-2.0"),
+        ModelFile("ocr", "ocr/rec.onnx", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/inference.onnx", "da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092", 16534782L, "Apache-2.0"),
+        ModelFile("ocr", "ocr/rec.yml", "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx/resolve/ed152b8b495f84de93cda5709d768548a9127622/inference.yml", "5dfeb2777f6d0db8177d8128a8acfcf6e6276dc4ac73ea3bf0dc06d6a5e85d8e", 148345L, "Apache-2.0"),
     )
 
     val totalBytes: Long get() = files.sumOf { it.bytes }

@@ -70,6 +70,14 @@ class MemoryIndexStore : IndexStore {
         version++
     }
 
+    @Synchronized override fun appendChunks(fileId: Long, chunks: List<Chunk>, vectors: List<PendingVector>) {
+        if (files[fileId] == null) return
+        val byOrdinal = HashMap<Int, Long>()
+        for (c in chunks) { val id = nextId++; this.chunks[id] = c.copy(id = id, fileId = fileId); byOrdinal[c.ordinal] = id }
+        for (v in vectors) { val cid = byOrdinal[v.ordinal] ?: continue; this.vectors.getOrPut(v.space) { LinkedHashMap() }[cid] = v.vector }
+        version++
+    }
+
     @Synchronized override fun file(id: Long) = files[id]
     @Synchronized override fun fileByLocation(location: String) = files.values.firstOrNull { it.location == location }
     @Synchronized override fun files(category: Category?, status: IndexStatus?, limit: Int, offset: Int) =

@@ -49,6 +49,9 @@ interface IndexStore {
     /** Atomically replaces a file's metadata, chunks and vectors, and sets its status. */
     fun storeResult(fileId: Long, status: IndexStatus, error: String?, metadata: Map<String, String>, chunks: List<Chunk>, vectors: List<PendingVector>)
 
+    /** Adds chunks (and their vectors) to a file that is already indexed, e.g. a picture's description written later. */
+    fun appendChunks(fileId: Long, chunks: List<Chunk>, vectors: List<PendingVector>)
+
     fun file(id: Long): FileRecord?
     fun fileByLocation(location: String): FileRecord?
     fun files(category: Category? = null, status: IndexStatus? = null, limit: Int = 1000, offset: Int = 0): List<FileRecord>

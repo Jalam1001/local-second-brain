@@ -39,6 +39,11 @@ data class IndexProgress(
     val cancelled: Boolean = false,
     val error: String? = null,
     val recentErrors: List<String> = emptyList(),
+    /** Pictures waiting for a description, and how many got one in this run (the describing pass runs after indexing). */
+    val toDescribe: Int = 0,
+    val described: Int = 0,
+    val describeFailed: Int = 0,
+    val lastDescribeMillis: Long? = null,
 ) {
     val elapsedMillis: Long? get() = startedAtMillis?.let { (finishedAtMillis ?: System.currentTimeMillis()) - it }
 }
@@ -57,7 +62,14 @@ class Indexer(
     private val visualEncoder: () -> VisualEncoder?,
     private val access: FileAccess,
     var limits: Limits = Limits(),
+    /** The picture describer when it is installed and allowed to run now; null skips the describing pass. */
+    private val describer: () -> io.github.jalam1001.lsb.inference.PictureDescriber? = { null },
+    /** Decodes a picture for the describer (downsampled; the describer limits its own resolution). */
+    private val decodePicture: (String) -> io.github.jalam1001.lsb.extraction.Rgb? = { null },
 ) {
+    companion object {
+        const val DESCRIPTION = "description"
+    }
     private val cancel = AtomicBoolean(false)
     @Volatile var progress = IndexProgress(); private set
     private val listeners = ArrayList<(IndexProgress) -> Unit>()
@@ -112,12 +124,46 @@ class Indexer(
                 p = p.copy(processed = p.processed + 1, recentErrors = errors.takeLast(20))
                 update(p)
             }
+            if (!p.cancelled) p = describePass(p)
             finish(p)
         } catch (t: Throwable) {
             finish(p.copy(error = t.toString()))
         } finally {
             runCatching { visualEncoder()?.releaseImageModel() }
         }
+    }
+
+    /** Pictures that are indexed but have no description yet, newest file names first. */
+    fun undescribed(): List<io.github.jalam1001.lsb.model.FileRecord> =
+        store.files(Category.IMAGE, IndexStatus.INDEXED, limit = 100000).filter { f -> store.chunksOf(f.id).none { it.locator == DESCRIPTION } }
+
+    /**
+     * Describes pictures that have no description yet, one at a time, and adds each description
+     * as a passage of the picture (searchable by words, shown with results, read by the answer model).
+     * Audio and video are not described. Stops on cancel; the next run continues with the rest.
+     */
+    private fun describePass(start: IndexProgress): IndexProgress {
+        val d = runCatching { describer() }.getOrNull() ?: return start
+        val todo = undescribed()
+        var p = start.copy(phase = "describing", toDescribe = todo.size)
+        update(p)
+        val text = textEncoder()
+        for (f in todo) {
+            if (cancel.get()) { p = p.copy(cancelled = true); break }
+            update(p.copy(current = f.name))
+            val desc = try {
+                decodePicture(f.location)?.let { d.describe(it) }
+            } catch (e: OutOfMemoryError) { null } catch (e: Exception) { null }
+            val clean = desc?.text?.let { io.github.jalam1001.lsb.inference.PictureDescriber.clean(it) }.orEmpty()
+            if (desc == null || clean.length < 3) { p = p.copy(describeFailed = p.describeFailed + 1); update(p); continue }
+            val ordinal = (store.chunksOf(f.id).maxOfOrNull { it.ordinal } ?: -1) + 1
+            val chunk = Chunk(ordinal = ordinal, sourceType = SourceType.GENERATED, locator = DESCRIPTION, text = clean)
+            val vecs = text?.encode(listOf(clean))?.let { listOf(PendingVector(ordinal, Spaces.TEXT, it[0])) } ?: emptyList()
+            store.appendChunks(f.id, listOf(chunk), vecs)
+            p = p.copy(described = p.described + 1, lastDescribeMillis = desc.millis)
+            update(p)
+        }
+        return p
     }
 
     private fun finish(p: IndexProgress) = update(p.copy(running = false, phase = if (p.cancelled) "cancelled" else "done", current = null, finishedAtMillis = System.currentTimeMillis()))

@@ -150,6 +150,24 @@ class SqlIndexStore(private val db: SqlDb) : IndexStore {
         bump()
     }
 
+    @Synchronized override fun appendChunks(fileId: Long, chunks: List<Chunk>, vectors: List<PendingVector>) {
+        db.transaction {
+            if (db.query("SELECT 1 FROM files WHERE id = ?", listOf(fileId)) { 1 }.isEmpty()) return@transaction
+            val byOrdinal = HashMap<Int, Long>()
+            for (c in chunks) {
+                val id = db.insert("INSERT INTO chunks(file_id, ordinal, source_type, locator, text) VALUES (?,?,?,?,?)",
+                    listOf(fileId, c.ordinal, c.sourceType.name, c.locator, c.text))
+                if (c.text.isNotBlank()) db.exec("INSERT INTO chunk_fts(docid, text) VALUES (?, ?)", listOf(id, c.text))
+                byOrdinal[c.ordinal] = id
+            }
+            for (v in vectors) {
+                val cid = byOrdinal[v.ordinal] ?: continue
+                db.exec("INSERT OR REPLACE INTO vectors(chunk_id, space, vec) VALUES (?,?,?)", listOf(cid, v.space, toBlob(v.vector)))
+            }
+        }
+        bump()
+    }
+
     @Synchronized override fun file(id: Long) = db.query("SELECT $fileCols FROM files WHERE id = ?", listOf(id), ::fileRow).firstOrNull()
     @Synchronized override fun fileByLocation(location: String) =
         db.query("SELECT $fileCols FROM files WHERE location = ?", listOf(location), ::fileRow).firstOrNull()

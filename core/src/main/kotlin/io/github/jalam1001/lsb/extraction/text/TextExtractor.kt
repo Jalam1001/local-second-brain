@@ -20,12 +20,23 @@ fun interface PdfTextReader {
     fun read(bytes: ByteArray, maxChars: Int): Pair<List<String>, String?>
 }
 
+/** Renders one page of a PDF as a picture, for reading scanned pages with OCR (PdfRenderer on Android). */
+fun interface PdfPageRenderer {
+    /** Page index from 0; longSide is the picture's longer side in pixels. Null if the page cannot be rendered. */
+    fun render(location: String, page: Int, longSide: Int): io.github.jalam1001.lsb.extraction.Rgb?
+}
+
 /**
  * Text and document extraction (PRD section 5.1): TXT, Markdown, HTML, PDF,
  * DOCX, CSV/TSV, JSON, plus subtitle files. File content is treated purely as
  * data; nothing in it is interpreted as an instruction.
  */
-class TextExtractor(private val pdf: PdfTextReader?) : Extractor {
+class TextExtractor(
+    private val pdf: PdfTextReader?,
+    private val renderer: PdfPageRenderer? = null,
+    /** Reads scanned pages (pages without a text layer); null when the OCR model is not installed. */
+    private val ocr: () -> io.github.jalam1001.lsb.inference.TextReader? = { null },
+) : Extractor {
     private val plain = setOf("txt", "md", "log", "srt", "vtt")
     override fun supports(format: String) =
         format in plain || format in setOf("html", "csv", "tsv", "json", "docx") || (format == "pdf" && pdf != null)
@@ -58,7 +69,20 @@ class TextExtractor(private val pdf: PdfTextReader?) : Extractor {
                 val (pages, title) = pdf!!.read(bytes, limits.maxTextChars)
                 title?.takeIf { it.isNotBlank() }?.let { meta["title"] = it.trim() }
                 meta["pages"] = pages.size.toString()
-                pages.mapIndexed { i, p -> Chunker.Section("page ${i + 1}", p) }
+                val reader = if (renderer != null) runCatching { ocr() }.getOrNull() else null
+                var scanned = 0
+                pages.mapIndexed { i, p ->
+                    if (reader != null && p.count { it.isLetterOrDigit() } < 20 && scanned < MAX_SCANNED_PAGES) {
+                        // No text layer on this page: read the page as a picture.
+                        val img = runCatching { renderer!!.render(file.location, i, 1600) }.getOrNull()
+                        val read = img?.let { runCatching { reader.read(it, 1600).text }.getOrNull() }.orEmpty()
+                        if (read.count { it.isLetterOrDigit() } >= 3) {
+                            scanned++
+                            return@mapIndexed Chunker.Section("page ${i + 1} (read from the page image)", read)
+                        }
+                    }
+                    Chunker.Section("page ${i + 1}", p)
+                }.also { if (scanned > 0) meta["pages_read_by_ocr"] = scanned.toString() }
             }
             else -> throw UnsupportedFormatException("format ${file.format} is not a text format")
         }
@@ -66,7 +90,7 @@ class TextExtractor(private val pdf: PdfTextReader?) : Extractor {
         val chunks = ArrayList<Chunk>()
         chunks += metadataChunk(file, meta)
         val body = Chunker.chunk(sections, limits, startOrdinal = 1)
-        if (body.isEmpty()) warnings += if (file.format == "pdf") "no text layer found (scanned PDFs need OCR, planned for v0.3)" else "no readable text found"
+        if (body.isEmpty()) warnings += if (file.format == "pdf") "no text found, neither in a text layer nor by reading the pages" else "no readable text found"
         chunks += body
         meta["passages"] = body.size.toString()
         return Extraction(meta, chunks, warnings = warnings)
@@ -99,6 +123,9 @@ class TextExtractor(private val pdf: PdfTextReader?) : Extractor {
     }
 
     companion object {
+        /** Scanned pages read per PDF; each takes about a second or two on a phone. */
+        const val MAX_SCANNED_PAGES = 50
+
         fun decode(bytes: ByteArray, limits: Limits): String {
             val charset = when {
                 bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte() -> Charsets.UTF_8

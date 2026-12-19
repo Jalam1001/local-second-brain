@@ -23,7 +23,11 @@ interface ImagePlatform {
  * Image extraction (PRD section 5.2): metadata as text, and the pixels for a
  * CLIP visual embedding so images can be found by describing what they show.
  */
-class ImageExtractor(private val platform: ImagePlatform) : Extractor {
+class ImageExtractor(
+    private val platform: ImagePlatform,
+    /** Reads text in the picture (screenshots, signs, papers); null when the OCR model is not installed. */
+    private val ocr: () -> io.github.jalam1001.lsb.inference.TextReader? = { null },
+) : Extractor {
     override fun supports(format: String) = format in setOf("jpg", "png", "webp", "gif", "heic", "bmp")
 
     override fun extract(file: FileRecord, access: FileAccess, limits: Limits): Extraction {
@@ -33,12 +37,24 @@ class ImageExtractor(private val platform: ImagePlatform) : Extractor {
         if (file.format == "gif") runCatching { gifFrames(access.readBytes(file.location, limits.maxImageBytes.toInt())) }.getOrNull()
             ?.takeIf { it > 1 }?.let { meta["frames"] = it.toString() }
         val text = describe(file, meta)
-        val chunk = Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = null, text = text)
+        val chunks = arrayListOf(Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = null, text = text))
+        val reader = runCatching { ocr() }.getOrNull()
+        if (reader != null) {
+            val px = runCatching { platform.decode(file.location, 1080) }.getOrNull()
+            val found = px?.let { runCatching { reader.read(it, 1280) }.getOrNull() }
+            val words = found?.text.orEmpty()
+            if (words.count { it.isLetterOrDigit() } >= 3) {
+                meta["text_lines"] = found!!.lines.size.toString()
+                chunks += io.github.jalam1001.lsb.extraction.Chunker.chunk(listOf(io.github.jalam1001.lsb.extraction.Chunker.Section(TEXT_IN_PICTURE, words)), limits, startOrdinal = 1)
+            }
+        }
         val visual = VisualItem(null) { platform.decode(file.location, 448) }
-        return Extraction(meta, listOf(chunk), listOf(visual))
+        return Extraction(meta, chunks, listOf(visual))
     }
 
     companion object {
+        const val TEXT_IN_PICTURE = "text in the picture"
+
         fun describe(file: FileRecord, meta: Map<String, String>) = buildString {
             append("Image ").append(file.name).append(" (").append(file.format.uppercase()).append(")")
             val w = meta["width"]; val h = meta["height"]
