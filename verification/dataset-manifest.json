@@ -132,6 +132,11 @@
       "topic": "photo of a bicycle (distractor)",
       "source": "Wikimedia Commons"
     },
+    "DCIM/Camera/IMG_20240307_101500.jpg": {
+      "category": "image",
+      "topic": "photo of a red rose",
+      "source": "Wikimedia Commons"
+    },
     "Music/Recordings/rec_0001.mp3": {
       "category": "audio",
       "topic": "neural networks lecture (sidecar transcript)"
@@ -276,13 +281,13 @@
       "file": "DCIM/Camera/IMG_20240304_080404.jpg"
     },
     {
-      "title": "File:RS 42471-12 PCB.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RS_42471-12_PCB.jpg/1280px-RS_42471-12_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "page": "https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg",
+      "title": "File:Red rose with black background.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Red_rose_with_black_background.jpg/1280px-Red_rose_with_black_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_rose_with_black_background.jpg",
       "license": "CC BY-SA 4.0",
-      "artist": "Mister rf",
-      "query": "printed circuit board",
-      "file": "Movies/VID_20240220_150000.mp4 (frames)"
+      "artist": "Laitche",
+      "query": "red rose flower",
+      "file": "DCIM/Camera/IMG_20240307_101500.jpg"
     },
     {
       "title": "File:SEG DVD 430 - Printed circuit board-4276.jpg",
@@ -290,6 +295,15 @@
       "page": "https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
       "license": "CC BY-SA 4.0",
       "artist": "Raimond Spekking",
+      "query": "printed circuit board",
+      "file": "Movies/VID_20240220_150000.mp4 (frames)"
+    },
+    {
+      "title": "File:RS 42471-12 PCB.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RS_42471-12_PCB.jpg/1280px-RS_42471-12_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mister rf",
       "query": "printed circuit board",
       "file": "Movies/VID_20240220_150000.mp4 (frames)"
     }
@@ -329,19 +343,19 @@
   ],
   "video_boards": [
     {
-      "title": "File:RS 42471-12 PCB.jpg",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RS_42471-12_PCB.jpg/1280px-RS_42471-12_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "page": "https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg",
-      "license": "CC BY-SA 4.0",
-      "artist": "Mister rf",
-      "query": "printed circuit board"
-    },
-    {
       "title": "File:SEG DVD 430 - Printed circuit board-4276.jpg",
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/SEG_DVD_430_-_Printed_circuit_board-4276.jpg/1280px-SEG_DVD_430_-_Printed_circuit_board-4276.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "page": "https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
       "license": "CC BY-SA 4.0",
       "artist": "Raimond Spekking",
+      "query": "printed circuit board"
+    },
+    {
+      "title": "File:RS 42471-12 PCB.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/RS_42471-12_PCB.jpg/1280px-RS_42471-12_PCB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mister rf",
       "query": "printed circuit board"
     }
   ]

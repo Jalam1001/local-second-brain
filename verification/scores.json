@@ -60,6 +60,12 @@
     "visual": 0.24104051291942596
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.16942934691905975,
+    "visual": 0.2269124984741211
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.5573495626449585,
@@ -147,7 +153,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.13068389892578125,
-    "visual": 0.2679314911365509
+    "visual": 0.26922929286956787
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -299,6 +305,12 @@
     "visual": 0.23208066821098328
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.03463422879576683,
+    "visual": 0.21449688076972961
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.20629726350307465
@@ -383,7 +395,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.10325397551059723,
-    "visual": 0.25849559903144836
+    "visual": 0.25700438022613525
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -534,6 +546,12 @@
     "visual": 0.21984225511550903
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.0632285475730896,
+    "visual": 0.2176307588815689
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.14216744899749756
@@ -620,7 +638,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.11830117553472519,
-    "visual": 0.2362474501132965
+    "visual": 0.23586522042751312
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -769,6 +787,12 @@
     "visual": 0.22310136258602142
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.11688525229692459,
+    "visual": 0.21197856962680817
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.07614992558956146
@@ -854,7 +878,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.05114121735095978,
-    "visual": 0.2221403419971466
+    "visual": 0.2200648933649063
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -1004,6 +1028,12 @@
     "visual": 0.2328268438577652
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.21794146299362183,
+    "visual": 0.22071796655654907
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.10332351922988892
@@ -1088,7 +1118,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.0873776376247406,
-    "visual": 0.2369096428155899
+    "visual": 0.23682717978954315
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -1239,6 +1269,12 @@
     "visual": 0.2219991385936737
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.017711704596877098,
+    "visual": 0.2137591391801834
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.20749135315418243
@@ -1324,7 +1360,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.1927517205476761,
-    "visual": 0.2357763946056366
+    "visual": 0.23413537442684174
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -1475,6 +1511,12 @@
     "visual": 0.20436131954193115
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.0740993395447731,
+    "visual": 0.22869685292243958
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.13095298409461975
@@ -1561,7 +1603,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.0525534562766552,
-    "visual": 0.2398303747177124
+    "visual": 0.23910380899906158
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -1712,6 +1754,12 @@
     "visual": 0.22417587041854858
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.15395885705947876,
+    "visual": 0.22207708656787872
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.27431604266166687
@@ -1798,7 +1846,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.10197784751653671,
-    "visual": 0.2433701753616333
+    "visual": 0.24461837112903595
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -1949,6 +1997,12 @@
     "visual": 0.20660574734210968
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": -0.0017314370488747954,
+    "visual": 0.17540700733661652
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.16113726794719696
@@ -2033,7 +2087,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.0021890674252063036,
-    "visual": 0.2815977931022644
+    "visual": 0.2781062126159668
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -2184,6 +2238,12 @@
     "visual": 0.22132094204425812
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.12539519369602203,
+    "visual": 0.2055424451828003
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.05861348658800125
@@ -2269,7 +2329,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.024128925055265427,
-    "visual": 0.21861428022384644
+    "visual": 0.2210208773612976
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -2421,6 +2481,12 @@
     "visual": 0.20625793933868408
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.030405675992369652,
+    "visual": 0.20758309960365295
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.1354030966758728
@@ -2507,7 +2573,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.09950203448534012,
-    "visual": 0.24856941401958466
+    "visual": 0.24659690260887146
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -2658,6 +2724,12 @@
     "visual": 0.22132094204425812
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.12539519369602203,
+    "visual": 0.2055424451828003
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.05861348658800125
@@ -2743,7 +2815,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.024128925055265427,
-    "visual": 0.21861428022384644
+    "visual": 0.2210208773612976
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -2895,6 +2967,12 @@
     "visual": 0.2312464416027069
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.16658887267112732,
+    "visual": 0.1943686604499817
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.04255257919430733
@@ -2979,7 +3057,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.16180334985256195,
-    "visual": 0.2135152965784073
+    "visual": 0.20816867053508759
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -3128,6 +3206,12 @@
     "visual": 0.21352314949035645
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": -0.024082351475954056,
+    "visual": 0.22559654712677002
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.06515780091285706
@@ -3214,7 +3298,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.03712671250104904,
-    "visual": 0.23263448476791382
+    "visual": 0.22923560440540314
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -3365,6 +3449,12 @@
     "visual": 0.2184469997882843
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.03031960502266884,
+    "visual": 0.21762672066688538
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.07296158373355865
@@ -3449,7 +3539,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.06051965057849884,
-    "visual": 0.21536129713058472
+    "visual": 0.21365705132484436
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -3600,6 +3690,12 @@
     "visual": 0.1953166276216507
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.15068241953849792,
+    "visual": 0.1852770745754242
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.07020068168640137
@@ -3684,7 +3780,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.09270748496055603,
-    "visual": 0.20968087017536163
+    "visual": 0.20623932778835297
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -3835,6 +3931,12 @@
     "visual": 0.21411150693893433
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.17652979493141174,
+    "visual": 0.2057807296514511
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.1294909417629242
@@ -3919,7 +4021,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.06229989975690842,
-    "visual": 0.2176464945077896
+    "visual": 0.2165972888469696
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -4068,6 +4170,12 @@
     "visual": 0.21771354973316193
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.12034224718809128,
+    "visual": 0.1873808056116104
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.16588468849658966
@@ -4153,7 +4261,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.010791261680424213,
-    "visual": 0.20946037769317627
+    "visual": 0.21014191210269928
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -4304,6 +4412,12 @@
     "visual": 0.2196163833141327
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.1681964248418808,
+    "visual": 0.20269988477230072
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.1136222630739212
@@ -4388,7 +4502,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.14599011838436127,
-    "visual": 0.24278785288333893
+    "visual": 0.24075773358345032
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -4539,6 +4653,12 @@
     "visual": 0.2112935334444046
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.1817331463098526,
+    "visual": 0.21793963015079498
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.09013201296329498
@@ -4623,7 +4743,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.07499808073043823,
-    "visual": 0.2312500774860382
+    "visual": 0.22784635424613953
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -4774,6 +4894,12 @@
     "visual": 0.17383511364459991
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.19900169968605042,
+    "visual": 0.18001201748847961
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.042990393936634064
@@ -4858,7 +4984,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.10434050112962723,
-    "visual": 0.20713338255882263
+    "visual": 0.20740455389022827
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -5009,6 +5135,12 @@
     "visual": 0.19459493458271027
    },
    {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.17189572751522064,
+    "visual": 0.1967855840921402
+   },
+   {
     "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
     "category": "document",
     "text": 0.09069816768169403
@@ -5093,7 +5225,7 @@
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
     "category": "video",
     "text": 0.1614062488079071,
-    "visual": 0.2357570081949234
+    "visual": 0.23804551362991333
    },
    {
     "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
@@ -5178,6 +5310,493 @@
     "category": "image",
     "text": 0.13144882023334503,
     "visual": 0.22530516982078552
+   }
+  ]
+ },
+ "P01": {
+  "subject": "rose",
+  "visual_phrase": "a photo of rose",
+  "categories": [],
+  "visual_intent": false,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.08658964931964874,
+    "visual": 0.1990865170955658
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.12708407640457153,
+    "visual": 0.19073735177516937
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.07874378561973572,
+    "visual": 0.20710381865501404
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.06337107717990875,
+    "visual": 0.17367933690547943
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.10428579896688461,
+    "visual": 0.189057394862175
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.0777570977807045,
+    "visual": 0.2037990838289261
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.04827915504574776,
+    "visual": 0.19865617156028748
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.06966367363929749,
+    "visual": 0.18484339118003845
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.0990731418132782,
+    "visual": 0.2248890995979309
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.526365339756012,
+    "visual": 0.30410075187683105,
+    "keyword": 1
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.08076173067092896
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.11236860603094101,
+    "keyword": 1
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.04845023155212402
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.026200175285339355
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.05814186483621597
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.04356834292411804
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.08012358099222183
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.21109077334403992,
+    "keyword": 1
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.13213863968849182
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.08821558952331543
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": 0.027051305398344994
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.07551944255828857
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.07831224054098129
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.053366612643003464
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.12130153179168701
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.05776156857609749,
+    "visual": 0.15642258524894714
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.08537374436855316,
+    "visual": 0.2027691900730133
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.0969947800040245,
+    "visual": 0.20443066954612732
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.06706251949071884,
+    "visual": 0.1926438957452774
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.1524486392736435
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.10322348028421402
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.09042378515005112
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.012215815484523773
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.01175437867641449
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.1589668244123459
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.07370852679014206,
+    "visual": 0.15244559943675995
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.09370879083871841,
+    "visual": 0.20923395454883575
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.08815215528011322,
+    "visual": 0.2040429562330246
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.042713992297649384,
+    "visual": 0.17974819242954254
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.09837625175714493,
+    "visual": 0.1889074444770813
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.1079578548669815,
+    "visual": 0.19299978017807007
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.10290178656578064,
+    "visual": 0.22796180844306946
+   }
+  ]
+ },
+ "P02": {
+  "subject": "red rose",
+  "visual_phrase": "photo of a red rose",
+  "categories": [
+   "image"
+  ],
+  "visual_intent": true,
+  "files": [
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240115_101010.jpg",
+    "category": "image",
+    "text": 0.10684562474489212,
+    "visual": 0.18139076232910156
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141122.jpg",
+    "category": "image",
+    "text": 0.14676909148693085,
+    "visual": 0.18170571327209473
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240203_141530.jpg",
+    "category": "image",
+    "text": 0.09485070407390594,
+    "visual": 0.19399099051952362
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_090807.jpg",
+    "category": "image",
+    "text": 0.07973884791135788,
+    "visual": 0.14403636753559113
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240210_091233.jpg",
+    "category": "image",
+    "text": 0.12081236392259598,
+    "visual": 0.1922404021024704
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240301_170001.heic",
+    "category": "image",
+    "text": 0.05081966146826744,
+    "visual": 0.19440020620822906
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp",
+    "category": "image",
+    "text": 0.048809152096509933,
+    "visual": 0.19193023443222046
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg",
+    "category": "image",
+    "text": 0.08630957454442978,
+    "visual": 0.1809672862291336
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg",
+    "category": "image",
+    "text": 0.11548563092947006,
+    "visual": 0.20844800770282745
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+    "category": "image",
+    "text": 0.6313931941986084,
+    "visual": 0.31325042247772217,
+    "keyword": 1
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0001.pdf",
+    "category": "document",
+    "text": 0.05111967399716377
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+    "category": "document",
+    "text": 0.08815187215805054,
+    "keyword": 0.5
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0003.docx",
+    "category": "document",
+    "text": 0.0588422566652298,
+    "keyword": 0.5
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0004.html",
+    "category": "document",
+    "text": 0.04153053089976311
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0005.txt",
+    "category": "document",
+    "text": 0.029112642630934715
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0006.csv",
+    "category": "document",
+    "text": 0.07103246450424194
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0007.json",
+    "category": "document",
+    "text": 0.07266302406787872
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0008.txt",
+    "category": "document",
+    "text": 0.186763197183609,
+    "keyword": 0.5
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0009.md",
+    "category": "document",
+    "text": 0.10098378360271454
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0010.txt",
+    "category": "document",
+    "text": 0.07308617979288101
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Documents/doc_0012.txt",
+    "category": "document",
+    "text": 0.01666855625808239
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0001.apk",
+    "category": "apk",
+    "text": 0.09040380269289017
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0002.apk",
+    "category": "apk",
+    "text": 0.10159198939800262
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0003.apk",
+    "category": "apk",
+    "text": 0.08266033232212067
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Download/pkg_0004.apk",
+    "category": "apk",
+    "text": 0.11374828964471817
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20231021_100000.mkv",
+    "category": "video",
+    "text": 0.08647555857896805,
+    "visual": 0.13729147613048553
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240220_150000.mp4",
+    "category": "video",
+    "text": 0.06811672449111938,
+    "visual": 0.19108399748802185
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240305_071500.webm",
+    "category": "video",
+    "text": 0.09329888224601746,
+    "visual": 0.19757893681526184
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Movies/VID_20240306_190000.mov",
+    "category": "video",
+    "text": 0.05682522431015968,
+    "visual": 0.18156206607818604
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0001.mp3",
+    "category": "audio",
+    "text": 0.1969134658575058
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0002.m4a",
+    "category": "audio",
+    "text": 0.09652717411518097
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0003.ogg",
+    "category": "audio",
+    "text": 0.09674711525440216
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0005.wav",
+    "category": "audio",
+    "text": 0.031934138387441635
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/Recordings/rec_0006.aac",
+    "category": "audio",
+    "text": 0.05271916836500168
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Music/track_0004.flac",
+    "category": "audio",
+    "text": 0.16070236265659332
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20231020_181500.png",
+    "category": "image",
+    "text": 0.08833888918161392,
+    "visual": 0.1262519210577011
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093012.png",
+    "category": "image",
+    "text": 0.10771831125020981,
+    "visual": 0.18753337860107422
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240115_093544.png",
+    "category": "image",
+    "text": 0.11081290245056152,
+    "visual": 0.1807446926832199
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/IMG_20240501_120000.png",
+    "category": "image",
+    "text": 0.061229411512613297,
+    "visual": 0.16503019630908966
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240311_101512.png",
+    "category": "image",
+    "text": 0.11019361019134521,
+    "visual": 0.18301227688789368
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/Screenshots/Screenshot_20240402_220341.png",
+    "category": "image",
+    "text": 0.12337394058704376,
+    "visual": 0.18278799951076508
+   },
+   {
+    "location": "/storage/emulated/0/LSBTest/Pictures/anim_0001.gif",
+    "category": "image",
+    "text": 0.1281854212284088,
+    "visual": 0.21243958175182343
    }
   ]
  }

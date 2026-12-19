@@ -13,8 +13,9 @@ File, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Analog_CRT_oscillosc
 - DCIM/Camera/IMG_20240302_120202.webp: "File:Zagedan Lakes, Mountain cirque, Caucasus Mountains.jpg" by Vyacheslav Argenberg, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Zagedan_Lakes,_Mountain_cirque,_Caucasus_Mountains.jpg
 - DCIM/Camera/IMG_20240303_193003.jpg: "File:Vegetarian Pizza.jpg" by Petar Milošević, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Vegetarian_Pizza.jpg
 - DCIM/Camera/IMG_20240304_080404.jpg: "File:Parked bicycle with graffitied building facade and doors in Amsterdam.jpg" by Basile Morin, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Parked_bicycle_with_graffitied_building_facade_and_doors_in_Amsterdam.jpg
-- Movies/VID_20240220_150000.mp4 (frames): "File:RS 42471-12 PCB.jpg" by Mister rf, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg
+- DCIM/Camera/IMG_20240307_101500.jpg: "File:Red rose with black background.jpg" by Laitche, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Red_rose_with_black_background.jpg
 - Movies/VID_20240220_150000.mp4 (frames): "File:SEG DVD 430 - Printed circuit board-4276.jpg" by Raimond Spekking, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg
+- Movies/VID_20240220_150000.mp4 (frames): "File:RS 42471-12 PCB.jpg" by Mister rf, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:RS_42471-12_PCB.jpg
 - Download/pkg_0001.apk: org.woheller69.arity from F-Droid, https://f-droid.org/packages/org.woheller69.arity
 - Download/pkg_0002.apk: org.solovyev.android.calculator from F-Droid, https://f-droid.org/packages/org.solovyev.android.calculator
 - Download/pkg_0003.apk: io.github.ebraminio.bouncy from F-Droid, https://f-droid.org/packages/io.github.ebraminio.bouncy
