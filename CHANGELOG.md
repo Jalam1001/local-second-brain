@@ -1,6 +1,18 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1 (not released yet)
+
+Reads text that exists only as pixels. PP-OCRv5 mobile (about 21 MB, ONNX) runs on the device and reads screenshots, photos of papers and receipts, posters, and PDF pages that have no text layer (scanned pages), up to 50 scanned pages per PDF. The text it reads is searchable, shown on the result card as "Text in the picture" or "page N (read from the page image)", and given to the answer model. Tilted text lines in photos are straightened before reading.
+
+Describes pictures. With Qwen3.5 4B and its image part (3.4 GB download, Apache 2.0, suggested for phones with 12 GB of memory) the app writes a one or two sentence description of every picture after indexing. Descriptions are searchable by words, shown on result cards, and read by the answer model, so a question like "photo of rose. describe it" now gets a written answer. Describing can be switched off, and audio and video are not described.
+
+Answers across mixed files. Qwen3.5 4B writes cited answers from documents, scanned pages, screenshots and photos together. Qwen2.5 1.5B and 0.5B stay available as lighter, faster answer models for 8 GB devices; they read the descriptions and text already in the index but cannot describe new pictures.
+
+Search fixes from the first phone test: vague requests such as "find a good image" ask what to look for instead of listing weak matches, weak matches are labelled, and the Images filter uses the picture thresholds.
+
+Upgrading from 0.1.0 keeps the index. Pressing Download models fetches only the new text-reading files; the next indexing run then reads text in pictures and PDFs that were indexed before, once, and describes pictures that have no description yet.
+
+## 0.1.0 (released 2026-12-19)
 
 First release.
 

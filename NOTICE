@@ -14,6 +14,8 @@ AndroidX and Jetpack Compose (Google), Apache License 2.0.
 Models, downloaded at run time and not distributed with this app:
 sentence-transformers/all-MiniLM-L6-v2, Apache License 2.0 (ONNX export by Xenova).
 openai/clip-vit-base-patch32, MIT License (ONNX export by Xenova).
+PaddlePaddle PP-OCRv5 mobile text detection and recognition (PaddleOCR authors), Apache License 2.0, official ONNX files.
+Qwen/Qwen3.5-4B (Alibaba Cloud Qwen team), Apache License 2.0; GGUF Q4_K_M and image part (mmproj F16) converted by Unsloth; optional, downloaded only when the person chooses.
 Qwen/Qwen2.5-1.5B-Instruct and Qwen/Qwen2.5-0.5B-Instruct (Alibaba Cloud Qwen team), Apache License 2.0, official GGUF Q4_K_M files; optional, downloaded only when the person chooses.
 
 Test dataset (tools/dataset) uses Wikimedia Commons photos and F-Droid apps under their own licenses, listed in the generated ATTRIBUTION.md; none of it is shipped in the app.

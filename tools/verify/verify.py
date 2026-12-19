@@ -232,6 +232,7 @@ def main():
         ok = launch()
         _, dev = api("GET", "/device")
         env["app_device_view"] = dev
+        env["app_version"] = "v" + str(dev.get("app_version")) if dev.get("app_version") else None
         record("V02", "Install, launch and start the local service", "app starts, REST API answers on 127.0.0.1:8080, all files access granted",
                f"API up={ok}, all_files_access={dev.get('all_files_access')}, ABIs {dev.get('abis')}", ok and dev.get("all_files_access") is True,
                [shot("01_first_launch")])
@@ -268,10 +269,10 @@ def main():
                 raise RuntimeError("model download timed out")
             time.sleep(3)
         secs = time.time() - t0
-        ok = m["text_model"]["installed"] and m["visual_model"]["installed"] and not inst.get("error")
+        ok = m["text_model"]["installed"] and m["visual_model"]["installed"] and (m.get("ocr_model") or {}).get("installed") and not inst.get("error")
         metrics["model_bytes"] = m.get("total_bytes"); metrics["model_install_seconds"] = round(secs, 1)
-        record("V04", "In-app model download with SHA-256 verification", "both models installed, checksums verified",
-               f"started={st}, installed text={m['text_model']['installed']} visual={m['visual_model']['installed']}, error={inst.get('error')}, {m.get('total_bytes', 0) / 1e6:.0f} MB in {secs:.0f} s",
+        record("V04", "In-app model download with SHA-256 verification", "text, image and text-reading (OCR) models installed, checksums verified",
+               f"started={st}, installed text={m['text_model']['installed']} visual={m['visual_model']['installed']} ocr={(m.get('ocr_model') or {}).get('installed')}, error={inst.get('error')}, {m.get('total_bytes', 0) / 1e6:.0f} MB in {secs:.0f} s",
                ok)
     check("V04", "In-app model download with SHA-256 verification", "both models installed", v04)
 
@@ -291,10 +292,13 @@ def main():
             time.sleep(5)
         secs = time.time() - t0
         m = next(x for x in l["models"] if x["id"] == default["id"])
-        ok = st == 202 and m["installed"] and inst.get("phase") == "done" and not inst.get("error") and l.get("ready")
+        files_ok = all(f.get("present") for f in m.get("files", []))
+        ok = st == 202 and m["installed"] and files_ok and inst.get("phase") == "done" and not inst.get("error") and l.get("ready")
+        metrics.update({"llm_files": [{"file": f["file"], "bytes": f["bytes"]} for f in m.get("files", [])], "llm_vision": m.get("vision"),
+                        "device_ram_bytes": l.get("device_ram_bytes"), "llm_recommended_here": l.get("recommended"), "describe_status": l.get("describe_status")})
         metrics.update({"llm_model": m["id"], "llm_bytes": m["bytes"], "llm_install_seconds": round(secs, 1)})
-        record("V22", "In-app download of the local language model with SHA-256 verification", "model installed, checksum verified, selected and ready",
-               f"started={st}, installed={m['installed']}, phase={inst.get('phase')}, error={inst.get('error')}, ready={l.get('ready')}, {m['bytes'] / 1e6:.0f} MB in {secs:.0f} s", ok)
+        record("V22", "In-app download of the local language model with SHA-256 verification", f"{m['id']}: all {len(m.get('files', []))} files installed, checksums verified, selected and ready",
+               f"started={st}, files {', '.join(f['file'] + ('' if f.get('present') else ' MISSING') for f in m.get('files', []))}, installed={m['installed']}, phase={inst.get('phase')}, error={inst.get('error')}, ready={l.get('ready')}, {m['bytes'] / 1e6:.0f} MB in {secs:.0f} s", ok)
     check("V22", "Language model download", "installed", v22)
 
     # ---------------------------------------------------------------- dataset push
@@ -320,8 +324,12 @@ def main():
     def v07():
         t0 = time.time()
         st, _ = api("POST", "/index")
-        p, peak = poll_index(sample=True)
+        p, peak = poll_index(timeout=4 * 3600, sample=True)
         secs = time.time() - t0
+        dsecs = (p.get("describe_ms_total") or 0) / 1000
+        metrics.update({"describe_total": p.get("to_describe"), "described": p.get("described"), "describe_failed": p.get("describe_failed"),
+                        "describe_seconds_total": round(dsecs, 1), "describe_seconds_per_picture": round(dsecs / p["described"], 1) if p.get("described") else None})
+        secs -= dsecs  # files per minute below counts reading and indexing only
         _, s = api("GET", "/stats")
         expected_files = len(manifest["files"])
         metrics.update({"index_seconds": round(secs, 1), "index_files": p.get("scanned"), "peak_pss_mb": peak,
@@ -537,6 +545,124 @@ def main():
                "found=false, no results, the answer says it could not find it (the model is not asked to write anything)",
                f"{len(rows) - len(bad)}/{len(rows)} correct" + ("; wrong: " + " | ".join(bad) if bad else ""), not bad)
     check("V25", "RAG not found", "not found", v25)
+
+    # ---------------------------------------------------------------- V29 text read from pictures and scanned pages (v0.1.1)
+    def v29():
+        files = {rel_of(f["location"]): f for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        bad, rows = [], []
+        for q in qfile["ocr"]:
+            _, r = api("POST", "/search", {"query": q["text"]})
+            hits = r.get("results", [])
+            top = rel_of(hits[0]["file"]["location"]) if hits else None
+            f = files.get(q["file"])
+            chunks = api("GET", f"/sources/{f['id']}")[1].get("chunks", []) if f else []
+            ocr = [c for c in chunks if q["locator_contains"] in (c.get("locator") or "")]
+            text = " ".join(c.get("text", "") for c in ocr)
+            missing = [w for w in q["must_contain"] if w.lower() not in text.lower()]
+            rows.append({"id": q["id"], "query": q["text"], "file": q["file"], "top": top, "ocr_passages": len(ocr), "text": text[:300], "missing": missing})
+            if top != q["file"]: bad.append(f"{q['id']}: first result {top}, expected {q['file']}")
+            if not ocr: bad.append(f"{q['id']}: no passage labelled '{q['locator_contains']}'")
+            if missing: bad.append(f"{q['id']}: OCR text lacks {missing}")
+        metrics["ocr"] = rows
+        record("V29", "Text that exists only as pixels is read on the device (PP-OCRv5): scanned PDF pages, a PDF with a scanned page, screenshots, a photographed receipt",
+               f"for each of {len(rows)} searches: the file is first, its passage comes from OCR, and the read text holds the exact details",
+               f"{len(rows) - len({b.split(':')[0] for b in bad})}/{len(rows)} correct" + ("; problems: " + " | ".join(bad) if bad else ""), not bad, ["report.json"])
+    check("V29", "Text in pictures and scans", "read", v29)
+
+    # ---------------------------------------------------------------- V30 picture descriptions written on the device (v0.1.1)
+    def v30():
+        files = {rel_of(f["location"]): f for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        images = [rel for rel, f in files.items() if f["category"] == "image" and f["status"].upper() == "INDEXED"]
+        rows, wrong, undescribed = [], [], []
+        descs = {}
+        for rel in images:
+            chunks = api("GET", f"/sources/{files[rel]['id']}")[1].get("chunks", [])
+            d = next((c.get("text", "") for c in chunks if c.get("locator") == "description"), None)
+            descs[rel] = d
+            if not d: undescribed.append(rel)
+        for item in qfile["describe"]:
+            d = descs.get(item["file"]) or ""
+            hit = [w for w in item["words"] if w in d.lower()]
+            rows.append({"file": item["file"], "description": d, "expected_any": item["words"], "matched": hit})
+            if not hit: wrong.append(f"{item['file']}: {d[:120]!r}")
+        searches = []
+        for q in qfile["describe_search"]:
+            _, r = api("POST", "/search", {"query": q["text"], "categories": ["image"]})
+            hits = r.get("results", [])
+            top = rel_of(hits[0]["file"]["location"]) if hits else None
+            ev = [e.get("locator") for e in (hits[0].get("evidence") or [])] if hits else []
+            searches.append({"id": q["id"], "query": q["text"], "top": top, "evidence": ev, "ok": top == q["file"]})
+        metrics["descriptions"] = rows
+        metrics["descriptions_all"] = descs
+        metrics["describe_searches"] = searches
+        need = len(qfile["describe"])
+        ok_words = need - len(wrong)
+        ok = not undescribed and ok_words >= need - 1 and all(x["ok"] for x in searches)
+        record("V30", "Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable",
+               f"every indexed picture has a description; at least {need - 1} of {need} photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first",
+               f"{len(images) - len(undescribed)}/{len(images)} pictures described, {metrics.get('describe_seconds_per_picture')} s each on this emulator; "
+               f"{ok_words}/{need} name the subject" + (f" (missed: {' | '.join(wrong)})" if wrong else "") +
+               "; searches: " + ", ".join(f"{x['id']} first={x['top']}" for x in searches) + (f"; not described: {undescribed}" if undescribed else ""),
+               ok, ["report.json"])
+    check("V30", "Picture descriptions", "described", v30)
+
+    # ---------------------------------------------------------------- V31 answers across mixed file types (v0.1.1)
+    mixed_rows = []
+    def v31():
+        files = {f["location"]: rel_of(f["location"]) for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        problems = []
+        for q in qfile["mixed"]:
+            st, r, secs, peak = ask_llm(q["text"], conversation="mixed")
+            a = r.get("answer", {})
+            text = a.get("text", "")
+            cited = [files.get(c["location"]) for c in a.get("citations", [])]
+            gen = a.get("generation", {})
+            prompts.append({"id": q["id"], "question": q["text"], "prompt": a.get("prompt"), "answer": text})
+            mixed_rows.append({"id": q["id"], "question": q["text"], "first_worded": q.get("first_worded"), "answer": text, "kind": a.get("kind"), "cited": cited,
+                               "cited_by_model": bool(a.get("citations")) and not a.get("citations_added_by_app"), "seconds": round(secs, 1), "peak_pss_mb": peak, **gen})
+            bad = []
+            if a.get("kind") != "llm": bad.append(f"kind={a.get('kind')} note={a.get('llm_note')}")
+            if len(set(cited) & set(q["files"])) < q.get("min_cited", 1): bad.append(f"cited {cited}, expected {q.get('min_cited', 1)} of {q['files']}")
+            if a.get("invalid_citations"): bad.append(f"invalid citations {a['invalid_citations']}")
+            if not any(t.lower() in text.lower() for t in q["terms"]): bad.append(f"none of {q['terms']} in the answer")
+            if a.get("says_not_found"): bad.append("said not found")
+            if bad: problems.append(f"{q['id']}: " + "; ".join(bad))
+        metrics["mixed"] = mixed_rows
+        json.dump(prompts, open(os.path.join(OUT, "rag_prompts.json"), "w"), indent=1)
+        n = len(qfile["mixed"])
+        record("V31", "Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model",
+               f"for each of {n} questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact",
+               f"{n - len(problems)}/{n} grounded; median {round(statistics.median(x['seconds'] for x in mixed_rows), 1) if mixed_rows else None} s per answer" + ("; problems: " + " | ".join(problems) if problems else ""),
+               not problems)
+    check("V31", "Mixed-file answers", "grounded", v31)
+
+    # ---------------------------------------------------------------- V32 the lighter answer model stays available (v0.1.1)
+    def v32():
+        _, l = api("GET", "/llm")
+        main_id = l.get("selected")
+        light = "qwen2.5-1.5b-instruct-q4_k_m"
+        t0 = time.time()
+        st, _ = api("POST", "/llm/download", {"model": light})
+        while True:
+            _, l2 = api("GET", "/llm")
+            if not l2.get("install", {}).get("running"): break
+            if time.time() - t0 > 3600: raise RuntimeError("download timed out")
+            time.sleep(5)
+        api("POST", "/llm/select", {"model": light})
+        q = next(x for x in qfile["rag"] if x["id"] == "R01")
+        files = {f["location"]: rel_of(f["location"]) for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        _, r, secs, peak = ask_llm(q["text"], conversation="light")
+        a = r.get("answer", {})
+        cited = [files.get(c["location"]) for c in a.get("citations", [])]
+        _, l3 = api("GET", "/llm")
+        api("POST", "/llm/select", {"model": main_id})
+        metrics["light_model"] = {"model": light, "seconds": round(secs, 1), "peak_pss_mb": peak, "answer": a.get("text"), "cited": cited,
+                                  "describe_status_with_light_model": l3.get("describe_status"), **(a.get("generation") or {})}
+        ok = st == 202 and a.get("kind") == "llm" and bool(set(cited) & set(q["files"])) and l3.get("describe_status") == "selected model cannot see pictures"
+        record("V32", "The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead",
+               "downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards",
+               f"download={st}, kind={a.get('kind')}, cited {cited}, {secs:.0f} s, describe status '{l3.get('describe_status')}', back to {main_id}", ok)
+    check("V32", "Lighter model option", "works", v32)
 
     # ---------------------------------------------------------------- V14 latency
     def v14():

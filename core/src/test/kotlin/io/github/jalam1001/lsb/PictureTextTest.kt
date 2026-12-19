@@ -143,5 +143,15 @@ class PictureTextTest {
         val f = store.files(io.github.jalam1001.lsb.model.Category.IMAGE, io.github.jalam1001.lsb.model.IndexStatus.INDEXED, 10).single()
         assertTrue(store.chunksOf(f.id).none { it.locator == ImageExtractor.TEXT_IN_PICTURE || it.locator == Indexer.DESCRIPTION })
         assertEquals(0, indexer.progress.toDescribe)
+
+        // The text reader is installed later: the unchanged picture is read once, and only once.
+        val later = Indexer(store, listOf(ImageExtractor(ColourImages) { reader }), { te }, { ve }, LocalAccess,
+            needsRedo = { r -> r.metadata[ImageExtractor.TEXT_READ] == null })
+        val sources = store.roots().map { r -> io.github.jalam1001.lsb.discovery.LocalFileSource(File(r.location), id = "local:${r.location}", label = r.label) }
+        later.run(sources)
+        assertEquals(1, later.progress.processed)
+        assertTrue(store.chunksOf(f.id).any { it.locator == ImageExtractor.TEXT_IN_PICTURE && "128.50" in it.text })
+        later.run(sources)
+        assertEquals(0, later.progress.processed)
     }
 }

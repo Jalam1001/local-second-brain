@@ -150,6 +150,11 @@ class SqlIndexStore(private val db: SqlDb) : IndexStore {
         bump()
     }
 
+    @Synchronized override fun requeue(fileIds: Collection<Long>) {
+        db.transaction { for (id in fileIds) db.exec("UPDATE files SET status=? WHERE id=?", listOf(IndexStatus.PENDING.name, id)) }
+        bump()
+    }
+
     @Synchronized override fun appendChunks(fileId: Long, chunks: List<Chunk>, vectors: List<PendingVector>) {
         db.transaction {
             if (db.query("SELECT 1 FROM files WHERE id = ?", listOf(fileId)) { 1 }.isEmpty()) return@transaction

@@ -7,7 +7,7 @@ env, m, res = r["environment"], r["metrics"], r["results"]
 dev = env.get("device", {})
 kind = "Android emulator" if env.get("is_emulator") else "physical device"
 lines = [
-    "# Local Second Brain v0.1.0 verification report", "",
+    f"# Local Second Brain {r.get('app_version') or env.get('app_version') or ''} verification report".replace("  ", " "), "",
     f"Generated {r['generated_at']} by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.", "",
     "## Environment", "",
     f"Test device: {kind}, model {dev.get('ro.product.model')}, Android {dev.get('ro.build.version.release')} (API {dev.get('ro.build.version.sdk')}), ABI {dev.get('ro.product.cpu.abi')}, {env.get('device_cpus')} CPU cores, {env.get('device_memory')}.",
@@ -30,6 +30,7 @@ lines += [
     f"Query latency (engine): median {m.get('query_ms_median')} ms, p95 {m.get('query_ms_p95')} ms; including HTTP: median {m.get('query_wall_ms_median')} ms.",
     f"Knowledge-base coverage (V23), files found by their topic with their location, by kind: {m.get('findability_by_category')}.",
     f"Local language model: {m.get('llm_model')}, {mb(m.get('llm_bytes'))}, downloaded and verified in {m.get('llm_install_seconds')} s; loaded in {m.get('llm_load_ms')} ms with {m.get('llm_threads')} threads.",
+    f"Pictures described while indexing (V30): {m.get('described')} of {m.get('describe_total')} ({m.get('describe_failed')} failed), {m.get('describe_seconds_per_picture')} s per picture, {m.get('describe_seconds_total')} s in total (not counted in the indexing speed above).",
     f"Answers written by the model (V24): median {m.get('llm_answer_seconds_median')} s per answer including retrieval, prompt median {m.get('llm_prompt_tokens_median')} tokens, prompt reading {m.get('llm_prefill_tokens_per_s_median')} tokens/s, writing {m.get('llm_output_tokens_per_s_median')} tokens/s, peak app memory (PSS) while writing {m.get('llm_peak_pss_mb')} MB.",
     "", "## Tests", "",
 ]
@@ -37,6 +38,26 @@ for x in res:
     lines += [f"### {x['id']} {x['status']}: {x['objective']}", "", f"Expected: {x['expected']}", "", f"Actual: {x['actual']}", ""]
     if x.get("evidence"):
         lines += ["Evidence: " + ", ".join(f"[{e}]({e})" for e in x["evidence"]), ""]
+if m.get("ocr"):
+    lines += ["## Text read from pictures and scanned pages (V29)", ""]
+    for x in m["ocr"]:
+        lines += [f"{x['id']} \"{x['query']}\": first result {x['top']}; {x['ocr_passages']} OCR passages; read: \"{x['text']}\"" + (f"; missing {x['missing']}" if x['missing'] else ""), ""]
+if m.get("descriptions"):
+    lines += ["## Picture descriptions written on the device (V30)", "", "Each description exactly as the model wrote it.", ""]
+    for x in m["descriptions"]:
+        lines += [f"{x['file']}: \"{x['description']}\" (expected one of {', '.join(x['expected_any'])}; matched {', '.join(x['matched']) or 'none'})", ""]
+    for x in m.get("describe_searches") or []:
+        lines += [f"{x['id']} \"{x['query']}\" (Images filter): first result {x['top']}", ""]
+if m.get("mixed"):
+    lines += ["## Answers across mixed file types (V31)", ""]
+    for x in m["mixed"]:
+        if x.get("first_worded"): lines += [f"{x['id']}: {x['first_worded']}.", ""]
+        lines += [f"{x['id']} \"{x['question']}\" ({x.get('seconds')} s, {x.get('prompt_tokens')} prompt tokens, {x.get('output_tokens')} answer tokens)", "",
+                  "> " + (x.get("answer") or "").replace("\n", "\n> "), "", f"Cited: {', '.join(c or '?' for c in x.get('cited') or []) or 'none'}.", ""]
+if m.get("light_model"):
+    lm = m["light_model"]
+    lines += ["## Lighter answer model (V32)", "", f"{lm['model']} answered R01 in {lm['seconds']} s, citing {', '.join(c or '?' for c in lm.get('cited') or []) or 'nothing'}:", "",
+              "> " + (lm.get("answer") or "").replace("\n", "\n> "), ""]
 lines += ["## Per-query results", ""]
 for qid, q in (m.get("queries") or {}).items():
     lines += [f"{qid}: top-1 relevant {q['top1_relevant']}, P@5 {q['precision_at_5']}, R@10 {q['recall_at_10']}. Top results: {', '.join(t or '?' for t in q['top'][:5])}.", ""]
@@ -65,5 +86,7 @@ lines += ["## Still to check on the physical devices", "",
     "D5 NOT TESTED: photos from the device cameras (real HEIC files from Samsung, Motion Photos) and files on an SD card on the Tab A9.",
     "D6 NOT TESTED: the large-text interface at each device's own font size and display size settings.",
     "D7 NOT TESTED: model download over the device's own Wi-Fi, and import from a folder.",
-    "D8 NOT TESTED: speed and memory of the local language model on each device (arm64 build with dot-product instructions; the emulator figures above are from an x86_64 build on a server CPU), and whether the 1.5B model fits comfortably next to other apps on the 8 GB Tab A9.", ""]
+    "D8 NOT TESTED: speed and memory of the local language models on each device (arm64 build with dot-product instructions; the emulator figures above are from an x86_64 build on a server CPU without AVX2), and whether the 1.5B model fits comfortably next to other apps on the 8 GB Tab A9.",
+    "D9 NOT TESTED: Qwen3.5 4B on the 12 GB phones: time to describe one photo, time per answer, peak memory, heat and battery use while describing a large photo library, and whether Android stops the app in the background while it describes.",
+    "D10 NOT TESTED: text reading (OCR) on real camera photos of paper (curved pages, shadows, glare), real phone screenshots in other languages, and real scanned PDFs from a scanner app.", ""]
 open(sys.argv[2], "w").write("\n".join(lines) + "\n")

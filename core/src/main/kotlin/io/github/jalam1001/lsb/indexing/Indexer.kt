@@ -44,6 +44,8 @@ data class IndexProgress(
     val described: Int = 0,
     val describeFailed: Int = 0,
     val lastDescribeMillis: Long? = null,
+    /** Time spent describing in this run (the rest of the run is reading and indexing files). */
+    val describeMillisTotal: Long = 0,
 ) {
     val elapsedMillis: Long? get() = startedAtMillis?.let { (finishedAtMillis ?: System.currentTimeMillis()) - it }
 }
@@ -66,6 +68,8 @@ class Indexer(
     private val describer: () -> io.github.jalam1001.lsb.inference.PictureDescriber? = { null },
     /** Decodes a picture for the describer (downsampled; the describer limits its own resolution). */
     private val decodePicture: (String) -> io.github.jalam1001.lsb.extraction.Rgb? = { null },
+    /** Indexed files to read again although they did not change, e.g. pictures and PDFs indexed before the text reader was installed. */
+    private val needsRedo: (io.github.jalam1001.lsb.model.FileRecord) -> Boolean = { false },
 ) {
     companion object {
         const val DESCRIPTION = "description"
@@ -106,6 +110,9 @@ class Indexer(
                 val c = Classifier.classify(f.name, head)
                 store.upsertPending(f, c.category, c.format)
             }
+            val redo = (store.files(Category.IMAGE, IndexStatus.INDEXED, limit = 1_000_000) + store.files(Category.DOCUMENT, IndexStatus.INDEXED, limit = 1_000_000))
+                .filter { owned(it.location) && needsRedo(it) }
+            if (redo.isNotEmpty()) store.requeue(redo.map { it.id })
             val pending = store.pending(owned)
             p = p.copy(phase = "processing", scanned = scanned.size, added = diff.added.size, modified = diff.modified.size,
                 unchanged = diff.unchanged.size, removed = diff.removed.size, toProcess = pending.size)
@@ -160,7 +167,7 @@ class Indexer(
             val chunk = Chunk(ordinal = ordinal, sourceType = SourceType.GENERATED, locator = DESCRIPTION, text = clean)
             val vecs = text?.encode(listOf(clean))?.let { listOf(PendingVector(ordinal, Spaces.TEXT, it[0])) } ?: emptyList()
             store.appendChunks(f.id, listOf(chunk), vecs)
-            p = p.copy(described = p.described + 1, lastDescribeMillis = desc.millis)
+            p = p.copy(described = p.described + 1, lastDescribeMillis = desc.millis, describeMillisTotal = p.describeMillisTotal + desc.millis)
             update(p)
         }
         return p

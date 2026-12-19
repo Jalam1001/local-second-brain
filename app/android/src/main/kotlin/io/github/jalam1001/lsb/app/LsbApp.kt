@@ -49,7 +49,10 @@ class LsbApp : Application() {
             ApkExtractor(AndroidApkPlatform(packageManager)),
         )
         val indexer = Indexer(store, extractors, { models.textEncoder() }, { models.visualEncoder() }, LocalFileAccess,
-            describer = { llm.describer() }, decodePicture = { AndroidImagePlatform.decode(it, 448) })
+            describer = { llm.describer() }, decodePicture = { AndroidImagePlatform.decode(it, 448) },
+            // Pictures and PDFs indexed before the text reader was installed are read once more.
+            needsRedo = { f -> models.ocrReady() && f.metadata[ImageExtractor.TEXT_READ] == null &&
+                (f.category == io.github.jalam1001.lsb.model.Category.IMAGE || f.format == "pdf") })
         val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() })
         brain = SecondBrain(store, indexer, retriever, models, languageModel = { llm.model() })
     }

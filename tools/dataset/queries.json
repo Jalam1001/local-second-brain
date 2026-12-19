@@ -383,6 +383,22 @@
   [
    "DCIM/Camera/IMG_20240307_101500.jpg",
    "photo of a red rose"
+  ],
+  [
+   "Documents/Scans/scan_0001.pdf",
+   "Water heater warranty certificate"
+  ],
+  [
+   "Documents/doc_0014.pdf",
+   "Invoice for the greenhouse heater repair"
+  ],
+  [
+   "Pictures/Screenshots/Screenshot_20240409_183015.png",
+   "Climbing gym booking confirmation"
+  ],
+  [
+   "DCIM/Camera/IMG_20240316_084210.jpg",
+   "Receipt from Maple Street Bakery"
   ]
  ],
  "not_findable": {
@@ -477,6 +493,243 @@
     "Download/pkg_0002.apk"
    ],
    "note": "The two calculator packages contain the word calculator (label, package or screen name) but not calculation; the small text model scores the two words as different topics, so nothing passes the relevance threshold."
+  }
+ ],
+ "ocr_note": "V29 (v0.1.1): text that exists only as pixels (scanned PDF pages, a screenshot, a photographed receipt) is read by PP-OCRv5 and found by its words. Each search must put the file first, the passage must come from OCR, and the stored text must contain the exact detail.",
+ "ocr": [
+  {
+   "id": "O01",
+   "text": "water heater warranty serial number",
+   "file": "Documents/Scans/scan_0001.pdf",
+   "locator_contains": "read from the page image",
+   "must_contain": [
+    "WH-58213",
+    "2027"
+   ]
+  },
+  {
+   "id": "O02",
+   "text": "greenhouse heater repair invoice",
+   "file": "Documents/doc_0014.pdf",
+   "locator_contains": "read from the page image",
+   "must_contain": [
+    "245.80",
+    "thermostat"
+   ]
+  },
+  {
+   "id": "O03",
+   "text": "climbing gym booking confirmation",
+   "file": "Pictures/Screenshots/Screenshot_20240409_183015.png",
+   "locator_contains": "text in the picture",
+   "must_contain": [
+    "K7Q42",
+    "Riverside"
+   ]
+  },
+  {
+   "id": "O04",
+   "text": "Maple Street Bakery receipt",
+   "file": "DCIM/Camera/IMG_20240316_084210.jpg",
+   "locator_contains": "text in the picture",
+   "must_contain": [
+    "14.25",
+    "Sourdough"
+   ]
+  },
+  {
+   "id": "O05",
+   "text": "python training loop with cross entropy loss",
+   "file": "Pictures/Screenshots/Screenshot_20240311_101512.png",
+   "locator_contains": "text in the picture",
+   "must_contain": [
+    "optimizer",
+    "cross_entropy"
+   ]
+  }
+ ],
+ "describe_note": "V30 (v0.1.1): Qwen3.5 4B describes every picture while indexing (not audio or video). The description of each photo must name what it shows (any of the listed words), and a words-only search must find the photo by its description.",
+ "describe": [
+  {
+   "file": "DCIM/Camera/IMG_20240307_101500.jpg",
+   "words": [
+    "rose",
+    "flower"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240301_170001.heic",
+   "words": [
+    "cat",
+    "kitten"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240303_193003.jpg",
+   "words": [
+    "pizza",
+    "food",
+    "dish",
+    "meal",
+    "plate"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240304_080404.jpg",
+   "words": [
+    "bicycle",
+    "bike"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240302_120202.webp",
+   "words": [
+    "mountain",
+    "peak",
+    "snow"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240203_141122.jpg",
+   "words": [
+    "circuit",
+    "board",
+    "electronic",
+    "chip",
+    "component"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240203_141530.jpg",
+   "words": [
+    "circuit",
+    "board",
+    "electronic",
+    "chip",
+    "component"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240210_090807.jpg",
+   "words": [
+    "oscilloscope",
+    "screen",
+    "instrument",
+    "device",
+    "electronic",
+    "display",
+    "meter"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240210_091233.jpg",
+   "words": [
+    "multimeter",
+    "meter",
+    "instrument",
+    "device",
+    "electronic",
+    "tester"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240115_101010.jpg",
+   "words": [
+    "blackboard",
+    "chalkboard",
+    "equation",
+    "math",
+    "formula",
+    "board",
+    "writing"
+   ]
+  },
+  {
+   "file": "DCIM/Camera/IMG_20240316_084210.jpg",
+   "words": [
+    "receipt",
+    "bakery",
+    "paper"
+   ]
+  }
+ ],
+ "describe_search": [
+  {
+   "id": "D01",
+   "text": "a kitten",
+   "file": "DCIM/Camera/IMG_20240301_170001.heic"
+  },
+  {
+   "id": "D02",
+   "text": "someone's bike parked outside",
+   "file": "DCIM/Camera/IMG_20240304_080404.jpg"
+  }
+ ],
+ "mixed_note": "V31 (v0.1.1): questions whose answer is in a scanned page, a screenshot, a photographed receipt or a photo's description, answered by Qwen3.5 4B with citations; M06 needs two different files.",
+ "mixed": [
+  {
+   "id": "M01",
+   "text": "When does my water heater warranty run out, and where is the paper?",
+   "files": [
+    "Documents/Scans/scan_0001.pdf"
+   ],
+   "terms": [
+    "2027"
+   ]
+  },
+  {
+   "id": "M02",
+   "text": "How much did the greenhouse heater repair cost?",
+   "files": [
+    "Documents/doc_0014.pdf"
+   ],
+   "terms": [
+    "245.80",
+    "245.8"
+   ]
+  },
+  {
+   "id": "M03",
+   "text": "What did I buy at Maple Street Bakery and what was the total?",
+   "files": [
+    "DCIM/Camera/IMG_20240316_084210.jpg"
+   ],
+   "terms": [
+    "14.25"
+   ]
+  },
+  {
+   "id": "M04",
+   "text": "photo of rose. describe it",
+   "files": [
+    "DCIM/Camera/IMG_20240307_101500.jpg"
+   ],
+   "terms": [
+    "rose"
+   ],
+   "first_worded": "Asked exactly like this on the first phone test (2026-12-19)"
+  },
+  {
+   "id": "M05",
+   "text": "What is the confirmation code for my climbing class?",
+   "files": [
+    "Pictures/Screenshots/Screenshot_20240409_183015.png"
+   ],
+   "terms": [
+    "K7Q42"
+   ]
+  },
+  {
+   "id": "M06",
+   "text": "What do I have about my greenhouse, and where is it?",
+   "files": [
+    "Documents/doc_0006.csv",
+    "Documents/doc_0014.pdf"
+   ],
+   "terms": [
+    "greenhouse"
+   ],
+   "min_cited": 2
   }
  ]
 }

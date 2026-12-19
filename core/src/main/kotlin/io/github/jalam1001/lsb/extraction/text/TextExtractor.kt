@@ -71,6 +71,7 @@ class TextExtractor(
                 meta["pages"] = pages.size.toString()
                 val reader = if (renderer != null) runCatching { ocr() }.getOrNull() else null
                 var scanned = 0
+                if (reader != null) meta[io.github.jalam1001.lsb.extraction.image.ImageExtractor.TEXT_READ] = "1"
                 pages.mapIndexed { i, p ->
                     if (reader != null && p.count { it.isLetterOrDigit() } < 20 && scanned < MAX_SCANNED_PAGES) {
                         // No text layer on this page: read the page as a picture.

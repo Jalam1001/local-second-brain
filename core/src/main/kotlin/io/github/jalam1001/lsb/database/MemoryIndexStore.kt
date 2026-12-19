@@ -70,6 +70,11 @@ class MemoryIndexStore : IndexStore {
         version++
     }
 
+    @Synchronized override fun requeue(fileIds: Collection<Long>) {
+        for (id in fileIds) files[id]?.let { files[id] = it.copy(status = IndexStatus.PENDING) }
+        version++
+    }
+
     @Synchronized override fun appendChunks(fileId: Long, chunks: List<Chunk>, vectors: List<PendingVector>) {
         if (files[fileId] == null) return
         val byOrdinal = HashMap<Int, Long>()

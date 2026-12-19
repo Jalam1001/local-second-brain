@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 340
     steps:
       - name: Free disk space for the emulator and the answer model
         run: |
@@ -64,10 +64,10 @@ jobs:
           target: default
           profile: pixel_6
           arch: x86_64
-          ram-size: 4096M
+          ram-size: 8192M
           heap-size: 576M
-          disk-size: 6000M
-          cores: 2
+          disk-size: 12000M
+          cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           script: python3 tools/verify/verify.py app/android/build/outputs/apk/release/app-release.apk ~/lsb-dataset tools/dataset/queries.json verification || true

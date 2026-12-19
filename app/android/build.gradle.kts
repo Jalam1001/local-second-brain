@@ -4,7 +4,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersion = "0.1.0"
+val appVersion = "0.1.1"
 
 android {
     namespace = "io.github.jalam1001.lsb.app"
@@ -14,7 +14,7 @@ android {
         applicationId = "io.github.jalam1001.localsecondbrain"
         minSdk = 33
         targetSdk = 35
-        versionCode = 100
+        versionCode = 101
         versionName = appVersion
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         externalNativeBuild {

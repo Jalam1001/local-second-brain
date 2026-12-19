@@ -40,6 +40,7 @@ class ImageExtractor(
         val chunks = arrayListOf(Chunk(ordinal = 0, sourceType = SourceType.METADATA, locator = null, text = text))
         val reader = runCatching { ocr() }.getOrNull()
         if (reader != null) {
+            meta[TEXT_READ] = "1"
             val px = runCatching { platform.decode(file.location, 1080) }.getOrNull()
             val found = px?.let { runCatching { reader.read(it, 1280) }.getOrNull() }
             val words = found?.text.orEmpty()
@@ -54,6 +55,8 @@ class ImageExtractor(
 
     companion object {
         const val TEXT_IN_PICTURE = "text in the picture"
+        /** Metadata key set when the text reader looked at the file (whether or not it found text). */
+        const val TEXT_READ = "text_read"
 
         fun describe(file: FileRecord, meta: Map<String, String>) = buildString {
             append("Image ").append(file.name).append(" (").append(file.format.uppercase()).append(")")

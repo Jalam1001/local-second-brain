@@ -78,6 +78,7 @@ object Json {
         .put("described", p.described)
         .put("describe_failed", p.describeFailed)
         .put("last_describe_ms", p.lastDescribeMillis ?: JSONObject.NULL)
+        .put("describe_ms_total", p.describeMillisTotal)
         .put("current", p.current ?: JSONObject.NULL)
         .put("started_at", iso(p.startedAtMillis))
         .put("finished_at", iso(p.finishedAtMillis))
