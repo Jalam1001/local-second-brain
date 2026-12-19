@@ -105,6 +105,7 @@ private fun AskScreen() {
     var busy by remember { mutableStateOf(false) }
     var writing by remember { mutableStateOf(false) }
     var partial by remember { mutableStateOf("") }
+    var describing by remember { mutableStateOf(0) }
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -117,12 +118,31 @@ private fun AskScreen() {
         scope.launch {
             val cats = filter?.let { Category.parse(it) }?.let { setOf(it) }
             // First the results and the summary of what was found and where, then the local model's answer.
-            val found = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats, mode = AnswerMode.SUMMARY) }.getOrNull() }
+            var found = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats, mode = AnswerMode.SUMMARY) }.getOrNull() }
             result = found
-            if (found != null && found.hits.isNotEmpty() && !found.aboutPrevious && app.llm.ready()) {
+            // Pictures among the first results that have no description yet are described now, then the search runs
+            // again so the descriptions count and show on the cards.
+            val toDescribe = found?.hits?.take(3)?.filter { h ->
+                h.file.category == Category.IMAGE && h.evidence.none { it.chunk.locator == io.github.jalam1001.lsb.indexing.Indexer.DESCRIPTION }
+            }.orEmpty()
+            if (toDescribe.isNotEmpty() && app.llm.describeStatus() == "on") {
+                describing = toDescribe.size
+                var any = false
+                for (h in toDescribe) {
+                    if (withContext(Dispatchers.Default) { runCatching { app.brain.describePicture(h.file.id) }.getOrNull() } != null) any = true
+                    describing--
+                }
+                describing = 0
+                if (any) {
+                    found = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats, mode = AnswerMode.SUMMARY) }.getOrNull() } ?: found
+                    result = found
+                }
+            }
+            val ready = found
+            if (ready != null && ready.hits.isNotEmpty() && !ready.aboutPrevious && app.llm.ready()) {
                 writing = true; partial = ""
                 val written = withContext(Dispatchers.Default) {
-                    runCatching { app.brain.writeAnswer(found, AnswerMode.LLM) { t -> scope.launch { partial = t }; true } }.getOrNull()
+                    runCatching { app.brain.writeAnswer(ready, AnswerMode.LLM) { t -> scope.launch { partial = t }; true } }.getOrNull()
                 }
                 if (written != null) result = written
                 writing = false
@@ -148,7 +168,7 @@ private fun AskScreen() {
             }
         }
         Button(onClick = { run() }, enabled = !busy, modifier = Modifier.padding(vertical = 8.dp).testTag("ask")) {
-            Text(if (writing) "Writing answer..." else if (busy) "Searching..." else "Ask")
+            Text(if (writing) "Writing answer..." else if (describing > 0) "Describing pictures..." else if (busy) "Searching..." else "Ask")
         }
         val r = result
         if (r != null) {

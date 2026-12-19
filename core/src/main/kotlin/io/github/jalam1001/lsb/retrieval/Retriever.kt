@@ -40,6 +40,13 @@ data class RetrievalConfig(
     /** Minimum share of query terms a keyword-only hit must contain. */
     val keywordCoverage: Float = 0.99f,
     val maxResults: Int = 20,
+    /**
+     * Relevance cutoff: results below it are not shown at all (first phone test of v0.1.1: "rose picture"
+     * also showed a different flower at 0.15). The best result alone may stay down to [minScoreBest],
+     * marked as a weak match, so a request with one loosely matching file still sees it.
+     */
+    val minScore: Float = 0.25f,
+    val minScoreBest: Float = 0.15f,
 )
 
 /** Why a file matched: one piece of evidence with its provenance. */
@@ -174,7 +181,9 @@ class Retriever(
             }
             if (ev.isNotEmpty() && score > 0f) hits += Hit(file, score.coerceAtMost(1f), ev.sortedByDescending { it.similarity })
         }
-        return hits.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.file.name }).take(limit).map(::withPictureText)
+        return hits.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.file.name })
+            .filterIndexed { i, h -> h.score >= c.minScore || (i == 0 && h.score >= c.minScoreBest) }
+            .take(limit).map(::withPictureText)
     }
 
     /**

@@ -163,7 +163,8 @@ class ApiServer(
                 val modeRaw = body?.optString("answer")?.ifBlank { null } ?: params["answer"]
                 val mode = if (modeRaw == null) io.github.jalam1001.lsb.engine.AnswerMode.AUTO
                     else io.github.jalam1001.lsb.engine.AnswerMode.parse(modeRaw) ?: throw ApiError(400, "bad_answer_mode", "answer must be auto, llm or summary")
-                val r = brain.query(q, body?.optString("conversation")?.ifBlank { null } ?: "default", categories(body, params), limit, mode)
+                val r = brain.query(q, body?.optString("conversation")?.ifBlank { null } ?: "default", categories(body, params), limit, mode,
+                    describePictures = if (body?.optBoolean("describe") == true) 3 else 0)
                 val answer = JSONObject().put("text", r.answer).put("kind", r.answerKind)
                 val rag = r.rag
                 if (rag != null) {

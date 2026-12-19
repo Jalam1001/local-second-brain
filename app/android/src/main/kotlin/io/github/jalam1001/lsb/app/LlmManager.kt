@@ -172,7 +172,8 @@ class LlmManager(context: Context, val dir: File) {
                     base += f.bytes
                     state = state.copy(bytesDone = base)
                 }
-                if (prefs.getString("selected", null) == null) prefs.edit().putString("selected", m.id).apply()
+                // The model just installed is the one to use (first phone test of v0.1.1: Qwen3.5 4B was installed but the old model stayed selected).
+                if (prefs.getString("selected", null) != m.id) { prefs.edit().putString("selected", m.id).apply(); unload() }
                 state = state.copy(running = false, phase = "done", bytesDone = m.bytes, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
                 state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())

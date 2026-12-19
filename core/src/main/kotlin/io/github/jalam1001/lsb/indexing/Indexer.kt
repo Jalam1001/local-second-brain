@@ -141,6 +141,29 @@ class Indexer(
         }
     }
 
+    /**
+     * Describes one picture now (for a result the person is looking at) and stores the description like the
+     * describing pass does. Returns the description, the one already stored, or null when no picture model is ready.
+     */
+    fun describeFile(fileId: Long): String? {
+        val f = store.file(fileId) ?: return null
+        if (f.category != Category.IMAGE || f.status != IndexStatus.INDEXED) return null
+        store.chunksOf(fileId).firstOrNull { it.locator == DESCRIPTION && it.text.isNotBlank() }?.let { return it.text }
+        val d = runCatching { describer() }.getOrNull() ?: return null
+        val desc = try { decodePicture(f.location)?.let { d.describe(it) } } catch (e: OutOfMemoryError) { null } catch (e: Exception) { null } ?: return null
+        val clean = io.github.jalam1001.lsb.inference.PictureDescriber.clean(desc.text)
+        if (clean.length < 3) return null
+        synchronized(this) {
+            store.chunksOf(fileId).firstOrNull { it.locator == DESCRIPTION && it.text.isNotBlank() }?.let { return it.text }
+            val ordinal = (store.chunksOf(fileId).maxOfOrNull { it.ordinal } ?: -1) + 1
+            val chunk = Chunk(ordinal = ordinal, sourceType = SourceType.GENERATED, locator = DESCRIPTION, text = clean)
+            val vecs = textEncoder()?.encode(listOf(io.github.jalam1001.lsb.inference.PictureDescriber.forSearch(clean)))
+                ?.let { listOf(PendingVector(ordinal, Spaces.TEXT, it[0])) } ?: emptyList()
+            store.appendChunks(fileId, listOf(chunk), vecs)
+        }
+        return clean
+    }
+
     /** Pictures that are indexed but have no description yet, newest file names first. */
     fun undescribed(): List<io.github.jalam1001.lsb.model.FileRecord> =
         store.files(Category.IMAGE, IndexStatus.INDEXED, limit = 100000).filter { f -> store.chunksOf(f.id).none { it.locator == DESCRIPTION } }
@@ -158,6 +181,7 @@ class Indexer(
         val text = textEncoder()
         for (f in todo) {
             if (cancel.get()) { p = p.copy(cancelled = true); break }
+            if (store.chunksOf(f.id).any { it.locator == DESCRIPTION }) { p = p.copy(described = p.described + 1); continue }
             update(p.copy(current = f.name))
             val desc = try {
                 decodePicture(f.location)?.let { d.describe(it) }

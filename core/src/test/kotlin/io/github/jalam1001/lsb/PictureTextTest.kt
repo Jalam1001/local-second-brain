@@ -182,3 +182,54 @@ class DescriptionTextTest {
         assertEquals("There are no people.", io.github.jalam1001.lsb.inference.PictureDescriber.forSearch("There are no people."))
     }
 }
+
+class CutoffTest {
+    private object TwoColours : io.github.jalam1001.lsb.extraction.image.ImagePlatform {
+        private fun c(l: String) = when (File(l).readText().trim()) { "red" -> 0xffff0000.toInt(); "orange" -> 0xffff8000.toInt(); else -> null }
+        override fun metadata(location: String) = if (c(location) != null) mapOf("width" to "8", "height" to "8") else emptyMap()
+        override fun decode(location: String, minShortSide: Int) = c(location)?.let { v -> Rgb(8, 8, IntArray(64) { v }) }
+    }
+
+    @Test fun weakMatchesBelowTheCutoffAreNotShown() {
+        val store = MemoryIndexStore()
+        val dir = Files.createTempDirectory("lsb").toFile()
+        File(dir, "rose.jpg").writeText("red"); File(dir, "trumpet.jpg").writeText("orange")
+        store.addRoot(dir.absolutePath, "t")
+        val te = HashTextEncoder(); val ve = ColourVisualEncoder()
+        val indexer = Indexer(store, listOf(ImageExtractor(TwoColours)), { te }, { ve }, LocalAccess)
+        indexer.run(store.roots().map { r -> io.github.jalam1001.lsb.discovery.LocalFileSource(File(r.location), id = "local:${r.location}", label = r.label) })
+        // Orange scores about 0.12 against "red" with these bounds: shown as a weak match without a cutoff, hidden with it.
+        val base = RetrievalConfig(visualLow = 0.88f, visualHigh = 1.0f, visualLowPlain = 0.88f, visualHighPlain = 1.0f, visualMargin = 0.3f)
+        val q = io.github.jalam1001.lsb.retrieval.QueryParser.parse("pictures of something red")
+        val without = Retriever(store, { te }, { ve }, base.copy(minScore = 0f, minScoreBest = 0f)).search(q)
+        assertEquals(listOf("rose.jpg", "trumpet.jpg"), without.map { it.file.name })
+        val with = Retriever(store, { te }, { ve }, base).search(q)
+        assertEquals(listOf("rose.jpg"), with.map { it.file.name })
+    }
+}
+
+class DescribeNowTest {
+    @Test fun aResultCanBeDescribedOnDemand() {
+        val store = MemoryIndexStore()
+        val dir = Files.createTempDirectory("lsb").toFile()
+        File(dir, "lake.jpg").writeText("blue")
+        store.addRoot(dir.absolutePath, "t")
+        var calls = 0
+        var ready = false
+        val d = object : PictureDescriber {
+            override val id = "fake"
+            override fun describe(img: Rgb): Description { calls++; return Description("A photo of a mountain lake with a wooden boat.", 5, 10, 10) }
+        }
+        val te = HashTextEncoder(); val ve = ColourVisualEncoder()
+        val indexer = Indexer(store, listOf(ImageExtractor(ColourImages)), { te }, { ve }, LocalAccess,
+            describer = { if (ready) d else null }, decodePicture = { ColourImages.decode(it, 448) })
+        indexer.run(store.roots().map { r -> io.github.jalam1001.lsb.discovery.LocalFileSource(File(r.location), id = "local:${r.location}", label = r.label) })
+        val f = store.files(limit = 10).single()
+        assertEquals(null, indexer.describeFile(f.id), "no picture model yet")
+        ready = true
+        assertEquals("A photo of a mountain lake with a wooden boat.", indexer.describeFile(f.id))
+        assertEquals("A photo of a mountain lake with a wooden boat.", indexer.describeFile(f.id))
+        assertEquals(1, calls, "described once, then read from the index")
+        assertTrue(store.chunksOf(f.id).any { it.locator == Indexer.DESCRIPTION })
+    }
+}

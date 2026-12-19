@@ -114,6 +114,8 @@ class SecondBrain(
         limit: Int = 20,
         mode: AnswerMode = AnswerMode.AUTO,
         onText: ((String) -> Boolean)? = null,
+        /** Describe up to this many of the first picture results that have no description yet, then search again. */
+        describePictures: Int = 0,
     ): QueryResult {
         val t0 = System.currentTimeMillis()
         val q = QueryParser.parse(text)
@@ -122,7 +124,11 @@ class SecondBrain(
             val lines = prev.joinToString("; ") { "${it.file.name} is at ${it.file.location}" }
             return QueryResult(text, q, "The previous results are stored here: $lines.", true, prev, System.currentTimeMillis() - t0, aboutPrevious = true)
         }
-        val hits = if (q.needsTopic) emptyList() else retriever.search(q, categories ?: q.categories, limit)
+        var hits = if (q.needsTopic) emptyList() else retriever.search(q, categories ?: q.categories, limit)
+        if (describePictures > 0) {
+            val todo = hits.take(describePictures).filter { h -> h.file.category == Category.IMAGE && h.evidence.none { it.chunk.locator == Indexer.DESCRIPTION } }
+            if (todo.map { describePicture(it.file.id) }.any { it != null }) hits = retriever.search(q, categories ?: q.categories, limit)
+        }
         val stats = store.stats()
         val composed = Answer.compose(q, hits, indexEmpty = stats.files == 0, modelsMissing = !models.textReady())
         if (hits.isNotEmpty()) previous[conversation] = hits
@@ -159,6 +165,9 @@ class SecondBrain(
     }
 
     fun file(id: Long): FileRecord? = store.file(id)
+
+    /** A short description of what a picture shows, written now if it has none yet; null when no picture model is ready. */
+    fun describePicture(fileId: Long): String? = indexer.describeFile(fileId)
 
     companion object {
         /** Retrieval confidence above which a "not found" from the answer model is treated as the model's mistake. */

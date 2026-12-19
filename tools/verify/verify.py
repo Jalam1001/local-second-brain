@@ -664,6 +664,33 @@ def main():
                f"download={st}, kind={a.get('kind')}, cited {cited}, {secs:.0f} s, describe status '{l3.get('describe_status')}', back to {main_id}", ok)
     check("V32", "Lighter model option", "works", v32)
 
+    # ---------------------------------------------------------------- V33 cutoff and on-demand descriptions (v0.1.1 phone test)
+    def v33():
+        # A new picture that the describing pass has not reached: describing is off while it is indexed.
+        api("POST", "/llm/settings", {"describe_pictures": False})
+        src = f"{DEV_ROOT}/DCIM/Camera/IMG_20240301_170001.heic"; extra = f"{DEV_ROOT}/DCIM/Camera/IMG_copy_cat.heic"
+        sh(f"cp {src} {extra}")
+        api("POST", "/index"); poll_index()
+        api("POST", "/llm/settings", {"describe_pictures": True})
+        files = {rel_of(f["location"]): f for f in api("GET", "/files?limit=1000")[1].get("files", [])}
+        fid = files.get("DCIM/Camera/IMG_copy_cat.heic", {}).get("id")
+        before = [c for c in api("GET", f"/sources/{fid}")[1].get("chunks", []) if c.get("locator") == "description"] if fid else None
+        t0 = time.time()
+        _, r = api("POST", "/query", {"query": "photos of a cat", "answer": "summary", "describe": True, "categories": ["image"]}, timeout=1800)
+        secs = time.time() - t0
+        after = [c for c in api("GET", f"/sources/{fid}")[1].get("chunks", []) if c.get("locator") == "description"] if fid else []
+        hits = r.get("results", [])
+        scores = [h.get("score") for h in hits]
+        sh(f"rm {extra}"); api("POST", "/index"); poll_index()
+        desc = after[0]["text"] if after else ""
+        low = [s for i, s in enumerate(scores) if s is not None and s < 0.25 and i > 0]
+        ok = fid is not None and before == [] and bool(after) and ("cat" in desc.lower() or "kitten" in desc.lower()) and not low
+        metrics["describe_on_demand"] = {"seconds": round(secs, 1), "description": desc, "result_scores": scores}
+        record("V33", "A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown",
+               "the new cat photo has no description before the search and one naming the cat after it; no result after the first scores below 0.25",
+               f"description before: {len(before) if before is not None else None}, after: {desc[:120]!r} ({secs:.0f} s for the search with describing); result scores {scores}", ok)
+    check("V33", "Describe on demand and cutoff", "works", v33)
+
     # ---------------------------------------------------------------- V14 latency
     def v14():
         took, wall = [], []

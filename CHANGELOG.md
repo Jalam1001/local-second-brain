@@ -8,6 +8,8 @@ Describes pictures. With Qwen3.5 4B and its image part (3.4 GB download, Apache 
 
 Answers across mixed files. Qwen3.5 4B writes cited answers from documents, scanned pages, screenshots and photos together. Qwen2.5 1.5B and 0.5B stay available as lighter, faster answer models for 8 GB devices; they read the descriptions and text already in the index but cannot describe new pictures.
 
+Relevance cutoff: results below 0.25 are not shown; only the best result may stay down to 0.15, marked as a weak match. Pictures among the first three results that have no description yet are described when they come up in a search (the button shows "Describing pictures..."), and the search then runs again with the descriptions. Downloading an answer model now switches to it.
+
 Search fixes from the first phone test: vague requests such as "find a good image" ask what to look for instead of listing weak matches, weak matches are labelled, and the Images filter uses the picture thresholds.
 
 Upgrading from 0.1.0 keeps the index. Pressing Download models fetches only the new text-reading files; the next indexing run then reads text in pictures and PDFs that were indexed before, once, and describes pictures that have no description yet.
