@@ -24,10 +24,12 @@ object LlmCatalog {
         val note: String,
         /** The image part (mmproj) for describing pictures; null for text-only models. */
         val projector: LlmFile? = null,
-        /** Qwen3.5 thinks before answering by default; the app turns that off for short, fast answers. */
+        /** Models that think before answering by default (Qwen3.5, LFM3, MiniCPM5): the app asks for an answer without thinking, and drops any thinking that is still written. */
         val noThink: Boolean = false,
         /** Total device memory from which the app suggests this model; 0 means any device. */
         val minDeviceRamBytes: Long = 0,
+        /** Who makes it, for grouping in the model list: Qwen, Liquid AI, OpenBMB or Google. */
+        val family: String = "Qwen",
     ) {
         val files: List<LlmFile> get() = listOfNotNull(main, projector)
         val bytes: Long get() = files.sumOf { it.bytes }
@@ -64,6 +66,47 @@ object LlmCatalog {
             license = "Apache-2.0",
             note = "Fastest and smallest, but its answers are less reliable. Cannot describe pictures.",
         ),
+        LlmModel(
+            id = "lfm3-vl-2b-q4_k_m", displayName = "LFM3-VL 2B with picture reading (Liquid AI)", family = "Liquid AI",
+            main = LlmFile("LiquidAI/LFM3-VL-2B-GGUF", "1add221a5ea6c047fcf1eaaf2d247939d7cf8849", "LFM3-VL-2B-Q4_K_M.gguf",
+                "56dac2e192ff0d9ab8507f4f1aeb4aed0463449bbbefaac79497f041c95f21eb", 1099627808L),
+            projector = LlmFile("LiquidAI/LFM3-VL-2B-GGUF", "1add221a5ea6c047fcf1eaaf2d247939d7cf8849", "mmproj-LFM3-VL-2B-BF16.gguf",
+                "8e75a88afc0e6a3bcd637becbe720447ea0794934b7b417a1f42d5cfe0d9c288", 378996032L),
+            license = "LFM Open License v1.0", noThink = true,
+            note = "Liquid AI's newest small model that reads pictures. 1.5 GB download, about 2.5 GB of memory. In our test it described photos and invoices well and answered with sources.",
+        ),
+        LlmModel(
+            id = "lfm3-1.7b-q4_k_m", displayName = "LFM3 1.7B (Liquid AI, text only)", family = "Liquid AI",
+            main = LlmFile("LiquidAI/LFM3-1.7B-GGUF", "cd0c74c575b5c416f3011b5b4c298077f26ca8c2", "LFM3-1.7B-Q4_K_M.gguf",
+                "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4", 1099627808L),
+            license = "LFM Open License v1.0", noThink = true,
+            note = "Liquid AI's small text model. 1.1 GB download, about 2 GB of memory. It reasons briefly before answering, so it is slower than its size suggests. Cannot describe pictures.",
+        ),
+        LlmModel(
+            id = "minicpm-v-4.6-q4_k_m", displayName = "MiniCPM-V 4.6 with picture reading (OpenBMB)", family = "OpenBMB",
+            main = LlmFile("openbmb/MiniCPM-V-4.6-gguf", "ac0c3e0252360919973176bf63a2dbffdc67d6bd", "MiniCPM-V-4_6-Q4_K_M.gguf",
+                "6b0c74962c44bc6bf4b655b9b02c13eda9d5a0491543ae976d1ac18e4b7892e2", 529101504L, localName = "MiniCPM-V-4.6-Q4_K_M.gguf"),
+            projector = LlmFile("openbmb/MiniCPM-V-4.6-gguf", "ac0c3e0252360919973176bf63a2dbffdc67d6bd", "mmproj-model-f16.gguf",
+                "ca931d861d0801d9003e50697cd764721a334107c0e0415a51168ee1938462de", 1108746944L, localName = "MiniCPM-V-4.6-mmproj-F16.gguf"),
+            license = "Apache-2.0",
+            note = "OpenBMB's small picture model (0.8B language part). 1.6 GB download, about 2 GB of memory. Clear descriptions in our test; answers tend to be wordy.",
+        ),
+        LlmModel(
+            id = "minicpm5-2b-q4_k_m", displayName = "MiniCPM5 2B (OpenBMB, text only)", family = "OpenBMB",
+            main = LlmFile("openbmb/MiniCPM5-2B-GGUF", "8ad02b786ab81e33d465e1c80562640c55ab2877", "MiniCPM5-2B-Q4_K_M.gguf",
+                "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd", 1561318368L),
+            license = "Apache-2.0", noThink = true,
+            note = "OpenBMB's newest small text model. 1.6 GB download, about 2.5 GB of memory. Short, correct answers with sources in our test. Cannot describe pictures.",
+        ),
+        LlmModel(
+            id = "gemma-4-e2b-q4_k_m", displayName = "Gemma 4 E2B with picture reading (Google)", family = "Google",
+            main = LlmFile("unsloth/gemma-4-E2B-it-GGUF", "0314792d7f1f7e229411f620751375812bb9faf2", "gemma-4-E2B-it-Q4_K_M.gguf",
+                "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8", 3106738272L),
+            projector = LlmFile("unsloth/gemma-4-E2B-it-GGUF", "0314792d7f1f7e229411f620751375812bb9faf2", "mmproj-F16.gguf",
+                "140be8d7849741f88c50757d529b84373ee8e27052cc2236855b537f4a8215fa", 985654080L, localName = "gemma-4-E2B-mmproj-F16.gguf"),
+            license = "Gemma Terms of Use", minDeviceRamBytes = 10 * GIB,
+            note = "Google's phone-first model that reads pictures. 4.1 GB download, needs about 5.5 GB of memory. Detailed descriptions and good answers in our test.",
+        ),
     )
 
     /** The answer model used when none was chosen: the 1.5B model, which runs on every supported device. */
@@ -71,7 +114,20 @@ object LlmCatalog {
 
     /** The model suggested for a device with [totalRamBytes] of memory. */
     fun recommendedFor(totalRamBytes: Long): LlmModel =
-        models.firstOrNull { it.minDeviceRamBytes > 0 && totalRamBytes >= it.minDeviceRamBytes } ?: default
+        models.firstOrNull { it.family == "Qwen" && it.minDeviceRamBytes > 0 && totalRamBytes >= it.minDeviceRamBytes } ?: default
+
+    /** Families in the order the model list shows them. */
+    val families: List<String> get() = models.map { it.family }.distinct()
 
     fun byId(id: String?): LlmModel? = models.firstOrNull { it.id == id }
+
+    /**
+     * The answer without the model's thinking. Some models (LFM3) still think after an empty
+     * think block and close it with </think>; only what follows the last one is the answer.
+     */
+    fun withoutThinking(text: String): String {
+        val end = text.lastIndexOf("</think>")
+        val rest = if (end >= 0) text.substring(end + "</think>".length) else text
+        return rest.replace(Regex("(?s)<think>.*"), "").trim()
+    }
 }

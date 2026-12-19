@@ -58,6 +58,16 @@ if m.get("light_model"):
     lm = m["light_model"]
     lines += ["## Lighter answer model (V32)", "", f"{lm['model']} answered R01 in {lm['seconds']} s, citing {', '.join(c or '?' for c in lm.get('cited') or []) or 'nothing'}:", "",
               "> " + (lm.get("answer") or "").replace("\n", "\n> "), ""]
+if m.get("bench"):
+    b = m["bench"]
+    lines += ["## Test bench (V35)", "", f"Run {b.get('report')} took {b.get('seconds')} s (LFM3-VL 2B download {b.get('download_seconds')} s).", ""]
+    for x in b.get("summary") or []:
+        lines += [f"{x.get('model')}: loaded {x.get('loaded')}, {x.get('answers')} of {x.get('answers_asked')} answered, median {x.get('answer_ms_median')} ms, "
+                  f"{x.get('output_tokens_per_s_median')} tokens/s, {x.get('descriptions')} pictures at {x.get('describe_ms_median')} ms, peak {x.get('peak_memory_mb')} MB.", ""]
+    for x in b.get("answers") or []:
+        lines += [f"{x['model']} answer ({x['ms']} ms, {x['tps']} tokens/s):", "", "> " + (x.get("text") or "").replace("\n", "\n> "), ""]
+    for x in b.get("descriptions") or []:
+        lines += [f"{x['model']} description ({x['ms']} ms):", "", "> " + (x.get("text") or ""), ""]
 lines += ["## Per-query results", ""]
 for qid, q in (m.get("queries") or {}).items():
     lines += [f"{qid}: top-1 relevant {q['top1_relevant']}, P@5 {q['precision_at_5']}, R@10 {q['recall_at_10']}. Top results: {', '.join(t or '?' for t in q['top'][:5])}.", ""]

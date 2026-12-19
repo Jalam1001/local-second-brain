@@ -112,6 +112,24 @@ class BrainService : Service() {
             ApiServer.ApiResponse(200, JSONObject().put("removed", app.llm.remove(m)).put("model", m.id))
         }
         path == "/llm/cancel" && method == "POST" -> { app.llm.cancelInstall(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.llm.state.running)) }
+        path == "/bench" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.bench.describe()))
+        path.startsWith("/bench/report/") && method == "GET" ->
+            app.bench.read(path.removePrefix("/bench/report/"))?.let { ApiServer.ApiResponse(200, it) }
+                ?: throw ApiServer.ApiError(404, "no_report", "no bench run with that id")
+        path == "/bench/run" && method == "POST" -> {
+            val models = body?.optJSONArray("models")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: app.llm.installed().map { it.id }
+            val questions = body?.optJSONArray("questions")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList()
+            val pictures = body?.optInt("pictures", 2) ?: 2
+            if (app.bench.start(models, questions, pictures)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("models", org.json.JSONArray(models)))
+            else throw ApiServer.ApiError(409, "not_started", "a bench run or a model installation is running, or none of the models is installed")
+        }
+        path == "/bench/rate" && method == "POST" -> {
+            val id = body?.optString("report")?.takeIf { it.isNotBlank() } ?: throw ApiServer.ApiError(400, "missing_report", "give {\"report\": id, \"row\": n, \"rating\": 1|0|-1|null}")
+            val rating = if (body.isNull("rating")) null else body.getInt("rating").coerceIn(-1, 1)
+            app.bench.rate(id, body.optInt("row", -1), rating)?.let { ApiServer.ApiResponse(200, it) }
+                ?: throw ApiServer.ApiError(404, "no_row", "no such report or row")
+        }
+        path == "/bench/cancel" && method == "POST" -> { app.bench.cancel(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.bench.state.running)) }
         path == "/models/adopt" && method == "POST" -> {
             val search = app.models.adopt(); val answer = app.llm.adopt()
             ApiServer.ApiResponse(200, JSONObject().put("search_models", search).put("answer_models", answer))

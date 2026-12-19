@@ -18,23 +18,17 @@ MODELS = [
     # these are Unsloth's conversions of the official weights. The mmproj file is its image part.
     ("qwen3.5-4b-q4_k_m", "unsloth/Qwen3.5-4B-GGUF", "Qwen3.5-4B-Q4_K_M.gguf", "Apache-2.0"),
     ("qwen3.5-4b-mmproj-f16", "unsloth/Qwen3.5-4B-GGUF", "mmproj-F16.gguf", "Apache-2.0"),
-    # Candidates for the model library (phone test of v0.1.1): Liquid AI and OpenBMB under 4 GB, and Google Gemma 4.
+    # The model library (phone test of v0.1.1): Liquid AI, OpenBMB and Google Gemma 4, files under 4 GB.
+    # Probed and left out (tools/vlm-probe/results/latest.json): LFM2.5-VL 1.6B and 3B (weak descriptions),
+    # MiniCPM-V 4 (very slow picture reading), Gemma 4 E4B (5 GB file).
     ("lfm3-vl-2b-q4_k_m", "LiquidAI/LFM3-VL-2B-GGUF", "*Q4_K_M.gguf", "LFM Open License v1.0"),
     ("lfm3-vl-2b-mmproj", "LiquidAI/LFM3-VL-2B-GGUF", "mmproj*F16.gguf|mmproj*Q8_0.gguf|mmproj*.gguf", "LFM Open License v1.0"),
-    ("lfm2.5-vl-3b-q4_k_m", "LiquidAI/LFM2.5-VL-3B-GGUF", "*Q4_K_M.gguf", "LFM Open License v1.0"),
-    ("lfm2.5-vl-3b-mmproj", "LiquidAI/LFM2.5-VL-3B-GGUF", "mmproj*-F16.gguf|mmproj*Q8_0.gguf|mmproj*.gguf", "LFM Open License v1.0"),
-    ("lfm2.5-vl-1.6b-q4_k_m", "LiquidAI/LFM2.5-VL-1.6B-GGUF", "*Q4_K_M.gguf", "LFM Open License v1.0"),
-    ("lfm2.5-vl-1.6b-mmproj", "LiquidAI/LFM2.5-VL-1.6B-GGUF", "mmproj*-F16.gguf|mmproj*Q8_0.gguf|mmproj*.gguf", "LFM Open License v1.0"),
     ("lfm3-1.7b-q4_k_m", "LiquidAI/LFM3-1.7B-GGUF", "*Q4_K_M.gguf", "LFM Open License v1.0"),
-    ("minicpm-v-4-q4_k_m", "openbmb/MiniCPM-V-4-gguf", "*Q4_K_M.gguf", "MiniCPM Model License"),
-    ("minicpm-v-4-mmproj", "openbmb/MiniCPM-V-4-gguf", "mmproj*f16.gguf|mmproj*F16.gguf|mmproj*.gguf", "MiniCPM Model License"),
     ("minicpm-v-4.6-q4_k_m", "openbmb/MiniCPM-V-4.6-gguf", "*Q4_K_M.gguf", "Apache-2.0"),
     ("minicpm-v-4.6-mmproj", "openbmb/MiniCPM-V-4.6-gguf", "mmproj*f16.gguf|mmproj*F16.gguf|mmproj*.gguf", "Apache-2.0"),
     ("minicpm5-2b-q4_k_m", "openbmb/MiniCPM5-2B-GGUF", "*Q4_K_M.gguf", "Apache-2.0"),
     ("gemma-4-e2b-q4_k_m", "unsloth/gemma-4-E2B-it-GGUF", "*Q4_K_M.gguf", "Gemma Terms of Use"),
     ("gemma-4-e2b-mmproj", "unsloth/gemma-4-E2B-it-GGUF", "mmproj-F16.gguf|mmproj*F16.gguf|mmproj*.gguf", "Gemma Terms of Use"),
-    ("gemma-4-e4b-q4_k_m", "unsloth/gemma-4-E4B-it-GGUF", "*Q4_K_M.gguf", "Gemma Terms of Use"),
-    ("gemma-4-e4b-mmproj", "unsloth/gemma-4-E4B-it-GGUF", "mmproj-F16.gguf|mmproj*F16.gguf|mmproj*.gguf", "Gemma Terms of Use"),
 ]
 
 

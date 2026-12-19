@@ -35,6 +35,8 @@ class LsbApp : Application() {
     lateinit var models: ModelManager; private set
     lateinit var llm: LlmManager; private set
     lateinit var brain: SecondBrain; private set
+    /** The test bench that compares answer models on this device. */
+    val bench by lazy { BenchRunner(this) }
 
     override fun onCreate() {
         super.onCreate()

@@ -83,7 +83,7 @@ private fun App() {
             topBar = {
                 Column(Modifier.statusBarsPadding()) {
                     TabRow(selectedTabIndex = tab) {
-                        listOf("Ask", "Folders", "Setup").forEachIndexed { i, label ->
+                        listOf("Ask", "Folders", "Compare", "Setup").forEachIndexed { i, label ->
                             Tab(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${label.lowercase()}"),
                                 text = { Text(label, fontSize = 19.sp) })
                         }
@@ -92,7 +92,7 @@ private fun App() {
             },
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
-                when (tab) { 0 -> AskScreen(); 1 -> FoldersScreen(); else -> SetupScreen() }
+                when (tab) { 0 -> AskScreen(); 1 -> FoldersScreen(); 2 -> CompareScreen(); else -> SetupScreen() }
             }
         }
     }
@@ -182,7 +182,7 @@ private fun AskScreen() {
                         Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer").padding(bottom = 4.dp))
                         val how = when {
                             writing -> "The local model is writing an answer from the results below."
-                            r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${r.tookMillis / 1000.0} s)"
+                            r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${"%.1f".format(r.tookMillis / 1000.0)} s${r.rag?.stats?.takeIf { it.outputTokens > 0 }?.let { ", %.1f tokens per second".format(it.outputTokensPerSecond) } ?: ""})"
                             else -> "Summary of what you have and where, from the ${r.hits.size} results below (${r.tookMillis} ms)." + (r.llmNote?.let { " Note: $it." } ?: "")
                         }
                         Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_kind"))
@@ -413,7 +413,9 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
             modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag("llm_menu"),
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            LlmCatalog.models.forEach { m ->
+            LlmCatalog.families.forEach { fam ->
+            Text(fam, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp))
+            LlmCatalog.models.filter { it.family == fam }.forEach { m ->
                 DropdownMenuItem(
                     text = {
                         Column {
@@ -428,6 +430,7 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
                     },
                     modifier = Modifier.testTag("llm_item_${m.id}"),
                 )
+            }
             }
         }
     }
@@ -464,4 +467,92 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
     if (!st.running) st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
     OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Import from (file or folder)") },
         modifier = Modifier.fillMaxWidth(), singleLine = true)
+}
+
+/** The test bench: the same questions and pictures for every chosen model, with time, speed, memory and the person's ratings. */
+@Composable
+private fun CompareScreen() {
+    val context = LocalContext.current
+    val app = LsbApp.of(context)
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { delay(1000); tick++ } }
+    val st = remember(tick) { app.bench.state }
+    val installed = remember(tick) { app.llm.installed() }
+    var chosen by rememberSaveable { mutableStateOf(setOf<String>()) }
+    var questions by rememberSaveable { mutableStateOf(io.github.jalam1001.lsb.rag.ModelBench.DEFAULT_QUESTIONS.joinToString("\n")) }
+    var pictures by rememberSaveable { mutableStateOf("2") }
+    var shownId by rememberSaveable { mutableStateOf<String?>(null) }
+    var refresh by remember { mutableIntStateOf(0) }
+    val reports = remember(tick / 5, refresh) { app.bench.list().map { it.nameWithoutExtension } }
+    val reportId = shownId ?: reports.firstOrNull()
+    val report = remember(reportId, refresh, st.running) { reportId?.let { app.bench.read(it) } }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("Compare models", style = MaterialTheme.typography.titleLarge)
+        Text("Every chosen model answers the same questions from the same search results and describes the same pictures. Time, speed and memory are measured on this phone; you rate the answers. Results are kept in ${app.bench.dir().absolutePath}.",
+            style = MaterialTheme.typography.bodyMedium)
+        if (installed.isEmpty()) Text("Install answer models in Setup first.", color = MaterialTheme.colorScheme.error)
+        installed.forEach { m ->
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Checkbox(checked = m.id in chosen, onCheckedChange = { c -> chosen = if (c) chosen + m.id else chosen - m.id }, modifier = Modifier.testTag("bench_pick_${m.id}"))
+                Text(m.displayName.substringBefore(" ("), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        OutlinedTextField(value = questions, onValueChange = { questions = it }, label = { Text("Questions, one per line") }, modifier = Modifier.fillMaxWidth().testTag("bench_questions"))
+        OutlinedTextField(value = pictures, onValueChange = { pictures = it.filter(Char::isDigit).take(2) }, label = { Text("Pictures to describe") }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number), modifier = Modifier.fillMaxWidth())
+        if (st.running) {
+            Text("Running: ${st.step ?: ""} (${st.done} of ${st.total})", modifier = Modifier.testTag("bench_progress"))
+            LinearProgressIndicator(progress = { if (st.total > 0) st.done.toFloat() / st.total else 0f }, modifier = Modifier.fillMaxWidth())
+            OutlinedButton(onClick = { app.bench.cancel() }) { Text("Stop") }
+        } else {
+            st.error?.let { Text("Last run failed: $it", color = MaterialTheme.colorScheme.error) }
+            Button(onClick = { if (app.bench.start(chosen.toList(), questions.lines(), pictures.toIntOrNull() ?: 0)) shownId = null },
+                enabled = chosen.isNotEmpty(), modifier = Modifier.testTag("bench_run")) { Text("Run comparison") }
+            Text("Each model takes a few minutes on a phone; keep the screen on and the phone charging.", style = MaterialTheme.typography.bodySmall)
+        }
+        HorizontalDivider()
+        if (report != null) {
+            Text("Results " + (reportId ?: ""), style = MaterialTheme.typography.titleMedium)
+            val summary = report.optJSONArray("summary")
+            for (i in 0 until (summary?.length() ?: 0)) {
+                val s = summary!!.getJSONObject(i)
+                val name = LlmCatalog.byId(s.getString("model"))?.displayName?.substringBefore(" (") ?: s.getString("model")
+                val line = if (!s.optBoolean("loaded")) "$name: did not load" else buildString {
+                    append("$name: ${s.optInt("answers")} of ${s.optInt("answers_asked")} answered")
+                    if (!s.isNull("answer_ms_median")) append(", ${"%.0f".format(s.getLong("answer_ms_median") / 1000.0)} s each")
+                    if (!s.isNull("output_tokens_per_s_median")) append(", ${s.getDouble("output_tokens_per_s_median")} tokens per second")
+                    if (s.optInt("descriptions") > 0) append(", ${s.optInt("descriptions")} pictures at ${"%.0f".format(s.optLong("describe_ms_median") / 1000.0)} s each")
+                    if (!s.isNull("peak_memory_mb")) append(", up to ${s.getLong("peak_memory_mb")} MB")
+                    if (s.optInt("rated") > 0) append(". Your score ${s.optInt("rating_score")} from ${s.optInt("rated")} ratings")
+                    append(".")
+                }
+                Text(line, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("bench_summary_$i"))
+            }
+            val rows = report.optJSONArray("rows")
+            for (i in 0 until (rows?.length() ?: 0)) {
+                val r = rows!!.getJSONObject(i)
+                if (r.getString("kind") == "load") continue
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val name = LlmCatalog.byId(r.getString("model"))?.displayName?.substringBefore(" (") ?: r.getString("model")
+                        Text((if (r.getString("kind") == "describe") "Picture ${r.getString("input")}" else r.getString("input")) + " - $name", style = MaterialTheme.typography.titleSmall)
+                        Text(if (r.optBoolean("ok")) r.optString("text") else "No answer: " + r.optString("error"), style = MaterialTheme.typography.bodyMedium)
+                        Text("${"%.1f".format(r.optLong("ms") / 1000.0)} s" + (if (r.optDouble("output_tokens_per_s") > 0) ", ${r.optDouble("output_tokens_per_s")} tokens per second" else "") +
+                            ", ${r.optLong("peak_memory_mb")} MB", style = MaterialTheme.typography.bodySmall)
+                        val rating = if (r.isNull("rating")) null else r.getInt("rating")
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(1 to "Good", 0 to "So-so", -1 to "Wrong").forEach { (v, label) ->
+                                FilterChip(selected = rating == v, onClick = { app.bench.rate(reportId!!, i, if (rating == v) null else v); refresh++ }, label = { Text(label) })
+                            }
+                        }
+                    }
+                }
+            }
+            if (reports.size > 1) {
+                Text("Earlier runs", style = MaterialTheme.typography.titleSmall)
+                reports.forEach { id -> TextButton(onClick = { shownId = id; refresh++ }) { Text(id) } }
+            }
+        }
+    }
 }

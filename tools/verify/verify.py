@@ -836,6 +836,55 @@ def main():
         record("V21", "No crashes or ANRs during the whole run", "no crash lines for the app", f"{len(crashes)} crash lines", not crashes, ["logcat-crash.txt"])
     check("V21", "Crashes", "none", v21)
 
+    # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
+    def v35():
+        # V16 left the device offline; this check downloads a model, then V34 runs offline again.
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        _, l = api("GET", "/llm")
+        main_id = l.get("selected")
+        fams = sorted({m.get("family") for m in l["models"]})
+        new = "lfm3-vl-2b-q4_k_m"
+        t0 = time.time()
+        st, _ = api("POST", "/llm/download", {"model": new})
+        while True:
+            _, l2 = api("GET", "/llm")
+            if not l2.get("install", {}).get("running"): break
+            if time.time() - t0 > 3600: raise RuntimeError("download timed out")
+            time.sleep(5)
+        dl_secs = time.time() - t0
+        q = next(x for x in qfile["rag"] if x["id"] == "R01")
+        models = [new, "qwen2.5-1.5b-instruct-q4_k_m"]
+        sb, _ = api("POST", "/bench/run", {"models": models, "questions": [q["text"]], "pictures": 1})
+        t1 = time.time()
+        while True:
+            _, b = api("GET", "/bench")
+            if not b.get("running"): break
+            if time.time() - t1 > 5400: raise RuntimeError("bench timed out")
+            time.sleep(10)
+        bench_secs = time.time() - t1
+        rid = b.get("last_report")
+        _, rep = api("GET", f"/bench/report/{rid}") if rid else (0, {})
+        rows = rep.get("rows", [])
+        summ = {s["model"]: s for s in rep.get("summary", [])}
+        ans = [r for r in rows if r["kind"] == "answer" and r["model"] == new]
+        desc = [r for r in rows if r["kind"] == "describe" and r["model"] == new]
+        idx = next((i for i, r in enumerate(rows) if r["kind"] == "answer"), -1)
+        sr, rated = api("POST", "/bench/rate", {"report": rid, "row": idx, "rating": 1}) if rid and idx >= 0 else (0, {})
+        _, l3 = api("GET", "/llm")
+        sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
+        metrics["bench"] = {"report": rid, "seconds": round(bench_secs, 1), "download_seconds": round(dl_secs, 1), "summary": rep.get("summary"),
+                            "answers": [{"model": r["model"], "text": r["text"][:300], "ms": r["ms"], "tps": r["output_tokens_per_s"]} for r in rows if r["kind"] == "answer"],
+                            "descriptions": [{"model": r["model"], "text": r["text"][:300], "ms": r["ms"]} for r in rows if r["kind"] == "describe"]}
+        ok = (st == 202 and sb == 202 and fams == ["Google", "Liquid AI", "OpenBMB", "Qwen"] and bool(ans) and ans[0]["ok"] and ans[0]["output_tokens_per_s"] > 0
+              and bool(desc) and desc[0]["ok"] and len(desc[0]["text"]) > 10 and all(summ.get(m, {}).get("loaded") for m in models)
+              and sr == 200 and rated.get("rows", [{}] * (idx + 1))[idx].get("rating") == 1 and l3.get("selected") == main_id)
+        record("V35", "Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings",
+               "families Qwen, Liquid AI, OpenBMB, Google listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored",
+               f"families {fams}; download={st} in {dl_secs:.0f} s; bench={sb}, {bench_secs:.0f} s, report {rid}; LFM3-VL answer ok={bool(ans) and ans[0]['ok']} "
+               f"({(ans[0]['output_tokens_per_s'] if ans else 0)} tokens/s), description ok={bool(desc) and desc[0]['ok']}; rating saved={sr == 200}; selected back to {l3.get('selected')}", bool(ok))
+    check("V35", "Model library and test bench", "works", v35)
+
     # ---------------------------------------------------------------- V34 models survive an uninstall (v0.1.1 phone test)
     def v34():
         _, m0 = api("GET", "/models")

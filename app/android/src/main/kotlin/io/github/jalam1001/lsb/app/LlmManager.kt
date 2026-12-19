@@ -293,7 +293,7 @@ class LlmManager(context: Context, private val cache: ModelCache) {
         "kept_in" to cache.targetDir().absolutePath,
         "models" to LlmCatalog.models.map { m ->
             mapOf("id" to m.id, "name" to m.displayName, "file" to m.file, "bytes" to m.bytes, "sha256" to m.sha256,
-                "license" to m.license, "source" to m.url, "installed" to isInstalled(m), "note" to m.note, "vision" to m.vision,
+                "license" to m.license, "source" to m.url, "installed" to isInstalled(m), "note" to m.note, "vision" to m.vision, "family" to m.family, "no_think" to m.noThink,
                 "files" to m.files.map { f -> mapOf("file" to f.localName, "bytes" to f.bytes, "sha256" to f.sha256, "source" to f.url, "present" to present(f), "location" to cache.locate(pin(f))?.absolutePath) })
         },
         "install" to state.let { s ->

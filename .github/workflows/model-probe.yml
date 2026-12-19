@@ -21,14 +21,10 @@ jobs:
       matrix:
         include:
           - { family: lfm3-vl-2b, nothink: '1', main: lfm3-vl-2b-q4_k_m, proj: lfm3-vl-2b-mmproj }
-          - { family: lfm2.5-vl-3b, main: lfm2.5-vl-3b-q4_k_m, proj: lfm2.5-vl-3b-mmproj }
-          - { family: lfm2.5-vl-1.6b, main: lfm2.5-vl-1.6b-q4_k_m, proj: lfm2.5-vl-1.6b-mmproj }
           - { family: lfm3-1.7b, nothink: '1', main: lfm3-1.7b-q4_k_m, proj: "" }
-          - { family: minicpm-v-4, main: minicpm-v-4-q4_k_m, proj: minicpm-v-4-mmproj }
           - { family: minicpm-v-4.6, main: minicpm-v-4.6-q4_k_m, proj: minicpm-v-4.6-mmproj }
           - { family: minicpm5-2b, nothink: '1', main: minicpm5-2b-q4_k_m, proj: "" }
           - { family: gemma-4-e2b, main: gemma-4-e2b-q4_k_m, proj: gemma-4-e2b-mmproj }
-          - { family: gemma-4-e4b, main: gemma-4-e4b-q4_k_m, proj: gemma-4-e4b-mmproj }
     steps:
       - uses: actions/checkout@v4
         if: inputs.families == '' || contains(format(' {0} ', inputs.families), format(' {0} ', matrix.family))
@@ -158,3 +154,4 @@ jobs:
           git add models/llm-pins.json tools/vlm-probe/results
           git commit -m "Model library probe: pins and results [skip ci]" || echo "no change"
           git pull --rebase -q origin main && git push
+

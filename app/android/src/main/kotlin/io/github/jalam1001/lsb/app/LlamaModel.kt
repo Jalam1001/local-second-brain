@@ -41,7 +41,7 @@ class LlamaModel private constructor(
         val t0 = System.currentTimeMillis()
         val bytes = nativeGenerate(handle, system.toByteArray(), prompt.toByteArray(), rgb, img.width, img.height, noThink, maxTokens, null) ?: return null
         val s = nativeLastStats(handle)
-        Description(String(bytes, Charsets.UTF_8), System.currentTimeMillis() - t0, s[5].toInt(), s[1].toInt())
+        Description(io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(String(bytes, Charsets.UTF_8)), System.currentTimeMillis() - t0, s[5].toInt(), s[1].toInt())
     }
 
     /** Stats of the last call: prompt tokens, output tokens, prefill us, generation us, stopped by limit, image tokens, image us. */
@@ -57,11 +57,11 @@ class LlamaModel private constructor(
 
     override fun generate(system: String, user: String, maxTokens: Int, onText: ((String) -> Boolean)?): Generation = synchronized(this) {
         check(handle != 0L) { "model is closed" }
-        val sink = onText?.let { cb -> ByteSink { b -> cb(decodePartial(b)) } }
+        val sink = onText?.let { cb -> ByteSink { b -> cb(io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(decodePartial(b))) } }
         val bytes = nativeGenerate(handle, system.toByteArray(), user.toByteArray(), null, 0, 0, noThink, maxTokens, sink)
             ?: throw IllegalStateException("generation failed (prompt too long or decode error)")
         val s = nativeLastStats(handle)
-        Generation(String(bytes, Charsets.UTF_8), GenerationStats(s[0].toInt(), s[1].toInt(), s[2] / 1000, s[3] / 1000), s[4] == 1L)
+        Generation(io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(String(bytes, Charsets.UTF_8)), GenerationStats(s[0].toInt(), s[1].toInt(), s[2] / 1000, s[3] / 1000), s[4] == 1L)
     }
 
     override fun close() = synchronized(this) {
