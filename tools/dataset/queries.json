@@ -200,6 +200,30 @@
    "heldout": true,
    "text": "Find videos of a football match",
    "unrelated": true
+  },
+  {
+   "id": "P01",
+   "phone_report": true,
+   "text": "a rose",
+   "relevant": [
+    "DCIM/Camera/IMG_20240307_101500.jpg"
+   ],
+   "acceptable": [],
+   "note": "Added after the first phone test: a topic with no picture word."
+  },
+  {
+   "id": "P02",
+   "phone_report": true,
+   "text": "photo of a red rose",
+   "filter": [
+    "image"
+   ],
+   "category": "image",
+   "relevant": [
+    "DCIM/Camera/IMG_20240307_101500.jpg"
+   ],
+   "acceptable": [],
+   "note": "Added after the first phone test: asked with the Images filter, as on the phone."
   }
  ],
  "findability_note": "V23: one plain request per indexed file, written from the file's topic in the dataset manifest. The file must come back in the top 10 with its exact location. Files with no readable content are listed under 'not_findable' with the reason.",
@@ -355,6 +379,10 @@
   [
    "Pictures/anim_0001.gif",
    "Animation of an orange circle"
+  ],
+  [
+   "DCIM/Camera/IMG_20240307_101500.jpg",
+   "photo of a red rose"
   ]
  ],
  "not_findable": {

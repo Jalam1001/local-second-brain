@@ -350,6 +350,8 @@ def main():
         prev = None
         for q in queries:
             body = {"query": q["text"], "conversation": tag, "answer": "summary"}
+            if q.get("filter"):
+                body["categories"] = q["filter"]
             st, res = api("POST", "/query", body)
             out[q["id"]] = (st, res)
         return out
@@ -406,6 +408,18 @@ def main():
         record("V12", "Unrelated questions say nothing was found instead of inventing an answer", "found=false and no results",
                "wrong: " + ", ".join(f"{b}: {[rel_of(h['file']['location']) for h in res[b][1].get('results', [])][:3]}" for b in bad) if bad else f"all {sum(1 for q in queries if q.get('unrelated'))} unrelated queries answered 'could not find'", not bad)
     check("V09", "Natural-language queries", "relevant results", v09)
+
+    def v28():
+        # From the first phone test: "find a good image" with the Images filter returned barely matching pictures.
+        _, r = api("POST", "/query", {"query": "find a good image", "categories": ["image"], "answer": "summary"})
+        vague_ok = not r.get("found") and not r.get("results") and r.get("answer", {}).get("text", "").startswith("Tell me what")
+        roses = {qid: online.get(qid) for qid in ("P01", "P02")}
+        rose_ok = all(v and v[1].get("results") and rel_of(v[1]["results"][0]["file"]["location"]) == "DCIM/Camera/IMG_20240307_101500.jpg" for v in roses.values())
+        record("V28", "Questions from the first phone test: a vague request asks what to look for; a rose photo is found with and without a picture word",
+               "'find a good image' asks for a topic and lists nothing; 'a rose' and 'photo of a red rose' (Images filter) put the rose photo first",
+               f"vague request: {(r.get('answer') or {}).get('text', '')[:90]!r}; rose first: " + ", ".join(f"{k}={bool(v and v[1].get('results') and rel_of(v[1]['results'][0]['file']['location']) == 'DCIM/Camera/IMG_20240307_101500.jpg')}" for k, v in roses.items()),
+               vague_ok and rose_ok)
+    check("V28", "Phone report", "fixed", v28)
 
     def v13():
         st, r = api("POST", "/search", {"query": "shopping list milk eggs coffee"})

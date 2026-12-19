@@ -15,6 +15,8 @@ data class ParsedQuery(
     val refersToPrevious: Boolean,
     /** The request is about how something looks (names a kind of picture or asks for images or video). */
     val visualIntent: Boolean = false,
+    /** Only words like "good" or "some" are left: there is nothing to compare with the files' content. */
+    val needsTopic: Boolean = false,
 )
 
 /**
@@ -38,6 +40,10 @@ object QueryParser {
         "contain", "contains", "showing", "show", "shows", "mentioning", "mention", "mentions", "with", "of", "featuring", "depicting",
         "including", "include", "includes", "involving", "for", "in", "and", "or", "from", "do", "you", "can", "find",
     )
+
+    /** Words that judge or count rather than describe; they carry no topic to search for. */
+    private val vague = setOf("good", "nice", "best", "great", "cool", "interesting", "random", "favorite", "favourite", "favorites",
+        "favourites", "few", "several", "recent", "latest", "new", "old", "any", "some", "one", "ones", "stuff")
 
     private val categoryWords: Map<String, Category> = buildMap {
         listOf("photo", "photos", "photograph", "photographs", "picture", "pictures", "pic", "pics", "image", "images", "screenshot",
@@ -87,6 +93,7 @@ object QueryParser {
                 !(w == "android" && lower.getOrNull(i + 1)?.startsWith("application") == true) &&
                 !((w == "application" || w == "applications") && lower.getOrNull(i - 1) == "android")
         }
+        val needsTopic = !refersToPrevious && subjectWords.all { it in vague }
         val subject = subjectWords.joinToString(" ").ifBlank { lower.filter { it !in filler }.joinToString(" ") }.ifBlank { rest }
         val firstVisual = lower.indexOfFirst { it in visualNouns }
         val afterNoun = if (firstVisual >= 0) lower.drop(firstVisual + 1).filter { it !in filler && it !in setOf("my", "all", "every", "the") } else emptyList()
@@ -97,6 +104,6 @@ object QueryParser {
             else -> lower.drop(firstVisual).filter { it !in setOf("my", "all", "every", "the") }.joinToString(" ")
         }
         val visualIntent = firstVisual >= 0 || Category.IMAGE in categories || Category.VIDEO in categories
-        return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious, visualIntent)
+        return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious, visualIntent, needsTopic)
     }
 }

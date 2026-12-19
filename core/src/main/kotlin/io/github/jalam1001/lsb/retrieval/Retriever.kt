@@ -136,7 +136,9 @@ class Retriever(
         val sc = scores(q)
         val c = config
         val bestVisual = sc.visual.values.maxOfOrNull { it.second } ?: 0f
-        val (vLow, vHigh) = if (q.visualIntent) c.visualLow to c.visualHigh else c.visualLowPlain to c.visualHighPlain
+        // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look.
+        val visual = q.visualIntent || (categories.isNotEmpty() && categories.all { it == Category.IMAGE || it == Category.VIDEO })
+        val (vLow, vHigh) = if (visual) c.visualLow to c.visualHigh else c.visualLowPlain to c.visualHighPlain
         val fileIds = sc.text.keys + sc.visual.keys + sc.keyword.keys
         val chunkIds = (sc.text.values + sc.visual.values + sc.keyword.values).map { it.first }
         val chunks = store.chunks(chunkIds)

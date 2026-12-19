@@ -14,6 +14,12 @@ import io.github.jalam1001.lsb.model.SourceType
 object Answer {
     data class Composed(val text: String, val found: Boolean)
 
+    /** Below this confidence a result is shown as a weak match, and the summary says nothing clearly matches. */
+    const val WEAK = 0.15f
+
+    const val NEEDS_TOPIC = "Tell me what the files are about or what the pictures show, for example \"photos of a dog on a beach\" or \"notes about taxes\". " +
+        "Words like \"good\" or \"nice\" don't describe content, so there is nothing to compare with your files."
+
     fun provenance(t: SourceType) = when (t) {
         SourceType.EXTRACTED -> "text extracted from the file"
         SourceType.METADATA -> "file metadata"
@@ -41,6 +47,7 @@ object Answer {
 
     fun compose(q: ParsedQuery, hits: List<Hit>, indexEmpty: Boolean, modelsMissing: Boolean): Composed {
         val topic = q.subject.ifBlank { q.original }
+        if (q.needsTopic) return Composed(NEEDS_TOPIC, false)
         if (indexEmpty) return Composed("Nothing has been indexed yet, so I can't answer. Add folders and start indexing first.", false)
         if (hits.isEmpty()) {
             val scope = if (q.categories.isEmpty()) "your indexed files" else "your indexed " + q.categories.joinToString(" or ") { catName(it, 2).substringAfter(' ') }
@@ -55,6 +62,8 @@ object Answer {
         for (h in shown) byFolder.getOrPut(h.file.location.substringBeforeLast('/', "")) { ArrayList() } += h.file.name
         val where = byFolder.entries.joinToString(" ") { (folder, names) -> "In ${folder.ifBlank { "/" }}: ${joinAnd(names)}." }
         val more = if (hits.size > shown.size) " There ${if (hits.size - shown.size == 1) "is 1 more result" else "are ${hits.size - shown.size} more results"} below." else ""
+        if (hits.all { it.score < WEAK })
+            return Composed("Nothing clearly matches \"$topic\". The closest ${plural(hits.size, "file")} ($summary) are below, but they are weak matches. $where$more", true)
         return Composed("You have ${plural(hits.size, "file")} about \"$topic\": $summary. $where$more", true)
     }
 }

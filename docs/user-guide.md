@@ -8,7 +8,7 @@ Each result shows the file, its category and format, a relevance score, and the 
 
 After a search you can ask where the results are: "show me the original location of this information", "where are these stored?". The app answers with the full paths of the previous results instead of searching again. Other follow-ups, such as narrowing to one kind of file, are asked as a new question with a category word.
 
-When nothing in the index is relevant enough the app says so instead of guessing.
+When nothing in the index is relevant enough the app says so instead of guessing. When the closest results are only weak matches, it says that nothing clearly matches and labels them "weak match". Describe what is in the file or picture: words that only judge, like "a good image" or "some photos", give the search nothing to compare, so the app asks what the picture should show. Choosing the Images or Video filter counts as asking about how things look, just like writing "photos of".
 
 ## The answer text
 

@@ -171,7 +171,7 @@ private fun AskScreen() {
                     Card(Modifier.fillMaxWidth().testTag("result_$i")) {
                         Column(Modifier.padding(12.dp)) {
                             Text("[${i + 1}] ${hit.file.name}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text("${hit.file.category.label} · ${hit.file.format.uppercase()} · relevance %.2f".format(hit.score),
+                            Text("${hit.file.category.label} · ${hit.file.format.uppercase()} · relevance %.2f".format(hit.score) + if (hit.score < io.github.jalam1001.lsb.retrieval.Answer.WEAK) " · weak match" else "",
                                 style = MaterialTheme.typography.bodyMedium)
                             Text(hit.file.location, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                             hit.evidence.firstOrNull()?.let { ev ->

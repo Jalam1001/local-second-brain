@@ -122,7 +122,7 @@ class SecondBrain(
             val lines = prev.joinToString("; ") { "${it.file.name} is at ${it.file.location}" }
             return QueryResult(text, q, "The previous results are stored here: $lines.", true, prev, System.currentTimeMillis() - t0, aboutPrevious = true)
         }
-        val hits = retriever.search(q, categories ?: q.categories, limit)
+        val hits = if (q.needsTopic) emptyList() else retriever.search(q, categories ?: q.categories, limit)
         val stats = store.stats()
         val composed = Answer.compose(q, hits, indexEmpty = stats.files == 0, modelsMissing = !models.textReady())
         if (hits.isNotEmpty()) previous[conversation] = hits
@@ -139,6 +139,8 @@ class SecondBrain(
         if (mode == AnswerMode.SUMMARY || r.aboutPrevious || r.hits.isEmpty()) return r
         val lm = runCatching { languageModel() }.getOrNull()
             ?: return if (mode == AnswerMode.LLM) r.copy(llmNote = "no local language model is installed; the summary is shown instead") else r
+        if (r.hits.all { it.score < Answer.WEAK })
+            return r.copy(llmNote = "nothing clearly matches the question, so the answer model was not asked; the closest results are shown")
         // The model reads text only; when every match is a picture or video found by its look, it has nothing to read.
         if (r.hits.take(Rag.Limits().maxSources).all { h ->
                 h.file.category in setOf(Category.IMAGE, Category.VIDEO) &&

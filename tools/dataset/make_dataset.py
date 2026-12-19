@@ -316,6 +316,8 @@ def photos():
     photo("DCIM/Camera/IMG_20240302_120202.webp", commons(["mountain landscape", "snow mountain peak", "mountains"], 1)[0], "photo of mountains (distractor)", fmt="webp")
     photo("DCIM/Camera/IMG_20240303_193003.jpg", commons(["pizza", "pizza margherita", "food plate"], 1)[0], "photo of food (distractor)")
     photo("DCIM/Camera/IMG_20240304_080404.jpg", commons(["bicycle", "parked bicycle", "bicycle street"], 1)[0], "photo of a bicycle (distractor)")
+    # Added after the first phone test (2026-12-19): a flower photo asked about with and without a picture word.
+    photo("DCIM/Camera/IMG_20240307_101500.jpg", commons(["red rose flower", "red rose", "rose flower"], 1)[0], "photo of a red rose")
 
 
 # ---------------------------------------------------------------- audio

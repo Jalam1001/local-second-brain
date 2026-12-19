@@ -215,3 +215,17 @@ class TrailingWhereTest {
         assertTrue(io.github.jalam1001.lsb.retrieval.QueryParser.parse("Show me the original location of this information").refersToPrevious)
     }
 }
+
+class VagueQueryTest {
+    @Test
+    fun judgingWordsAloneAskForATopic() {
+        val p = io.github.jalam1001.lsb.retrieval.QueryParser
+        assertTrue(p.parse("find a good image").needsTopic)
+        assertTrue(p.parse("show me some photos").needsTopic)
+        assertFalse(p.parse("find a good pizza photo").needsTopic)
+        assertFalse(p.parse("photos of New York").needsTopic)
+        assertFalse(p.parse("Show me the original location of this information").needsTopic)
+        val a = io.github.jalam1001.lsb.retrieval.Answer.compose(p.parse("find a good image"), emptyList(), indexEmpty = false, modelsMissing = false)
+        assertFalse(a.found); assertTrue(a.text.startsWith("Tell me what"))
+    }
+}
