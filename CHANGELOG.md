@@ -12,6 +12,8 @@ Compare tab. Runs the same questions and pictures through the models you choose 
 
 Tokens per second are shown under each written answer. Thinking that some models write before the answer is left out.
 
+Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.
+
 Every build gets a higher version number, so a newer APK installs as an update over an older one.
 
 First phone results (OnePlus 8 Pro, measured by the tester; the picture had been described at indexing time by Qwen3.5 4B, and each model then wrote the answer from that description): for "find rose image describe it", each model found only the right rose and described it correctly. Qwen3.5 4B 74 s, LFM3-VL 2B 51.8 s at 9.8 tokens per second, MiniCPM-V 4.6 33.6 s at 12.9 tokens per second.

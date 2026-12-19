@@ -1,7 +1,12 @@
-name: Attach APK to release
+name: Attach APK, test dataset and report to release
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the files to"
+        required: true
 permissions:
   contents: write
 jobs:
@@ -10,8 +15,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The test dataset exactly as the emulator verification used it: the same cache key as
+      # verify.yml, so the files are the ones tested; built again only if the cache is gone.
+      - name: Cache test dataset
+        id: dataset
+        uses: actions/cache@v4
+        with:
+          path: ~/lsb-dataset
+          key: dataset-${{ hashFiles('tools/dataset/make_dataset.py') }}
+      - name: Generate test dataset
+        if: steps.dataset.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg fonts-dejavu-core > /dev/null
+          python3 -m pip install --quiet pillow pillow-heif matplotlib reportlab numpy
+          python3 tools/dataset/make_dataset.py ~/lsb-dataset
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,10 +45,19 @@ jobs:
       - name: Attach APK and verification report
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          CACHE_HIT: ${{ steps.dataset.outputs.cache-hit }}
         run: |
           cp app/android/build/outputs/apk/release/app-release.apk "local-second-brain-$TAG.apk"
           sha256sum "local-second-brain-$TAG.apk" > "local-second-brain-$TAG.apk.sha256"
           files="local-second-brain-$TAG.apk local-second-brain-$TAG.apk.sha256"
           [ -f verification/REPORT.md ] && cp verification/REPORT.md "verification-report-$TAG.md" && files="$files verification-report-$TAG.md"
+          # The test dataset, frozen with this release: copy it to a phone to run the same searches.
+          # Photos and APKs keep their own licences, listed in ATTRIBUTION.md inside the zip.
+          ( cd ~/lsb-dataset && cp "$GITHUB_WORKSPACE/tools/dataset/queries.json" . && \
+            echo "Built from tools/dataset/make_dataset.py at $TAG; restored from the verification cache: ${CACHE_HIT:-false}" > ABOUT.txt && \
+            zip -qr -X "$GITHUB_WORKSPACE/test-dataset-$TAG.zip" . )
+          sha256sum "test-dataset-$TAG.zip" > "test-dataset-$TAG.zip.sha256"
+          ls -la "test-dataset-$TAG.zip"
+          files="$files test-dataset-$TAG.zip test-dataset-$TAG.zip.sha256"
           gh release upload "$TAG" $files --clobber
