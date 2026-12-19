@@ -42,13 +42,14 @@ class LsbApp : Application() {
         llm = LlmManager(this, File(filesDir, "llm"))
         val store = SqlIndexStore(AndroidSqlDb(this))
         val extractors = listOf(
-            TextExtractor(PdfBoxReader(this)),
-            ImageExtractor(AndroidImagePlatform),
+            TextExtractor(PdfBoxReader(this), AndroidPdfPageRenderer) { models.textReader() },
+            ImageExtractor(AndroidImagePlatform) { models.textReader() },
             AudioExtractor(AndroidMediaPlatform),
             VideoExtractor(AndroidMediaPlatform),
             ApkExtractor(AndroidApkPlatform(packageManager)),
         )
-        val indexer = Indexer(store, extractors, { models.textEncoder() }, { models.visualEncoder() }, LocalFileAccess)
+        val indexer = Indexer(store, extractors, { models.textEncoder() }, { models.visualEncoder() }, LocalFileAccess,
+            describer = { llm.describer() }, decodePicture = { AndroidImagePlatform.decode(it, 448) })
         val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() })
         brain = SecondBrain(store, indexer, retriever, models, languageModel = { llm.model() })
     }

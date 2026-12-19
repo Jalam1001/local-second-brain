@@ -1,6 +1,8 @@
 package io.github.jalam1001.lsb.retrieval
 
 import io.github.jalam1001.lsb.database.IndexStore
+import io.github.jalam1001.lsb.extraction.image.ImageExtractor
+import io.github.jalam1001.lsb.indexing.Indexer
 import io.github.jalam1001.lsb.database.Keywords
 import io.github.jalam1001.lsb.database.VectorMatrix
 import io.github.jalam1001.lsb.inference.TextEncoder
@@ -165,6 +167,22 @@ class Retriever(
             }
             if (ev.isNotEmpty() && score > 0f) hits += Hit(file, score.coerceAtMost(1f), ev.sortedByDescending { it.similarity })
         }
-        return hits.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.file.name }).take(limit)
+        return hits.sortedWith(compareByDescending<Hit> { it.score }.thenBy { it.file.name }).take(limit).map(::withPictureText)
+    }
+
+    /**
+     * A picture found by its look still has its description and the text read from it attached,
+     * so results can show what the picture is and the answer model can read it.
+     */
+    private fun withPictureText(h: Hit): Hit {
+        if (h.file.category != Category.IMAGE) return h
+        val have = h.evidence.map { it.chunk.id }.toSet()
+        val extra = store.chunksOf(h.file.id).filter { it.id !in have && it.text.isNotBlank() &&
+            (it.locator == Indexer.DESCRIPTION || it.locator == ImageExtractor.TEXT_IN_PICTURE) }
+            .sortedBy { if (it.locator == Indexer.DESCRIPTION) 0 else 1 }.take(2)
+        if (extra.isEmpty()) return h
+        val matched = h.evidence.filter { it.chunk.text.isNotBlank() }
+        val looks = h.evidence.filter { it.chunk.text.isBlank() }
+        return h.copy(evidence = matched + extra.map { Evidence(it, "attached", 0f) } + looks)
     }
 }

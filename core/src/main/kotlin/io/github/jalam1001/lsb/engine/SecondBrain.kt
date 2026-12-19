@@ -145,7 +145,7 @@ class SecondBrain(
         if (r.hits.take(Rag.Limits().maxSources).all { h ->
                 h.file.category in setOf(Category.IMAGE, Category.VIDEO) &&
                     h.evidence.none { it.chunk.text.isNotBlank() && it.chunk.sourceType != io.github.jalam1001.lsb.model.SourceType.METADATA } })
-            return r.copy(llmNote = "the matching files are pictures or videos without readable text, and the answer model cannot see pictures, so the summary of what you have and where is shown")
+            return r.copy(llmNote = "the matching files are pictures or videos with no description or readable text yet, so the summary of what you have and where is shown")
         val t0 = System.currentTimeMillis()
         return try {
             val a = Rag.answer(lm, r.parsed, r.hits, onText = onText)

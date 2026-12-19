@@ -97,13 +97,17 @@ class RagTest {
 class LlmCatalogTest {
     @Test fun catalogMatchesPins() {
         val pins = org.json.JSONObject(java.io.File("../models/llm-pins.json").readText()).getJSONArray("models")
-        assertEquals(pins.length(), io.github.jalam1001.lsb.rag.LlmCatalog.models.size)
+        val files = io.github.jalam1001.lsb.rag.LlmCatalog.models.flatMap { it.files }
+        assertEquals(pins.length(), files.size, "every pinned file is in the catalog and nothing else")
         for (i in 0 until pins.length()) {
             val p = pins.getJSONObject(i)
-            val m = io.github.jalam1001.lsb.rag.LlmCatalog.byId(p.getString("id"))!!
-            assertEquals(p.getString("url"), m.url)
-            assertEquals(p.getString("sha256"), m.sha256)
-            assertEquals(p.getLong("bytes"), m.bytes)
+            val f = files.single { it.url == p.getString("url") }
+            assertEquals(p.getString("sha256"), f.sha256)
+            assertEquals(p.getLong("bytes"), f.bytes)
         }
+        val q = io.github.jalam1001.lsb.rag.LlmCatalog.byId("qwen3.5-4b-q4_k_m")!!
+        kotlin.test.assertTrue(q.vision && q.noThink)
+        assertEquals(q.id, io.github.jalam1001.lsb.rag.LlmCatalog.recommendedFor(12L shl 30).id)
+        assertEquals("qwen2.5-1.5b-instruct-q4_k_m", io.github.jalam1001.lsb.rag.LlmCatalog.recommendedFor(8L shl 30).id)
     }
 }

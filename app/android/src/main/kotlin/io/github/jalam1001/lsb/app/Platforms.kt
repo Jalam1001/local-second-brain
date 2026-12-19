@@ -167,3 +167,22 @@ class PdfBoxReader(context: Context) : PdfTextReader {
         }
     }
 }
+
+/** Renders PDF pages with Android's PdfRenderer, so pages without a text layer can be read by OCR. */
+object AndroidPdfPageRenderer : io.github.jalam1001.lsb.extraction.text.PdfPageRenderer {
+    override fun render(location: String, page: Int, longSide: Int): Rgb? = try {
+        android.os.ParcelFileDescriptor.open(File(location), android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
+            android.graphics.pdf.PdfRenderer(fd).use { r ->
+                if (page !in 0 until r.pageCount) return null
+                r.openPage(page).use { p ->
+                    val scale = longSide.toFloat() / maxOf(p.width, p.height)
+                    val w = (p.width * scale).toInt().coerceAtLeast(1); val h = (p.height * scale).toInt().coerceAtLeast(1)
+                    val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                    bmp.eraseColor(android.graphics.Color.WHITE)
+                    p.render(bmp, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    bmp.toRgb().also { bmp.recycle() }
+                }
+            }
+        }
+    } catch (e: Exception) { null } catch (e: OutOfMemoryError) { null }
+}

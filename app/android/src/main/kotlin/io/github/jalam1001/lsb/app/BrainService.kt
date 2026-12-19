@@ -100,6 +100,11 @@ class BrainService : Service() {
             if (body?.has("enabled") == true) app.llm.enabled = body.getBoolean("enabled")
             ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.llm.describe()))
         }
+        path == "/llm/settings" && method == "POST" -> {
+            if (body?.has("describe_pictures") == true) app.llm.describePictures = body.getBoolean("describe_pictures")
+            if (body?.has("max_image_tokens") == true) app.llm.maxImageTokens = body.getInt("max_image_tokens")
+            ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.llm.describe()))
+        }
         path == "/llm/unload" && method == "POST" -> { app.llm.unload(); ApiServer.ApiResponse(200, JSONObject().put("unloaded", true)) }
         path == "/llm/remove" && method == "POST" -> {
             val m = llmModel(body)
@@ -136,6 +141,7 @@ class BrainService : Service() {
             val app = LsbApp.of(this)
             val p = app.brain.progress()
             val text = when {
+                p.running && p.phase == "describing" -> "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}"
                 p.running -> "Indexing: ${p.processed} of ${p.toProcess} files" + (p.current?.let { " - " + it.substringAfterLast('/') } ?: "")
                 app.models.state.running -> "Installing models: ${app.models.state.bytesDone / 1_000_000} of ${app.models.state.bytesTotal / 1_000_000} MB"
                 app.llm.state.running -> "Installing the answer model: ${app.llm.state.bytesDone / 1_000_000} of ${app.llm.state.bytesTotal / 1_000_000} MB"

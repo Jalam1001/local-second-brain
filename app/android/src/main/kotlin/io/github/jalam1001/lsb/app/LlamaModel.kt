@@ -1,5 +1,8 @@
 package io.github.jalam1001.lsb.app
 
+import io.github.jalam1001.lsb.extraction.Rgb
+import io.github.jalam1001.lsb.inference.Description
+import io.github.jalam1001.lsb.inference.PictureDescriber
 import io.github.jalam1001.lsb.rag.Generation
 import io.github.jalam1001.lsb.rag.GenerationStats
 import io.github.jalam1001.lsb.rag.LanguageModel
@@ -12,7 +15,37 @@ class LlamaModel private constructor(
     override val contextTokens: Int,
     val threads: Int,
     val loadMillis: Long,
+    /** Turns off Qwen3.5's thinking step (empty think block in the prompt). */
+    private val noThink: Boolean,
 ) : LanguageModel, AutoCloseable {
+    /** Whether the image part is loaded, so [describe] can see pictures. */
+    @Volatile var vision = false; private set
+    @Volatile var visionLoadMillis = 0L; private set
+
+    /** Loads the image part (mmproj). [maxImageTokens] caps how many tokens one picture costs. */
+    fun loadVision(mmproj: File, maxImageTokens: Int = 256): Boolean = synchronized(this) {
+        check(handle != 0L) { "model is closed" }
+        val t0 = System.currentTimeMillis()
+        vision = nativeLoadVision(handle, mmproj.absolutePath, maxImageTokens)
+        visionLoadMillis = System.currentTimeMillis() - t0
+        vision
+    }
+
+    /** Describes a picture (the model sees it through its image part). */
+    fun describe(img: Rgb, prompt: String = PictureDescriber.PROMPT, system: String = PictureDescriber.SYSTEM, maxTokens: Int = 120): Description? = synchronized(this) {
+        check(handle != 0L) { "model is closed" }
+        if (!vision) return null
+        val rgb = ByteArray(img.width * img.height * 3)
+        var j = 0
+        for (p in img.argb) { rgb[j++] = (p shr 16).toByte(); rgb[j++] = (p shr 8).toByte(); rgb[j++] = p.toByte() }
+        val t0 = System.currentTimeMillis()
+        val bytes = nativeGenerate(handle, system.toByteArray(), prompt.toByteArray(), rgb, img.width, img.height, noThink, maxTokens, null) ?: return null
+        val s = nativeLastStats(handle)
+        Description(String(bytes, Charsets.UTF_8), System.currentTimeMillis() - t0, s[5].toInt(), s[1].toInt())
+    }
+
+    /** Stats of the last call: prompt tokens, output tokens, prefill us, generation us, stopped by limit, image tokens, image us. */
+    fun lastStats(): LongArray = synchronized(this) { nativeLastStats(handle) }
 
     /** Called from native code after every token with all bytes written so far. */
     fun interface ByteSink { fun onBytes(bytes: ByteArray): Boolean }
@@ -25,7 +58,7 @@ class LlamaModel private constructor(
     override fun generate(system: String, user: String, maxTokens: Int, onText: ((String) -> Boolean)?): Generation = synchronized(this) {
         check(handle != 0L) { "model is closed" }
         val sink = onText?.let { cb -> ByteSink { b -> cb(decodePartial(b)) } }
-        val bytes = nativeGenerate(handle, system.toByteArray(), user.toByteArray(), maxTokens, sink)
+        val bytes = nativeGenerate(handle, system.toByteArray(), user.toByteArray(), null, 0, 0, noThink, maxTokens, sink)
             ?: throw IllegalStateException("generation failed (prompt too long or decode error)")
         val s = nativeLastStats(handle)
         Generation(String(bytes, Charsets.UTF_8), GenerationStats(s[0].toInt(), s[1].toInt(), s[2] / 1000, s[3] / 1000), s[4] == 1L)
@@ -43,17 +76,19 @@ class LlamaModel private constructor(
 
         fun defaultThreads(): Int = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
 
-        fun load(file: File, id: String, contextTokens: Int = 4096, threads: Int = defaultThreads()): LlamaModel {
+        fun load(file: File, id: String, contextTokens: Int = 4096, threads: Int = defaultThreads(), noThink: Boolean = false): LlamaModel {
             val t0 = System.currentTimeMillis()
             val h = nativeLoad(file.absolutePath, contextTokens, threads)
             if (h == 0L) throw IllegalStateException("llama.cpp could not load ${file.name}")
-            return LlamaModel(h, id, contextTokens, threads, System.currentTimeMillis() - t0)
+            return LlamaModel(h, id, contextTokens, threads, System.currentTimeMillis() - t0, noThink)
         }
 
         @JvmStatic private external fun nativeLoad(path: String, nCtx: Int, nThreads: Int): Long
         @JvmStatic private external fun nativeFree(handle: Long)
         @JvmStatic private external fun nativeCountTokens(handle: Long, text: ByteArray): Int
         @JvmStatic private external fun nativeLastStats(handle: Long): LongArray
-        @JvmStatic private external fun nativeGenerate(handle: Long, system: ByteArray, user: ByteArray, maxTokens: Int, sink: ByteSink?): ByteArray?
+        @JvmStatic private external fun nativeLoadVision(handle: Long, mmproj: String, maxImageTokens: Int): Boolean
+        @JvmStatic private external fun nativeGenerate(handle: Long, system: ByteArray, user: ByteArray, rgb: ByteArray?, width: Int, height: Int,
+                                                       noThink: Boolean, maxTokens: Int, sink: ByteSink?): ByteArray?
     }
 }

@@ -174,11 +174,20 @@ private fun AskScreen() {
                             Text("${hit.file.category.label} · ${hit.file.format.uppercase()} · relevance %.2f".format(hit.score) + if (hit.score < io.github.jalam1001.lsb.retrieval.Answer.WEAK) " · weak match" else "",
                                 style = MaterialTheme.typography.bodyMedium)
                             Text(hit.file.location, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                            hit.evidence.firstOrNull()?.let { ev ->
+                            hit.evidence.firstOrNull { it.matchedBy != "attached" }?.let { ev ->
                                 val where = ev.chunk.locator?.let { " ($it)" } ?: ""
                                 Text("Matched by ${ev.matchedBy.replace('_', ' ')}, from ${Answer.provenance(ev.chunk.sourceType)}$where",
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                if (ev.chunk.text.isNotBlank()) Text(ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4)
+                            }
+                            // What the passage says; for a picture, its description and the text read from it.
+                            hit.evidence.filter { it.chunk.text.isNotBlank() }.take(2).forEach { ev ->
+                                val label = when (ev.chunk.locator) {
+                                    io.github.jalam1001.lsb.indexing.Indexer.DESCRIPTION -> "Description: "
+                                    io.github.jalam1001.lsb.extraction.image.ImageExtractor.TEXT_IN_PICTURE -> "Text in the picture: "
+                                    else -> ""
+                                }
+                                Text(label + ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4,
+                                    modifier = Modifier.padding(top = 4.dp).testTag("evidence_${i}_${ev.chunk.locator ?: "text"}"))
                             }
                             TextButton(onClick = { openFile(context, hit.file.location) }) { Text("Open") }
                         }
@@ -262,13 +271,17 @@ private fun FoldersScreen() {
                 modifier = Modifier.testTag("index")) { Text("Index now") }
             OutlinedButton(onClick = { app.brain.cancelIndexing() }, enabled = p.running) { Text("Cancel") }
         }
-        val progressText = if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
+        val progressText = if (p.running && p.phase == "describing") "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}." +
+            (p.lastDescribeMillis?.let { " The last one took ${it / 1000} s." } ?: "") + (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
+        else if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
             (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
         else if (p.finishedAtMillis != null) "Last run: scanned ${p.scanned}, new ${p.added}, changed ${p.modified}, unchanged ${p.unchanged}, removed ${p.removed}, " +
-            "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
+            "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.toDescribe > 0) ", pictures described ${p.described} of ${p.toDescribe}" else "") +
+            (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
         else "Not indexed yet."
         Text(progressText, modifier = Modifier.testTag("progress"))
-        if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
+        if (p.running && p.phase == "describing" && p.toDescribe > 0) LinearProgressIndicator(progress = { (p.described + p.describeFailed).toFloat() / p.toDescribe }, modifier = Modifier.fillMaxWidth())
+        else if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
         p.recentErrors.takeIf { it.isNotEmpty() }?.let { Text("Recent problems:\n" + it.takeLast(5).joinToString("\n"), style = MaterialTheme.typography.bodySmall) }
         HorizontalDivider()
         if (stats != null) {
@@ -292,6 +305,7 @@ private fun SetupScreen() {
     val st = remember(tick) { app.models.state }
     val textOk = remember(tick) { app.models.textReady() }
     val visOk = remember(tick) { app.models.visualReady() }
+    val ocrOk = remember(tick) { app.models.ocrReady() }
     var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download/local-second-brain-models") }
     var apiOn by remember { mutableStateOf(app.settings.apiEnabled) }
     var token by remember { mutableStateOf(app.settings.apiToken) }
@@ -300,7 +314,8 @@ private fun SetupScreen() {
         Text("Models", style = MaterialTheme.typography.titleLarge)
         Text("Text model (all-MiniLM-L6-v2): " + if (textOk) "installed" else "not installed", modifier = Modifier.testTag("model_text"))
         Text("Image model (CLIP ViT-B/32): " + if (visOk) "installed" else "not installed", modifier = Modifier.testTag("model_visual"))
-        Text("Both run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
+        Text("Text reader for pictures and scanned pages (PP-OCRv5): " + if (ocrOk) "installed" else "not installed, download the models again to add it", modifier = Modifier.testTag("model_ocr"))
+        Text("They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
             style = MaterialTheme.typography.bodyMedium)
         if (st.running) {
             Text("Installing ${st.currentFile ?: ""}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
@@ -308,10 +323,10 @@ private fun SetupScreen() {
             OutlinedButton(onClick = { app.models.cancelInstall() }) { Text("Cancel") }
         } else {
             st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
-            Button(onClick = { app.models.startDownload() }, enabled = !(textOk && visOk), modifier = Modifier.testTag("download_models")) { Text("Download models") }
+            Button(onClick = { app.models.startDownload() }, enabled = !(textOk && visOk && ocrOk), modifier = Modifier.testTag("download_models")) { Text("Download models") }
             OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Or import from folder") },
                 modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedButton(onClick = { app.models.startImport(File(importPath)) }, enabled = !(textOk && visOk)) { Text("Import models") }
+            OutlinedButton(onClick = { app.models.startImport(File(importPath)) }, enabled = !(textOk && visOk && ocrOk)) { Text("Import models") }
         }
         HorizontalDivider()
         AnswerModelSection(app, tick)
@@ -340,14 +355,21 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
     val installed = remember(tick) { app.llm.installed().map { it.id }.toSet() }
     var selected by remember { mutableStateOf(app.llm.selectedId) }
     var enabled by remember { mutableStateOf(app.llm.enabled) }
+    var describe by remember { mutableStateOf(app.llm.describePictures) }
     var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download") }
     Text("Answer model (optional)", style = MaterialTheme.typography.titleLarge)
-    Text("A small language model that runs on this device and writes the answer from the files that search found, naming each file. Search works without it.",
+    Text("A language model that runs on this device and writes the answer from the files that search found, naming each file. Search works without it. " +
+        "Suggested for this device: ${app.llm.recommended.displayName}.",
         style = MaterialTheme.typography.bodyMedium)
     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
         Text("Write answers with the model", Modifier.weight(1f))
         Switch(checked = enabled, onCheckedChange = { enabled = it; app.llm.enabled = it }, modifier = Modifier.testTag("llm_enabled"))
     }
+    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Text("Describe pictures while indexing (models that read pictures; slow, best while charging)", Modifier.weight(1f))
+        Switch(checked = describe, onCheckedChange = { describe = it; app.llm.describePictures = it }, modifier = Modifier.testTag("llm_describe"))
+    }
+    Text("Picture descriptions: " + app.llm.describeStatus(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("describe_status"))
     LlmCatalog.models.forEach { m ->
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -358,7 +380,7 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
                 Text("${m.bytes / 1_000_000} MB, ${m.license}. ${m.note}", style = MaterialTheme.typography.bodyMedium)
                 Text(if (m.id in installed) "Installed" else "Not installed", modifier = Modifier.testTag("llm_state_${m.id}"))
                 if (st.running && st.model == m.id) {
-                    Text("${st.phase ?: ""} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
+                    Text("${st.phase ?: ""} ${st.file ?: ""} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
                     LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
                     OutlinedButton(onClick = { app.llm.cancelInstall() }) { Text("Cancel") }
                 } else if (m.id in installed) {
