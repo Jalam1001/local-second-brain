@@ -144,8 +144,10 @@ def main():
     for i, apk in enumerate(CHAIN[1:], start=2):
         mark = time.strftime("%m-%d %H:%M:%S.000")
         log(f"updating to {os.path.basename(apk)}")
-        out = adb("install", "-r", "-g", apk, check=False)
+        r = subprocess.run(["adb", "install", "-r", "-g", apk], capture_output=True, timeout=900)
+        out = (r.stdout + r.stderr).decode(errors="replace")
         installed = "Success" in out
+        log("install:", out.strip()[-500:])
         sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
         wake()
         up = launch()

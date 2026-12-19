@@ -5,6 +5,9 @@ plugins {
 }
 
 val appVersion = "0.2.0"
+val commitCount: Int = runCatching {
+    providers.exec { commandLine("git", "rev-list", "--count", "HEAD"); workingDir = rootDir }.standardOutput.asText.get().trim().toInt()
+}.getOrDefault(0)
 
 android {
     namespace = "io.github.jalam1001.lsb.app"
@@ -14,8 +17,9 @@ android {
         applicationId = "io.github.jalam1001.localsecondbrain"
         minSdk = 33
         targetSdk = 35
-        // A higher number on every CI build, so a newer test APK installs as an update over the older one.
-        versionCode = 110_000 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
+        // A higher number for every newer commit, so a newer build installs as an update over an older
+        // one whichever workflow built it (the number of commits on main; CI checks out full history).
+        versionCode = 110_000 + maxOf(commitCount, System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
         versionName = appVersion
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         externalNativeBuild {

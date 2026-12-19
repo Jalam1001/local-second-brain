@@ -19,7 +19,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: upgrade
+  group: upgrade-${{ github.event_name }}
   cancel-in-progress: true
 jobs:
   upgrade:

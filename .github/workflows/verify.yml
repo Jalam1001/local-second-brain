@@ -21,6 +21,8 @@ jobs:
           sudo docker image prune --all --force > /dev/null 2>&1 || true
           df -h /; nproc; grep -m1 flags /proc/cpuinfo | grep -o "avx2\|fma" | sort -u | tr "\n" " "
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
