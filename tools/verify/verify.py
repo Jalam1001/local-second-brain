@@ -889,6 +889,8 @@ def main():
             if time.time() - t0 > 3600: raise RuntimeError("download timed out")
             time.sleep(5)
         dl_secs = time.time() - t0
+        # Downloading a model switches to it; the bench must give back the model in use when it started.
+        main_id = api("GET", "/llm")[1].get("selected")
         q = next(x for x in qfile["rag"] if x["id"] == "R01")
         models = [new, "qwen2.5-1.5b-instruct-q4_k_m"]
         sb, _ = api("POST", "/bench/run", {"models": models, "questions": [q["text"]], "pictures": 1})

@@ -205,6 +205,9 @@ class CutoffTest {
         assertEquals(listOf("rose.jpg", "trumpet.jpg"), without.map { it.file.name })
         val with = Retriever(store, { te }, { ve }, base).search(q)
         assertEquals(listOf("rose.jpg"), with.map { it.file.name })
+        // The best result stays even when it is weak, so a lone loose match is still shown.
+        val strict = Retriever(store, { te }, { ve }, base.copy(minScore = 2f)).search(q)
+        assertEquals(listOf("rose.jpg"), strict.map { it.file.name })
     }
 }
 

@@ -42,11 +42,13 @@ data class RetrievalConfig(
     val maxResults: Int = 20,
     /**
      * Relevance cutoff: results below it are not shown at all (first phone test of v0.1.1: "rose picture"
-     * also showed a different flower at 0.15). The best result alone may stay down to [minScoreBest],
-     * marked as a weak match, so a request with one loosely matching file still sees it.
+     * also showed a different flower at 0.15, second behind the right rose). The best result is
+     * always kept, marked as a weak match when it is below [Answer.WEAK]: the full emulator run of
+     * v0.2.0 showed that a floor of 0.15 for it hid the only food photo ("pictures of food") and
+     * the only kitten ("a kitten"), which match at lower confidence.
      */
     val minScore: Float = 0.25f,
-    val minScoreBest: Float = 0.15f,
+    val minScoreBest: Float = 0f,
 )
 
 /** Why a file matched: one piece of evidence with its provenance. */
