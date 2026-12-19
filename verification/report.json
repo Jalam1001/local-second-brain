@@ -23,16 +23,16 @@
       "abis": [
         "x86_64"
       ],
-      "app_version": "0.1.1",
+      "app_version": "0.2.0",
       "max_heap_mb": 576,
       "heap_used_mb": 5
     },
-    "app_version": "v0.1.1"
+    "app_version": "v0.2.0"
   },
   "metrics": {
-    "apk_bytes": 89503330,
+    "apk_bytes": 89650790,
     "model_bytes": 199721978,
-    "model_install_seconds": 24.1,
+    "model_install_seconds": 34.8,
     "llm_files": [
       {
         "file": "Qwen3.5-4B-Q4_K_M.gguf",
@@ -49,16 +49,16 @@
     "describe_status": "on",
     "llm_model": "qwen3.5-4b-q4_k_m",
     "llm_bytes": 3413361504,
-    "llm_install_seconds": 310.9,
+    "llm_install_seconds": 457.7,
     "describe_total": 19,
     "described": 19,
     "describe_failed": 0,
-    "describe_seconds_total": 4364.1,
-    "describe_seconds_per_picture": 229.7,
-    "index_seconds": 44.4,
+    "describe_seconds_total": 3989.2,
+    "describe_seconds_per_picture": 210.0,
+    "index_seconds": 32.8,
     "index_files": 49,
-    "peak_pss_mb": 4430,
-    "files_per_minute": 66.3,
+    "peak_pss_mb": 4422,
+    "files_per_minute": 89.7,
     "database_bytes": 994048,
     "chunks": 142,
     "vectors": {
@@ -118,14 +118,13 @@
       "Q06": {
         "top": [
           "Pictures/Screenshots/Screenshot_20240402_220341.png",
-          "Pictures/Screenshots/Screenshot_20240311_101512.png",
-          "Pictures/IMG_20240115_093544.png"
+          "Pictures/Screenshots/Screenshot_20240311_101512.png"
         ],
-        "precision_at_5": 0.667,
+        "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 3 files about \"programming code\": 3 images. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240402_220341.png and Screenshot_20240311_101512.png. In /storage/emulated/0/LSBTest/Pictures: IMG_20240115_093544.png."
+        "answer": "You have 2 files about \"programming code\": 2 images. In /storage/emulated/0/LSBTest/Pictures/Screenshots: Screenshot_20240402_220341.png and Screenshot_20240311_101512.png."
       },
       "Q07": {
         "top": [
@@ -212,14 +211,12 @@
         "answer": "You have 1 file about \"mountains\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240302_120202.webp."
       },
       "H02": {
-        "top": [
-          "DCIM/Camera/IMG_20240303_193003.jpg"
-        ],
-        "precision_at_5": 1.0,
-        "recall_at_10": 1.0,
-        "top1_relevant": true,
-        "found": true,
-        "answer": "Nothing clearly matches \"food\". The closest 1 file (1 image) are below, but they are weak matches. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240303_193003.jpg."
+        "top": [],
+        "precision_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "top1_relevant": false,
+        "found": false,
+        "answer": "I could not find anything about \"food\" in your indexed images."
       },
       "H03": {
         "top": [
@@ -276,12 +273,12 @@
         "answer": "You have 1 file about \"red rose\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240307_101500.jpg."
       }
     },
-    "mean_precision_at_5": 0.886,
-    "mean_recall_at_10": 1.0,
-    "top1_correct": "19/19",
-    "heldout_top1_correct": "5/5",
-    "heldout_mean_precision_at_5": 0.867,
-    "heldout_mean_recall_at_10": 1.0,
+    "mean_precision_at_5": 0.851,
+    "mean_recall_at_10": 0.947,
+    "top1_correct": "18/19",
+    "heldout_top1_correct": "4/5",
+    "heldout_mean_precision_at_5": 0.667,
+    "heldout_mean_recall_at_10": 0.8,
     "findability": [
       {
         "file": "DCIM/Camera/IMG_20240115_101010.jpg",
@@ -328,7 +325,7 @@
       {
         "file": "DCIM/Camera/IMG_20240303_193003.jpg",
         "query": "Photos of food",
-        "rank": 1,
+        "rank": null,
         "location": "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg"
       },
       {
@@ -546,7 +543,7 @@
       "apk": "4/4",
       "audio": "4/4",
       "document": "12/12",
-      "image": "19/19",
+      "image": "18/19",
       "video": "4/4"
     },
     "known_limits": [
@@ -579,14 +576,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 489.0,
-        "peak_pss_mb": 4435,
+        "seconds": 406.2,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 1065,
         "output_tokens": 165,
-        "prefill_ms": 397710,
-        "generate_ms": 91104,
-        "prefill_tokens_per_s": 2.6778,
-        "output_tokens_per_s": 1.8111
+        "prefill_ms": 329586,
+        "generate_ms": 76451,
+        "prefill_tokens_per_s": 3.2313,
+        "output_tokens_per_s": 2.1582
       },
       {
         "id": "R02",
@@ -600,20 +597,20 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 261.4,
-        "peak_pss_mb": 4435,
+        "seconds": 216.2,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 563,
         "output_tokens": 96,
-        "prefill_ms": 209649,
-        "generate_ms": 51636,
-        "prefill_tokens_per_s": 2.6854,
-        "output_tokens_per_s": 1.8592
+        "prefill_ms": 174035,
+        "generate_ms": 42044,
+        "prefill_tokens_per_s": 3.235,
+        "output_tokens_per_s": 2.2833
       },
       {
         "id": "R03",
         "question": "Summarise what I have about Carl Jung.",
         "first_worded": null,
-        "answer": "You have a document, doc_0005.txt, describing Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled \"Carl Jung - Archetypes\" from a Psychology podcast [2].",
+        "answer": "You have a document, doc_0005.txt, which describes Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled \"Carl Jung - Archetypes\" from a Psychology podcast [2].",
         "kind": "llm",
         "cited": [
           "Documents/doc_0005.txt",
@@ -622,14 +619,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 295.5,
-        "peak_pss_mb": 4435,
-        "prompt_tokens": 703,
-        "output_tokens": 64,
-        "prefill_ms": 260527,
-        "generate_ms": 34804,
-        "prefill_tokens_per_s": 2.6984,
-        "output_tokens_per_s": 1.8389
+        "seconds": 227.0,
+        "peak_pss_mb": 4427,
+        "prompt_tokens": 644,
+        "output_tokens": 65,
+        "prefill_ms": 198559,
+        "generate_ms": 28273,
+        "prefill_tokens_per_s": 3.2434,
+        "output_tokens_per_s": 2.299
       },
       {
         "id": "R04",
@@ -643,14 +640,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 206.6,
-        "peak_pss_mb": 4435,
+        "seconds": 170.5,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 513,
         "output_tokens": 28,
-        "prefill_ms": 191511,
-        "generate_ms": 14925,
-        "prefill_tokens_per_s": 2.6787,
-        "output_tokens_per_s": 1.876
+        "prefill_ms": 158149,
+        "generate_ms": 12217,
+        "prefill_tokens_per_s": 3.2438,
+        "output_tokens_per_s": 2.2919
       },
       {
         "id": "R05",
@@ -665,20 +662,20 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 308.7,
-        "peak_pss_mb": 4435,
+        "seconds": 256.1,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 775,
         "output_tokens": 38,
-        "prefill_ms": 287845,
-        "generate_ms": 20681,
-        "prefill_tokens_per_s": 2.6924,
-        "output_tokens_per_s": 1.8374
+        "prefill_ms": 239143,
+        "generate_ms": 16807,
+        "prefill_tokens_per_s": 3.2407,
+        "output_tokens_per_s": 2.261
       },
       {
         "id": "R06",
         "question": "What do my greenhouse sensor readings contain?",
         "first_worded": null,
-        "answer": "You have a CSV file, doc_0006.csv [1], containing greenhouse sensor readings with temperature and humidity data recorded from March 8 to March 10. You also have a PDF document, doc_0014.pdf [2], which outlines a winter plan for the greenhouse and mentions that the heater broke in March.",
+        "answer": "You have a CSV file, doc_0006.csv, containing greenhouse sensor readings with temperature and humidity data from March 8th to March 10th [1], and a PDF document, doc_0014.pdf, which outlines a winter plan for the greenhouse and mentions a heater repair in March [2].",
         "kind": "llm",
         "cited": [
           "Documents/doc_0006.csv",
@@ -687,23 +684,23 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 443.7,
-        "peak_pss_mb": 4435,
-        "prompt_tokens": 1089,
-        "output_tokens": 70,
-        "prefill_ms": 404848,
-        "generate_ms": 38667,
-        "prefill_tokens_per_s": 2.6899,
-        "output_tokens_per_s": 1.8103
+        "seconds": 291.6,
+        "peak_pss_mb": 4427,
+        "prompt_tokens": 846,
+        "output_tokens": 68,
+        "prefill_ms": 260814,
+        "generate_ms": 30623,
+        "prefill_tokens_per_s": 3.2437,
+        "output_tokens_per_s": 2.2206
       }
     ],
     "rag_cited_by_model": "6/6",
-    "llm_answer_seconds_median": 302.1,
-    "llm_prefill_tokens_per_s_median": 2.7,
-    "llm_output_tokens_per_s_median": 1.8,
-    "llm_prompt_tokens_median": 739.0,
-    "llm_peak_pss_mb": 4435,
-    "llm_load_ms": 689,
+    "llm_answer_seconds_median": 241.6,
+    "llm_prefill_tokens_per_s_median": 3.2,
+    "llm_output_tokens_per_s_median": 2.3,
+    "llm_prompt_tokens_median": 709.5,
+    "llm_peak_pss_mb": 4427,
+    "llm_load_ms": 578,
     "llm_threads": 4,
     "rag_not_found": [
       {
@@ -966,12 +963,9 @@
       {
         "id": "D01",
         "query": "a kitten",
-        "top": "DCIM/Camera/IMG_20240301_170001.heic",
-        "evidence": [
-          "description",
-          null
-        ],
-        "ok": true
+        "top": null,
+        "evidence": [],
+        "ok": false
       },
       {
         "id": "D02",
@@ -996,33 +990,33 @@
           "Documents/Scans/scan_0001.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 264.3,
-        "peak_pss_mb": 4444,
+        "seconds": 220.5,
+        "peak_pss_mb": 4436,
         "prompt_tokens": 625,
         "output_tokens": 60,
-        "prefill_ms": 231645,
-        "generate_ms": 32430,
-        "prefill_tokens_per_s": 2.6981,
-        "output_tokens_per_s": 1.8501
+        "prefill_ms": 192856,
+        "generate_ms": 27442,
+        "prefill_tokens_per_s": 3.2408,
+        "output_tokens_per_s": 2.1864
       },
       {
         "id": "M02",
         "question": "How much did the greenhouse heater repair cost?",
         "first_worded": null,
-        "answer": "You have an invoice in doc_0014.pdf that states the greenhouse heater repair cost 245.80 USD [1].",
+        "answer": "You have an invoice document, doc_0014.pdf, which states the greenhouse heater repair cost 245.80 USD [1].",
         "kind": "llm",
         "cited": [
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 389.6,
-        "peak_pss_mb": 4435,
-        "prompt_tokens": 997,
-        "output_tokens": 30,
-        "prefill_ms": 372845,
-        "generate_ms": 16584,
-        "prefill_tokens_per_s": 2.674,
-        "output_tokens_per_s": 1.809
+        "seconds": 175.4,
+        "peak_pss_mb": 4427,
+        "prompt_tokens": 521,
+        "output_tokens": 32,
+        "prefill_ms": 160266,
+        "generate_ms": 14969,
+        "prefill_tokens_per_s": 3.2508,
+        "output_tokens_per_s": 2.1378
       },
       {
         "id": "M03",
@@ -1034,14 +1028,14 @@
           "DCIM/Camera/IMG_20240316_084210.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 249.8,
-        "peak_pss_mb": 4435,
+        "seconds": 206.3,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 583,
         "output_tokens": 59,
-        "prefill_ms": 217658,
-        "generate_ms": 31951,
-        "prefill_tokens_per_s": 2.6785,
-        "output_tokens_per_s": 1.8466
+        "prefill_ms": 180266,
+        "generate_ms": 25907,
+        "prefill_tokens_per_s": 3.2341,
+        "output_tokens_per_s": 2.2774
       },
       {
         "id": "M04",
@@ -1053,14 +1047,14 @@
           "DCIM/Camera/IMG_20240307_101500.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 210.9,
-        "peak_pss_mb": 4435,
+        "seconds": 173.9,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 495,
         "output_tokens": 49,
-        "prefill_ms": 184583,
-        "generate_ms": 26182,
-        "prefill_tokens_per_s": 2.6817,
-        "output_tokens_per_s": 1.8715
+        "prefill_ms": 152484,
+        "generate_ms": 21306,
+        "prefill_tokens_per_s": 3.2462,
+        "output_tokens_per_s": 2.2998
       },
       {
         "id": "M05",
@@ -1072,14 +1066,14 @@
           "Pictures/Screenshots/Screenshot_20240409_183015.png"
         ],
         "cited_by_model": true,
-        "seconds": 241.2,
-        "peak_pss_mb": 4435,
+        "seconds": 199.9,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 589,
         "output_tokens": 40,
-        "prefill_ms": 219435,
-        "generate_ms": 21585,
-        "prefill_tokens_per_s": 2.6842,
-        "output_tokens_per_s": 1.8531
+        "prefill_ms": 182090,
+        "generate_ms": 17633,
+        "prefill_tokens_per_s": 3.2347,
+        "output_tokens_per_s": 2.2685
       },
       {
         "id": "M06",
@@ -1092,20 +1086,20 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 476.5,
-        "peak_pss_mb": 4435,
+        "seconds": 396.9,
+        "peak_pss_mb": 4427,
         "prompt_tokens": 1183,
         "output_tokens": 66,
-        "prefill_ms": 439956,
-        "generate_ms": 36383,
-        "prefill_tokens_per_s": 2.6889,
-        "output_tokens_per_s": 1.814
+        "prefill_ms": 365884,
+        "generate_ms": 30914,
+        "prefill_tokens_per_s": 3.2333,
+        "output_tokens_per_s": 2.135
       }
     ],
     "light_model": {
       "model": "qwen2.5-1.5b-instruct-q4_k_m",
-      "seconds": 153.0,
-      "peak_pss_mb": 2111,
+      "seconds": 127.1,
+      "peak_pss_mb": 2082,
       "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
       "cited": [
         "Documents/doc_0001.pdf",
@@ -1114,21 +1108,91 @@
       "describe_status_with_light_model": "selected model cannot see pictures",
       "prompt_tokens": 1035,
       "output_tokens": 49,
-      "prefill_ms": 141238,
-      "generate_ms": 11217,
-      "prefill_tokens_per_s": 7.3281,
-      "output_tokens_per_s": 4.3684
+      "prefill_ms": 115786,
+      "generate_ms": 10718,
+      "prefill_tokens_per_s": 8.9389,
+      "output_tokens_per_s": 4.5717
     },
-    "query_ms_median": 68,
-    "query_ms_p95": 90,
-    "query_wall_ms_median": 74
+    "describe_on_demand": {
+      "seconds": 196.1,
+      "description": "This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the background.",
+      "result_scores": [
+        0.6758,
+        0.6758,
+        0.45
+      ]
+    },
+    "query_ms_median": 72,
+    "query_ms_p95": 100,
+    "query_wall_ms_median": 80,
+    "bench": {
+      "report": "bench-20261219-205613",
+      "seconds": 421.4,
+      "download_seconds": 204.0,
+      "summary": [
+        {
+          "model": "lfm3-vl-2b-q4_k_m",
+          "loaded": true,
+          "load_ms": 936,
+          "answers": 1,
+          "answers_asked": 1,
+          "answer_ms_median": 137881,
+          "output_tokens_per_s_median": 4.9,
+          "cites_first_result": 1,
+          "cited_by_model": 1,
+          "descriptions": 1,
+          "describe_ms_median": 145417,
+          "peak_memory_mb": 1900,
+          "rated": 0,
+          "rating_score": null
+        },
+        {
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "loaded": true,
+          "load_ms": 1230,
+          "answers": 1,
+          "answers_asked": 1,
+          "answer_ms_median": 125716,
+          "output_tokens_per_s_median": 5.1,
+          "cites_first_result": 1,
+          "cited_by_model": 1,
+          "descriptions": 0,
+          "describe_ms_median": null,
+          "peak_memory_mb": 1498,
+          "rated": 0,
+          "rating_score": null
+        }
+      ],
+      "answers": [
+        {
+          "model": "lfm3-vl-2b-q4_k_m",
+          "text": "You have lecture handout [1], study notes on perceptrons to deep learning [2], and a recording of a lecture about neural networks [3]. Additionally, there is an image related to artificial intelligence and machine learning [4] that includes the title \u201cARTIFICIAL INTELLIGENCE\u201d and mentions neural net",
+          "ms": 137881,
+          "tps": 4.9
+        },
+        {
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "text": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
+          "ms": 125716,
+          "tps": 5.1
+        }
+      ],
+      "descriptions": [
+        {
+          "model": "lfm3-vl-2b-q4_k_m",
+          "text": "This is a digital graphic or document cover featuring the large white title \"ARTIFICIAL INTELLIGENCE\" at the top. Below the text is a stylized network diagram made of light blue dots connected by lines on a dark navy background, followed by yellow and white subtitle text at the bottom. \n\nNote: The i",
+          "ms": 145417
+        }
+      ]
+    },
+    "models_kept_check_seconds": 15.6
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "89.5 MB, sha256 65ed119dec415df3...",
+      "actual": "89.7 MB, sha256 fd8cf77157420caf...",
       "status": "PASS",
       "evidence": []
     },
@@ -1154,7 +1218,7 @@
       "id": "V04",
       "objective": "In-app model download with SHA-256 verification",
       "expected": "text, image and text-reading (OCR) models installed, checksums verified",
-      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 24 s",
+      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 35 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1162,7 +1226,7 @@
       "id": "V22",
       "objective": "In-app download of the local language model with SHA-256 verification",
       "expected": "qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready",
-      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 311 s",
+      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 458 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1186,7 +1250,7 @@
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
       "expected": "49 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 44 s, peak PSS 4430 MB, hidden indexed=False",
+      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 33 s, peak PSS 4422 MB, hidden indexed=False",
       "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
@@ -1204,8 +1268,8 @@
       "id": "V09",
       "objective": "Natural-language queries return the relevant files (semantic documents and images)",
       "expected": "every query: top result relevant, recall@10 at least 0.5, category filters respected",
-      "actual": "top-1 correct 19/19, mean P@5 0.89, mean R@10 1.00",
-      "status": "PASS",
+      "actual": "top-1 correct 18/19, mean P@5 0.85, mean R@10 0.95; problems: H02 top=[] recall@10=0.0",
+      "status": "FAIL",
       "evidence": []
     },
     {
@@ -1252,15 +1316,15 @@
       "id": "V23",
       "objective": "Every indexed file of each kind can be found by its content and is returned with its exact location",
       "expected": "all 43 files in the top 10 for a request about their topic; the summary names each listed file with its folder; the 6 files with no readable content are still listed with status and location",
-      "actual": "found apk 4/4, audio 4/4, document 12/12, image 19/19, video 4/4",
-      "status": "PASS",
+      "actual": "found apk 4/4, audio 4/4, document 12/12, image 18/19, video 4/4; not found: [\"DCIM/Camera/IMG_20240303_193003.jpg ('Photos of food')\"]",
+      "status": "FAIL",
       "evidence": []
     },
     {
       "id": "V24",
       "objective": "The local language model answers from the retrieved files and cites the right ones (RAG)",
       "expected": "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 302.1 s per answer",
+      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 241.6 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1294,8 +1358,8 @@
       "id": "V30",
       "objective": "Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable",
       "expected": "every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first",
-      "actual": "19/19 pictures described, 229.7 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
-      "status": "PASS",
+      "actual": "19/19 pictures described, 210.0 s each on this emulator; 11/11 name the subject; searches: D01 first=None, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
+      "status": "FAIL",
       "evidence": [
         "report.json"
       ]
@@ -1304,7 +1368,7 @@
       "id": "V31",
       "objective": "Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model",
       "expected": "for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact",
-      "actual": "6/6 grounded; median 257.1 s per answer",
+      "actual": "6/6 grounded; median 203.1 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1312,7 +1376,15 @@
       "id": "V32",
       "objective": "The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead",
       "expected": "downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards",
-      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 153 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
+      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 127 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "id": "V33",
+      "objective": "A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown",
+      "expected": "the new cat photo has no description before the search and one naming the cat after it; no result after the first scores below 0.25",
+      "actual": "description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (196 s for the search with describing); result scores [0.6758, 0.6758, 0.45]",
       "status": "PASS",
       "evidence": []
     },
@@ -1320,7 +1392,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 68 ms, p95 90 ms over 69 queries",
+      "actual": "engine median 72 ms, p95 100 ms over 69 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -1342,7 +1414,7 @@
       "id": "V27",
       "objective": "The language model answers with the network off",
       "expected": "answer written by the local model, with citations, while offline",
-      "actual": "kind=llm, 5 citations, 488 s, network down",
+      "actual": "kind=llm, 5 citations, 410 s, network down",
       "status": "PASS",
       "evidence": []
     },
@@ -1376,7 +1448,7 @@
       "id": "V19",
       "objective": "Indexing can be cancelled and resumed",
       "expected": "first run reports cancelled; next run completes",
-      "actual": "cancelled=True after 1 of 49; next run processed 48 of 48, cancelled=False",
+      "actual": "cancelled=True after 2 of 49; next run processed 47 of 47, cancelled=False",
       "status": "PASS",
       "evidence": []
     },
@@ -1397,7 +1469,33 @@
       "evidence": [
         "logcat-crash.txt"
       ]
+    },
+    {
+      "id": "V36",
+      "objective": "The Download folder can be added and indexed",
+      "expected": "permission screen offered without All files access; Download added with one tap; the folder list shows Download; a file in it is found",
+      "actual": "permission button=True, opened settings=True; quick Download button=True; root added=True; folder list shows Download=True; top result /storage/emulated/0/Download/LSBDownloadTest/snowplough_contract.txt",
+      "status": "PASS",
+      "evidence": [
+        "screenshots/36_folders_download.png"
+      ]
+    },
+    {
+      "id": "V35",
+      "objective": "Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings",
+      "expected": "families Qwen, Liquid AI, OpenBMB, Google listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored",
+      "actual": "families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 204 s; bench=202, 421 s, report bench-20261219-205613; LFM3-VL answer ok=True (4.9 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m",
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "id": "V34",
+      "objective": "Downloaded models survive an uninstall and reinstall",
+      "expected": "models kept in LocalSecondBrain/models, found and checked after reinstall without downloading, answer model ready",
+      "actual": "kept in shared folder=True; installed before ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 16 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True",
+      "status": "PASS",
+      "evidence": []
     }
   ],
-  "generated_at": "2026-12-19T11:56:46Z"
+  "generated_at": "2026-12-19T21:03:38Z"
 }

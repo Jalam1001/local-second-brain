@@ -1,238 +1,45 @@
 --------- beginning of main
-12-19 11:55:55.203 30262 30262 I ocalsecondbrain: Using CollectorTypeCC GC.
-12-19 11:55:55.203 30262 30262 W ocalsecondbrain: Unexpected CPU variant for x86: x86_64.
-12-19 11:55:55.203 30262 30262 W ocalsecondbrain: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-19 11:55:55.209 30262 30262 E ocalsecondbrain: Not starting debugger since process cannot load the jdwp agent.
-12-19 11:55:55.240 30262 30262 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
-12-19 11:55:55.240 30262 30262 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
-12-19 11:55:55.299 30262 30262 D nativeloader: Configuring clns-6 for other apk /data/app/~~BeXjKxA3E2G9hZh7__1urw==/io.github.jalam1001.localsecondbrain-cy2cxLKE2G_SGBchcNH5Hw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~BeXjKxA3E2G9hZh7__1urw==/io.github.jalam1001.localsecondbrain-cy2cxLKE2G_SGBchcNH5Hw==/lib/x86_64:/data/app/~~BeXjKxA3E2G9hZh7__1urw==/io.github.jalam1001.localsecondbrain-cy2cxLKE2G_SGBchcNH5Hw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.localsecondbrain
-12-19 11:55:55.305 30262 30262 V GraphicsEnvironment: Currently set values for:
-12-19 11:55:55.305 30262 30262 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
-12-19 11:55:55.305 30262 30262 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
-12-19 11:55:55.305 30262 30262 V GraphicsEnvironment: ANGLE GameManagerService for io.github.jalam1001.localsecondbrain: false
-12-19 11:55:55.305 30262 30262 V GraphicsEnvironment: io.github.jalam1001.localsecondbrain is not listed in per-application setting
-12-19 11:55:55.305 30262 30262 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
-12-19 11:55:55.439 30262 30286 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
-12-19 11:55:55.463 30262 30286 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
-12-19 11:55:55.469 30262 30286 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
-12-19 11:55:55.482 30262 30262 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
-12-19 11:55:55.501 30262 30262 W OpenGLRenderer: Unknown dataspace 0
-12-19 11:55:55.585 30262 30262 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10141; state: ENABLED
-12-19 11:55:55.644 30262 30284 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
-12-19 11:55:55.684 30262 30284 I Gralloc4: mapper 4.x is not supported
-12-19 11:55:55.986 30262 30262 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10141; state: ENABLED
-12-19 11:55:55.990 30262 30262 D TrafficStats: tagSocket(91) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:56.001 30262 30262 I LSB     : REST API listening on 127.0.0.1:8080
-12-19 11:55:56.020 30262 30292 D TrafficStats: tagSocket(95) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:56.064 30262 30292 D TrafficStats: tagSocket(95) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:56.108 30262 30292 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:56.114 30262 30298 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10141; state: ENABLED
-12-19 11:55:56.931 30262 30292 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:56.935 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.468 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.469 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.470 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.471 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.472 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.473 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.474 30262 30313 W LSB-LLM : .
-12-19 11:55:57.475 30262 30313 W LSB-LLM : .
-12-19 11:55:57.475 30262 30313 W LSB-LLM : .
-12-19 11:55:57.475 30262 30313 W LSB-LLM : .
-12-19 11:55:57.475 30262 30313 W LSB-LLM : .
-12-19 11:55:57.475 30262 30313 W LSB-LLM : 
-12-19 11:55:57.626 30262 30313 I LSB-LLM : model loaded, n_ctx=4096 threads=4
-12-19 11:55:57.627 30262 30313 W LSB-LLM : load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
-12-19 11:55:57.627 30262 30313 W LSB-LLM : load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
-12-19 11:55:57.627 30262 30313 W LSB-LLM : load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
-12-19 11:55:57.627 30262 30313 W LSB-LLM : 
-12-19 11:55:58.939 30262 30292 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:58.944 30262 30292 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:59.019 30262 30319 I ocalsecondbrain: Waiting for a blocking GC NativeAlloc
-12-19 11:55:59.122 30262 30271 I ocalsecondbrain: NativeAlloc concurrent copying GC freed 491594(16MB) AllocSpace objects, 47(6988KB) LOS objects, 49% free, 14MB/29MB, paused 30us,13us total 105.311ms
-12-19 11:55:59.122 30262 30319 I ocalsecondbrain: WaitForGcToComplete blocked NativeAlloc on NativeAlloc for 103.392ms
-12-19 11:55:59.159 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:59.247 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:55:59.253 30262 30292 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:01.259 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:01.299 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:01.346 30262 30328 D ProfileInstaller: Skipping profile installation for io.github.jalam1001.localsecondbrain
-12-19 11:56:01.486 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.53.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.13.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.7.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.51.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.47.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.1.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.42.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.41.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.40.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.39.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.38.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.35.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.34.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.26.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.8.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.21.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.48.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.49.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.3.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.43.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.4.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.6.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.36.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.50.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.9.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.46.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:01.487 30262 30313 W onnxruntime:  [W:onnxruntime:, graph.cc:4285 CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.2.0'. It is not used by any node and should be removed from the model.
-12-19 11:56:02.804 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:02.810 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:04.816 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:04.821 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:04.826 30262 30292 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:05.605 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 222819(4366KB) AllocSpace objects, 28(52MB) LOS objects, 48% free, 25MB/49MB, paused 19us,7us total 157.791ms
-12-19 11:56:06.833 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:07.621 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 429692(8096KB) AllocSpace objects, 81(33MB) LOS objects, 47% free, 26MB/50MB, paused 18us,12us total 144.919ms
-12-19 11:56:08.110 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 442468(8353KB) AllocSpace objects, 90(35MB) LOS objects, 48% free, 25MB/49MB, paused 41us,8us total 170.986ms
-12-19 11:56:08.568 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 411611(7775KB) AllocSpace objects, 85(30MB) LOS objects, 44% free, 29MB/53MB, paused 16us,10us total 158.798ms
-12-19 11:56:08.853 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:09.053 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 405844(7712KB) AllocSpace objects, 87(30MB) LOS objects, 46% free, 27MB/51MB, paused 17us,9us total 155.857ms
-12-19 11:56:09.504 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 362094(6817KB) AllocSpace objects, 72(27MB) LOS objects, 44% free, 30MB/54MB, paused 17us,9us total 152.043ms
-12-19 11:56:09.976 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 423573(7983KB) AllocSpace objects, 93(30MB) LOS objects, 48% free, 25MB/49MB, paused 16us,8us total 175.890ms
-12-19 11:56:10.409 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 430810(8113KB) AllocSpace objects, 89(30MB) LOS objects, 46% free, 27MB/51MB, paused 24us,10us total 146.679ms
-12-19 11:56:10.827 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 365301(6880KB) AllocSpace objects, 58(29MB) LOS objects, 48% free, 25MB/49MB, paused 17us,10us total 134.821ms
-12-19 11:56:10.875 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:12.373 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 136979(2956KB) AllocSpace objects, 8(55MB) LOS objects, 49% free, 22MB/45MB, paused 17us,10us total 132.999ms
-12-19 11:56:12.756 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 395949(7455KB) AllocSpace objects, 37(27MB) LOS objects, 46% free, 27MB/51MB, paused 17us,7us total 137.052ms
-12-19 11:56:12.898 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:13.191 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 368905(7024KB) AllocSpace objects, 61(29MB) LOS objects, 44% free, 29MB/53MB, paused 20us,9us total 137.555ms
-12-19 11:56:13.624 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 400835(7553KB) AllocSpace objects, 53(28MB) LOS objects, 42% free, 31MB/55MB, paused 16us,8us total 142.837ms
-12-19 11:56:14.051 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 413722(7792KB) AllocSpace objects, 38(29MB) LOS objects, 42% free, 32MB/56MB, paused 16us,9us total 153.480ms
-12-19 11:56:14.450 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 405548(7632KB) AllocSpace objects, 51(30MB) LOS objects, 42% free, 32MB/56MB, paused 16us,7us total 130.926ms
-12-19 11:56:14.859 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 381526(7184KB) AllocSpace objects, 62(31MB) LOS objects, 45% free, 29MB/53MB, paused 17us,8us total 135.061ms
-12-19 11:56:14.912 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:15.294 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 389201(7345KB) AllocSpace objects, 34(32MB) LOS objects, 40% free, 35MB/59MB, paused 21us,8us total 140.925ms
-12-19 11:56:15.648 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 342677(6562KB) AllocSpace objects, 45(25MB) LOS objects, 43% free, 31MB/55MB, paused 19us,9us total 107.320ms
-12-19 11:56:16.924 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:16.932 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 231180(4368KB) AllocSpace objects, 46(55MB) LOS objects, 44% free, 29MB/53MB, paused 16us,8us total 164.134ms
-12-19 11:56:17.451 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 271911(5172KB) AllocSpace objects, 65(22MB) LOS objects, 49% free, 22MB/45MB, paused 44us,9us total 202.284ms
-12-19 11:56:17.638 30262 30313 E HeifDecoderImpl: getSize: not supported!
-12-19 11:56:17.641 30262 30313 E HeifDecoderImpl: getSize: not supported!
-12-19 11:56:17.642 30262 30313 E HeifDecoderImpl: getSize: not supported!
-12-19 11:56:18.946 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:20.723 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 116802(2227KB) AllocSpace objects, 34(60MB) LOS objects, 50% free, 23MB/47MB, paused 31us,8us total 141.027ms
-12-19 11:56:20.970 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:21.989 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 374087(7041KB) AllocSpace objects, 42(55MB) LOS objects, 47% free, 26MB/50MB, paused 17us,8us total 143.043ms
-12-19 11:56:22.978 30262 30292 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:23.158 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 135634(2634KB) AllocSpace objects, 25(50MB) LOS objects, 44% free, 29MB/53MB, paused 17us,11us total 136.438ms
-12-19 11:56:24.715 30262 30313 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
-12-19 11:56:24.715 30262 30313 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
-12-19 11:56:24.715 30262 30313 D PdfBox-Android: Type 6 GSUB lookup table is not supported and will be ignored
-12-19 11:56:24.715 30262 30313 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
-12-19 11:56:24.715 30262 30313 D PdfBox-Android: Type 4 GSUB lookup table is not supported and will be ignored
-12-19 11:56:24.723 30262 30313 W PdfBox-Android: Using fallback font LiberationSans for base font Times-Bold
-12-19 11:56:24.726 30262 30313 W PdfBox-Android: Using fallback font Roboto-Regular for base font Times-Italic
-12-19 11:56:24.728 30262 30313 W PdfBox-Android: Using fallback font LiberationSans for base font Times-BoldItalic
-12-19 11:56:24.733 30262 30313 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-Bold
-12-19 11:56:24.735 30262 30313 W PdfBox-Android: Using fallback font Roboto-Regular for base font Helvetica-Oblique
-12-19 11:56:24.737 30262 30313 W PdfBox-Android: Using fallback font LiberationSans for base font Helvetica-BoldOblique
-12-19 11:56:24.746 30262 30313 W PdfBox-Android: Using fallback font Roboto-Regular for base font Symbol
-12-19 11:56:24.747 30262 30313 W PdfBox-Android: Using fallback font Roboto-Regular for base font ZapfDingbats
-12-19 11:56:24.998 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:26.120 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 349151(6593KB) AllocSpace objects, 10(34MB) LOS objects, 29% free, 56MB/80MB, paused 18us,10us total 156.683ms
-12-19 11:56:27.020 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:27.333 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 329102(6673KB) AllocSpace objects, 9(76MB) LOS objects, 47% free, 26MB/50MB, paused 18us,9us total 167.196ms
-12-19 11:56:27.542 30262 30313 W PdfBox-Android: Using fallback font LiberationSans for Helvetica-Bold
-12-19 11:56:28.596 30262 30313 D PdfBox-Android: Missing end of file marker '%%EOF'
-12-19 11:56:28.596 30262 30313 D PdfBox-Android: Set missing offset 9 for object 1 0 R
-12-19 11:56:28.610 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 92200(3123KB) AllocSpace objects, 29(28MB) LOS objects, 49% free, 19MB/39MB, paused 27us,10us total 151.854ms
-12-19 11:56:28.616 30262 30313 W PdfBox-Android: Using fallback font LiberationSans for Helvetica-Bold
-12-19 11:56:29.037 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:29.855 30262 30271 I ocalsecondbrain: Background young concurrent copying GC freed 315737(5950KB) AllocSpace objects, 6(15MB) LOS objects, 8% free, 45MB/49MB, paused 5.638ms,11us total 32.148ms
-12-19 11:56:30.012 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 290655(5473KB) AllocSpace objects, 10(26MB) LOS objects, 43% free, 31MB/55MB, paused 20us,10us total 137.917ms
-12-19 11:56:31.052 30262 30292 D TrafficStats: tagSocket(109) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:33.057 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:35.076 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:35.660 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 458328(8639KB) AllocSpace objects, 53(46MB) LOS objects, 38% free, 38MB/62MB, paused 52us,10us total 186.530ms
-12-19 11:56:37.089 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:38.109 30262 30313 D OpenGLRenderer: --- Failed to create image decoder with message 'invalid input'
-12-19 11:56:38.957 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 496611(9333KB) AllocSpace objects, 9(27MB) LOS objects, 34% free, 45MB/69MB, paused 18us,10us total 167.160ms
-12-19 11:56:39.105 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:39.476 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 451435(8546KB) AllocSpace objects, 28(37MB) LOS objects, 48% free, 25MB/49MB, paused 21us,9us total 217.635ms
-12-19 11:56:39.891 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 99444(1933KB) AllocSpace objects, 16(29MB) LOS objects, 50% free, 18MB/37MB, paused 19us,9us total 161.864ms
-12-19 11:56:40.965 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 553895(10MB) AllocSpace objects, 25(24MB) LOS objects, 38% free, 38MB/62MB, paused 19us,10us total 156.178ms
-12-19 11:56:41.121 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:41.436 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 580926(10MB) AllocSpace objects, 48(47MB) LOS objects, 49% free, 22MB/45MB, paused 20us,12us total 241.649ms
-12-19 11:56:42.786 30262 30271 I ocalsecondbrain: Background concurrent copying GC freed 450443(8480KB) AllocSpace objects, 22(44MB) LOS objects, 37% free, 39MB/63MB, paused 18us,9us total 173.243ms
-12-19 11:56:43.137 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
-12-19 11:56:45.148 30262 30292 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:18.999 29614 29614 I ocalsecondbrain: Using CollectorTypeCC GC.
+12-19 21:03:19.000 29614 29614 W ocalsecondbrain: Unexpected CPU variant for x86: x86_64.
+12-19 21:03:19.000 29614 29614 W ocalsecondbrain: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 21:03:19.001 29614 29614 E ocalsecondbrain: Not starting debugger since process cannot load the jdwp agent.
+12-19 21:03:19.050 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10142; state: ENABLED
+12-19 21:03:19.053 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10142; state: ENABLED
+12-19 21:03:19.060 29614 29614 D nativeloader: Configuring clns-6 for other apk /data/app/~~kbPNUH3Ryo9W54etsKkEMA==/io.github.jalam1001.localsecondbrain-l0-keMWo5JuJOxbR6Nvagg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~kbPNUH3Ryo9W54etsKkEMA==/io.github.jalam1001.localsecondbrain-l0-keMWo5JuJOxbR6Nvagg==/lib/x86_64:/data/app/~~kbPNUH3Ryo9W54etsKkEMA==/io.github.jalam1001.localsecondbrain-l0-keMWo5JuJOxbR6Nvagg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.localsecondbrain
+12-19 21:03:19.078 29614 29614 V GraphicsEnvironment: Currently set values for:
+12-19 21:03:19.078 29614 29614 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-19 21:03:19.079 29614 29614 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-19 21:03:19.079 29614 29614 V GraphicsEnvironment: ANGLE GameManagerService for io.github.jalam1001.localsecondbrain: false
+12-19 21:03:19.079 29614 29614 V GraphicsEnvironment: io.github.jalam1001.localsecondbrain is not listed in per-application setting
+12-19 21:03:19.091 29614 29614 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-19 21:03:19.251 29614 29639 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 21:03:19.253 29614 29639 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 21:03:19.267 29614 29639 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 21:03:19.460 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10142; state: DISABLED
+12-19 21:03:19.462 29614 29614 W OpenGLRenderer: Unknown dataspace 0
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Common causes for lock verification issues are non-optimized dex code
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: and incorrect proguard optimizations.
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-19 21:03:19.736 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10142; state: ENABLED
+12-19 21:03:19.861 29614 29637 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 21:03:20.188 29614 29637 I Gralloc4: mapper 4.x is not supported
+12-19 21:03:20.964 29614 29642 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#0) as ready
+12-19 21:03:20.964 29614 29642 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#1) as ready
+12-19 21:03:21.167 29614 29641 I OpenGLRenderer: Davey! duration=1831ms; Flags=1, FrameTimelineVsyncId=80342, IntendedVsync=9640393653341, Vsync=9640710319995, InputEventId=0, HandleInputStart=9640727536233, AnimationStart=9640727536714, PerformTraversalsStart=9640727676414, DrawStart=9641511267393, FrameDeadline=9640410320007, FrameInterval=9640726096682, FrameStartTime=16666666, SyncQueued=9641541260325, SyncStart=9641721932846, IssueDrawCommandsStart=9641730721792, SwapBuffers=9642173698194, FrameCompleted=9642405602546, DequeueBufferDuration=7134, QueueBufferDuration=13605630, GpuCompleted=9642404511223, SwapBuffersCompleted=9642405602546, DisplayPresentTime=0, CommandSubmissionCompleted=9642173698194, 
+12-19 21:03:21.168 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10142; state: ENABLED
+12-19 21:03:21.173 29614 29614 D TrafficStats: tagSocket(95) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:21.183 29614 29614 I LSB     : REST API listening on 127.0.0.1:8080
+12-19 21:03:21.193 29614 29614 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+12-19 21:03:22.074 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:22.123 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:22.154 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:25.257 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:25.393 29614 29654 D ProfileInstaller: Installing profile for io.github.jalam1001.localsecondbrain
+12-19 21:03:28.322 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:31.390 29614 29646 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:34.577 29614 29646 D TrafficStats: tagSocket(71) with statsTag=0xffffffff, statsUid=-1
+12-19 21:03:37.665 29614 29646 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
