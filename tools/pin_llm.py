@@ -12,6 +12,10 @@ MODELS = [
     # id, repository, file, license
     ("qwen2.5-1.5b-instruct-q4_k_m", "Qwen/Qwen2.5-1.5B-Instruct-GGUF", "qwen2.5-1.5b-instruct-q4_k_m.gguf", "Apache-2.0"),
     ("qwen2.5-0.5b-instruct-q4_k_m", "Qwen/Qwen2.5-0.5B-Instruct-GGUF", "qwen2.5-0.5b-instruct-q4_k_m.gguf", "Apache-2.0"),
+    # Qwen3.5 4B: one model that describes pictures and writes answers. Qwen publishes no GGUF of it;
+    # these are Unsloth's conversions of the official weights. The mmproj file is its image part.
+    ("qwen3.5-4b-q4_k_m", "unsloth/Qwen3.5-4B-GGUF", "Qwen3.5-4B-Q4_K_M.gguf", "Apache-2.0"),
+    ("qwen3.5-4b-mmproj-f16", "unsloth/Qwen3.5-4B-GGUF", "mmproj-F16.gguf", "Apache-2.0"),
 ]
 PINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "llm-pins.json")
 
@@ -33,8 +37,12 @@ def download(url, dest):
 def main():
     mode = sys.argv[1]
     if mode == "pin":
+        # Models already pinned keep their pin; only new ones are resolved and downloaded.
+        old = {m["id"]: m for m in json.load(open(PINS))["models"]} if os.path.exists(PINS) else {}
         out = []
         for mid, repo, name, lic in MODELS:
+            if mid in old:
+                out.append(old[mid]); continue
             with get(f"https://huggingface.co/api/models/{repo}/revision/main") as r:
                 rev = json.load(r)["sha"]
             with get(f"https://huggingface.co/api/models/{repo}/tree/{rev}") as r:

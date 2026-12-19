@@ -11,6 +11,9 @@ import hashlib, json, os, sys, urllib.request
 REPOS = {
     "minilm": "Xenova/all-MiniLM-L6-v2",
     "clip": "Xenova/clip-vit-base-patch32",
+    # PP-OCRv5 mobile (PaddleOCR, Apache-2.0): finds text lines, then reads them.
+    "ocrdet": "PaddlePaddle/PP-OCRv5_mobile_det_onnx",
+    "ocrrec": "PaddlePaddle/PP-OCRv5_mobile_rec_onnx",
 }
 FILES = [
     # (local path, repo key, file in repo)
@@ -20,6 +23,9 @@ FILES = [
     ("clip/vision_model.onnx", "clip", "onnx/vision_model_quantized.onnx"),
     ("clip/vocab.json", "clip", "vocab.json"),
     ("clip/merges.txt", "clip", "merges.txt"),
+    ("ocr/det.onnx", "ocrdet", "inference.onnx"),
+    ("ocr/rec.onnx", "ocrrec", "inference.onnx"),
+    ("ocr/rec.yml", "ocrrec", "inference.yml"),
 ]
 PINS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "pins.json")
 
@@ -53,12 +59,19 @@ def sha(path):
 def main():
     mode, out = sys.argv[1], sys.argv[2]
     if mode == "pin":
-        revs = {}
+        # Files already pinned keep their pin; only new files are resolved and downloaded.
+        old = json.load(open(PINS)) if os.path.exists(PINS) else {"repos": {}, "files": []}
+        kept = {e["path"]: e for e in old["files"]}
+        revs = {k: old["repos"][repo] for k, repo in REPOS.items() if repo in old["repos"]}
         for k, repo in REPOS.items():
+            if k in revs:
+                continue
             with get(f"https://huggingface.co/api/models/{repo}/revision/main") as r:
                 revs[k] = json.load(r)["sha"]
         files = []
         for path, k, name in FILES:
+            if path in kept:
+                files.append(kept[path]); continue
             url = f"https://huggingface.co/{REPOS[k]}/resolve/{revs[k]}/{name}"
             digest, size = download(url, os.path.join(out, path))
             files.append({"path": path, "repo": REPOS[k], "revision": revs[k], "file": name, "url": url, "sha256": digest, "bytes": size})
