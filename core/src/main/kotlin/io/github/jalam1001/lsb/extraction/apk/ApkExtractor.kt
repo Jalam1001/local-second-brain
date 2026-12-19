@@ -90,10 +90,10 @@ class ApkExtractor(private val platform: ApkPlatform) : Extractor {
 
         /** Splits the label and the package's last parts into words (ArityCalc -> arity calc) and spells out short forms. */
         fun nameWords(label: String?, packageName: String): String {
-            val parts = (listOfNotNull(label) + packageName.split('.').drop(1).filter { it.length > 2 && it !in setOf("android", "com", "org", "app", "apps") })
+            val parts = (listOfNotNull(label) + packageName.split('.').drop(2).filter { it.length > 2 && it !in setOf("android", "com", "org", "app", "apps") })
             val words = LinkedHashSet<String>()
             for (p in parts) for (w in p.replace(Regex("([a-z])([A-Z])"), "$1 $2").replace(Regex("([A-Za-z])([0-9])"), "$1 $2").split(Regex("[^A-Za-z0-9]+"))) {
-                val lw = w.lowercase(); if (lw.length < 2) continue
+                val lw = w.lowercase(); if (lw.length < 2 || lw.all { it.isDigit() }) continue
                 words += lw
                 ABBREVIATIONS.entries.firstOrNull { (k, _) -> lw == k || (lw.endsWith(k) && lw.length > k.length + 2) }?.let { words += it.value }
             }

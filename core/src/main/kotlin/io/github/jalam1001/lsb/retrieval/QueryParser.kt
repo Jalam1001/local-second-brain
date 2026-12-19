@@ -56,10 +56,14 @@ object QueryParser {
 
     private val previousRef = Regex("\\b(original\\s+location|where\\s+(?:is|are|was|were|did)|location\\s+of|file\\s+path|which\\s+folder|stored)\\b.*\\b(this|that|these|those|it|them|the\\s+results?)\\b|^where\\s+(?:is|are)\\s+(?:it|this|that|they|these|those)\\b", RegexOption.IGNORE_CASE)
 
+    private val trailingWhere = Regex(",?\\s+(?:and\\s+)?(?:where|which\\s+folders?)\\s+(?:is|are|was|were|do\\s+i\\s+keep|did\\s+i\\s+(?:put|save))?\\s*(?:it|they|them|these|those|this|that|the\\s+files?)?(?:\\s+(?:stored|kept|located|saved|placed))?\\s*$", RegexOption.IGNORE_CASE)
+
     fun parse(query: String): ParsedQuery {
         val original = query.trim()
         var rest = original.trimEnd('?', '.', '!', ' ').replace(Regex("\\s+"), " ")
-        val refersToPrevious = previousRef.containsMatchIn(rest)
+        // "What do I have about X, and where is it?" asks about X and its location, not about earlier results.
+        val withWhere = trailingWhere.replace(rest, "").trim()
+        val refersToPrevious = if (withWhere != rest && withWhere.split(' ').size >= 2) { rest = withWhere; false } else previousRef.containsMatchIn(rest)
         var changed = true
         while (changed) {
             changed = false

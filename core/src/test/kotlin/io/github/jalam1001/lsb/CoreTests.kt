@@ -203,3 +203,15 @@ class ApkNameTextTest {
         assertTrue(t.startsWith("Android app Arity") && t.contains("calculator") && t.contains("Screens: Calculator, Show Graph."), t)
     }
 }
+
+class TrailingWhereTest {
+    @Test
+    fun andWhereIsItKeepsTheTopic() {
+        val a = io.github.jalam1001.lsb.retrieval.QueryParser.parse("Which calculator apps do I have, and where are they?")
+        assertEquals("calculator", a.subject); assertFalse(a.refersToPrevious)
+        val b = io.github.jalam1001.lsb.retrieval.QueryParser.parse("What do I have about neural networks, and where is it?")
+        assertEquals("neural networks", b.subject); assertFalse(b.refersToPrevious)
+        assertTrue(io.github.jalam1001.lsb.retrieval.QueryParser.parse("Where are these stored?").refersToPrevious)
+        assertTrue(io.github.jalam1001.lsb.retrieval.QueryParser.parse("Show me the original location of this information").refersToPrevious)
+    }
+}
