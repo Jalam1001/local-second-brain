@@ -46,7 +46,7 @@ class RagTest {
         val p = Rag.prompt(QueryParser.parse("What do I have about neural networks?"), hits, { it.length / 4 })
         assertEquals(listOf(1, 2, 3), p.sources.map { it.number })
         assertTrue(p.user.contains("[1] doc_0003.pdf (document, PDF, folder \"docs\")"))
-        assertTrue(p.user.contains("The picture itself matched"))
+        assertTrue(p.user.contains("Matched by what it shows: the app compared this picture with the words \"neural networks\""), p.user)
         // Chat-template control tokens inside file text are removed so they cannot open a new turn.
         assertFalse(p.user.contains("<|im_start|>"))
         assertFalse(p.user.contains("/storage/emulated/0"), "paths are not given to the model")

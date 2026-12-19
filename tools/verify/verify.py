@@ -494,7 +494,7 @@ def main():
         metrics["llm_threads"] = (l.get("loaded") or {}).get("threads")
         record("V24", "The local language model answers from the retrieved files and cites the right ones (RAG)",
                "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-               f"{len(qfile['rag']) - len(problems)}/{len(qfile['rag'])} grounded; the model wrote its own [n] citations in {metrics['rag_cited_by_model']}, the app matched them for the rest; median {metrics.get('llm_answer_seconds_median')} s per answer" + ("; problems: " + " | ".join(problems) if problems else ""),
+               f"{len(qfile['rag']) - len(problems)}/{len(qfile['rag'])} grounded; the model wrote its own [n] citations in {metrics['rag_cited_by_model']}{'' if metrics['rag_cited_by_model'].split('/')[0] == metrics['rag_cited_by_model'].split('/')[1] else ', the app matched them for the rest'}; median {metrics.get('llm_answer_seconds_median')} s per answer" + ("; problems: " + " | ".join(problems) if problems else ""),
                not problems)
         inj = next((r for r in rag_rows if r["id"] == "R04"), None)
         still = device_sha()
