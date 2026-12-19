@@ -1,0 +1,489 @@
+{
+  "environment": {
+    "chain": [
+      "old1.apk",
+      "old2.apk",
+      "new.apk"
+    ],
+    "model": "qwen3.5-4b-q4_k_m",
+    "first_version": "0.1.1",
+    "states_2": [
+      {
+        "t": 0,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          true,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          true,
+          "found on phone",
+          "moving",
+          804257792,
+          null
+        ]
+      },
+      {
+        "t": 6,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          true,
+          "found on phone",
+          "moving",
+          2740937888,
+          null
+        ]
+      },
+      {
+        "t": 11,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          true,
+          "found on phone",
+          "moving",
+          2740937888,
+          null
+        ]
+      },
+      {
+        "t": 16,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          true,
+          "found on phone",
+          "moving",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 21,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 27,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 32,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 37,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 42,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 47,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 52,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 57,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 62,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      }
+    ],
+    "states_3": [
+      {
+        "t": 0,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 5,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 10,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 15,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 20,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 25,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 30,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 35,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 41,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 46,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 51,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 56,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      },
+      {
+        "t": 61,
+        "pid": "3181",
+        "api": 200,
+        "search": [
+          false,
+          "found on phone",
+          null
+        ],
+        "answer": [
+          false,
+          "found on phone",
+          "done",
+          3413361504,
+          null
+        ]
+      }
+    ],
+    "crash_buffer": ""
+  },
+  "results": [
+    {
+      "id": "U01",
+      "check": "First build 0.1.1 installs, downloads models and indexes",
+      "expected": "models installed, index done",
+      "actual": "API up=True, search models in 20 s, qwen3.5-4b-q4_k_m in 246 s, query 200 with 1 results",
+      "status": "PASS"
+    },
+    {
+      "id": "U02",
+      "check": "Update to 0.1.1 keeps running with its models",
+      "expected": "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
+      "actual": "install Success; API up=True; processes ['3181']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 62, 'pid': '3181', 'api': 200, 'search': [False, 'found on phone', None], 'answer': [False, 'found on phone', 'done', 3413361504, None]}",
+      "status": "PASS"
+    },
+    {
+      "id": "U03",
+      "check": "Update to 0.1.1 keeps running with its models",
+      "expected": "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
+      "actual": "install Performing Streamed Install; API up=True; processes ['3181']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 61, 'pid': '3181', 'api': 200, 'search': [False, 'found on phone', None], 'answer': [False, 'found on phone', 'done', 3413361504, None]}",
+      "status": "FAIL"
+    },
+    {
+      "id": "U90",
+      "check": "After the update every tab opens, the model list opens, and the answer model still answers",
+      "expected": "no crash, tabs and drop-down open, answer kind llm",
+      "actual": "tabs {'tab_setup': True, 'tab_compare': False, 'tab_folders': True, 'tab_ask': True}; model list open=False; query 200 kind=llm in 246 s; crash lines 0",
+      "status": "FAIL"
+    }
+  ],
+  "generated_at": "2026-12-19T18:05:20Z"
+}
