@@ -14,7 +14,8 @@ android {
         applicationId = "io.github.jalam1001.localsecondbrain"
         minSdk = 33
         targetSdk = 35
-        versionCode = 101
+        // A higher number on every CI build, so a newer test APK installs as an update over the older one.
+        versionCode = 110_000 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
         versionName = appVersion
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         externalNativeBuild {

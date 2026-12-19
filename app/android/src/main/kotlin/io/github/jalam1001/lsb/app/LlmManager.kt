@@ -4,6 +4,7 @@ import android.content.Context
 import io.github.jalam1001.lsb.extraction.Rgb
 import io.github.jalam1001.lsb.inference.Description
 import io.github.jalam1001.lsb.inference.ImagePreprocess
+import io.github.jalam1001.lsb.inference.ModelCache
 import io.github.jalam1001.lsb.inference.PictureDescriber
 import io.github.jalam1001.lsb.rag.LanguageModel
 import io.github.jalam1001.lsb.rag.LlmCatalog
@@ -11,7 +12,6 @@ import java.io.File
 import java.io.RandomAccessFile
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.MessageDigest
 import kotlin.concurrent.thread
 
 /**
@@ -19,9 +19,10 @@ import kotlin.concurrent.thread
  * answers and, when it has an image part, describes pictures while indexing.
  * Retrieval works without it. Each model file is downloaded once over HTTPS
  * (resuming an interrupted download) or copied from a folder, checked against
- * its pinned SHA-256, and kept in app-private storage.
+ * its pinned SHA-256. With All files access the files are kept in shared storage
+ * (LocalSecondBrain/models/answer) so an uninstall does not delete them; see [ModelCache].
  */
-class LlmManager(context: Context, val dir: File) {
+class LlmManager(context: Context, private val cache: ModelCache) {
     data class InstallState(
         val running: Boolean = false,
         val model: String? = null,
@@ -65,9 +66,49 @@ class LlmManager(context: Context, val dir: File) {
         get() = prefs.getString("selected", null)?.takeIf { LlmCatalog.byId(it) != null } ?: (installed().firstOrNull()?.id ?: recommended.id)
         set(v) { require(LlmCatalog.byId(v) != null); prefs.edit().putString("selected", v).apply(); unload() }
 
-    fun fileOf(f: LlmCatalog.LlmFile) = File(dir, f.localName)
+    private fun pin(f: LlmCatalog.LlmFile) = ModelCache.Pinned(f.localName, f.bytes, f.sha256)
+    fun fileOf(f: LlmCatalog.LlmFile): File = cache.locate(pin(f)) ?: cache.target(pin(f))
     fun fileOf(m: LlmCatalog.LlmModel) = fileOf(m.main)
-    private fun present(f: LlmCatalog.LlmFile) = fileOf(f).let { it.isFile && it.length() == f.bytes }
+    private fun present(f: LlmCatalog.LlmFile) = cache.locate(pin(f)) != null
+
+    /** Model files found in shared storage that still need their one-time check, or app-private ones to move there. */
+    fun adoptPending() = LlmCatalog.models.any { m -> m.files.any { cache.unchecked(pin(it)) != null || cache.toMove(pin(it)) != null } }
+
+    /**
+     * Takes up models kept in shared storage from an earlier install (checking each file
+     * once) and moves app-private copies there. Downloads nothing.
+     */
+    @Synchronized fun adopt(): Boolean {
+        if (state.running) return false
+        val todo = LlmCatalog.models.filter { m -> m.files.any { cache.unchecked(pin(it)) != null || cache.toMove(pin(it)) != null } }
+        if (todo.isEmpty()) return false
+        cancel = false
+        state = InstallState(running = true, source = "found on phone", phase = "checking", bytesTotal = todo.sumOf { it.bytes })
+        val hadSelection = prefs.getString("selected", null) != null
+        thread(name = "lsb-llm-adopt", isDaemon = true) {
+            try {
+                var base = 0L
+                for (m in todo) for (f in m.files) {
+                    val p = pin(f)
+                    state = state.copy(model = m.id, file = f.localName)
+                    cache.unchecked(p)?.let { found -> state = state.copy(phase = "checking"); cache.check(found, p, { state = state.copy(bytesDone = base + it) }, { cancel }) }
+                    if (cache.toMove(p) != null) {
+                        if (loaded?.id == m.id) unload()
+                        state = state.copy(phase = "moving")
+                        cache.move(p, { state = state.copy(bytesDone = base + it) }, { cancel })
+                    }
+                    base += f.bytes
+                    state = state.copy(bytesDone = base)
+                }
+                // After a reinstall nothing is selected yet: use the largest model found that fits this device.
+                if (!hadSelection) installed().firstOrNull { deviceRamBytes == 0L || deviceRamBytes >= it.minDeviceRamBytes }?.let { prefs.edit().putString("selected", it.id).apply() }
+                state = state.copy(running = false, phase = "done", finishedAtMillis = System.currentTimeMillis())
+            } catch (e: Throwable) {
+                state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
+            }
+        }
+        return true
+    }
     fun isInstalled(m: LlmCatalog.LlmModel) = m.files.all { present(it) }
     fun installed() = LlmCatalog.models.filter { isInstalled(it) }
     fun ready(): Boolean = enabled && LlmCatalog.byId(selectedId)?.let { isInstalled(it) } == true
@@ -129,7 +170,7 @@ class LlmManager(context: Context, val dir: File) {
         if (state.running) return false
         if (loaded?.id == m.id) unload()
         var removed = false
-        for (f in m.files) { File(dir, f.localName + ".part").delete(); if (fileOf(f).delete()) removed = true }
+        for (f in m.files) if (cache.remove(pin(f))) removed = true
         return removed
     }
 
@@ -157,17 +198,22 @@ class LlmManager(context: Context, val dir: File) {
         state = InstallState(running = true, model = m.id, source = source, bytesTotal = m.bytes, phase = "copying")
         thread(name = "lsb-llm-install", isDaemon = true) {
             try {
-                dir.mkdirs()
                 var base = 0L
                 for (f in m.files) {
+                    val p = pin(f)
+                    cache.unchecked(p)?.let { found -> state = state.copy(phase = "checking", file = f.localName); cache.check(found, p, { state = state.copy(bytesDone = base + it) }, { cancel }) }
                     if (!present(f)) {
-                        val tmp = File(dir, f.localName + ".part")
+                        val dest = cache.target(p)
+                        dest.parentFile?.mkdirs()
+                        val tmp = File(dest.path + ".part")
                         state = state.copy(file = f.localName)
                         fetch(f, tmp, base)
                         state = state.copy(phase = "checking")
-                        val digest = sha256(tmp)
+                        val digest = ModelCache.sha256(tmp)
                         if (digest != f.sha256) { tmp.delete(); throw IllegalStateException("checksum mismatch for ${f.file}") }
-                        if (!tmp.renameTo(fileOf(f))) throw IllegalStateException("could not save ${f.localName}")
+                        dest.delete()
+                        if (!tmp.renameTo(dest)) throw IllegalStateException("could not save ${f.localName}")
+                        cache.markChecked(dest, p)
                     }
                     base += f.bytes
                     state = state.copy(bytesDone = base)
@@ -224,11 +270,6 @@ class LlmManager(context: Context, val dir: File) {
         }
     }
 
-    private fun sha256(file: File): String {
-        val md = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { s -> val buf = ByteArray(1 shl 20); var n: Int; while (s.read(buf).also { n = it } >= 0) md.update(buf, 0, n) }
-        return md.digest().joinToString("") { "%02x".format(it) }
-    }
 
     companion object {
         /** Pictures are scaled to this longer side before describing; the model's own limit is [maxImageTokens]. */
@@ -249,10 +290,11 @@ class LlmManager(context: Context, val dir: File) {
         "device_ram_bytes" to deviceRamBytes,
         "recommended" to recommended.id,
         "runtime" to "llama.cpp b13468 (CPU)",
+        "kept_in" to cache.targetDir().absolutePath,
         "models" to LlmCatalog.models.map { m ->
             mapOf("id" to m.id, "name" to m.displayName, "file" to m.file, "bytes" to m.bytes, "sha256" to m.sha256,
                 "license" to m.license, "source" to m.url, "installed" to isInstalled(m), "note" to m.note, "vision" to m.vision,
-                "files" to m.files.map { f -> mapOf("file" to f.localName, "bytes" to f.bytes, "sha256" to f.sha256, "source" to f.url, "present" to present(f)) })
+                "files" to m.files.map { f -> mapOf("file" to f.localName, "bytes" to f.bytes, "sha256" to f.sha256, "source" to f.url, "present" to present(f), "location" to cache.locate(pin(f))?.absolutePath) })
         },
         "install" to state.let { s ->
             mapOf("running" to s.running, "model" to s.model, "source" to s.source, "file" to s.file, "phase" to s.phase, "bytes_done" to s.bytesDone,

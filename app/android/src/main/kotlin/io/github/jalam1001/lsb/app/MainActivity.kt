@@ -56,6 +56,9 @@ class MainActivity : ComponentActivity() {
         }
         setContent { App() }
     }
+
+    // All files access may have been granted while the app was away: take up models kept in shared storage.
+    override fun onResume() { super.onResume(); LsbApp.of(this).adoptModels() }
 }
 
 // Larger type throughout, as requested: body text 18 sp, titles 22 sp.
@@ -335,6 +338,7 @@ private fun SetupScreen() {
         Text("Text model (all-MiniLM-L6-v2): " + if (textOk) "installed" else "not installed", modifier = Modifier.testTag("model_text"))
         Text("Image model (CLIP ViT-B/32): " + if (visOk) "installed" else "not installed", modifier = Modifier.testTag("model_visual"))
         Text("Text reader for pictures and scanned pages (PP-OCRv5): " + if (ocrOk) "installed" else "not installed, download the models again to add it", modifier = Modifier.testTag("model_ocr"))
+        if (st.running && st.source == "found on phone") Text("Checking models kept on this phone from an earlier install")
         Text("They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
             style = MaterialTheme.typography.bodyMedium)
         if (st.running) {
@@ -363,17 +367,19 @@ private fun SetupScreen() {
         BrainService.apiError?.let { Text("API problem: $it", color = MaterialTheme.colorScheme.error) }
         HorizontalDivider()
         Text("Privacy", style = MaterialTheme.typography.titleLarge)
-        Text("Your files are only read, never modified, moved or uploaded. The index and the answer model stay in this app's private storage and are excluded from backups. The only network use is the one-time model downloads; answers are written on this device.",
+        Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads; answers are written on this device.",
             style = MaterialTheme.typography.bodyMedium)
         Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall)
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AnswerModelSection(app: LsbApp, tick: Int) {
     val st = remember(tick) { app.llm.state }
     val installed = remember(tick) { app.llm.installed().map { it.id }.toSet() }
     var selected by remember { mutableStateOf(app.llm.selectedId) }
+    LaunchedEffect(tick) { selected = app.llm.selectedId }
     var enabled by remember { mutableStateOf(app.llm.enabled) }
     var describe by remember { mutableStateOf(app.llm.describePictures) }
     var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download") }
@@ -390,21 +396,56 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
         Switch(checked = describe, onCheckedChange = { describe = it; app.llm.describePictures = it }, modifier = Modifier.testTag("llm_describe"))
     }
     Text("Picture descriptions: " + app.llm.describeStatus(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("describe_status"))
-    LlmCatalog.models.forEach { m ->
+    // One drop-down lists every answer model with where it stands: In use, Available (on this phone) or Download from source.
+    fun standing(m: LlmCatalog.LlmModel) = when {
+        m.id in installed && m.id == selected -> "In use"
+        m.id in installed -> "Available"
+        st.running && st.model == m.id -> "Installing"
+        else -> "Download from source"
+    }
+    var expanded by remember { mutableStateOf(false) }
+    var shown by rememberSaveable { mutableStateOf(selected) }
+    val sm = LlmCatalog.byId(shown) ?: LlmCatalog.models.first()
+    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+        OutlinedTextField(
+            value = sm.displayName + " (" + standing(sm) + ")", onValueChange = {}, readOnly = true, label = { Text("Answer model") },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag("llm_menu"),
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            LlmCatalog.models.forEach { m ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(m.displayName, style = MaterialTheme.typography.titleMedium)
+                            Text(standing(m) + if (m.id !in installed) ", ${m.bytes / 1_000_000} MB" else "", style = MaterialTheme.typography.bodyMedium)
+                        }
+                    },
+                    onClick = {
+                        expanded = false; shown = m.id
+                        // Picking a model that is on the phone puts it in use; one to download is shown below with its Download button.
+                        if (m.id in installed && m.id != selected) { selected = m.id; app.llm.selectedId = m.id }
+                    },
+                    modifier = Modifier.testTag("llm_item_${m.id}"),
+                )
+            }
+        }
+    }
+    LlmCatalog.models.filter { it.id == sm.id }.forEach { m ->
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                    RadioButton(selected = selected == m.id, onClick = { selected = m.id; app.llm.selectedId = m.id })
-                    Text(m.displayName, style = MaterialTheme.typography.titleMedium)
-                }
+                Text(m.displayName, style = MaterialTheme.typography.titleMedium)
                 Text("${m.bytes / 1_000_000} MB, ${m.license}. ${m.note}", style = MaterialTheme.typography.bodyMedium)
-                Text(if (m.id in installed) "Installed" else "Not installed", modifier = Modifier.testTag("llm_state_${m.id}"))
+                Text(standing(m), modifier = Modifier.testTag("llm_state_${m.id}"))
                 if (st.running && st.model == m.id) {
                     Text("${st.phase ?: ""} ${st.file ?: ""} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
                     LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
                     OutlinedButton(onClick = { app.llm.cancelInstall() }) { Text("Cancel") }
                 } else if (m.id in installed) {
-                    OutlinedButton(onClick = { app.llm.remove(m) }) { Text("Remove") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (m.id != selected) Button(onClick = { selected = m.id; app.llm.selectedId = m.id }, modifier = Modifier.testTag("llm_use_${m.id}")) { Text("Use") }
+                        OutlinedButton(onClick = { app.llm.remove(m) }) { Text("Remove from phone") }
+                    }
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { app.llm.startDownload(m) }, enabled = !st.running, modifier = Modifier.testTag("llm_download_${m.id}")) { Text("Download") }
@@ -414,6 +455,9 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
             }
         }
     }
+    if (st.running && st.source == "found on phone") Text("Checking models kept on this phone from an earlier install: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", modifier = Modifier.testTag("llm_adopting"))
+    Text("Models are kept in " + (app.sharedModels("answer")?.absolutePath ?: "this app's private storage (allow All files access to keep them when the app is uninstalled)") + ".",
+        style = MaterialTheme.typography.bodySmall)
     if (!st.running) st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
     OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Import from (file or folder)") },
         modifier = Modifier.fillMaxWidth(), singleLine = true)

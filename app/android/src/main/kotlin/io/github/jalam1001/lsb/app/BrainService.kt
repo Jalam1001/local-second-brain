@@ -112,6 +112,10 @@ class BrainService : Service() {
             ApiServer.ApiResponse(200, JSONObject().put("removed", app.llm.remove(m)).put("model", m.id))
         }
         path == "/llm/cancel" && method == "POST" -> { app.llm.cancelInstall(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.llm.state.running)) }
+        path == "/models/adopt" && method == "POST" -> {
+            val search = app.models.adopt(); val answer = app.llm.adopt()
+            ApiServer.ApiResponse(200, JSONObject().put("search_models", search).put("answer_models", answer))
+        }
         path == "/models/download" && method == "POST" ->
             if (app.models.startDownload()) ApiServer.ApiResponse(202, JSONObject().put("started", true))
             else throw ApiServer.ApiError(409, "already_running", "a model installation is already running")

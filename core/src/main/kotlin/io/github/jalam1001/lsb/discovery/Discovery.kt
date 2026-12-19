@@ -25,7 +25,7 @@ interface StorageSource {
 data class WalkOptions(
     val skipHidden: Boolean = true,
     /** Directory names that are never entered (app caches, thumbnails, trash). */
-    val skipDirs: Set<String> = setOf(".thumbnails", ".trash", ".Trash", "Android", "LOST.DIR", ".cache", "cache"),
+    val skipDirs: Set<String> = setOf(".thumbnails", ".trash", ".Trash", "Android", "LOST.DIR", ".cache", "cache", "LocalSecondBrain"),
     val maxDepth: Int = 32,
     /** Skip transcript/subtitle files of a recording or video; they are indexed as part of that media file. */
     val skipSidecars: Boolean = true,

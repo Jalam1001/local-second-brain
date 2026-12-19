@@ -12,6 +12,7 @@ import io.github.jalam1001.lsb.extraction.image.ImageExtractor
 import io.github.jalam1001.lsb.extraction.text.TextExtractor
 import io.github.jalam1001.lsb.extraction.video.VideoExtractor
 import io.github.jalam1001.lsb.indexing.Indexer
+import io.github.jalam1001.lsb.inference.ModelCache
 import io.github.jalam1001.lsb.retrieval.Retriever
 import java.io.File
 
@@ -38,8 +39,13 @@ class LsbApp : Application() {
     override fun onCreate() {
         super.onCreate()
         settings = Settings(this)
-        models = ModelManager(File(filesDir, "models"))
-        llm = LlmManager(this, File(filesDir, "llm"))
+        val checked = getSharedPreferences("model_checks", MODE_PRIVATE)
+        val record = object : ModelCache.Record {
+            override fun get(key: String) = checked.getString(key, null)
+            override fun put(key: String, value: String?) { checked.edit().apply { if (value == null) remove(key) else putString(key, value) }.apply() }
+        }
+        models = ModelManager(File(filesDir, "models"), ModelCache(File(filesDir, "models"), { sharedModels("search") }, record))
+        llm = LlmManager(this, ModelCache(File(filesDir, "llm"), { sharedModels("answer") }, record))
         val store = SqlIndexStore(AndroidSqlDb(this))
         val extractors = listOf(
             TextExtractor(PdfBoxReader(this), AndroidPdfPageRenderer) { models.textReader() },
@@ -55,6 +61,27 @@ class LsbApp : Application() {
                 (f.category == io.github.jalam1001.lsb.model.Category.IMAGE || f.format == "pdf") })
         val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() })
         brain = SecondBrain(store, indexer, retriever, models, languageModel = { llm.model() })
+        adoptModels()
+    }
+
+    /**
+     * Folder in shared storage for model files, which survives an uninstall:
+     * LocalSecondBrain/models/<kind> on the primary volume. Null without All files access,
+     * and then models stay in app-private storage.
+     */
+    fun sharedModels(kind: String): File? {
+        if (!Environment.isExternalStorageManager()) return null
+        val root = File(Environment.getExternalStorageDirectory(), "LocalSecondBrain/models")
+        val dir = File(root, kind)
+        if (!dir.isDirectory && !dir.mkdirs()) return null
+        File(root.parentFile, ".nomedia").let { if (!it.exists()) runCatching { it.createNewFile() } }
+        return dir.takeIf { it.canWrite() }
+    }
+
+    /** Takes up models kept from an earlier install and moves app-private ones to shared storage; downloads nothing. */
+    fun adoptModels() {
+        models.adopt()
+        llm.adopt()
     }
 
     /** Shared storage the app may index: the primary volume and any mounted SD cards or USB drives. */

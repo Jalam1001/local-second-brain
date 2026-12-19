@@ -1,19 +1,20 @@
 package io.github.jalam1001.lsb.app
 
+import io.github.jalam1001.lsb.inference.ModelCache
 import io.github.jalam1001.lsb.inference.ModelCatalog
 import io.github.jalam1001.lsb.inference.ModelDir
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
-import java.security.MessageDigest
 import kotlin.concurrent.thread
 
 /**
- * Installs the pinned model files into app-private storage, either by a
- * one-time download (the only network use of the app) or by copying them
- * from a folder on the device, and verifies every file's SHA-256.
+ * Installs the pinned model files, either by a one-time download (the only network
+ * use of the app) or by copying them from a folder on the device, and verifies every
+ * file's SHA-256. With All files access the files are kept in shared storage
+ * (LocalSecondBrain/models/search) so they survive an uninstall; see [ModelCache].
  */
-class ModelManager(dir: File) : ModelDir(dir) {
+class ModelManager(internal: File, private val cache: ModelCache) : ModelDir(internal) {
     data class InstallState(
         val running: Boolean = false,
         val source: String? = null,
@@ -27,12 +28,29 @@ class ModelManager(dir: File) : ModelDir(dir) {
     @Volatile var state = InstallState(); private set
     @Volatile private var cancel = false
 
-    private fun installedOk(f: ModelCatalog.ModelFile): Boolean {
-        val file = File(dir, f.path)
-        return file.isFile && file.length() == f.bytes
+    private fun pin(f: ModelCatalog.ModelFile) = ModelCache.Pinned(f.path, f.bytes, f.sha256)
+
+    override fun baseFor(model: String): File? {
+        val files = ModelCatalog.files.filter { it.model == model }
+        val bases = files.map { f -> cache.locate(pin(f))?.let { File(it.path.removeSuffix(f.path)) } ?: return null }
+        return bases.distinct().singleOrNull()
     }
 
+    private fun installedOk(f: ModelCatalog.ModelFile) = cache.locate(pin(f)) != null
+
     fun missingFiles() = ModelCatalog.files.filterNot { installedOk(it) }
+
+    /** Files found in shared storage that still need their check, or app-private files to move there. */
+    fun adoptPending() = ModelCatalog.files.any { cache.unchecked(pin(it)) != null || cache.toMove(pin(it)) != null }
+
+    /**
+     * Takes up model files kept in shared storage from an earlier install (checking them
+     * once) and moves app-private ones there. Downloads nothing.
+     */
+    @Synchronized fun adopt(): Boolean {
+        if (state.running || !adoptPending()) return false
+        return start("found on phone") { f, _ -> throw IllegalStateException("${f.path} on the phone is damaged; download the models again") }
+    }
 
     @Synchronized fun startDownload(): Boolean = start("download") { f, dest -> download(f, dest) }
 
@@ -55,14 +73,20 @@ class ModelManager(dir: File) : ModelDir(dir) {
                 for (f in ModelCatalog.files) {
                     if (cancel) throw InterruptedException("cancelled")
                     state = state.copy(currentFile = f.path, bytesDone = done)
-                    val dest = File(dir, f.path)
+                    val p = pin(f)
+                    cache.unchecked(p)?.let { found -> cache.check(found, p, { state = state.copy(bytesDone = done + it) }, { cancel }) }
+                    if (cache.toMove(p) != null) cache.move(p, { state = state.copy(bytesDone = done + it) }, { cancel })
                     if (!installedOk(f)) {
+                        val dest = cache.target(p)
                         dest.parentFile?.mkdirs()
                         val tmp = File(dest.path + ".part")
+                        state = state.copy(bytesDone = done)
                         fetch(f, tmp)
-                        val digest = sha256(tmp)
+                        val digest = ModelCache.sha256(tmp)
                         if (digest != f.sha256) { tmp.delete(); throw IllegalStateException("checksum mismatch for ${f.path}") }
+                        dest.delete()
                         if (!tmp.renameTo(dest)) throw IllegalStateException("could not save ${f.path}")
+                        cache.markChecked(dest, p)
                     }
                     done += f.bytes
                     state = state.copy(bytesDone = done)
@@ -70,6 +94,7 @@ class ModelManager(dir: File) : ModelDir(dir) {
                 unload()
                 state = state.copy(running = false, currentFile = null, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
+                unload()
                 state = state.copy(running = false, error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
             }
         }
@@ -114,11 +139,6 @@ class ModelManager(dir: File) : ModelDir(dir) {
         }
     }
 
-    private fun sha256(file: File): String {
-        val md = MessageDigest.getInstance("SHA-256")
-        file.inputStream().use { s -> val buf = ByteArray(1 shl 20); var n: Int; while (s.read(buf).also { n = it } >= 0) md.update(buf, 0, n) }
-        return md.digest().joinToString("") { "%02x".format(it) }
-    }
 
     override fun describe(): Map<String, Any?> = super.describe() + mapOf(
         "install" to state.let { s ->
@@ -126,5 +146,6 @@ class ModelManager(dir: File) : ModelDir(dir) {
                 "bytes_total" to s.bytesTotal, "error" to s.error, "finished_at_ms" to s.finishedAtMillis)
         },
         "total_bytes" to ModelCatalog.totalBytes,
+        "kept_in" to cache.targetDir().absolutePath,
     )
 }
