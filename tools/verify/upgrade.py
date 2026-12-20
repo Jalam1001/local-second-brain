@@ -135,6 +135,18 @@ def main():
         _, p = api("GET", "/index/progress")
         if not p.get("running") and p.get("finished_at"): break
         time.sleep(5)
+    # A folder added and removed on the older build: before 0.2.0 its files stayed in the index.
+    sh("mkdir -p /sdcard/UpOld && echo 'Old folder note about a lighthouse.' > /sdcard/UpOld/old_note.txt")
+    _, ro = api("POST", "/roots", {"path": "/storage/emulated/0/UpOld", "label": "Old"})
+    api("POST", "/index")
+    t1 = time.time()
+    while time.time() - t1 < 1800:
+        _, p = api("GET", "/index/progress")
+        if not p.get("running") and p.get("finished_at"): break
+        time.sleep(5)
+    if ro.get("id") is not None: api("DELETE", f"/roots/{ro['id']}")
+    _, st_old = api("GET", "/stats")
+    env["files_on_old_build_after_removing_folder"] = st_old.get("files")
     st, before = api("POST", "/query", {"query": "find a picture of a flower", "answer": "summary"}, timeout=300)
     ok = up and m.get("text_model", {}).get("installed") and any(x["id"] == MODEL and x["installed"] for x in l.get("models", []))
     record("U01", f"First build {env['first_version']} installs, downloads models and indexes", "models installed, index done",
@@ -172,6 +184,12 @@ def main():
         kept = any(x["id"] == MODEL and x["installed"] for x in l.get("models", []))
         downloads = [s for s in states if (s["answer"][1] == "download") or (s["search"][1] == "download")]
         stable = installed and up and len(pids) == 1 and not cr
+        _, stn = api("GET", "/stats")
+        _, fl = api("GET", "/files?limit=1000")
+        outside = [f["location"] for f in fl.get("files", []) if not f["location"].startswith("/storage/emulated/0/UpTest/")]
+        env[f"files_after_update_{i}"] = stn.get("files")
+        record(f"U{i:02d}c", f"After the update to {version}, files of removed folders are gone from the index", "no indexed file outside the listed folder",
+               f"files {stn.get('files')}; outside the listed folder {outside[:5]}", not outside) if version and version >= "0.2.0" else None
         record(f"U{i:02d}", f"Update to {version} keeps running with its models", "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
                f"install {'Success' if installed else out.strip()[:200]}; API up={up}; processes {sorted(pids)}; crash lines {len(cr)}; ANR files {anr}; "
                f"answer model kept={kept}; downloads seen={len(downloads)}; last state {states[-1] if states else None}", bool(stable and kept and not downloads))

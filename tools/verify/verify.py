@@ -836,6 +836,28 @@ def main():
         record("V21", "No crashes or ANRs during the whole run", "no crash lines for the app", f"{len(crashes)} crash lines", not crashes, ["logcat-crash.txt"])
     check("V21", "Crashes", "none", v21)
 
+    # ---------------------------------------------------------------- V38 removing a folder drops its files (phone test of v0.2.0)
+    def v38():
+        sh("mkdir -p /sdcard/LSBRemoveTest", check=False)
+        sh("echo 'The lighthouse keeper logged a northeast gale on the ninth of November.' > /sdcard/LSBRemoveTest/lighthouse_log.txt", check=False)
+        _, before = api("GET", "/stats")
+        st, r = api("POST", "/roots", {"path": "/storage/emulated/0/LSBRemoveTest", "label": "Remove test"})
+        rid = r.get("id")
+        api("POST", "/index"); poll_index(timeout=3600)
+        _, mid = api("GET", "/stats")
+        _, s1 = api("POST", "/search", {"query": "lighthouse keeper gale November"})
+        found = any("LSBRemoveTest" in (h.get("file") or {}).get("location", "") for h in s1.get("results", []))
+        sd, d = api("DELETE", f"/roots/{rid}")
+        _, after = api("GET", "/stats")
+        _, s2 = api("POST", "/search", {"query": "lighthouse keeper gale November"})
+        gone = not any("LSBRemoveTest" in (h.get("file") or {}).get("location", "") for h in s2.get("results", []))
+        api("POST", "/index"); poll_index(timeout=3600)
+        _, again = api("GET", "/stats")
+        ok = st == 201 and found and sd == 200 and d.get("files_dropped") == 1 and after.get("files") == before.get("files") and gone and again.get("files") == before.get("files")
+        record("V38", "Removing a folder takes its files out of the index", "the folder's file is found while listed; after Remove it is dropped, counts return to before, and it is not found or added back by the next indexing run",
+               f"files before {before.get('files')}, with the folder {mid.get('files')}, after removing {after.get('files')}, after indexing again {again.get('files')}; dropped {d.get('files_dropped')}; found while listed={found}; gone after={gone}", ok)
+    check("V38", "Remove a folder", "dropped", v38)
+
     # ---------------------------------------------------------------- V37 stop an answer being written (phone test of v0.2.0)
     def v37():
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)

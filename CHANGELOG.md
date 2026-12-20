@@ -10,6 +10,8 @@ Models are kept. With All files access, downloaded models are stored in the Loca
 
 Compare tab. Runs the same questions and pictures through the models you choose and records time, tokens per second and memory for each answer and description, on the phone. You can rate each answer Good, So-so or Wrong; every run is kept in LocalSecondBrain/bench.
 
+Removing a folder now takes its files, passages and vectors out of the index, and files under no listed folder are dropped at start-up and around every indexing run, which also cleans indexes made by 0.1.x, where a removed folder's files stayed and came up in answers. Requests about the files themselves, such as "describe each file in the folder", ask what to look for instead of searching for the words "describe" and "folder". On the Folders tab the common-folder buttons wrap with every name on one line, and the tabs scroll when large system text makes their names too wide.
+
 A Stop button appears next to Ask while pictures are being described or the answer is being written; it stops the answer, also while the model is still reading a long set of passages, and the search results stay on screen. Tokens per second are shown under each written answer. Thinking that some models write before the answer is left out.
 
 Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.

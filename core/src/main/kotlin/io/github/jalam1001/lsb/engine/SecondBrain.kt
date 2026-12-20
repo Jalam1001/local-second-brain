@@ -90,14 +90,37 @@ class SecondBrain(
         val sources = roots.map(sourceFor)
         // Mark as running immediately so callers polling progress see the run.
         indexer.markQueued()
-        worker.submit { indexer.run(sources, queued = true) }
+        worker.submit { pruneOutsideRoots(); indexer.run(sources, queued = true); pruneOutsideRoots() }
         return true
     }
 
     /** Runs indexing on the calling thread (tests, scripts). */
     fun indexBlocking() {
+        pruneOutsideRoots()
         val sources = store.roots().filter { it.enabled }.map(sourceFor)
         indexer.run(sources)
+        pruneOutsideRoots()
+    }
+
+    /**
+     * Removes a folder from the list and takes its files (with their passages and vectors) out of
+     * the index, unless another listed folder still holds them. Returns how many files were dropped.
+     */
+    fun removeRoot(id: Long): Int {
+        store.removeRoot(id)
+        return pruneOutsideRoots()
+    }
+
+    /**
+     * Drops indexed files that are under no listed folder: a folder removed while it was being
+     * indexed, and entries left by versions before 0.2.0, which kept a removed folder's files
+     * (phone test of v0.2.0: 80 files indexed with one folder of 39 listed). Run at start-up and
+     * around every indexing run. Returns how many files were dropped.
+     */
+    @Synchronized fun pruneOutsideRoots(): Int {
+        val roots = store.roots().map { it.location.trimEnd('/') }
+        val stale = store.knownStates().keys.filter { loc -> roots.none { r -> loc == r || loc.startsWith("$r/") } }
+        return if (stale.isEmpty()) 0 else store.removeLocations(stale)
     }
 
     fun cancelIndexing() = indexer.cancel()

@@ -39,6 +39,8 @@ object QueryParser {
         "about", "on", "regarding", "related", "relating", "to", "discussing", "discuss", "discusses", "concerning", "containing",
         "contain", "contains", "showing", "show", "shows", "mentioning", "mention", "mentions", "with", "of", "featuring", "depicting",
         "including", "include", "includes", "involving", "for", "in", "and", "or", "from", "do", "you", "can", "find",
+        // Requests about the files themselves rather than a topic (phone test of v0.2.0: "describe each file in the folder").
+        "describe", "each", "list", "give", "tell", "explain", "summarize", "summarise", "folder", "folders", "it", "them", "this", "these",
     )
 
     /** Words that judge or count rather than describe; they carry no topic to search for. */

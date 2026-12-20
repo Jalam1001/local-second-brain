@@ -83,11 +83,12 @@ private fun App() {
             modifier = Modifier.semantics { testTagsAsResourceId = true },
             topBar = {
                 Column(Modifier.statusBarsPadding()) {
-                    TabRow(selectedTabIndex = tab) {
+                    // Scrollable: with large system text the four names did not fit ("Folders", "Compa" cut off on a phone).
+                    ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
                         listOf("Ask", "Folders", "Compare", "Setup").forEachIndexed { i, label ->
                             Tab(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${label.lowercase()}"),
                                 // One line per tab: with four tabs, 19 sp wrapped "Folders" and "Compare" on a phone.
-                                text = { Text(label, fontSize = 16.sp, maxLines = 1, softWrap = false) })
+                                text = { Text(label, fontSize = 17.sp, maxLines = 1, softWrap = false) })
                         }
                     }
                 }
@@ -255,9 +256,11 @@ private fun treeToPath(uri: Uri): String? {
     return if (rel.isEmpty()) base else "$base/$rel"
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FoldersScreen() {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val app = LsbApp.of(context)
     var tick by remember { mutableIntStateOf(0) }
     var path by rememberSaveable { mutableStateOf("") }
@@ -292,7 +295,10 @@ private fun FoldersScreen() {
         roots.forEach { r ->
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Text(r.location, Modifier.weight(1f))
-                TextButton(onClick = { app.brain.store.removeRoot(r.id); tick++ }) { Text("Remove") }
+                TextButton(onClick = {
+                    // Files are dropped off the main thread: a large folder has many passages and vectors.
+                    scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; tick++ }
+                }, modifier = Modifier.testTag("remove_root")) { Text("Remove") }
             }
         }
         // Android's own folder picker refuses Download and the top of internal storage ("Can't use this
@@ -302,13 +308,13 @@ private fun FoldersScreen() {
             val base = Environment.getExternalStorageDirectory()
             val common = listOf("Download", "Documents", "DCIM", "Pictures", "Movies", "Music").map { File(base, it) }.filter { it.isDirectory }
             val have = roots.map { it.location }.toSet()
-            common.chunked(3).forEach { rowDirs ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    rowDirs.forEach { d ->
-                        val added = d.absolutePath in have
-                        OutlinedButton(onClick = { if (!added) add(d.absolutePath) }, enabled = !added, modifier = Modifier.testTag("quick_${d.name}")) {
-                            Text(if (added) "${d.name} added" else d.name)
-                        }
+            // Buttons wrap to the next line as needed, each name on one line (phone test of v0.2.0: in rows of
+            // three the third button was cut off and "Music" broke in two).
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                common.forEach { d ->
+                    val added = d.absolutePath in have
+                    OutlinedButton(onClick = { if (!added) add(d.absolutePath) }, enabled = !added, modifier = Modifier.testTag("quick_${d.name}")) {
+                        Text(if (added) "${d.name} added" else d.name, maxLines = 1, softWrap = false)
                     }
                 }
             }

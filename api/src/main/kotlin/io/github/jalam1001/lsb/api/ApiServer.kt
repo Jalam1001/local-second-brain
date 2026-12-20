@@ -136,8 +136,8 @@ class ApiServer(
             path.startsWith("/roots/") && method == "DELETE" -> {
                 val id = path.removePrefix("/roots/").toLongOrNull() ?: throw ApiError(400, "bad_id", "root id must be a number")
                 if (brain.roots().none { it.id == id }) throw ApiError(404, "not_found", "no root with id $id")
-                brain.store.removeRoot(id)
-                ok(JSONObject().put("removed", id))
+                val dropped = brain.removeRoot(id)
+                ok(JSONObject().put("removed", id).put("files_dropped", dropped))
             }
             path == "/index" && method == "POST" -> {
                 if (brain.roots().isEmpty()) throw ApiError(409, "no_roots", "add a folder first (POST /roots)")

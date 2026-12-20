@@ -64,6 +64,8 @@ class LsbApp : Application() {
         val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() })
         brain = SecondBrain(store, indexer, retriever, models, languageModel = { llm.model() })
         adoptModels()
+        // Entries of folders removed before 0.2.0 stayed in the index; drop them once at start-up.
+        kotlin.concurrent.thread(name = "lsb-prune", isDaemon = true) { runCatching { brain.pruneOutsideRoots() } }
     }
 
     /**
