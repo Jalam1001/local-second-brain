@@ -22,7 +22,7 @@ import kotlin.concurrent.thread
  * its pinned SHA-256. With All files access the files are kept in shared storage
  * (LocalSecondBrain/models/answer) so an uninstall does not delete them; see [ModelCache].
  */
-class LlmManager(context: Context, private val cache: ModelCache) {
+class LlmManager(private val context: Context, private val cache: ModelCache) {
     data class InstallState(
         val running: Boolean = false,
         val model: String? = null,
@@ -65,6 +65,36 @@ class LlmManager(context: Context, private val cache: ModelCache) {
     var selectedId: String
         get() = prefs.getString("selected", null)?.takeIf { LlmCatalog.byId(it) != null } ?: (installed().firstOrNull()?.id ?: recommended.id)
         set(v) { require(LlmCatalog.byId(v) != null); prefs.edit().putString("selected", v).apply(); unload() }
+
+    // ---- models added from Hugging Face (v0.3.0) ----
+
+    /** The saved list of models added from Hugging Face, kept beside the model files so a reinstall finds it. */
+    private fun addedList(): File = File(cache.targetDir(), "hugging-face-models.json")
+
+    @Synchronized fun loadAdded() {
+        val f = listOf(addedList(), File(context.filesDir, "hugging-face-models.json")).firstOrNull { it.isFile }
+        LlmCatalog.added = f?.let { io.github.jalam1001.lsb.hf.HuggingFace.loadList(it.readText()) } ?: emptyList()
+    }
+
+    @Synchronized private fun saveAdded(list: List<LlmCatalog.LlmModel>) {
+        LlmCatalog.added = list
+        val text = io.github.jalam1001.lsb.hf.HuggingFace.saveList(list)
+        for (f in listOf(addedList(), File(context.filesDir, "hugging-face-models.json"))) runCatching { f.parentFile?.mkdirs(); f.writeText(text) }
+    }
+
+    /** Adds [m] (from a Hugging Face search) to the library and starts its download. */
+    @Synchronized fun addFromHuggingFace(m: LlmCatalog.LlmModel): Boolean {
+        require(m.fromHuggingFace)
+        if (state.running) return false
+        if (LlmCatalog.builtIn.none { it.sha256 == m.sha256 } && LlmCatalog.added.none { it.id == m.id }) saveAdded(LlmCatalog.added + m)
+        val target = LlmCatalog.builtIn.firstOrNull { it.sha256 == m.sha256 && it.projector?.sha256 == m.projector?.sha256 } ?: m
+        return startDownload(target)
+    }
+
+    /** Which model translates; the answer model unless another is chosen. */
+    var translatorId: String
+        get() = prefs.getString("translator", null)?.takeIf { LlmCatalog.byId(it) != null } ?: selectedId
+        set(v) { require(LlmCatalog.byId(v) != null); prefs.edit().putString("translator", v).apply() }
 
     private fun pin(f: LlmCatalog.LlmFile) = ModelCache.Pinned(f.localName, f.bytes, f.sha256)
     fun fileOf(f: LlmCatalog.LlmFile): File = cache.locate(pin(f)) ?: cache.target(pin(f))
@@ -128,13 +158,33 @@ class LlmManager(context: Context, private val cache: ModelCache) {
     /** The model to answer with, loaded on first use; null when none is installed or answers are switched off. */
     @Synchronized fun model(): LanguageModel? {
         if (!ready()) return null
-        val m = LlmCatalog.byId(selectedId) ?: return null
+        return loadModel(LlmCatalog.byId(selectedId) ?: return null)
+    }
+
+    /** Loads [m] (one model is kept in memory at a time); null when it is not installed or does not load. */
+    @Synchronized fun loadModel(m: LlmCatalog.LlmModel): LlamaModel? {
+        if (!isInstalled(m)) return null
         loaded?.let { if (it.id == m.id) return it; it.close(); loaded = null }
         return try {
             LlamaModel.load(fileOf(m), m.id, noThink = m.noThink).also { loaded = it; lastLoadError = null }
         } catch (e: Throwable) {
             lastLoadError = e.message ?: e.toString(); null
         }
+    }
+
+    /**
+     * The model for chat: the selected answer model, with its image part loaded when [picture] is true.
+     * Returns the model and, when a picture was asked for but the model cannot read pictures, why.
+     */
+    @Synchronized fun chatModel(picture: Boolean): Pair<LlamaModel?, String?> {
+        val m = LlmCatalog.byId(selectedId) ?: return null to "No answer model is chosen."
+        if (!isInstalled(m)) return null to "${m.displayName} is not installed yet. Download it in Setup."
+        val lm = loadModel(m) ?: return null to ("The model did not load: " + (lastLoadError ?: "unknown error"))
+        if (!picture) return lm to null
+        if (m.projector == null) return lm to "${m.displayName} cannot read pictures. Choose a model with picture reading in Setup."
+        if (lm.vision) return lm to null
+        val ok = runCatching { lm.loadVision(fileOf(m.projector!!), maxImageTokens) }.getOrElse { lastVisionError = it.toString(); false }
+        return if (ok) lm to null else lm to "The picture part did not load: " + (lastVisionError ?: m.projector!!.localName)
     }
 
     @Volatile var lastVisionError: String? = null; private set
@@ -171,6 +221,8 @@ class LlmManager(context: Context, private val cache: ModelCache) {
         if (loaded?.id == m.id) unload()
         var removed = false
         for (f in m.files) if (cache.remove(pin(f))) removed = true
+        // A model added from Hugging Face leaves the library with its files.
+        if (m.fromHuggingFace) { saveAdded(LlmCatalog.added.filter { it.id != m.id }); removed = true }
         return removed
     }
 
@@ -290,10 +342,12 @@ class LlmManager(context: Context, private val cache: ModelCache) {
         "device_ram_bytes" to deviceRamBytes,
         "recommended" to recommended.id,
         "runtime" to "llama.cpp b13468 (CPU)",
+        "translator" to translatorId,
         "kept_in" to cache.targetDir().absolutePath,
         "models" to LlmCatalog.models.map { m ->
             mapOf("id" to m.id, "name" to m.displayName, "file" to m.file, "bytes" to m.bytes, "sha256" to m.sha256,
                 "license" to m.license, "source" to m.url, "installed" to isInstalled(m), "note" to m.note, "vision" to m.vision, "family" to m.family, "no_think" to m.noThink,
+                "params_b" to m.paramsBillions, "from_hugging_face" to m.fromHuggingFace,
                 "files" to m.files.map { f -> mapOf("file" to f.localName, "bytes" to f.bytes, "sha256" to f.sha256, "source" to f.url, "present" to present(f), "location" to cache.locate(pin(f))?.absolutePath) })
         },
         "install" to state.let { s ->

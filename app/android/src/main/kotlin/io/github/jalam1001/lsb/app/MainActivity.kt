@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
@@ -128,7 +129,7 @@ private val shapes = Shapes(
 )
 
 private data class Dest(val label: String, val icon: ImageVector)
-private val dests = listOf(Dest("Ask", Icons.Filled.Search), Dest("Folders", Icons.Filled.List), Dest("Compare", Icons.Filled.Build), Dest("Setup", Icons.Filled.Settings))
+private val dests = listOf(Dest("Ask", Icons.Filled.Search), Dest("Chat", Icons.Filled.Send), Dest("Folders", Icons.Filled.List), Dest("Compare", Icons.Filled.Build), Dest("Setup", Icons.Filled.Settings))
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -156,7 +157,7 @@ private fun App() {
                 )
             },
             bottomBar = {
-                // Four destinations with icons and one-line labels at the bottom, where the thumb is.
+                // Five destinations with icons and one-line labels at the bottom, where the thumb is.
                 NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, windowInsets = WindowInsets(0, 0, 0, 0)) {
                     dests.forEachIndexed { i, d ->
                         NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
@@ -167,7 +168,7 @@ private fun App() {
             },
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
-                when (tab) { 0 -> AskScreen(); 1 -> FoldersScreen(); 2 -> CompareScreen(); else -> SetupScreen() }
+                when (tab) { 0 -> AskScreen(); 1 -> ChatScreen(); 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen() }
             }
         }
     }
@@ -175,7 +176,7 @@ private fun App() {
 
 /** One part of a screen: a white card with a title, an optional line under it and its content. */
 @Composable
-private fun SectionCard(title: String? = null, subtitle: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+internal fun SectionCard(title: String? = null, subtitle: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Card(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
@@ -189,14 +190,14 @@ private fun SectionCard(title: String? = null, subtitle: String? = null, modifie
 
 /** A small rounded label, such as a file's kind or a model's state. */
 @Composable
-private fun Pill(text: String, color: Color = MaterialTheme.colorScheme.secondaryContainer, onColor: Color = MaterialTheme.colorScheme.onSecondaryContainer, modifier: Modifier = Modifier) {
+internal fun Pill(text: String, color: Color = MaterialTheme.colorScheme.secondaryContainer, onColor: Color = MaterialTheme.colorScheme.onSecondaryContainer, modifier: Modifier = Modifier) {
     Text(text, style = MaterialTheme.typography.labelMedium, color = onColor, maxLines = 1,
         modifier = modifier.clip(CircleShape).background(color).padding(horizontal = 10.dp, vertical = 3.dp))
 }
 
 /** A line with a coloured dot for ready (green) or not ready (grey). */
 @Composable
-private fun StatusRow(name: String, ok: Boolean, state: String, modifier: Modifier = Modifier) {
+internal fun StatusRow(name: String, ok: Boolean, state: String, modifier: Modifier = Modifier) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(12.dp).clip(CircleShape).background(if (ok) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outline))
         Spacer(Modifier.width(12.dp))
@@ -209,7 +210,7 @@ private fun StatusRow(name: String, ok: Boolean, state: String, modifier: Modifi
 
 /** A message line in a tinted box: info, or error when [error] is set. */
 @Composable
-private fun Notice(text: String, error: Boolean = false, modifier: Modifier = Modifier) {
+internal fun Notice(text: String, error: Boolean = false, modifier: Modifier = Modifier) {
     Text(text, style = MaterialTheme.typography.bodyMedium,
         color = if (error) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer,
         modifier = modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
@@ -577,7 +578,9 @@ private fun SetupScreen() {
                 }
             }
         }
+        PhoneAdviceCard(app, tick)
         SectionCard("Answer model (optional)") { AnswerModelSection(app, tick) }
+        HuggingFaceCard(app, tick)
         SectionCard("Local REST API") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
@@ -590,7 +593,7 @@ private fun SetupScreen() {
             BrainService.apiError?.let { Notice("API problem: $it", error = true) }
         }
         SectionCard("Privacy") {
-            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads; answers are written on this device.",
+            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device.",
                 style = MaterialTheme.typography.bodyMedium)
             Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

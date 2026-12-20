@@ -44,6 +44,18 @@ class LlamaModel private constructor(
         Description(io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(String(bytes, Charsets.UTF_8)), System.currentTimeMillis() - t0, s[5].toInt(), s[1].toInt())
     }
 
+    /** Answers [user] about a picture (chat mode), writing as it goes; null when the model cannot see pictures. */
+    fun ask(img: Rgb, system: String, user: String, maxTokens: Int, onText: ((String) -> Boolean)?): String? = synchronized(this) {
+        check(handle != 0L) { "model is closed" }
+        if (!vision) return null
+        val rgb = ByteArray(img.width * img.height * 3)
+        var j = 0
+        for (p in img.argb) { rgb[j++] = (p shr 16).toByte(); rgb[j++] = (p shr 8).toByte(); rgb[j++] = p.toByte() }
+        val sink = onText?.let { cb -> ByteSink { b -> cb(io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(decodePartial(b))) } }
+        val bytes = nativeGenerate(handle, system.toByteArray(), user.toByteArray(), rgb, img.width, img.height, noThink, maxTokens, sink) ?: return null
+        io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(String(bytes, Charsets.UTF_8))
+    }
+
     /** Stats of the last call: prompt tokens, output tokens, prefill us, generation us, stopped by limit, image tokens, image us. */
     fun lastStats(): LongArray = synchronized(this) { nativeLastStats(handle) }
 

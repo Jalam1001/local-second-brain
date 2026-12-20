@@ -37,6 +37,9 @@ class LsbApp : Application() {
     lateinit var brain: SecondBrain; private set
     /** The test bench that compares answer models on this device. */
     val bench by lazy { BenchRunner(this) }
+    /** Chat mode and the translator. */
+    val chat by lazy { ChatEngine(this) { extractors } }
+    private lateinit var extractors: List<io.github.jalam1001.lsb.extraction.Extractor>
 
     override fun onCreate() {
         super.onCreate()
@@ -48,8 +51,9 @@ class LsbApp : Application() {
         }
         models = ModelManager(File(filesDir, "models"), ModelCache(File(filesDir, "models"), { sharedModels("search") }, record))
         llm = LlmManager(this, ModelCache(File(filesDir, "llm"), { sharedModels("answer") }, record))
+        llm.loadAdded()
         val store = SqlIndexStore(AndroidSqlDb(this))
-        val extractors = listOf(
+        extractors = listOf(
             TextExtractor(PdfBoxReader(this), AndroidPdfPageRenderer) { models.textReader() },
             ImageExtractor(AndroidImagePlatform) { models.textReader() },
             AudioExtractor(AndroidMediaPlatform),
@@ -84,6 +88,7 @@ class LsbApp : Application() {
 
     /** Takes up models kept from an earlier install and moves app-private ones to shared storage; downloads nothing. */
     fun adoptModels() {
+        llm.loadAdded()
         models.adopt()
         llm.adopt()
     }

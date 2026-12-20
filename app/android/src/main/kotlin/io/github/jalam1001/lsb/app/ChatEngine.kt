@@ -1,0 +1,99 @@
+package io.github.jalam1001.lsb.app
+
+import io.github.jalam1001.lsb.chat.Chat
+import io.github.jalam1001.lsb.classification.Classifier
+import io.github.jalam1001.lsb.extraction.Extractor
+import io.github.jalam1001.lsb.extraction.Limits
+import io.github.jalam1001.lsb.extraction.LocalFileAccess
+import io.github.jalam1001.lsb.inference.ImagePreprocess
+import io.github.jalam1001.lsb.model.Category
+import io.github.jalam1001.lsb.model.FileRecord
+import io.github.jalam1001.lsb.model.IndexStatus
+import io.github.jalam1001.lsb.model.SourceType
+import io.github.jalam1001.lsb.rag.LlmCatalog
+import io.github.jalam1001.lsb.translate.Translator
+import java.io.File
+
+/**
+ * Chat mode and the translator (v0.3.0). Talks to the answer model without searching the index;
+ * an attached picture goes to a model that reads pictures, an attached document is read the same way
+ * indexing reads it (text layer, or text read from scanned pages) and cut to the passages closest to
+ * the question. Nothing is added to the index.
+ */
+class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Extractor>) {
+    data class Attachment(val file: File, val name: String, val category: Category, val format: String) {
+        val picture get() = category == Category.IMAGE
+    }
+
+    data class Message(val user: String, val reply: String, val attachment: String?, val model: String?,
+                       val tokensPerSecond: Double, val millis: Long, val note: String? = null)
+
+    @Volatile var messages: List<Message> = emptyList(); private set
+    @Volatile private var stop = false
+    private val docCache = HashMap<String, Chat.Document>()
+
+    fun reset() { messages = emptyList(); synchronized(docCache) { docCache.clear() } }
+    fun stop() { stop = true }
+
+    fun attachment(file: File, name: String = file.name): Attachment {
+        val c = Classifier.classify(name, runCatching { file.inputStream().use { it.readNBytes(64) } }.getOrNull())
+        return Attachment(file, name, c.category, c.format)
+    }
+
+    /** The document's passages as indexing would read them (text in scanned pages included). */
+    fun read(a: Attachment): Chat.Document = synchronized(docCache) { docCache[a.file.absolutePath + a.file.lastModified()] } ?: run {
+        val ex = extractors().firstOrNull { it.supports(a.format) } ?: throw IllegalArgumentException("${a.name}: this kind of file (${a.format}) cannot be read")
+        val rec = FileRecord(0, a.file.absolutePath, a.name, "chat", a.category, a.format, a.file.length(), a.file.lastModified(), IndexStatus.PENDING)
+        val x = ex.extract(rec, LocalFileAccess, Limits())
+        val passages = x.chunks.filter { it.text.isNotBlank() && it.sourceType != SourceType.METADATA }.map { Chat.Passage(it.text, it.locator) }
+        val pages = x.metadata["pages"]?.toIntOrNull() ?: x.metadata["page_count"]?.toIntOrNull()
+        Chat.Document(a.name, pages, passages).also { d -> synchronized(docCache) { docCache[a.file.absolutePath + a.file.lastModified()] = d } }
+    }
+
+    /** All the text of a document or a picture (read by OCR), for the translator. */
+    fun textOf(a: Attachment): String = read(a).passages.joinToString("\n\n") { it.text.trim() }
+
+    /** Answers [question], about [attachment] if given. [onText] gets the reply so far; it is not called once Stop was pressed. */
+    fun send(question: String, attachment: Attachment?, maxTokens: Int = 512, onText: ((String) -> Unit)? = null): Message {
+        stop = false
+        val t0 = System.currentTimeMillis()
+        val picture = attachment?.picture == true
+        val (lm, problem) = app.llm.chatModel(picture)
+        if (lm == null || (picture && problem != null)) {
+            return Message(question, "", attachment?.name, lm?.id, 0.0, 0, problem ?: "No answer model").also { messages = messages + it }
+        }
+        val history = messages.filter { it.note == null }.map { Chat.Turn(it.user, it.reply) }
+        val text: String
+        var tps = 0.0
+        if (picture) {
+            val img = AndroidImagePlatform.decode(attachment!!.file.absolutePath, 448) ?: throw IllegalArgumentException("${attachment.name} could not be opened as a picture")
+            val long = maxOf(img.width, img.height)
+            val small = if (long > LlmManager.DESCRIBE_SIDE) ImagePreprocess.resizeBicubic(img, img.width * LlmManager.DESCRIBE_SIDE / long, img.height * LlmManager.DESCRIBE_SIDE / long) else img
+            val p = Chat.prompt(question, history, null, lm::countTokens, lm.contextTokens - 400, maxTokens, picture = true)
+            text = lm.ask(small, p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop } ?: ""
+            val s = lm.lastStats(); if (s[3] > 0) tps = s[1] * 1e6 / s[3]
+        } else {
+            val doc = attachment?.let { read(it) }
+            val embed: ((List<String>) -> List<FloatArray>)? = app.models.textEncoder()?.let { enc -> { xs: List<String> -> enc.encode(xs) } }
+            val p = Chat.prompt(question, history, doc, lm::countTokens, lm.contextTokens, maxTokens, embed)
+            val g = lm.generate(p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop }
+            text = g.text; tps = g.stats.outputTokensPerSecond
+        }
+        val note = if (stop) "Stopped" else null
+        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, lm.id, tps, System.currentTimeMillis() - t0, note?.takeIf { text.isBlank() })
+            .also { messages = messages + it }
+    }
+
+    /** Translates [text] (or, when blank, the text of [attachment]) with the chosen translation model. */
+    fun translate(text: String, attachment: Attachment?, from: Translator.Language?, to: Translator.Language, modelId: String? = null,
+                  onText: ((String) -> Unit)? = null): Pair<Translator.Result?, String?> {
+        stop = false
+        val source = text.ifBlank { attachment?.let { textOf(it) } ?: "" }
+        if (source.isBlank()) return null to (if (attachment != null) "No text could be read from ${attachment.name}." else "Nothing to translate.")
+        val m = LlmCatalog.byId(modelId ?: app.llm.translatorId) ?: return null to "No translation model is chosen."
+        if (!app.llm.isInstalled(m)) return null to "${m.displayName} is not installed yet. Download it in Setup."
+        val lm = app.llm.loadModel(m) ?: return null to ("The model did not load: " + (app.llm.lastLoadError ?: "unknown error"))
+        val r = Translator.translate(lm, Translator.kindOf(m.id, m.displayName), source, from, to) { so -> if (!stop) onText?.invoke(so); !stop }
+        return r to null
+    }
+}

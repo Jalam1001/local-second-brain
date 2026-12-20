@@ -1,0 +1,119 @@
+package io.github.jalam1001.lsb.app
+
+import io.github.jalam1001.lsb.advice.PhoneAdvisor
+import io.github.jalam1001.lsb.api.ApiServer
+import io.github.jalam1001.lsb.hf.HuggingFace
+import io.github.jalam1001.lsb.rag.LlmCatalog
+import io.github.jalam1001.lsb.translate.Translator
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+
+/** Reads Hugging Face's public API over HTTPS. Only called when the user searches or adds a model. */
+object HfClient {
+    fun get(url: String, maxBytes: Int = 8 shl 20): String {
+        require(url.startsWith(HuggingFace.API + "/"))
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.connectTimeout = 20_000; c.readTimeout = 30_000
+        c.setRequestProperty("User-Agent", "LocalSecondBrain/${BuildConfig.VERSION_NAME}")
+        c.setRequestProperty("Accept", "application/json")
+        try {
+            val code = c.responseCode
+            if (code != 200) throw IllegalStateException(if (code == 401 || code == 403) "Hugging Face needs a sign-in for this repository" else "Hugging Face answered HTTP $code")
+            val b = c.inputStream.use { it.readNBytes(maxBytes + 1) }
+            if (b.size > maxBytes) throw IllegalStateException("answer from Hugging Face is too large")
+            return String(b, Charsets.UTF_8)
+        } finally { c.disconnect() }
+    }
+
+    fun search(words: String) = HuggingFace.parseSearch(get(HuggingFace.searchUrl(words)))
+    fun info(repo: String) = HuggingFace.parseInfo(get(HuggingFace.infoUrl(repo)))
+    fun files(info: HuggingFace.RepoInfo) = HuggingFace.files(HuggingFace.parseTree(get(HuggingFace.treeUrl(info.id, info.sha))))
+}
+
+/** The phone as the advisor sees it. */
+fun phoneOf(app: LsbApp): PhoneAdvisor.Phone {
+    val dir = app.sharedModels("answer") ?: app.filesDir
+    val free = runCatching { android.os.StatFs(dir.absolutePath).availableBytes }.getOrDefault(0L)
+    val chip = runCatching { android.os.Build.SOC_MODEL }.getOrNull()?.takeIf { it.isNotBlank() && it != android.os.Build.UNKNOWN }
+        ?: android.os.Build.HARDWARE
+    return PhoneAdvisor.Phone(app.llm.deviceRamBytes, free, chip, Runtime.getRuntime().availableProcessors(), android.os.Build.MANUFACTURER, android.os.Build.MODEL)
+}
+
+fun adviceJson(a: PhoneAdvisor.Advice): JSONObject {
+    fun pick(p: PhoneAdvisor.Pick?) = p?.let { JSONObject().put("model", it.model.id).put("name", it.model.displayName).put("fit", it.fit.name.lowercase()).put("why", it.why).put("bytes", it.model.bytes) } ?: JSONObject.NULL
+    return JSONObject().put("summary", a.summary).put("sizes", a.sizes).put("quantization", a.quantization)
+        .put("best", pick(a.best)).put("faster", pick(a.faster)).put("more_accurate", pick(a.moreAccurate))
+        .put("storage_note", a.storageNote ?: JSONObject.NULL).put("measured", a.measured ?: JSONObject.NULL)
+}
+
+private fun fileJson(c: HuggingFace.Choice, ram: Long) = JSONObject().put("file", c.file.path).put("bytes", c.file.bytes)
+    .put("sha256", c.file.sha256 ?: JSONObject.NULL).put("quant", c.quant?.name ?: JSONObject.NULL).put("quant_plain", c.quant?.plain ?: JSONObject.NULL)
+    .put("projector", c.projector?.path ?: JSONObject.NULL).put("projector_bytes", c.projector?.bytes ?: 0)
+    .put("fit", PhoneAdvisor.fit(c.file.bytes + (c.projector?.bytes ?: 0), ram).name.lowercase())
+
+/** REST routes for chat, the translator, Hugging Face and the phone advice (v0.3.0). */
+fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiServer.ApiResponse? = when {
+    path == "/advice" && method == "GET" -> ApiServer.ApiResponse(200, adviceJson(PhoneAdvisor.advise(phoneOf(app))).put("phone", JSONObject()
+        .put("ram_bytes", phoneOf(app).ramBytes).put("free_storage_bytes", phoneOf(app).freeStorageBytes).put("chip", phoneOf(app).chip).put("cores", phoneOf(app).cores)))
+    path == "/hf/search" && method == "POST" -> {
+        val q = body?.optString("q")?.takeIf { it.isNotBlank() } ?: throw ApiServer.ApiError(400, "missing_q", "give {\"q\": \"search words\"}")
+        val hits = HfClient.search(q)
+        ApiServer.ApiResponse(200, JSONObject().put("hits", JSONArray(hits.map { h ->
+            JSONObject().put("repo", h.id).put("downloads", h.downloads).put("likes", h.likes).put("architecture", h.architecture ?: JSONObject.NULL)
+                .put("runnable", h.runnable ?: JSONObject.NULL).put("gated", h.gated).put("license", h.license ?: JSONObject.NULL).put("params", h.params ?: JSONObject.NULL)
+        })))
+    }
+    path == "/hf/files" && method == "POST" -> {
+        val repo = HuggingFace.repoFrom(body?.optString("repo").orEmpty()) ?: throw ApiServer.ApiError(400, "bad_repo", "give {\"repo\": \"owner/name\"}")
+        val info = HfClient.info(repo); val files = HfClient.files(info)
+        ApiServer.ApiResponse(200, JSONObject().put("repo", info.id).put("revision", info.sha).put("architecture", info.architecture ?: JSONObject.NULL)
+            .put("runnable", info.architecture?.let { io.github.jalam1001.lsb.hf.LlamaArchitectures.supports(it) } ?: JSONObject.NULL)
+            .put("gated", info.gated).put("license", info.license ?: JSONObject.NULL)
+            .put("files", JSONArray(files.choices.map { fileJson(it, app.llm.deviceRamBytes) })).put("split", JSONArray(files.split)))
+    }
+    path == "/hf/add" && method == "POST" -> {
+        val repo = HuggingFace.repoFrom(body?.optString("repo").orEmpty()) ?: throw ApiServer.ApiError(400, "bad_repo", "give {\"repo\": \"owner/name\", \"file\": \"name.gguf\"}")
+        val info = HfClient.info(repo); val files = HfClient.files(info)
+        val c = files.choices.firstOrNull { it.file.path == body!!.optString("file") } ?: throw ApiServer.ApiError(404, "no_file", "no such GGUF file in $repo")
+        val m = try { HuggingFace.toModel(info, c, body!!.optBoolean("pictures", true)) } catch (e: IllegalArgumentException) { throw ApiServer.ApiError(400, "not_addable", e.message ?: "cannot add") }
+        if (info.architecture != null && !io.github.jalam1001.lsb.hf.LlamaArchitectures.supports(info.architecture!!))
+            throw ApiServer.ApiError(400, "not_runnable", "${info.architecture} models do not run with this app's llama.cpp")
+        if (app.llm.addFromHuggingFace(m)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("model", m.id).put("bytes", m.bytes))
+        else throw ApiServer.ApiError(409, "already_running", "a language model installation is already running")
+    }
+    path == "/chat" && method == "POST" -> {
+        val msg = body?.optString("message")?.takeIf { it.isNotBlank() } ?: throw ApiServer.ApiError(400, "missing_message", "give {\"message\": ...}")
+        if (body.optBoolean("new", false)) app.chat.reset()
+        val att = attachmentFrom(app, body)
+        val m = app.chat.send(msg, att, body.optInt("max_tokens", 512))
+        ApiServer.ApiResponse(200, JSONObject().put("reply", m.reply).put("model", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
+            .put("tokens_per_s", m.tokensPerSecond).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL).put("turns", app.chat.messages.size))
+    }
+    path == "/chat/reset" && method == "POST" -> { app.chat.reset(); ApiServer.ApiResponse(200, JSONObject().put("reset", true)) }
+    path == "/translate" && method == "POST" -> {
+        val to = Translator.byCode(body?.optString("to")) ?: throw ApiServer.ApiError(400, "bad_to", "give {\"to\": one of " + Translator.languages.joinToString { it.code } + "}")
+        val from = body!!.optString("from").takeIf { it.isNotBlank() && it != "auto" }?.let { Translator.byCode(it) ?: throw ApiServer.ApiError(400, "bad_from", "unknown language $it") }
+        val modelId = body.optString("model").takeIf { it.isNotBlank() }?.also { if (LlmCatalog.byId(it) == null) throw ApiServer.ApiError(400, "unknown_model", it) }
+        val (r, problem) = app.chat.translate(body.optString("text"), attachmentFrom(app, body), from, to, modelId)
+        if (r == null) throw ApiServer.ApiError(409, "not_translated", problem ?: "not translated")
+        ApiServer.ApiResponse(200, JSONObject().put("translation", r.text).put("from", r.from.code).put("detected", r.detected).put("to", r.to.code)
+            .put("rtl", r.to.rtl).put("model", modelId ?: app.llm.translatorId).put("pieces", r.pieces).put("output_tokens", r.outputTokens)
+            .put("tokens_per_s", if (r.generateMillis > 0) r.outputTokens * 1000.0 / r.generateMillis else 0.0).put("ms", r.millis))
+    }
+    path == "/translate/model" && method == "POST" -> {
+        val id = body?.optString("model").orEmpty()
+        if (LlmCatalog.byId(id) == null) throw ApiServer.ApiError(400, "unknown_model", id)
+        app.llm.translatorId = id
+        ApiServer.ApiResponse(200, JSONObject().put("translator", app.llm.translatorId))
+    }
+    else -> null
+}
+
+private fun attachmentFrom(app: LsbApp, body: JSONObject?): ChatEngine.Attachment? {
+    val p = body?.optString("path")?.takeIf { it.isNotBlank() } ?: return null
+    if (app.storageRoots().none { p.startsWith("$it/") } || !File(p).isFile) throw ApiServer.ApiError(400, "bad_path", "file not found in shared storage")
+    return app.chat.attachment(File(p))
+}

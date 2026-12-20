@@ -1,0 +1,359 @@
+package io.github.jalam1001.lsb.app
+
+import android.net.Uri
+import android.provider.OpenableColumns
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import io.github.jalam1001.lsb.advice.PhoneAdvisor
+import io.github.jalam1001.lsb.hf.HuggingFace
+import io.github.jalam1001.lsb.hf.LlamaArchitectures
+import io.github.jalam1001.lsb.rag.LlmCatalog
+import io.github.jalam1001.lsb.translate.Translator
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.Locale
+
+/** Copies a picked document into the app's cache so it can be read like a file; nothing is indexed. */
+private fun copyPicked(context: android.content.Context, uri: Uri): File {
+    var name = "attachment"
+    context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0)?.let { name = it } }
+    val dir = File(context.cacheDir, "chat").apply { mkdirs() }
+    dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86_400_000L }?.forEach { it.delete() }
+    val f = File(dir, name.replace(Regex("[^\\p{L}\\p{N}._ -]"), "_").take(120))
+    context.contentResolver.openInputStream(uri)?.use { input -> f.outputStream().use { input.copyTo(it) } } ?: throw IllegalStateException("could not open $name")
+    return f
+}
+
+private fun gb(b: Long) = String.format(Locale.US, "%.1f GB", b / 1e9)
+
+/** Chat with the answer model, with a picture or document attached, and the translator beside it. */
+@Composable
+fun ChatScreen() {
+    var mode by rememberSaveable { mutableIntStateOf(0) }
+    Column(Modifier.fillMaxSize()) {
+        TabRow(selectedTabIndex = mode, modifier = Modifier.testTag("chat_modes")) {
+            Tab(selected = mode == 0, onClick = { mode = 0 }, text = { Text("Chat") }, modifier = Modifier.testTag("mode_chat"))
+            Tab(selected = mode == 1, onClick = { mode = 1 }, text = { Text("Translate") }, modifier = Modifier.testTag("mode_translate"))
+        }
+        if (mode == 0) ChatPane() else TranslatePane()
+    }
+}
+
+@Composable
+private fun AttachRow(att: ChatEngine.Attachment?, onPick: (ChatEngine.Attachment?) -> Unit) {
+    val context = LocalContext.current
+    val app = LsbApp.of(context)
+    val scope = rememberCoroutineScope()
+    var problem by remember { mutableStateOf<String?>(null) }
+    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            problem = null
+            runCatching { withContext(Dispatchers.IO) { app.chat.attachment(copyPicked(context, uri)) } }
+                .onSuccess { onPick(it) }.onFailure { problem = it.message }
+        }
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = { pick.launch(arrayOf("image/*", "application/pdf", "text/*")) }, modifier = Modifier.testTag("attach")) {
+            Icon(Icons.Filled.Add, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Picture or PDF")
+        }
+        if (att != null) {
+            Pill(att.name, modifier = Modifier.weight(1f, fill = false).testTag("attached"))
+            IconButton(onClick = { onPick(null) }, modifier = Modifier.testTag("detach")) { Icon(Icons.Filled.Close, contentDescription = "Remove attachment") }
+        }
+    }
+    problem?.let { Notice(it, error = true) }
+}
+
+@Composable
+private fun ChatPane() {
+    val app = LsbApp.of(LocalContext.current)
+    val scope = rememberCoroutineScope()
+    var text by rememberSaveable { mutableStateOf("") }
+    var att by remember { mutableStateOf<ChatEngine.Attachment?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var partial by remember { mutableStateOf("") }
+    var pendingQuestion by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf<String?>(null) }
+    var messages by remember { mutableStateOf(app.chat.messages) }
+    val model = LlmCatalog.byId(app.llm.selectedId)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Talk to ${model?.displayName ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it. Everything stays on this phone.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
+        messages.forEachIndexed { i, m ->
+            SectionCard {
+                Text(m.user, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                m.attachment?.let { Pill(it) }
+                if (m.note != null && m.reply.isBlank()) Notice(m.note, error = true)
+                else SelectionContainer { Text(m.reply, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
+                if (m.tokensPerSecond > 0) Text(String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (busy) SectionCard {
+            Text(pendingQuestion, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+            if (partial.isBlank()) Text(if (att?.picture == true) "Looking at the picture..." else "Reading...", style = MaterialTheme.typography.bodyMedium)
+            else Text(partial, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_partial"))
+            LinearProgressIndicator(Modifier.fillMaxWidth())
+        }
+        error?.let { Notice(it, error = true) }
+        AttachRow(att) { att = it }
+        OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text("Message") }, modifier = Modifier.fillMaxWidth().testTag("chat_input"), minLines = 2)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!busy) Button(enabled = text.isNotBlank(), modifier = Modifier.testTag("chat_send"), onClick = {
+                val q = text.trim(); val a = att
+                busy = true; partial = ""; pendingQuestion = q; error = null; text = ""
+                scope.launch {
+                    runCatching { withContext(Dispatchers.IO) { app.chat.send(q, a) { so -> partial = so } } }.onFailure { error = it.message ?: it.toString() }
+                    messages = app.chat.messages; busy = false
+                }
+            }) { Text("Send") }
+            else OutlinedButton(onClick = { app.chat.stop() }, modifier = Modifier.testTag("chat_stop")) { Text("Stop") }
+            OutlinedButton(enabled = !busy && messages.isNotEmpty(), onClick = { app.chat.reset(); messages = emptyList(); att = null }, modifier = Modifier.testTag("chat_new")) { Text("New chat") }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LanguageMenu(label: String, value: Translator.Language?, allowAuto: Boolean, tag: String, onChange: (Translator.Language?) -> Unit, modifier: Modifier = Modifier) {
+    var open by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
+        OutlinedTextField(value = value?.let { "${it.english} (${it.native})" } ?: "Detect", onValueChange = {}, readOnly = true, label = { Text(label) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(open) }, singleLine = true,
+            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag(tag))
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            if (allowAuto) DropdownMenuItem(text = { Text("Detect") }, onClick = { onChange(null); open = false }, modifier = Modifier.testTag("${tag}_auto"))
+            Translator.languages.forEach { l ->
+                DropdownMenuItem(text = { Text("${l.english} (${l.native})") }, onClick = { onChange(l); open = false }, modifier = Modifier.testTag("${tag}_${l.code}"))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TranslatePane() {
+    val app = LsbApp.of(LocalContext.current)
+    val scope = rememberCoroutineScope()
+    var text by rememberSaveable { mutableStateOf("") }
+    var fromCode by rememberSaveable { mutableStateOf<String?>(null) }
+    var toCode by rememberSaveable { mutableStateOf("en") }
+    var att by remember { mutableStateOf<ChatEngine.Attachment?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var out by remember { mutableStateOf("") }
+    var info by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var modelId by remember { mutableStateOf(app.llm.translatorId) }
+    var modelOpen by remember { mutableStateOf(false) }
+    val to = Translator.byCode(toCode)!!
+    val installed = app.llm.installed()
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Type or paste text, or attach a picture or PDF and its text is read first. Translated on this phone.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            LanguageMenu("From", Translator.byCode(fromCode), true, "tr_from", { fromCode = it?.code }, Modifier.weight(1f))
+            TextButton(enabled = fromCode != null, onClick = { val f = fromCode; fromCode = toCode; toCode = f ?: "en" }, modifier = Modifier.testTag("tr_swap")) { Text("\u21C4") }
+            LanguageMenu("To", to, false, "tr_to", { toCode = it!!.code }, Modifier.weight(1f))
+        }
+        AttachRow(att) { a ->
+            att = a; error = null
+            if (a != null) scope.launch {
+                info = "Reading the text in ${a.name}..."
+                runCatching { withContext(Dispatchers.IO) { app.chat.textOf(a) } }
+                    .onSuccess { t -> text = t; info = if (t.isBlank()) null else "Text read from ${a.name}. Check it, then translate."; if (t.isBlank()) error = "No text could be read from ${a.name}." }
+                    .onFailure { error = it.message; info = null }
+            }
+        }
+        OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text("Text to translate") }, modifier = Modifier.fillMaxWidth().testTag("tr_input"), minLines = 4)
+        info?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        // Which model translates: any model on the phone; the answer model unless another is chosen.
+        OutlinedCard(onClick = { modelOpen = !modelOpen }, modifier = Modifier.fillMaxWidth().testTag("tr_model")) {
+            Column(Modifier.padding(12.dp)) {
+                Text("Translation model", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(LlmCatalog.byId(modelId)?.displayName ?: modelId, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        if (modelOpen) Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(vertical = 4.dp)) {
+                if (installed.isEmpty()) Text("No model is on this phone yet. Download one in Setup.", Modifier.padding(12.dp))
+                installed.forEach { m ->
+                    Text(m.displayName, style = MaterialTheme.typography.bodyLarge, fontWeight = if (m.id == modelId) FontWeight.Bold else FontWeight.Normal,
+                        modifier = Modifier.fillMaxWidth().clickable { modelId = m.id; app.llm.translatorId = m.id; modelOpen = false }.padding(12.dp).testTag("tr_model_${m.id}"))
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!busy) Button(enabled = text.isNotBlank(), modifier = Modifier.testTag("tr_go"), onClick = {
+                busy = true; out = ""; error = null
+                val src = text; val from = Translator.byCode(fromCode)
+                scope.launch {
+                    runCatching { withContext(Dispatchers.IO) { app.chat.translate(src, null, from, to, modelId) { so -> out = so } } }
+                        .onSuccess { (r, p) ->
+                            if (r == null) error = p else {
+                                out = r.text
+                                info = (if (r.detected) "Detected ${r.from.english}. " else "") +
+                                    (if (r.generateMillis > 0) String.format(Locale.US, "%.1f tokens per second, %.0f s.", r.outputTokens * 1000.0 / r.generateMillis, r.millis / 1000.0) else "")
+                            }
+                        }.onFailure { error = it.message ?: it.toString() }
+                    busy = false
+                }
+            }) { Text("Translate") }
+            else OutlinedButton(onClick = { app.chat.stop() }, modifier = Modifier.testTag("tr_stop")) { Text("Stop") }
+        }
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        error?.let { Notice(it, error = true) }
+        if (out.isNotBlank()) SectionCard(to.english) {
+            // Arabic is shown right to left.
+            SelectionContainer {
+                Text(out, style = MaterialTheme.typography.bodyLarge.copy(textDirection = if (to.rtl) TextDirection.Rtl else TextDirection.Content),
+                    textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth().testTag("tr_output"))
+            }
+        }
+    }
+}
+
+/** "Recommended for this phone": what this phone can run, in plain words, with one pick and two alternatives. */
+@Composable
+fun PhoneAdviceCard(app: LsbApp, tick: Int) {
+    val advice = remember(tick / 10) { PhoneAdvisor.advise(phoneOf(app)) }
+    val st = app.llm.state
+    var more by rememberSaveable { mutableStateOf(false) }
+    SectionCard("Recommended for this phone", modifier = Modifier.testTag("advice")) {
+        Text(advice.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("advice_summary"))
+        @Composable fun pickRow(label: String, p: PhoneAdvisor.Pick?, tag: String) {
+            if (p == null) return
+            Card(Modifier.fillMaxWidth().testTag(tag), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(p.model.displayName, style = MaterialTheme.typography.titleSmall)
+                    Text(p.why, style = MaterialTheme.typography.bodyMedium)
+                    when {
+                        app.llm.isInstalled(p.model) -> Pill(if (p.model.id == app.llm.selectedId) "In use" else "On this phone")
+                        st.running && st.model == p.model.id -> Text("Downloading ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
+                        else -> Button(enabled = !st.running, onClick = { app.llm.startDownload(p.model) }, modifier = Modifier.testTag("${tag}_download")) { Text("Download ${gb(p.model.bytes)}") }
+                    }
+                }
+            }
+        }
+        pickRow("Best pick", advice.best, "advice_best")
+        pickRow("Faster", advice.faster, "advice_faster")
+        pickRow("More accurate", advice.moreAccurate, "advice_accurate")
+        if (advice.moreAccurate == null) Text("Nothing larger fits this phone well.", style = MaterialTheme.typography.bodySmall)
+        advice.storageNote?.let { Notice(it) }
+        advice.measured?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        TextButton(onClick = { more = !more }, modifier = Modifier.testTag("advice_more")) { Text(if (more) "Less" else "What do model sizes mean?") }
+        if (more) {
+            Text(advice.sizes, style = MaterialTheme.typography.bodyMedium)
+            Text(advice.quantization, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Search Hugging Face for GGUF models and add one to the library. Sends the search words to Hugging Face, only when searching. */
+@Composable
+fun HuggingFaceCard(app: LsbApp, tick: Int) {
+    val scope = rememberCoroutineScope()
+    var q by rememberSaveable { mutableStateOf("") }
+    var hits by remember { mutableStateOf<List<HuggingFace.RepoHit>>(emptyList()) }
+    var repo by remember { mutableStateOf<HuggingFace.RepoInfo?>(null) }
+    var files by remember { mutableStateOf<HuggingFace.Files?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    val st = remember(tick) { app.llm.state }
+    val ram = app.llm.deviceRamBytes
+    fun open(id: String) {
+        busy = true; error = null; files = null; repo = null
+        scope.launch {
+            runCatching { withContext(Dispatchers.IO) { HfClient.info(id).let { it to HfClient.files(it) } } }
+                .onSuccess { (i, f) -> repo = i; files = f }.onFailure { error = it.message ?: it.toString() }
+            busy = false
+        }
+    }
+    SectionCard("Models from Hugging Face", "Search Hugging Face for models this app can run (GGUF files). Searching sends your search words to Hugging Face; nothing else is sent.",
+        modifier = Modifier.testTag("hf")) {
+        OutlinedTextField(value = q, onValueChange = { q = it }, label = { Text("Search, or a repository name (owner/name)") }, singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("hf_query"))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(enabled = q.isNotBlank() && !busy, modifier = Modifier.testTag("hf_search"), onClick = {
+                val repoName = HuggingFace.repoFrom(q)
+                if (repoName != null) open(repoName) else {
+                    busy = true; error = null; repo = null; files = null
+                    scope.launch {
+                        runCatching { withContext(Dispatchers.IO) { HfClient.search(q) } }.onSuccess { hits = it; if (it.isEmpty()) error = "No GGUF models found for \"$q\"." }
+                            .onFailure { error = "Could not reach Hugging Face: " + (it.message ?: it.toString()) }
+                        busy = false
+                    }
+                }
+            }) { Text("Search") }
+            if (repo != null) OutlinedButton(onClick = { repo = null; files = null }) { Text("Back to results") }
+        }
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        error?.let { Notice(it, error = true) }
+        notice?.let { Notice(it) }
+        val r = repo; val f = files
+        if (r != null && f != null) {
+            Text(r.id, style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("hf_repo"))
+            val runs = r.architecture?.let { LlamaArchitectures.supports(it) }
+            Text(listOfNotNull(r.architecture?.let { "Architecture $it" + if (runs == false) ", which this app cannot run yet" else "" },
+                r.license?.let { "licence $it" }, "${r.downloads} downloads").joinToString(", "), style = MaterialTheme.typography.bodySmall)
+            if (r.gated) Notice("This repository needs a Hugging Face sign-in to download, which the app does not do.", error = true)
+            if (f.choices.isEmpty()) Notice("No single-file GGUF model here." + if (f.split.isNotEmpty()) " Its files are split into parts, which the app does not download yet." else "")
+            f.choices.firstOrNull()?.projector?.let { Text("Picture reading: ${it.path} (${gb(it.bytes)}) is added with the model.", style = MaterialTheme.typography.bodySmall) }
+                ?: Text("Text only: this repository has no picture part (mmproj).", style = MaterialTheme.typography.bodySmall)
+            f.choices.forEach { c ->
+                val total = c.file.bytes + (c.projector?.bytes ?: 0)
+                val fit = PhoneAdvisor.fit(total, ram)
+                Card(Modifier.fillMaxWidth().testTag("hf_file_${c.file.path}"), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(c.file.path, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                        Text("${gb(total)} download. " + when (fit) {
+                            PhoneAdvisor.Fit.FITS -> "Fits this phone."
+                            PhoneAdvisor.Fit.TIGHT -> "Fits, but uses most of the free memory."
+                            PhoneAdvisor.Fit.TOO_LARGE -> "Too large for this phone's memory."
+                        }, style = MaterialTheme.typography.bodyMedium)
+                        c.quant?.let { Text(it.plain, style = MaterialTheme.typography.bodySmall) }
+                        val added = LlmCatalog.byId(HuggingFace.modelId(r.id, c.file.path))
+                        when {
+                            added != null && app.llm.isInstalled(added) -> Pill("In the library")
+                            st.running && st.model == HuggingFace.modelId(r.id, c.file.path) -> Text("Downloading ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
+                            else -> Button(enabled = !st.running && !r.gated && runs != false && fit != PhoneAdvisor.Fit.TOO_LARGE && c.file.sha256 != null,
+                                modifier = Modifier.testTag("hf_add_${c.file.path}"), onClick = {
+                                    runCatching { HuggingFace.toModel(r, c) }.onSuccess { m -> if (app.llm.addFromHuggingFace(m)) notice = "Downloading ${m.displayName}. It is checked against Hugging Face's SHA-256 when done." }
+                                        .onFailure { error = it.message }
+                                }) { Text("Add and download") }
+                        }
+                    }
+                }
+            }
+        } else hits.forEach { h ->
+            Column(Modifier.fillMaxWidth().clickable { open(h.id) }.padding(vertical = 6.dp).testTag("hf_hit_${h.id}")) {
+                Text(h.id, style = MaterialTheme.typography.bodyLarge)
+                Text(listOfNotNull("${h.downloads} downloads", h.architecture?.let { if (h.runnable == false) "$it (cannot run here)" else it },
+                    h.params?.let { String.format(Locale.US, "%.1fB parameters", it / 1e9) }, if (h.gated) "needs sign-in" else null).joinToString(", "),
+                    style = MaterialTheme.typography.bodySmall, color = if (h.runnable == false || h.gated) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}

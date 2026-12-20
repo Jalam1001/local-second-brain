@@ -146,7 +146,7 @@ class BrainService : Service() {
             if (app.models.startImport(f)) ApiServer.ApiResponse(202, JSONObject().put("started", true))
             else throw ApiServer.ApiError(409, "already_running", "a model installation is already running")
         }
-        else -> null
+        else -> v3Routes(app, method, path, body)
     }
 
     private fun llmModel(body: JSONObject?): io.github.jalam1001.lsb.rag.LlmCatalog.LlmModel {
