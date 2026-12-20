@@ -2,7 +2,7 @@
 
 A personal, offline search and question-answering app for Android: a knowledge base of what is on your device. It indexes the folders you choose (documents, photos and screenshots, recordings, videos and APK files) on the device, tells you what you have about a question and where it is, and, with an optional local language model, writes a short answer that cites the exact files, passages, pages and timestamps it comes from. Nothing is uploaded and your files are never modified.
 
-Status: v0.1.0 released on 2026-12-19; v0.1.1 (text in pictures and scanned pages, picture descriptions, Qwen3.5 4B answers) passed all 32 emulator checks and is not released yet. Requirements are in [docs/PRD.md](docs/PRD.md). The latest self-verification run on an Android emulator passed all 32 checks; see [verification/REPORT.md](verification/REPORT.md) and [benchmarks](docs/benchmarks.md). Phone and tablet measurements are still to be done.
+Status: v0.1.0 released on 2026-12-19; v0.2.0 (text in pictures and scanned pages, picture descriptions, a library of answer models from Qwen, Liquid AI, OpenBMB and Google, a Compare tab, models kept across reinstalls, the Download folder) passed all 36 emulator checks and its update checks, and is being tested on a phone before release. Requirements are in [docs/PRD.md](docs/PRD.md). The latest self-verification run on an Android emulator passed all 36 checks; see [verification/REPORT.md](verification/REPORT.md) and [benchmarks](docs/benchmarks.md). Phone and tablet measurements are still to be done.
 
 ## Using it
 
