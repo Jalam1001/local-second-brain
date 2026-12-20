@@ -34,6 +34,8 @@ object LlmCatalog {
         val paramsBillions: Double = 0.0,
         /** For a model added from Hugging Face: the repository's downloads when it was added. */
         val downloads: Long = 0,
+        /** The model's own chat template asks for a thinking step; the app drops what it thinks. */
+        val thinks: Boolean = false,
     ) {
         val fromHuggingFace: Boolean get() = family == HF_FAMILY
         val files: List<LlmFile> get() = listOfNotNull(main, projector)

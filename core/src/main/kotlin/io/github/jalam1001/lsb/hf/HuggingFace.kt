@@ -162,7 +162,7 @@ object HuggingFace {
     }
 
     /** Saved file name: the repository and file, so two repositories' "mmproj-F16.gguf" do not collide. */
-    fun localName(repo: String, file: String) = "hf__" + (repo.replace('/', '__') + "__" + file.substringAfterLast('/')).replace(Regex("[^A-Za-z0-9._-]"), "_")
+    fun localName(repo: String, file: String) = "hf__" + (repo.replace("/", "__") + "__" + file.substringAfterLast('/')).replace(Regex("[^A-Za-z0-9._-]"), "_")
 
     fun modelId(repo: String, file: String) = "hf:$repo/${file.substringAfterLast('/')}"
 
