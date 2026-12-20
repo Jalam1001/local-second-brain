@@ -146,6 +146,8 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
         std::vector<llama_token> tokens = tokenize(s->vocab, prompt, true);
         if (tokens.empty() || static_cast<int>(tokens.size()) + 8 >= n_ctx) { llama_batch_ext_free(batch); return false; }
         for (size_t i = 0; i < tokens.size(); i += static_cast<size_t>(n_batch)) {
+            // A long prompt is read in batches; the caller can stop between them (the sink gets no text yet).
+            if (i > 0 && sink && !sink(out)) { llama_batch_ext_free(batch); s->stats.prompt_tokens = static_cast<int64_t>(i); return true; }
             size_t end = std::min(tokens.size(), i + static_cast<size_t>(n_batch));
             fill(batch, tokens.data(), i, end, static_cast<llama_pos>(i), end == tokens.size());
             if (llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) { llama_batch_ext_free(batch); return false; }

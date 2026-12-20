@@ -111,6 +111,10 @@ private fun AskScreen() {
     var writing by remember { mutableStateOf(false) }
     var partial by remember { mutableStateOf("") }
     var describing by remember { mutableStateOf(0) }
+    // Stop while pictures are described or the answer is written (phone test of v0.2.0: a long answer
+    // over a book-length PDF had no way to be interrupted). The search results stay.
+    val stop = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
+    var stopped by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -120,6 +124,7 @@ private fun AskScreen() {
         // Hide the keyboard so the answer and results are visible.
         focus.clearFocus(); keyboard?.hide()
         busy = true
+        stop.set(false); stopped = false
         scope.launch {
             val cats = filter?.let { Category.parse(it) }?.let { setOf(it) }
             // First the results and the summary of what was found and where, then the local model's answer.
@@ -134,6 +139,7 @@ private fun AskScreen() {
                 describing = toDescribe.size
                 var any = false
                 for (h in toDescribe) {
+                    if (stop.get()) break
                     if (withContext(Dispatchers.Default) { runCatching { app.brain.describePicture(h.file.id) }.getOrNull() } != null) any = true
                     describing--
                 }
@@ -144,14 +150,15 @@ private fun AskScreen() {
                 }
             }
             val ready = found
-            if (ready != null && ready.hits.isNotEmpty() && !ready.aboutPrevious && app.llm.ready()) {
+            if (ready != null && ready.hits.isNotEmpty() && !ready.aboutPrevious && app.llm.ready() && !stop.get()) {
                 writing = true; partial = ""
                 val written = withContext(Dispatchers.Default) {
-                    runCatching { app.brain.writeAnswer(ready, AnswerMode.LLM) { t -> scope.launch { partial = t }; true } }.getOrNull()
+                    runCatching { app.brain.writeAnswer(ready, AnswerMode.LLM) { t -> if (t.isNotEmpty()) scope.launch { partial = t }; !stop.get() } }.getOrNull()
                 }
-                if (written != null) result = written
+                if (stop.get()) result = ready else if (written != null) result = written
                 writing = false
             }
+            if (stop.get()) stopped = true
             busy = false
         }
     }
@@ -172,9 +179,16 @@ private fun AskScreen() {
                     modifier = Modifier.testTag("filter_${key ?: "all"}"))
             }
         }
-        Button(onClick = { run() }, enabled = !busy, modifier = Modifier.padding(vertical = 8.dp).testTag("ask")) {
-            Text(if (writing) "Writing answer..." else if (describing > 0) "Describing pictures..." else if (busy) "Searching..." else "Ask")
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { run() }, enabled = !busy, modifier = Modifier.padding(vertical = 8.dp).testTag("ask")) {
+                Text(if (writing) "Writing answer..." else if (describing > 0) "Describing pictures..." else if (busy) "Searching..." else "Ask")
+            }
+            if (busy && (writing || describing > 0)) {
+                OutlinedButton(onClick = { stop.set(true) }, enabled = !stop.get(), modifier = Modifier.testTag("stop_answer")) { Text("Stop") }
+            }
         }
+        if (stopped && !busy) Text("You stopped the answer. The results below are from search.", style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.secondary, modifier = Modifier.testTag("answer_stopped"))
         val r = result
         if (r != null) {
             LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

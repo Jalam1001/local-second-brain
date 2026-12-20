@@ -10,7 +10,7 @@ Models are kept. With All files access, downloaded models are stored in the Loca
 
 Compare tab. Runs the same questions and pictures through the models you choose and records time, tokens per second and memory for each answer and description, on the phone. You can rate each answer Good, So-so or Wrong; every run is kept in LocalSecondBrain/bench.
 
-Tokens per second are shown under each written answer. Thinking that some models write before the answer is left out.
+A Stop button appears next to Ask while pictures are being described or the answer is being written; it stops the answer, also while the model is still reading a long set of passages, and the search results stay on screen. Tokens per second are shown under each written answer. Thinking that some models write before the answer is left out.
 
 Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.
 

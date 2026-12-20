@@ -836,6 +836,40 @@ def main():
         record("V21", "No crashes or ANRs during the whole run", "no crash lines for the app", f"{len(crashes)} crash lines", not crashes, ["logcat-crash.txt"])
     check("V21", "Crashes", "none", v21)
 
+    # ---------------------------------------------------------------- V37 stop an answer being written (phone test of v0.2.0)
+    def v37():
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        xml = wait_ui("tab_ask", 60); tap_id(xml, "tab_ask"); time.sleep(1)
+        tap_id(ui_dump(), "query"); time.sleep(0.5)
+        sh("input keyevent " + " ".join(["67"] * 90 + ["112"] * 90), check=False)
+        sh("input text '" + "%s".join("What do I have about Carl Jung".split()) + "'")
+        sh("input keyevent 111", check=False); time.sleep(0.5)
+        tap_id(ui_dump(), "ask")
+        # Wait until the answer is being written, then press Stop.
+        end = time.time() + 300; xml = ui_dump()
+        while 'resource-id="stop_answer"' not in xml and time.time() < end:
+            time.sleep(2); xml = ui_dump()
+        offered = 'resource-id="stop_answer"' in xml
+        ev = [shot("37_writing_with_stop")]
+        t0 = time.time()
+        if offered: tap_id(xml, "stop_answer")
+        # The app comes back within a minute, with the search results and a note, and no written answer.
+        end = time.time() + 120
+        while time.time() < end:
+            time.sleep(2); xml = ui_dump()
+            if 'resource-id="answer_stopped"' in xml: break
+        secs = time.time() - t0
+        ev.append(shot("37_after_stop"))
+        stopped = 'resource-id="answer_stopped"' in xml
+        results = 'resource-id="result_0"' in xml or "You have" in xml
+        no_answer = "Written on this device" not in xml
+        ready = re.search(r'resource-id="ask"[^>]*enabled="true"|enabled="true"[^>]*resource-id="ask"', xml) is not None or ">Ask<" in xml or 'text="Ask"' in xml
+        alive = api("GET", "/status")[0] == 200
+        record("V37", "An answer being written can be stopped; the search results stay", "Stop shows while writing; after Stop the app is back within 2 minutes with the results, a note, no written answer, and can be asked again",
+               f"Stop offered={offered}; back in {secs:.0f} s; note shown={stopped}; results shown={results}; no written answer={no_answer}; Ask ready={ready}; API up={alive}",
+               offered and stopped and results and no_answer and alive and secs < 120, ev)
+    check("V37", "Stop an answer", "stops", v37)
+
     # ---------------------------------------------------------------- V36 Download folder can be added (phone test of v0.1.1)
     def v36():
         # Without All files access the Folders tab offers the permission screen.

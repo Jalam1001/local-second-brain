@@ -10,6 +10,8 @@ After a search you can ask where the results are: "show me the original location
 
 When nothing in the index is relevant enough the app says so instead of guessing. When the closest results are only weak matches, it says that nothing clearly matches and labels them "weak match". Describe what is in the file or picture: words that only judge, like "a good image" or "some photos", give the search nothing to compare, so the app asks what the picture should show. Choosing the Images or Video filter counts as asking about how things look, just like writing "photos of".
 
+A written answer can take a minute or more on a phone, longer for long documents. Stop, next to Ask, ends it at once; the search results and the summary of what was found stay.
+
 ## The answer text
 
 Two things appear above the results. First a summary the app writes itself from the results: what you have about the question and in which folders, for example "You have 3 files about "neural networks": 2 documents and 1 recording. In Documents: doc_0001.pdf and doc_0002.md." It shows straight away.
