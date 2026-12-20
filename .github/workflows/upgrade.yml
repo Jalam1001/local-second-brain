@@ -114,7 +114,8 @@ jobs:
           cat verification/upgrade/upgrade.md || true
           tail -c 20000 verification/upgrade/logcat-app.txt || true
       - name: Commit report
-        if: always()
+        # A cancelled run (a newer push) has cleared the folder and wrote nothing; committing would delete the last report.
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
