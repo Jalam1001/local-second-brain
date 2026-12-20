@@ -14,6 +14,8 @@ Removing a folder now takes its files, passages and vectors out of the index, an
 
 A Stop button appears next to Ask while pictures are being described or the answer is being written; it stops the answer, also while the model is still reading a long set of passages, and the search results stay on screen. Tokens per second are shown under each written answer. Thinking that some models write before the answer is left out.
 
+Folder mode: a question about every file, or about a named folder ("describe each file in second_brain", "list all pictures in Holidays"), lists every indexed file of that folder with a line on each, taken from what the index already holds: the picture description, text read in the picture, or the start of a document with its title and page count. Pictures without a description yet are described in the app five at a time, and Stop ends that. When several folders are listed and the question names none, the app asks which one.
+
 Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.
 
 Every build gets a higher version number, so a newer APK installs as an update over an older one.

@@ -12,6 +12,10 @@ When nothing in the index is relevant enough the app says so instead of guessing
 
 A written answer can take a minute or more on a phone, longer for long documents. Stop, next to Ask, ends it at once; the search results and the summary of what was found stay.
 
+## Every file in a folder
+
+Ask about every file, or about a folder by name, for example "describe each file in second_brain" or "list all pictures in Holidays". The app lists every indexed file of that folder with one line each: the picture description, text read in the picture, or the title, page count and opening text of a document. Pictures not described yet are described five at a time, and Stop ends that. If you index several folders and the question names none, the app asks which one you mean.
+
 ## The answer text
 
 Two things appear above the results. First a summary the app writes itself from the results: what you have about the question and in which folders, for example "You have 3 files about "neural networks": 2 documents and 1 recording. In Documents: doc_0001.pdf and doc_0002.md." It shows straight away.

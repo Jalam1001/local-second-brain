@@ -858,6 +858,39 @@ def main():
                f"files before {before.get('files')}, with the folder {mid.get('files')}, after removing {after.get('files')}, after indexing again {again.get('files')}; dropped {d.get('files_dropped')}; found while listed={found}; gone after={gone}", ok)
     check("V38", "Remove a folder", "dropped", v38)
 
+    # ---------------------------------------------------------------- V39 folder mode (phone test of v0.2.0)
+    def v39():
+        folder = f"{DEV_ROOT}/Pictures/Screenshots"
+        on_device = sorted(l.strip() for l in sh(f"ls -1 {folder}", check=False).splitlines() if l.strip())
+        st, r = api("POST", "/query", {"query": "describe each file in Screenshots", "answer": "llm"}, timeout=600)
+        a = r.get("answer", {})
+        listed = sorted((h.get("file") or {}).get("name") for h in r.get("results", []))
+        every_line = all(n in a.get("text", "") for n in on_device)
+        # With two folders listed, a request that names none asks which one.
+        sh("mkdir -p /sdcard/LSBFolderTwo && echo 'A second listed folder.' > /sdcard/LSBFolderTwo/note.txt", check=False)
+        _, r2 = api("POST", "/roots", {"path": "/storage/emulated/0/LSBFolderTwo", "label": "Second folder"})
+        _, w = api("POST", "/query", {"query": "describe each file in the folder"})
+        asks = w.get("answer", {}).get("kind") == "folder" and w.get("answer", {}).get("text", "").startswith("Which folder")
+        if r2.get("id") is not None: api("DELETE", f"/roots/{r2.get('id')}")
+        _, t = api("POST", "/query", {"query": "find all pictures of a cat"})
+        topic_search = t.get("answer", {}).get("kind") != "folder"
+        # The same request in the app.
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        xml = wait_ui("tab_ask", 60); tap_id(xml, "tab_ask"); time.sleep(1)
+        tap_id(ui_dump(), "query"); time.sleep(0.5)
+        sh("input keyevent " + " ".join(["67"] * 90 + ["112"] * 90), check=False)
+        sh("input text '" + "%s".join("describe each file in Screenshots".split()) + "'"); sh("input keyevent 111", check=False); time.sleep(0.5)
+        tap_id(ui_dump(), "ask"); time.sleep(6)
+        xml = wait_ui("answer_kind", 60)
+        ui_ok = "Every file of the folder" in xml
+        ev = [shot("39_folder_mode")]
+        if 'stop_answer' in xml: tap_id(xml, "stop_answer"); time.sleep(3)
+        metrics["folder_mode"] = {"folder": a.get("folder"), "files_on_device": on_device, "listed": listed, "answer": a.get("text", "")[:1500]}
+        ok = st == 200 and a.get("kind") == "folder" and str(a.get("folder", "")).endswith("Pictures/Screenshots") and listed == on_device and every_line and asks and topic_search and ui_ok
+        record("V39", "Folder mode: a request about every file in a folder lists and describes each file there", "kind folder, exactly the folder's files, one line each; several folders listed: asks which; a topic question stays a search; the app shows it",
+               f"kind={a.get('kind')}, folder {a.get('folder')}; listed {len(listed)} of {len(on_device)} files, same={listed == on_device}; a line for each={every_line}; asks which folder={asks}; topic stays search={topic_search}; app shows it={ui_ok}", ok, ev)
+    check("V39", "Folder mode", "lists", v39)
+
     # ---------------------------------------------------------------- V37 stop an answer being written (phone test of v0.2.0)
     def v37():
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)

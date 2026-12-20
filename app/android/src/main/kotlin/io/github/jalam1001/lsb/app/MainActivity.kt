@@ -133,25 +133,29 @@ private fun AskScreen() {
             result = found
             // Pictures among the first results that have no description yet are described now, then the search runs
             // again so the descriptions count and show on the cards.
-            val toDescribe = found?.hits?.take(3)?.filter { h ->
+            // In folder mode every picture of the folder without a description is described, five at a time,
+            // and the list is refreshed after each five; Stop ends it.
+            val folderMode = found?.answerKind == "folder"
+            val toDescribe = if (folderMode) found?.undescribed.orEmpty() else found?.hits?.take(3)?.filter { h ->
                 h.file.category == Category.IMAGE && h.evidence.none { it.chunk.locator == io.github.jalam1001.lsb.indexing.Indexer.DESCRIPTION }
-            }.orEmpty()
+            }?.map { it.file.id }.orEmpty()
             if (toDescribe.isNotEmpty() && app.llm.describeStatus() == "on") {
                 describing = toDescribe.size
                 var any = false
-                for (h in toDescribe) {
+                for ((i, id) in toDescribe.withIndex()) {
                     if (stop.get()) break
-                    if (withContext(Dispatchers.Default) { runCatching { app.brain.describePicture(h.file.id) }.getOrNull() } != null) any = true
+                    if (withContext(Dispatchers.Default) { runCatching { app.brain.describePicture(id) }.getOrNull() } != null) any = true
                     describing--
+                    if (any && (i % 5 == 4 || i == toDescribe.lastIndex || stop.get())) {
+                        found = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats, mode = AnswerMode.SUMMARY) }.getOrNull() } ?: found
+                        result = found
+                        any = false
+                    }
                 }
                 describing = 0
-                if (any) {
-                    found = withContext(Dispatchers.Default) { runCatching { app.brain.query(text, "ui", cats, mode = AnswerMode.SUMMARY) }.getOrNull() } ?: found
-                    result = found
-                }
             }
             val ready = found
-            if (ready != null && ready.hits.isNotEmpty() && !ready.aboutPrevious && app.llm.ready() && !stop.get()) {
+            if (ready != null && ready.hits.isNotEmpty() && !ready.aboutPrevious && ready.answerKind != "folder" && app.llm.ready() && !stop.get()) {
                 writing = true; partial = ""
                 val written = withContext(Dispatchers.Default) {
                     runCatching { app.brain.writeAnswer(ready, AnswerMode.LLM) { t -> if (t.isNotEmpty()) scope.launch { partial = t }; !stop.get() } }.getOrNull()
@@ -200,6 +204,8 @@ private fun AskScreen() {
                         val how = when {
                             writing -> "The local model is writing an answer from the results below."
                             r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${"%.1f".format(r.tookMillis / 1000.0)} s${r.rag?.stats?.takeIf { it.outputTokens > 0 }?.let { ", %.1f tokens per second".format(it.outputTokensPerSecond) } ?: ""})"
+                            r.answerKind == "folder" -> "Every file of the folder, described from what the index holds: picture descriptions, text read in pictures, document text (${r.tookMillis} ms)." +
+                                (if (r.undescribed.isNotEmpty() && describing == 0 && !busy) " Ask again to describe the pictures that have none yet." else "")
                             else -> "Summary of what you have and where, from the ${r.hits.size} results below (${r.tookMillis} ms)." + (r.llmNote?.let { " Note: $it." } ?: "")
                         }
                         Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_kind"))

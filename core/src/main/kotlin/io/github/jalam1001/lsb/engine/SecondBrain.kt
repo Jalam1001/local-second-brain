@@ -53,6 +53,9 @@ data class QueryResult(
     /** Why the language model was not used when it was asked for. */
     val llmNote: String? = null,
     val retrievalMillis: Long = tookMillis,
+    /** Folder mode: the folder listed, and its pictures that have no description yet. */
+    val folder: String? = null,
+    val undescribed: List<Long> = emptyList(),
 )
 
 /** Information about installed models, provided by the platform. */
@@ -103,6 +106,30 @@ class SecondBrain(
     }
 
     /**
+     * Folder mode: lists every indexed file of the folder the request names (or the only listed
+     * folder) and describes each from what the index holds. Up to [describePictures] pictures
+     * without a description are described first.
+     */
+    private fun folderQuery(text: String, q: io.github.jalam1001.lsb.retrieval.ParsedQuery, req: FolderMode.Request, categories: Set<Category>?,
+                            conversation: String, describePictures: Int, t0: Long): QueryResult {
+        val r = req.copy(categories = categories ?: req.categories)
+        val all = store.files(limit = 1_000_000)
+        return when (val where = FolderMode.resolve(store, r, all)) {
+            is FolderMode.Resolved.Ask -> QueryResult(text, q, where.text, false, emptyList(), System.currentTimeMillis() - t0, answerKind = "folder")
+            is FolderMode.Resolved.Folder -> {
+                var listing = FolderMode.list(store, r, where.path, all)
+                if (describePictures > 0 && listing.undescribed.isNotEmpty()) {
+                    listing.undescribed.take(describePictures).forEach { describePicture(it.id) }
+                    listing = FolderMode.list(store, r, where.path, store.files(limit = 1_000_000))
+                }
+                if (listing.hits.isNotEmpty()) previous[conversation] = listing.hits
+                QueryResult(text, q, FolderMode.summary(listing), listing.files.isNotEmpty(), listing.hits, System.currentTimeMillis() - t0,
+                    answerKind = "folder", folder = where.path, undescribed = listing.undescribed.map { it.id })
+            }
+        }
+    }
+
+    /**
      * Removes a folder from the list and takes its files (with their passages and vectors) out of
      * the index, unless another listed folder still holds them. Returns how many files were dropped.
      */
@@ -147,6 +174,7 @@ class SecondBrain(
             val lines = prev.joinToString("; ") { "${it.file.name} is at ${it.file.location}" }
             return QueryResult(text, q, "The previous results are stored here: $lines.", true, prev, System.currentTimeMillis() - t0, aboutPrevious = true)
         }
+        FolderMode.parse(text)?.let { req -> return folderQuery(text, q, req, categories, conversation, describePictures, t0) }
         var hits = if (q.needsTopic) emptyList() else retriever.search(q, categories ?: q.categories, limit)
         if (describePictures > 0) {
             val todo = hits.take(describePictures).filter { h -> h.file.category == Category.IMAGE && h.evidence.none { it.chunk.locator == Indexer.DESCRIPTION } }
@@ -165,7 +193,8 @@ class SecondBrain(
      * so the model cannot invent files.
      */
     fun writeAnswer(r: QueryResult, mode: AnswerMode = AnswerMode.AUTO, onText: ((String) -> Boolean)? = null): QueryResult {
-        if (mode == AnswerMode.SUMMARY || r.aboutPrevious || r.hits.isEmpty()) return r
+        // A folder listing is written from the index itself, one line per file; no model is needed.
+        if (mode == AnswerMode.SUMMARY || r.aboutPrevious || r.hits.isEmpty() || r.answerKind == "folder") return r
         val lm = runCatching { languageModel() }.getOrNull()
             ?: return if (mode == AnswerMode.LLM) r.copy(llmNote = "no local language model is installed; the summary is shown instead") else r
         if (r.hits.all { it.score < Answer.WEAK })
