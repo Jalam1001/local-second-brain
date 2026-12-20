@@ -1,4 +1,14 @@
-# Real-device results for v0.2.0
+# Real-device results
+
+## v0.2.1
+
+Measured by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-20. Hardware result, not an emulator result.
+
+PASS: "do a one line description of each file in the folders . images too", which the v0.2.0 release answered with one file, works on the phone with the v0.2.1 test build ("It works").
+
+NOT TESTED on hardware: Galaxy Tab A9, Galaxy S26.
+
+## v0.2.0
 
 Measured by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-19 and 2026-12-20. These are hardware results, not emulator results.
 

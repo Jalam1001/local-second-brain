@@ -1,10 +1,14 @@
 # Changelog
 
-## 0.2.1 (not released yet)
+## 0.2.1 (2026-12-20)
 
 Folder mode for every folder: a request about every file in "the folders" or "all my folders" lists every indexed file of every listed folder, grouped by folder. Wording that says how to describe ("a one line description of each file", "all files in each format", "images too") no longer turns the request into a search; on the v0.2.0 release this request was answered with one file.
 
 On the Folders tab the index count tiles are as wide as their words, so "documents" no longer breaks in the middle.
+
+Phone test (OnePlus 8 Pro, by the tester): the same request, "do a one line description of each file in the folders . images too", now works on the phone.
+
+Passed all 40 emulator checks (the request listed 49 of 49 indexed files in two folders) and the update checks from the v0.2.0 release and from the last test build, 5 of 5 each.
 
 ## 0.2.0 (2026-12-20)
 

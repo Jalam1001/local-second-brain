@@ -2,7 +2,7 @@
 
 A personal, offline search and question-answering app for Android: a knowledge base of what is on your device. It indexes the folders you choose (documents, photos and screenshots, recordings, videos and APK files) on the device, tells you what you have about a question and where it is, and, with an optional local language model, writes a short answer that cites the exact files, passages, pages and timestamps it comes from. Nothing is uploaded and your files are never modified.
 
-Status: v0.2.0 (2026-12-20): a library of answer models from Qwen, Liquid AI, OpenBMB and Google, text in pictures and scanned pages, picture descriptions, picture-only search, folder mode, a Compare tab, models kept across reinstalls, the Download folder and a new look. It passed all 40 emulator checks and the update checks from v0.1.0 and from the last test build, and was tested by hand on a OnePlus 8 Pro; see [verification/REPORT.md](verification/REPORT.md), [CHANGELOG.md](CHANGELOG.md) and [benchmarks](docs/benchmarks.md). Requirements are in [docs/PRD.md](docs/PRD.md).
+Status: v0.2.1 (2026-12-20), which fixes folder mode for requests about every file in all your folders. v0.2.0 brought a library of answer models from Qwen, Liquid AI, OpenBMB and Google, text in pictures and scanned pages, picture descriptions, picture-only search, folder mode, a Compare tab, models kept across reinstalls, the Download folder and a new look. v0.2.1 passed all 40 emulator checks and the update checks from v0.2.0 and from the last test build, and was tested by hand on a OnePlus 8 Pro; see [verification/REPORT.md](verification/REPORT.md), [CHANGELOG.md](CHANGELOG.md) and [benchmarks](docs/benchmarks.md). Requirements are in [docs/PRD.md](docs/PRD.md).
 
 ## Using it
 
