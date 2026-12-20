@@ -5,13 +5,44 @@
       "new.apk"
     ],
     "model": "qwen3.5-4b-q4_k_m",
+    "test_files_on_device": [
+      "IMG_flower.jpg",
+      "Screenshot_invoice.png",
+      "notes.txt"
+    ],
     "first_version": "0.2.0",
-    "files_on_old_build_after_removing_folder": 1,
-    "files_after_update_2": 0,
+    "first_index_progress": {
+      "running": false,
+      "phase": "done",
+      "scanned": 4,
+      "added": 1,
+      "modified": 0,
+      "unchanged": 3,
+      "removed": 0,
+      "to_process": 1,
+      "processed": 1,
+      "indexed": 1,
+      "failed": 0,
+      "unsupported": 0,
+      "to_describe": 0,
+      "described": 0,
+      "describe_failed": 0,
+      "last_describe_ms": null,
+      "describe_ms_total": 0,
+      "current": null,
+      "started_at": "2026-12-20T06:29:27Z",
+      "finished_at": "2026-12-20T06:29:27Z",
+      "elapsed_ms": 24,
+      "cancelled": false,
+      "error": null,
+      "recent_errors": []
+    },
+    "files_on_old_build_after_removing_folder": 4,
+    "files_after_update_2": 3,
     "states_2": [
       {
         "t": 0,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -28,7 +59,7 @@
       },
       {
         "t": 5,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -45,7 +76,7 @@
       },
       {
         "t": 10,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -62,7 +93,7 @@
       },
       {
         "t": 15,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -79,7 +110,7 @@
       },
       {
         "t": 20,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -96,7 +127,7 @@
       },
       {
         "t": 25,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -113,7 +144,7 @@
       },
       {
         "t": 30,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -129,8 +160,8 @@
         ]
       },
       {
-        "t": 35,
-        "pid": "2944",
+        "t": 36,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -146,8 +177,8 @@
         ]
       },
       {
-        "t": 40,
-        "pid": "2944",
+        "t": 41,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -163,8 +194,8 @@
         ]
       },
       {
-        "t": 45,
-        "pid": "2944",
+        "t": 46,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -180,8 +211,8 @@
         ]
       },
       {
-        "t": 50,
-        "pid": "2944",
+        "t": 51,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -197,8 +228,8 @@
         ]
       },
       {
-        "t": 55,
-        "pid": "2944",
+        "t": 56,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -215,7 +246,7 @@
       },
       {
         "t": 61,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -232,7 +263,7 @@
       },
       {
         "t": 66,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -249,7 +280,7 @@
       },
       {
         "t": 71,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -266,7 +297,7 @@
       },
       {
         "t": 76,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -283,7 +314,7 @@
       },
       {
         "t": 81,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -300,7 +331,7 @@
       },
       {
         "t": 86,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -317,7 +348,7 @@
       },
       {
         "t": 91,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -334,7 +365,7 @@
       },
       {
         "t": 96,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -351,7 +382,7 @@
       },
       {
         "t": 101,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -368,7 +399,7 @@
       },
       {
         "t": 106,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -385,7 +416,7 @@
       },
       {
         "t": 111,
-        "pid": "2944",
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -401,8 +432,8 @@
         ]
       },
       {
-        "t": 116,
-        "pid": "2944",
+        "t": 117,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -418,8 +449,8 @@
         ]
       },
       {
-        "t": 121,
-        "pid": "2944",
+        "t": 122,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -435,8 +466,8 @@
         ]
       },
       {
-        "t": 126,
-        "pid": "2944",
+        "t": 127,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -452,8 +483,8 @@
         ]
       },
       {
-        "t": 131,
-        "pid": "2944",
+        "t": 132,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -469,8 +500,8 @@
         ]
       },
       {
-        "t": 136,
-        "pid": "2944",
+        "t": 137,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -486,8 +517,8 @@
         ]
       },
       {
-        "t": 141,
-        "pid": "2944",
+        "t": 142,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -503,8 +534,8 @@
         ]
       },
       {
-        "t": 146,
-        "pid": "2944",
+        "t": 147,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -520,8 +551,8 @@
         ]
       },
       {
-        "t": 151,
-        "pid": "2944",
+        "t": 152,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -537,8 +568,8 @@
         ]
       },
       {
-        "t": 156,
-        "pid": "2944",
+        "t": 157,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -554,8 +585,8 @@
         ]
       },
       {
-        "t": 161,
-        "pid": "2944",
+        "t": 162,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -571,8 +602,8 @@
         ]
       },
       {
-        "t": 166,
-        "pid": "2944",
+        "t": 167,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -588,8 +619,8 @@
         ]
       },
       {
-        "t": 171,
-        "pid": "2944",
+        "t": 172,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -605,8 +636,8 @@
         ]
       },
       {
-        "t": 176,
-        "pid": "2944",
+        "t": 177,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -622,8 +653,8 @@
         ]
       },
       {
-        "t": 181,
-        "pid": "2944",
+        "t": 182,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -639,8 +670,8 @@
         ]
       },
       {
-        "t": 186,
-        "pid": "2944",
+        "t": 187,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -656,8 +687,8 @@
         ]
       },
       {
-        "t": 192,
-        "pid": "2944",
+        "t": 193,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -673,8 +704,8 @@
         ]
       },
       {
-        "t": 197,
-        "pid": "2944",
+        "t": 198,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -690,8 +721,8 @@
         ]
       },
       {
-        "t": 202,
-        "pid": "2944",
+        "t": 203,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -707,8 +738,8 @@
         ]
       },
       {
-        "t": 207,
-        "pid": "2944",
+        "t": 208,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -724,8 +755,8 @@
         ]
       },
       {
-        "t": 212,
-        "pid": "2944",
+        "t": 213,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -741,8 +772,8 @@
         ]
       },
       {
-        "t": 217,
-        "pid": "2944",
+        "t": 218,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -758,8 +789,8 @@
         ]
       },
       {
-        "t": 222,
-        "pid": "2944",
+        "t": 223,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -775,8 +806,8 @@
         ]
       },
       {
-        "t": 227,
-        "pid": "2944",
+        "t": 228,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -792,8 +823,8 @@
         ]
       },
       {
-        "t": 232,
-        "pid": "2944",
+        "t": 233,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -809,8 +840,8 @@
         ]
       },
       {
-        "t": 237,
-        "pid": "2944",
+        "t": 238,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -826,8 +857,8 @@
         ]
       },
       {
-        "t": 242,
-        "pid": "2944",
+        "t": 243,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -843,8 +874,8 @@
         ]
       },
       {
-        "t": 247,
-        "pid": "2944",
+        "t": 248,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -860,8 +891,8 @@
         ]
       },
       {
-        "t": 252,
-        "pid": "2944",
+        "t": 253,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -877,8 +908,8 @@
         ]
       },
       {
-        "t": 257,
-        "pid": "2944",
+        "t": 258,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -894,8 +925,8 @@
         ]
       },
       {
-        "t": 262,
-        "pid": "2944",
+        "t": 263,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -911,8 +942,8 @@
         ]
       },
       {
-        "t": 267,
-        "pid": "2944",
+        "t": 268,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -928,8 +959,8 @@
         ]
       },
       {
-        "t": 272,
-        "pid": "2944",
+        "t": 274,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -945,8 +976,8 @@
         ]
       },
       {
-        "t": 277,
-        "pid": "2944",
+        "t": 279,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -962,8 +993,8 @@
         ]
       },
       {
-        "t": 282,
-        "pid": "2944",
+        "t": 284,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -979,8 +1010,8 @@
         ]
       },
       {
-        "t": 287,
-        "pid": "2944",
+        "t": 289,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -996,8 +1027,8 @@
         ]
       },
       {
-        "t": 292,
-        "pid": "2944",
+        "t": 294,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1013,8 +1044,8 @@
         ]
       },
       {
-        "t": 297,
-        "pid": "2944",
+        "t": 299,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1030,8 +1061,8 @@
         ]
       },
       {
-        "t": 302,
-        "pid": "2944",
+        "t": 304,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1047,8 +1078,8 @@
         ]
       },
       {
-        "t": 307,
-        "pid": "2944",
+        "t": 309,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1064,8 +1095,8 @@
         ]
       },
       {
-        "t": 313,
-        "pid": "2944",
+        "t": 314,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1081,8 +1112,8 @@
         ]
       },
       {
-        "t": 318,
-        "pid": "2944",
+        "t": 319,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1098,8 +1129,8 @@
         ]
       },
       {
-        "t": 323,
-        "pid": "2944",
+        "t": 324,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1115,8 +1146,8 @@
         ]
       },
       {
-        "t": 328,
-        "pid": "2944",
+        "t": 329,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1132,8 +1163,8 @@
         ]
       },
       {
-        "t": 333,
-        "pid": "2944",
+        "t": 334,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1149,8 +1180,8 @@
         ]
       },
       {
-        "t": 338,
-        "pid": "2944",
+        "t": 339,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1166,8 +1197,8 @@
         ]
       },
       {
-        "t": 343,
-        "pid": "2944",
+        "t": 344,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1183,8 +1214,8 @@
         ]
       },
       {
-        "t": 348,
-        "pid": "2944",
+        "t": 350,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1200,8 +1231,8 @@
         ]
       },
       {
-        "t": 353,
-        "pid": "2944",
+        "t": 355,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1217,8 +1248,8 @@
         ]
       },
       {
-        "t": 358,
-        "pid": "2944",
+        "t": 360,
+        "pid": "3367",
         "api": 200,
         "search": [
           false,
@@ -1240,22 +1271,22 @@
     {
       "id": "U01",
       "check": "First build 0.2.0 installs, downloads models and indexes",
-      "expected": "models installed, index done",
-      "actual": "API up=True, search models in 20 s, qwen3.5-4b-q4_k_m in 220 s, query 200 with 0 results",
+      "expected": "models installed, the 3 test files indexed",
+      "actual": "API up=True, search models in 36 s, qwen3.5-4b-q4_k_m in 448 s, files on the phone 3, indexed 4, query 200 with 1 results",
       "status": "PASS"
     },
     {
       "id": "U02c",
       "check": "After the update to 0.2.0, files of removed folders are gone from the index",
       "expected": "no indexed file outside the listed folder",
-      "actual": "files 0; outside the listed folder []",
+      "actual": "files 3; outside the listed folder []",
       "status": "PASS"
     },
     {
       "id": "U02",
       "check": "Update to 0.2.0 keeps running with its models",
       "expected": "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
-      "actual": "install Success; API up=True; processes ['2944']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 358, 'pid': '2944', 'api': 200, 'search': [False, None, None], 'answer': [False, None, None, 0, None]}",
+      "actual": "install Success; API up=True; processes ['3367']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 360, 'pid': '3367', 'api': 200, 'search': [False, None, None], 'answer': [False, None, None, 0, None]}",
       "status": "PASS"
     },
     {
@@ -1269,9 +1300,9 @@
       "id": "U90",
       "check": "After the update every tab opens and the answer model still answers",
       "expected": "no crash, every tab opens, answer kind llm, no model reported damaged",
-      "actual": "tabs {'tab_setup': True, 'tab_compare': True, 'tab_folders': True, 'tab_ask': True}; query 200 kind=summary in 1 s; note None; search model error None; crash lines 0",
-      "status": "FAIL"
+      "actual": "tabs {'tab_setup': True, 'tab_compare': True, 'tab_folders': True, 'tab_ask': True}; query 200 kind=llm in 209 s; note None; search model error None; crash lines 0",
+      "status": "PASS"
     }
   ],
-  "generated_at": "2026-12-20T06:02:30Z"
+  "generated_at": "2026-12-20T06:40:16Z"
 }
