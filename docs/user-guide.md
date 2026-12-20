@@ -46,7 +46,7 @@ The Chat tab talks to the answer model directly; your folders are not searched. 
 
 ## Translate (from 0.3.0)
 
-The Translate tab, beside Chat, translates between English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean. Leave "From" on Detect, or pick the language; pick "To"; type or paste the text, or attach a picture or PDF and its text is read first so you can check it; then tap Translate. Arabic is shown right to left. Long text is translated in pieces. Any model on the phone can translate; two models made only for translation are in Setup under Translation: Hy-MT2 1.8B (Tencent) and TranslateGemma 4B (Google). How they compared with Qwen on the 11 languages is in tools/translate-probe/results/RESULTS.md.
+The Translate tab, beside Chat, translates between English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean. Leave "From" on Detect, or pick the language; pick "To"; type or paste the text, or attach a picture or PDF and its text is read first so you can check it; then tap Translate. Arabic is shown right to left. Long text is translated in pieces. The translator uses Hy-MT2 1.8B (Tencent) unless you choose another model, and offers to download it (1.1 GB) the first time; any model on the phone can translate, Qwen3.5 4B being the alternative. TranslateGemma 4B (Google) is also in Setup under Translation. How they compared with Qwen on the 11 languages is in tools/translate-probe/results/RESULTS.md.
 
 ## Models from Hugging Face and the phone's own recommendation (from 0.3.0)
 

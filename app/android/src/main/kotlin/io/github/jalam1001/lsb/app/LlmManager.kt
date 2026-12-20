@@ -91,9 +91,12 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
         return startDownload(target)
     }
 
-    /** Which model translates; the answer model unless another is chosen. */
+    /**
+     * Which model translates: the one chosen, else Hy-MT2 1.8B (the default the tester chose on Dec 20),
+     * which the translator offers to download when it is not on the phone yet.
+     */
     var translatorId: String
-        get() = prefs.getString("translator", null)?.takeIf { LlmCatalog.byId(it) != null } ?: selectedId
+        get() = prefs.getString("translator", null)?.takeIf { LlmCatalog.byId(it) != null } ?: LlmCatalog.DEFAULT_TRANSLATOR
         set(v) { require(LlmCatalog.byId(v) != null); prefs.edit().putString("translator", v).apply() }
 
     private fun pin(f: LlmCatalog.LlmFile) = ModelCache.Pinned(f.localName, f.bytes, f.sha256)

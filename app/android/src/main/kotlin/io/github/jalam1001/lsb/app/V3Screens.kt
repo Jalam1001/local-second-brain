@@ -167,7 +167,9 @@ private fun TranslatePane() {
     var modelId by remember { mutableStateOf(app.llm.translatorId) }
     var modelOpen by remember { mutableStateOf(false) }
     val to = Translator.byCode(toCode)!!
-    val installed = app.llm.installed()
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); tick++ } }
+    val installed = remember(tick) { app.llm.installed() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Type or paste text, or attach a picture or PDF and its text is read first. Translated on this phone.",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -194,11 +196,23 @@ private fun TranslatePane() {
                 Text(LlmCatalog.byId(modelId)?.displayName ?: modelId, style = MaterialTheme.typography.bodyLarge)
             }
         }
+        val trModel = LlmCatalog.byId(modelId)
+        val st = remember(tick) { app.llm.state }
+        if (trModel != null && trModel.id !in installed.map { it.id }) {
+            if (st.running && st.model == trModel.id) {
+                Text("Downloading ${trModel.displayName.substringBefore(" (")}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", style = MaterialTheme.typography.bodyMedium)
+                LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
+            } else {
+                Notice("${trModel.displayName.substringBefore(" (")} is not on this phone yet (${gb(trModel.bytes)} download, checked against its SHA-256).")
+                Button(enabled = !st.running, onClick = { app.llm.startDownload(trModel) }, modifier = Modifier.testTag("tr_download")) { Text("Download ${gb(trModel.bytes)}") }
+            }
+        }
         if (modelOpen) Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(vertical = 4.dp)) {
-                if (installed.isEmpty()) Text("No model is on this phone yet. Download one in Setup.", Modifier.padding(12.dp))
-                installed.forEach { m ->
-                    Text(m.displayName, style = MaterialTheme.typography.bodyLarge, fontWeight = if (m.id == modelId) FontWeight.Bold else FontWeight.Normal,
+                val choices = (installed + listOfNotNull(LlmCatalog.byId(LlmCatalog.DEFAULT_TRANSLATOR), LlmCatalog.byId("qwen3.5-4b-q4_k_m"))).distinctBy { it.id }
+                choices.forEach { m ->
+                    Text(m.displayName + if (app.llm.isInstalled(m)) "" else " (not on this phone, ${gb(m.bytes)})", style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (m.id == modelId) FontWeight.Bold else FontWeight.Normal,
                         modifier = Modifier.fillMaxWidth().clickable { modelId = m.id; app.llm.translatorId = m.id; modelOpen = false }.padding(12.dp).testTag("tr_model_${m.id}"))
                 }
             }

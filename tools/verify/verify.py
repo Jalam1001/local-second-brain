@@ -1071,6 +1071,18 @@ def main():
     def v44():
         _, l = api("GET", "/llm")
         tr = l.get("translator")
+        # The translator's default (Hy-MT2 1.8B, the tester's pick) is downloaded first; the device is offline after V16.
+        dl = None
+        if not next((m for m in l["models"] if m["id"] == tr), {}).get("installed"):
+            sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False); time.sleep(15)
+            t0 = time.time(); api("POST", "/llm/download", {"model": tr})
+            while api("GET", "/llm")[1].get("install", {}).get("running"):
+                if time.time() - t0 > 2400: raise RuntimeError("translator download timed out")
+                time.sleep(5)
+            dl = round(time.time() - t0)
+            sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
+        _, l = api("GET", "/llm")
+        tr_ok = tr == "hy-mt2-1.8b-q4_k_m" and next((m for m in l["models"] if m["id"] == tr), {}).get("installed") and l.get("selected") != tr
         rows, ok_all = {}, True
         for code, words in friday.items():
             st, r = api("POST", "/translate", {"text": "The meeting is on Friday at three in the afternoon.", "from": "en", "to": code}, timeout=1800)
@@ -1095,12 +1107,12 @@ def main():
         ev = [shot("44_translate_arabic")]
         ui_out = re.search(r'text="([^"]*)"[^>]*resource-id="tr_output"', xml)
         ui_ok = bool(ui_out) and any("\u0600" <= ch <= "\u06ff" for ch in ui_out.group(1))
-        metrics["translator"] = {"model": tr, "friday": rows, "ar_to_en": back, "es_detected": es, "ui_arabic": ui_out.group(1) if ui_out else None}
+        metrics["translator"] = {"model": tr, "download_seconds": dl, "friday": rows, "ar_to_en": back, "es_detected": es, "ui_arabic": ui_out.group(1) if ui_out else None}
         record("V44", "Translator: English to the 10 other chosen languages, back to English with the language detected, Arabic right to left, and in the app",
                "every translation names Friday; Arabic and Spanish detected and translated to English; only Arabic marked right to left; the app shows Arabic",
-               f"model {tr}; Friday named in " + ", ".join(f"{k}={'yes' if v['ok'] else 'NO'}" for k, v in rows.items()) +
+               f"model {tr} (default Hy-MT2, downloaded in {dl} s, answer model unchanged={tr_ok}); Friday named in " + ", ".join(f"{k}={'yes' if v['ok'] else 'NO'}" for k, v in rows.items()) +
                f"; ar->en detected={back.get('from')} {back.get('translation', '')[:60]!r}; es detected={es.get('from')} {es.get('translation', '')[:60]!r}; rtl only Arabic={rtl_ok}; app shows Arabic={ui_ok}",
-               ok_all and back_ok and es_ok and rtl_ok and ui_ok, ev)
+               ok_all and back_ok and es_ok and rtl_ok and ui_ok and tr_ok, ev)
     check("V44", "Translator", "11 languages", v44)
 
     def v46():

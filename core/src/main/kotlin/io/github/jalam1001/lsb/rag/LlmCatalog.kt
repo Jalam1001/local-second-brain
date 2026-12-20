@@ -172,7 +172,7 @@ object LlmCatalog {
         ),
         // Translation models (v0.3.0), compared with Qwen on the 11 chosen languages in tools/translate-probe/results.
         LlmModel(
-            id = "hy-mt2-1.8b-q4_k_m", displayName = "Hy-MT2 1.8B translator (Tencent)", family = TRANSLATION_FAMILY,
+            id = "hy-mt2-1.8b-q4_k_m", displayName = "Hy-MT2 1.8B translator (Tencent, the translator's default)", family = TRANSLATION_FAMILY,
             main = LlmFile("tencent/Hy-MT2-1.8B-GGUF", "6c541cd9ceb0f6ae60efb2c29fb597a498203db1", "Hy-MT2-1.8B-Q4_K_M.gguf",
                 "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699", 1133080448L),
             license = "Apache-2.0", paramsBillions = 1.8,
@@ -186,6 +186,9 @@ object LlmCatalog {
             note = "Google's translation model, 55 languages. 2.5 GB download, about 5.4 GB of memory in our test. Slowest of the translators we compared.",
         ),
     )
+
+    /** The translator's default, chosen by the tester on Dec 20 after the comparison in tools/translate-probe/results. */
+    const val DEFAULT_TRANSLATOR = "hy-mt2-1.8b-q4_k_m"
 
     /** The answer model used when none was chosen: the 1.5B model, which runs on every supported device. */
     val default: LlmModel get() = builtIn[1]
