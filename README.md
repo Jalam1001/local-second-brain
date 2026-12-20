@@ -10,7 +10,7 @@ Install the APK (Android 13+, arm64 or x86_64), allow "All files access", downlo
 
 ## How it is built
 
-Kotlin engine (core/) with no Android dependencies, a NanoHTTPD API (api/) and a Compose app (app/android/). all-MiniLM-L6-v2 and CLIP ViT-B/32 run on the device through ONNX Runtime; SQLite holds metadata, an FTS4 keyword index and the vectors. PP-OCRv5 mobile reads text in pictures and scanned pages, also through ONNX Runtime. Picture descriptions and written answers come from Qwen3.5 4B (or the lighter Qwen2.5 Instruct) running in llama.cpp with its mtmd image library, built into the APK through the NDK (app/android/src/main/cpp). Details: [architecture](docs/architecture.md), [model selection](docs/model-selection.md), [research](docs/research.md), [limitations](docs/limitations.md), [roadmap](docs/roadmap.md).
+Kotlin engine (core/) with no Android dependencies, a NanoHTTPD API (api/) and a Compose app (app/android/). all-MiniLM-L6-v2 and CLIP ViT-B/32 run on the device through ONNX Runtime; SQLite holds metadata, an FTS4 keyword index and the vectors. PP-OCRv5 mobile reads text in pictures and scanned pages, also through ONNX Runtime. Picture descriptions and written answers come from the answer model chosen in Setup (Qwen, Liquid AI, OpenBMB or Google, see [model selection](docs/model-selection.md)) running in llama.cpp with its mtmd image library, built into the APK through the NDK (app/android/src/main/cpp). Details: [architecture](docs/architecture.md), [model selection](docs/model-selection.md), [research](docs/research.md), [limitations](docs/limitations.md), [roadmap](docs/roadmap.md).
 
 ## Building and testing
 

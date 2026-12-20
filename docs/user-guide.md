@@ -42,7 +42,7 @@ The Compare tab gives the models you tick the same questions and pictures, and s
 
 ## Search inside pictures, audio and video
 
-Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. v0.1.0 does not read text inside pictures or recognise speech; see limitations.md.
+Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. Text inside pictures and scanned pages is read on the device (from 0.1.1). Speech is not recognised yet; see limitations.md.
 
 ## Privacy
 
