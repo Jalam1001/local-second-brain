@@ -1,0 +1,3 @@
+app tag b13468 at 87a9305f08205364d0b1c3fcee77ef72f6477501
+latest tag b13557
+87a9305f0 2026-12-18 14:05:51 +0100 jinja : fix dictsort to return list of tuples (#35099)
