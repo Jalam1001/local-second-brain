@@ -118,6 +118,15 @@ def tap_id(xml, rid):
     sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
 
 
+def seek(rid, tries=6):
+    """The screen with element rid on it, scrolling down the page until it shows (pages are taller than the screen)."""
+    xml = ui_dump()
+    for _ in range(tries):
+        if f'resource-id="{rid}"' in xml: break
+        sh("input swipe 540 1500 540 800 400", check=False); time.sleep(1); xml = ui_dump()
+    return xml
+
+
 def wait_api(seconds=60):
     end = time.time() + seconds
     while time.time() < end:
@@ -942,14 +951,14 @@ def main():
         sh(f"am force-stop {PKG}"); launch()
         sh("mkdir -p /sdcard/Download/LSBDownloadTest", check=False)
         sh("echo 'Quarterly snowplough contract for the Wexford depot, renewal due in April.' > /sdcard/Download/LSBDownloadTest/snowplough_contract.txt", check=False)
-        xml = ui_dump(); tap_id(xml, "tab_folders"); xml = wait_ui("quick_Download", 20)
+        xml = ui_dump(); tap_id(xml, "tab_folders"); wait_ui("tab_folders", 20); time.sleep(1); xml = seek("quick_Download")
         quick = 'resource-id="quick_Download"' in xml
         if quick: tap_id(xml, "quick_Download"); time.sleep(2)
         _, rs = api("GET", "/roots")
         added = any(r.get("location") == "/storage/emulated/0/Download" for r in rs.get("roots", []))
         xml = ui_dump(); browse = False
         try:
-            tap_id(xml, "browse_folders"); time.sleep(2); xml = ui_dump(); browse = 'resource-id="browse_dir_Download"' in xml
+            xml = seek("browse_folders"); tap_id(xml, "browse_folders"); time.sleep(2); xml = seek("browse_dir_Download"); browse = 'resource-id="browse_dir_Download"' in xml
         except Exception as e:
             log("browse:", e)
         ev = [shot("36_folders_download")]
