@@ -24,6 +24,10 @@ release.yml attaches the signed APK to a published GitHub release; pages.yml pub
 
 The release signing key in app/android/keystore is a public test key committed on purpose, so every build installs over the previous one. It is not a secret and provides no protection beyond update continuity.
 
+## Authors
+
+Javed ([@Jalam1001](https://github.com/Jalam1001)) created Local Second Brain: he wrote the requirements, chose the models and the direction of each release, and tested every build on his own phone. The code was written to his direction by Claude (Anthropic), an AI coding agent. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## License
 
 Apache-2.0. Third-party components and model licenses are listed in [NOTICE](NOTICE).
