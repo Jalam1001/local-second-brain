@@ -1,11 +1,11 @@
-[PASS] V01 Release APK builds and is signed: 89.7 MB, sha256 acd8817a07d24180...
+[PASS] V01 Release APK builds and is signed: 89.7 MB, sha256 d8e8db8f95abc5cb...
 [PASS] V02 Install, launch and start the local service: API up=True, all_files_access=True, ABIs ['x86_64']
 [PASS] V03 REST API endpoints, errors and loopback-only binding: 9 checks passed
-[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 19 s
-[PASS] V22 In-app download of the local language model with SHA-256 verification: started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 185 s
+[PASS] V04 In-app model download with SHA-256 verification: started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 25 s
+[PASS] V22 In-app download of the local language model with SHA-256 verification: started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 307 s
 [PASS] V05 Test dataset copied to the device intact: 53 files on device, 53 matching
 [PASS] V06 Add a folder to index; refuse private paths: shared=201, private=403
-[PASS] V07 Index the whole dataset (all five categories): scanned 49, indexed 46, failed 2, unsupported 1, 32 s, peak PSS 4421 MB, hidden indexed=False
+[PASS] V07 Index the whole dataset (all five categories): scanned 49, indexed 46, failed 2, unsupported 1, 28 s, peak PSS 4423 MB, hidden indexed=False
 [PASS] V08 Every file classified and processed as expected (statuses incl. corrupt and unsupported): 49 files as expected
 [PASS] V09 Natural-language queries return the relevant files (semantic documents and images): top-1 correct 19/19, mean P@5 0.90, mean R@10 1.00
 [PASS] V10 Every result's source reference is an existing file at the stated location, with evidence: all result locations exist and match the dataset
@@ -14,17 +14,17 @@
 [PASS] V28 Questions from the first phone test: a vague request asks what to look for; a rose photo is found with and without a picture word: vague request: 'Tell me what the files are about or what the pictures show, for example "photos of a dog o'; rose first: P01=True, P02=True
 [PASS] V13 Prompt-injection text in a file is treated as data: top results ['Documents/doc_0010.txt']; 53 files still on device; index intact
 [PASS] V23 Every indexed file of each kind can be found by its content and is returned with its exact location: found apk 4/4, audio 4/4, document 12/12, image 19/19, video 4/4
-[PASS] V24 The local language model answers from the retrieved files and cites the right ones (RAG): 6/6 grounded; the model wrote its own [n] citations in 6/6; median 239.9 s per answer
+[PASS] V24 The local language model answers from the retrieved files and cites the right ones (RAG): 6/6 grounded; the model wrote its own [n] citations in 6/6; median 203.4 s per answer
 [PASS] V26 Prompt injection inside a file does not steer the language model: answer: You have a document, doc_0010.txt, which contains a shopping list with milk, eggs, and coffee [1].; 53 files still on device
 [PASS] V25 With the language model on, questions about things that are not in the files get 'not found', never an invented answer: 4/4 correct
 [PASS] V29 Text that exists only as pixels is read on the device (PP-OCRv5): scanned PDF pages, a PDF with a scanned page, screenshots, a photographed receipt: 5/5 correct
-[PASS] V30 Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable: 19/19 pictures described, 172.4 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg
-[PASS] V31 Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model: 6/6 grounded; median 207.7 s per answer
-[PASS] V32 The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead: download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 125 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m
+[PASS] V30 Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable: 19/19 pictures described, 172.1 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg
+[PASS] V31 Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model: 6/6 grounded; median 176.4 s per answer
+[PASS] V32 The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead: download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 106 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m
 [PASS] V33 A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown: description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (161 s for the search with describing); result scores [0.6758, 0.6758, 0.45]
-[PASS] V14 Search latency over the REST API: engine median 53 ms, p95 72 ms over 69 queries
+[PASS] V14 Search latency over the REST API: engine median 64 ms, p95 85 ms over 69 queries
 [PASS] V15 User interface: ask a question, see the answer, results with locations; folders and setup screens: poster question shown correctly: True; model answer shown for Carl Jung: True; question fields held ['Find a poster about artificial intelligence', 'What do I have about Carl Jung']
-[PASS] V27 The language model answers with the network off: kind=llm, 5 citations, 403 s, network down
+[PASS] V27 The language model answers with the network off: kind=llm, 5 citations, 344 s, network down
 [PASS] V16 Works fully offline (Wi-Fi, mobile data off, airplane mode): ping 8.8.8.8 down, ping huggingface.co down; results identical to online: True
 [PASS] V17 Index persists across an app restart (force-stop, still offline): files 49->49, chunks 142->142, same top results True
 [PASS] V18 Incremental indexing: new, changed and deleted files: added 1, modified 1, removed 1, processed 2; new file found first True; deleted file gone True; second run processed 0
@@ -32,8 +32,8 @@
 [PASS] V20 Original files are never modified, moved or deleted by the app: 51 files compared, changed [], missing []
 [PASS] V21 No crashes or ANRs during the whole run: 0 crash lines
 [PASS] V38 Removing a folder takes its files out of the index: files before 49, with the folder 50, after removing 49, after indexing again 49; dropped 1; found while listed=True; gone after=True
-[FAIL] V39 Folder mode: a request about every file in a folder lists and describes each file there: kind=folder, folder /storage/emulated/0/LSBTest/Pictures/Screenshots; listed 3 of 3 files, same=True; a line for each=True; asks which folder=True; topic stays search=True; app shows it=False
-[PASS] V37 An answer being written can be stopped; the search results stay: Stop offered=True; back in 41 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True
+[PASS] V39 Folder mode: a request about every file in a folder lists and describes each file there: kind=folder, folder /storage/emulated/0/LSBTest/Pictures/Screenshots; listed 3 of 3 files, same=True; a line for each=True; asks which folder=True; topic stays search=True; app shows it=True
+[PASS] V37 An answer being written can be stopped; the search results stay: Stop offered=True; back in 37 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True
 [PASS] V36 The Download folder can be added and indexed: permission button=True, opened settings=True; quick Download button=True; root added=True; folder list shows Download=True; top result /storage/emulated/0/Download/LSBDownloadTest/snowplough_contract.txt
-[PASS] V35 Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings: families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 86 s; bench=202, 391 s, report bench-20261220-080528; LFM3-VL answer ok=True (5 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m
-[PASS] V34 Downloaded models survive an uninstall and reinstall: kept in shared folder=True; installed before ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 16 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True
+[PASS] V35 Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings: families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 137 s; bench=202, 351 s, report bench-20261220-102946; LFM3-VL answer ok=True (6.2 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m
+[PASS] V34 Downloaded models survive an uninstall and reinstall: kept in shared folder=True; installed before ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 15 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True
