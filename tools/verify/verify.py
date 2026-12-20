@@ -891,8 +891,9 @@ def main():
         sh("input keyevent " + " ".join(["67"] * 90 + ["112"] * 90), check=False)
         sh("input text '" + "%s".join("describe each file in Screenshots".split()) + "'"); sh("input keyevent 111", check=False); time.sleep(0.5)
         tap_id(ui_dump(), "ask"); time.sleep(6)
-        xml = wait_ui("answer_kind", 60)
-        ui_ok = "Every file of the folder" in xml
+        # The answer card opens with its label; the line saying how it was made sits under the list, below the screen.
+        xml = wait_ui("answer", 60)
+        ui_ok = "FILES IN THE FOLDER" in xml and "has 3 files" in xml
         ev = [shot("39_folder_mode")]
         if 'stop_answer' in xml: tap_id(xml, "stop_answer"); time.sleep(3)
         metrics["folder_mode"] = {"folder": a.get("folder"), "files_on_device": on_device, "listed": listed, "answer": a.get("text", "")[:1500]}
