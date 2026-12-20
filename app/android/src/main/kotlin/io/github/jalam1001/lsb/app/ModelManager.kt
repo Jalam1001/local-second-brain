@@ -49,7 +49,7 @@ class ModelManager(internal: File, private val cache: ModelCache) : ModelDir(int
      */
     @Synchronized fun adopt(): Boolean {
         if (state.running || !adoptPending()) return false
-        return start("found on phone") { f, _ -> throw IllegalStateException("${f.path} on the phone is damaged; download the models again") }
+        return start("found on phone", onlyFound = true) { f, _ -> throw IllegalStateException("${f.path} on the phone is damaged; download the models again") }
     }
 
     @Synchronized fun startDownload(): Boolean = start("download") { f, dest -> download(f, dest) }
@@ -63,7 +63,12 @@ class ModelManager(internal: File, private val cache: ModelCache) : ModelDir(int
 
     fun cancelInstall() { cancel = true }
 
-    private fun start(source: String, fetch: (ModelCatalog.ModelFile, File) -> Unit): Boolean {
+    /**
+     * Installs every catalog file that is not usable yet. With [onlyFound] (taking up files after an
+     * update or reinstall) a file that is not on the phone at all is left for a later download:
+     * an update from 0.1.0, which had no picture-text models, must not report them as damaged.
+     */
+    private fun start(source: String, onlyFound: Boolean = false, fetch: (ModelCatalog.ModelFile, File) -> Unit): Boolean {
         if (state.running) return false
         cancel = false
         state = InstallState(running = true, source = source)
@@ -74,8 +79,9 @@ class ModelManager(internal: File, private val cache: ModelCache) : ModelDir(int
                     if (cancel) throw InterruptedException("cancelled")
                     state = state.copy(currentFile = f.path, bytesDone = done)
                     val p = pin(f)
-                    cache.unchecked(p)?.let { found -> cache.check(found, p, { state = state.copy(bytesDone = done + it) }, { cancel }) }
+                    val damaged = cache.unchecked(p)?.let { found -> !cache.check(found, p, { state = state.copy(bytesDone = done + it) }, { cancel }) } ?: false
                     if (cache.toMove(p) != null) cache.move(p, { state = state.copy(bytesDone = done + it) }, { cancel })
+                    if (!installedOk(f) && onlyFound && !damaged) { done += f.bytes; continue }
                     if (!installedOk(f)) {
                         val dest = cache.target(p)
                         dest.parentFile?.mkdirs()

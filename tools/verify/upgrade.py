@@ -237,12 +237,17 @@ def main():
            f"field found={anchor_y is not None}; seen {len(seen)} of {len(want)}; missing {missing}; drawn above the field {above}; screenshots {shots}", menu_ok)
     sh("input keyevent KEYCODE_BACK")
     t0 = time.time()
-    st, r = api("POST", "/query", {"query": "find a picture of a flower", "answer": "llm"}, timeout=1800)
+    # A question a text file answers, so a text-only answer model (0.1.0 had only those) is asked too;
+    # a picture with no description gives such a model nothing to read and the summary is shown instead.
+    st, r = api("POST", "/query", {"query": "what did the greenhouse heater repair cost", "answer": "llm"}, timeout=1800)
     secs = time.time() - t0
     cr = crashes_since(mark)
     a = r.get("answer", {}) if isinstance(r, dict) else {}
-    record("U90", "After the update every tab opens and the answer model still answers", "no crash, every tab opens, answer kind llm",
-           f"tabs {tabs}; query {st} kind={a.get('kind')} in {secs:.0f} s; crash lines {len(cr)}", all(tabs.values()) and st == 200 and a.get("kind") == "llm" and not cr)
+    _, mm = api("GET", "/models")
+    search_err = (mm.get("install") or {}).get("error")
+    record("U90", "After the update every tab opens and the answer model still answers", "no crash, every tab opens, answer kind llm, no model reported damaged",
+           f"tabs {tabs}; query {st} kind={a.get('kind')} in {secs:.0f} s; note {a.get('llm_note') or r.get('llm_note')}; search model error {search_err}; crash lines {len(cr)}",
+           all(tabs.values()) and st == 200 and a.get("kind") == "llm" and not search_err and not cr)
     full = adb("logcat", "-d", check=False)
     open(os.path.join(OUT, "logcat-app.txt"), "w").write("\n".join(l for l in full.splitlines() if "LSB" in l or "AndroidRuntime" in l or "lsb" in l or "ActivityManager" in l)[-200000:])
     env["crash_buffer"] = adb("logcat", "-d", "-b", "crash", check=False)[-20000:]
