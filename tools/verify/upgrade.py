@@ -118,7 +118,12 @@ def main():
     adb("uninstall", PKG, check=False)
     sh("rm -rf /sdcard/LocalSecondBrain /sdcard/UpTest")
     # A few pictures and a note to index, as on a phone.
-    adb("push", os.environ.get("UPGRADE_FILES", "/tmp/uptest"), "/sdcard/UpTest", check=False)
+    # The emulator's shared storage can still be starting just after boot; push until the files are there.
+    for _ in range(5):
+        adb("push", os.environ.get("UPGRADE_FILES", "/tmp/uptest"), "/sdcard/UpTest", check=False)
+        if len(sh("ls /sdcard/UpTest", check=False).split()) >= 3: break
+        time.sleep(10)
+    env["test_files_on_device"] = sh("ls /sdcard/UpTest", check=False).split()
     first = CHAIN[0]
     adb("install", "-g", first)
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
@@ -146,11 +151,14 @@ def main():
         time.sleep(5)
     if ro.get("id") is not None: api("DELETE", f"/roots/{ro['id']}")
     _, st_old = api("GET", "/stats")
+    _, st_first = api("GET", "/index/progress")
+    env["first_index_progress"] = st_first
     env["files_on_old_build_after_removing_folder"] = st_old.get("files")
     st, before = api("POST", "/query", {"query": "find a picture of a flower", "answer": "summary"}, timeout=300)
-    ok = up and m.get("text_model", {}).get("installed") and any(x["id"] == MODEL and x["installed"] for x in l.get("models", []))
-    record("U01", f"First build {env['first_version']} installs, downloads models and indexes", "models installed, index done",
-           f"API up={up}, search models in {s1:.0f} s, {MODEL} in {s2:.0f} s, query {st} with {len(before.get('results', []))} results", bool(ok))
+    # The three test files must be indexed on the older build, or the later checks have nothing to look at.
+    ok = up and m.get("text_model", {}).get("installed") and any(x["id"] == MODEL and x["installed"] for x in l.get("models", [])) and (st_old.get("files") or 0) >= 3
+    record("U01", f"First build {env['first_version']} installs, downloads models and indexes", "models installed, the 3 test files indexed",
+           f"API up={up}, search models in {s1:.0f} s, {MODEL} in {s2:.0f} s, files on the phone {len(env['test_files_on_device'])}, indexed {st_old.get('files')}, query {st} with {len(before.get('results', []))} results", bool(ok))
     shot("u01_before_update")
 
     for i, apk in enumerate(CHAIN[1:], start=2):
