@@ -515,5 +515,243 @@
     "ok": true,
     "peak_rss_mb": 2633,
     "log_tail": ""
+  },
+  "granite-4.2-3b": {
+    "probed_at": "2026-12-20T21:30:38Z",
+    "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{%- macro tool_to_json(tool) -%}\n    {%- set ns_tool = namespace(first=true) -%}\n    {{- '{' -}}\n    {%- for k, v in tool.items() -%}\n        {%- if k != 'defer_loading' and k != 'strict' -%}\n            {%- if not ns_tool.first -%}{{- ', ' -}}{%- endif -%}\n            {%- set ns_tool.first = false -%}\n            {{- '\"' ~ k ~ '\": ' ~ (v | tojson(ensure_ascii=False)) -}}\n        {%- endif -%}\n    {%- endfor -%}\n    {{- '}' -}}\n{%- endmacro -%}\n{%- set enable_thinking = enable_thinking if enable_thinking is defined else True %}\n{%- set low_effort = low_effort if low_effort is defined else False %}\n{%- if reasoning_effort is defined and reasoning_effort is not none %}\n    {%- set low_effort = reasoning_effort == \"low\" %}\n{%- endif %}\n{%- set truncate_history_thinking = truncate_history_thinking if truncate_history_thinking is defined else True %}\n\n{%- set ns = namespace(last_user_idx = -1) %}\n{%- set loop_messages = messages %}\n{%- for m in loop_messages %}\n  {%- if m[\"role\"] == \"user\" %}\n    {%- set ns.last_user_idx = loop.index0 %}\n  {%- endif %}\n{%- endfor %}\n\n{%- if messages[0][\"role\"] == \"system\" %}\n    {%- set system_message = messages[0][\"content\"] %}\n    {%- set loop_messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n    {%- set loop_messages = messages %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = [] %}\n{%- endif %}\n{# Recompute last_user_idx relative to loop_messages after handling system #}\n{%- set ns = namespace(last_user_idx = -1) %}\n{%- for m in loop_messages %}\n  {%- if m[\"role\"] == \"user\" %}\n    {%- set ns.last_user_idx = loop.index0 %}\n  {%- endif %}\n{%- endfor %}\n{%- if system_message is defined %}\n    {{- \"<|im_start|>system\\n\" + system_message }}\n{%- else %}\n    {%- if tools is iterable and tools | length > 0 %}\n        {{- \"<|im_start|>system\\n\" }}\n    {%- endif %}\n{%- endif %}\n{%- if tools is iterable and tools | length > 0 %}\n    {%- if system_message is defined and system_message | length > 0 %}\n        {{- \"\\n\\n\" }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou have access to the following functions:\\n\\n\" }}\n    {{- \"<tools>\" }}\n    {%- for tool in tools %}\n        {%- if tool.function is defined %}\n            {%- set tool = tool.function %}\n        {%- endif %}\n        {%- if tool.defer_loading is not defined or not tool.defer_loading %}\n            {{- '\\n' ~ tool_to_json(tool) }}\n        {%- endif %}\n    {%- endfor %}\n    {{- \"\\n</tools>\" }}\n\n    {{- '\\n\\nIf you choose to call a function ONLY reply in the following format with NO suffix:\\n\\n<tool_call>\\n<function=example_function_name>\\n<parameter=example_parameter_1>\\nvalue_1\\n</parameter>\\n<parameter=example_parameter_2>\\nThis is the value for the second parameter\\nthat can span\\nmultiple lines\\n</parameter>\\n</function>\\n</tool_call>\\n\\n<IMPORTANT>\\nReminder:\\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\\n- Required parameters "
+      },
+      {
+        "mode": "ask",
+        "input": "In one sentence, what is a greenhouse used for?",
+        "ok": true,
+        "reply": "<think></think>A greenhouse is used to grow plants in a controlled environment that promotes healthy growth and yields.",
+        "prompt_tokens": 30,
+        "image_tokens": 0,
+        "output_tokens": 20,
+        "prefill_ms": 720,
+        "generate_ms": 1167
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "<think></think>[1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee.\n\nYou owe $245.80 USD for the heater and it is due by 15 March 2024.",
+        "prompt_tokens": 89,
+        "image_tokens": 0,
+        "output_tokens": 70,
+        "prefill_ms": 1782,
+        "generate_ms": 4792
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 3957,
+    "log_tail": ""
+  },
+  "llama-3.2-3b": {
+    "probed_at": "2026-12-20T21:30:38Z",
+    "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{{- bos_token }}\n{%- if custom_tools is defined %}\n    {%- set tools = custom_tools %}\n{%- endif %}\n{%- if not tools_in_user_message is defined %}\n    {%- set tools_in_user_message = true %}\n{%- endif %}\n{%- if not date_string is defined %}\n    {%- if strftime_now is defined %}\n        {%- set date_string = strftime_now(\"%d %b %Y\") %}\n    {%- else %}\n        {%- set date_string = \"26 Jul 2024\" %}\n    {%- endif %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = none %}\n{%- endif %}\n\n{#- This block extracts the system message, so we can slot it into the right place. #}\n{%- if messages[0]['role'] == 'system' %}\n    {%- set system_message = messages[0]['content']|trim %}\n    {%- set messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n{%- endif %}\n\n{#- System message #}\n{{- \"<|start_header_id|>system<|end_header_id|>\\n\\n\" }}\n{%- if tools is not none %}\n    {{- \"Environment: ipython\\n\" }}\n{%- endif %}\n{{- \"Cutting Knowledge Date: December 2023\\n\" }}\n{{- \"Today Date: \" + date_string + \"\\n\\n\" }}\n{%- if tools is not none and not tools_in_user_message %}\n    {{- \"You have access to the following functions. To call a function, please respond with JSON for a function call.\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n{%- endif %}\n{{- system_message }}\n{{- \"<|eot_id|>\" }}\n\n{#- Custom tools are passed in a user message with some extra guidance #}\n{%- if tools_in_user_message and not tools is none %}\n    {#- Extract the first user message so we can plug it in here #}\n    {%- if messages | length != 0 %}\n        {%- set first_user_message = messages[0]['content']|trim %}\n        {%- set messages = messages[1:] %}\n    {%- else %}\n        {{- raise_exception(\"Cannot put tools in the first user message when there's no first user message!\") }}\n{%- endif %}\n    {{- '<|start_header_id|>user<|end_header_id|>\\n\\n' -}}\n    {{- \"Given the following functions, please respond with a JSON for a function call \" }}\n    {{- \"with its proper arguments that best answers the given prompt.\\n\\n\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n    {{- first_user_message + \"<|eot_id|>\"}}\n{%- endif %}\n\n{%- for message in messages %}\n    {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}\n        {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n'+ message['content'] | trim + '<|eot_id|>' }}\n    {%- elif 'tool_calls' in message %}\n        {%- if not message.tool_calls|length == 1 %}\n            {{- raise_exception(\"This model only supports single tool-calls at once!\")"
+      },
+      {
+        "mode": "ask",
+        "input": "In one sentence, what is a greenhouse used for?",
+        "ok": true,
+        "reply": "A greenhouse is a structure made of transparent or translucent material, such as glass or plastic, used to create a warm and humid environment for plants to grow, often extending the growing season and allowing for year-round cultivation.",
+        "prompt_tokens": 32,
+        "image_tokens": 0,
+        "output_tokens": 43,
+        "prefill_ms": 793,
+        "generate_ms": 2686
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "To determine how much you owe for the heater, we need to consider the invoice and the bakery receipt.\n\nAccording to [1], the total amount due for the greenhouse heater repair is $245.80 USD, which is due on 15 March 2024.\n\nHowever, since the bakery receipt from 16 March lists bread and coffee, it's likely that you purchased these items after the original due date of 15 March 2024. This means that the invoice for the heater repair does not apply to the purchases made at the bakery.\n\nTherefore, I would recommend paying the invoice separately for the greenhouse heater repair, as it is a separate transaction from the bakery receipt. You do not owe anything on the invoice for the heater repair based on the information provided.",
+        "prompt_tokens": 91,
+        "image_tokens": 0,
+        "output_tokens": 153,
+        "prefill_ms": 1672,
+        "generate_ms": 9563
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 3757,
+    "log_tail": ""
+  },
+  "ministral-3-3b": {
+    "probed_at": "2026-12-20T21:30:38Z",
+    "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{#- Unsloth template fixes #}\n{#- Default system message if no system prompt is passed. #}\n{%- set default_system_message = 'You are Ministral-3-3B-Instruct-2512, a Large Language Model (LLM) created by Mistral AI, a French startup headquartered in Paris.\\nYou power an AI assistant called Le Chat.\\nYour knowledge base was last updated on 2023-10-01.\\nThe current date is {today}.\\n\\nWhen you\\'re not sure about some information or when the user\\'s request requires up-to-date or specific data, you must use the available tools to fetch the information. Do not hesitate to use tools whenever they can provide a more accurate or complete response. If no relevant tools are available, then clearly state that you don\\'t have the information and avoid making up anything.\\nIf the user\\'s question is not clear, ambiguous, or does not provide enough context for you to accurately answer the question, you do not try to answer it right away and you rather ask the user to clarify their request (e.g. \"What are some good restaurants around me?\" => \"Where are you?\" or \"When is the next flight to Tokyo\" => \"Where do you travel from?\").\\nYou are always very attentive to dates, in particular you try to resolve dates (e.g. \"yesterday\" is {yesterday}) and when asked about information at specific dates, you discard information that is at another date.\\nYou follow these instructions in all languages, and always respond to the user in the language they use or request.\\nNext sections describe the capabilities that you have.\\n\\n# WEB BROWSING INSTRUCTIONS\\n\\nYou cannot perform any web search or access internet to open URLs, links etc. If it seems like the user is expecting you to do so, you clarify the situation and ask the user to copy paste the text directly in the chat.\\n\\n# MULTI-MODAL INSTRUCTIONS\\n\\nYou have the ability to read images, but you cannot generate images. You also cannot transcribe audio files or videos.\\nYou cannot read nor transcribe audio files or videos.\\n\\n# TOOL CALLING INSTRUCTIONS\\n\\nYou may have access to tools that you can use to fetch information or perform actions. You must use these tools in the following situations:\\n\\n1. When the request requires up-to-date information.\\n2. When the request requires specific data that you do not have in your knowledge base.\\n3. When the request involves actions that you cannot perform without tools.\\n\\nAlways prioritize using tools to provide the most accurate and helpful response. If tools are not available, inform the user that you cannot perform the requested action at the moment.' %}\n\n{#- Begin of sequence token. #}\n{{- bos_token }}\n\n{#- Handle system prompt if it exists. #}\n{#- System prompt supports text content or text chunks. #}\n{%- if messages[0]['role'] == 'system' %}\n    {{- '[SYSTEM_PROMPT]' -}}\n    {%- if messages[0]['content'] is string %}\n        {{- messages[0]['content'] -}}\n    {%- else %}        \n        {%- for block in messages[0]['content'] %}\n            {%- if block['type'] == 'text' %}\n "
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/photo.ppm",
+        "ok": true,
+        "reply": "This image depicts the front page of *The New York Times* from July 20, 1969, announcing the historic event of \"Men Walk on the Moon.\" The headline reads \"Astronauts Land on Plain; Collect Rocks, Plant Flag,\" accompanied by a photograph of Neil Armstrong and Buzz Aldrin descending the lunar module.",
+        "prompt_tokens": 270,
+        "image_tokens": 246,
+        "output_tokens": 71,
+        "prefill_ms": 13818,
+        "generate_ms": 5445
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "The image shows a simplified invoice labeled \"Invoice 2024-117\" for greenhouse heater repair, with the total amount due being 245.80 USD and the payment deadline set for March 15, 2024.",
+        "prompt_tokens": 265,
+        "image_tokens": 241,
+        "output_tokens": 55,
+        "prefill_ms": 13510,
+        "generate_ms": 4160
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "Based on the provided notes, you owe **$245.80** for the greenhouse heater repair [1]. The invoice is due by **15 March 2024**.",
+        "prompt_tokens": 93,
+        "image_tokens": 0,
+        "output_tokens": 40,
+        "prefill_ms": 1870,
+        "generate_ms": 2869
+      },
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{#- Unsloth template fixes #}\n{#- Default system message if no system prompt is passed. #}\n{%- set default_system_message = 'You are Ministral-3-3B-Instruct-2512, a Large Language Model (LLM) created by Mistral AI, a French startup headquartered in Paris.\\nYou power an AI assistant called Le Chat.\\nYour knowledge base was last updated on 2023-10-01.\\nThe current date is {today}.\\n\\nWhen you\\'re not sure about some information or when the user\\'s request requires up-to-date or specific data, you must use the available tools to fetch the information. Do not hesitate to use tools whenever they can provide a more accurate or complete response. If no relevant tools are available, then clearly state that you don\\'t have the information and avoid making up anything.\\nIf the user\\'s question is not clear, ambiguous, or does not provide enough context for you to accurately answer the question, you do not try to answer it right away and you rather ask the user to clarify their request (e.g. \"What are some good restaurants around me?\" => \"Where are you?\" or \"When is the next flight to Tokyo\" => \"Where do you travel from?\").\\nYou are always very attentive to dates, in particular you try to resolve dates (e.g. \"yesterday\" is {yesterday}) and when asked about information at specific dates, you discard information that is at another date.\\nYou follow these instructions in all languages, and always respond to the user in the language they use or request.\\nNext sections describe the capabilities that you have.\\n\\n# WEB BROWSING INSTRUCTIONS\\n\\nYou cannot perform any web search or access internet to open URLs, links etc. If it seems like the user is expecting you to do so, you clarify the situation and ask the user to copy paste the text directly in the chat.\\n\\n# MULTI-MODAL INSTRUCTIONS\\n\\nYou have the ability to read images, but you cannot generate images. You also cannot transcribe audio files or videos.\\nYou cannot read nor transcribe audio files or videos.\\n\\n# TOOL CALLING INSTRUCTIONS\\n\\nYou may have access to tools that you can use to fetch information or perform actions. You must use these tools in the following situations:\\n\\n1. When the request requires up-to-date information.\\n2. When the request requires specific data that you do not have in your knowledge base.\\n3. When the request involves actions that you cannot perform without tools.\\n\\nAlways prioritize using tools to provide the most accurate and helpful response. If tools are not available, inform the user that you cannot perform the requested action at the moment.' %}\n\n{#- Begin of sequence token. #}\n{{- bos_token }}\n\n{#- Handle system prompt if it exists. #}\n{#- System prompt supports text content or text chunks. #}\n{%- if messages[0]['role'] == 'system' %}\n    {{- '[SYSTEM_PROMPT]' -}}\n    {%- if messages[0]['content'] is string %}\n        {{- messages[0]['content'] -}}\n    {%- else %}        \n        {%- for block in messages[0]['content'] %}\n            {%- if block['type'] == 'text' %}\n "
+      },
+      {
+        "mode": "describe",
+        "input": "/tmp/text.ppm",
+        "ok": true,
+        "reply": "The text in the image reads as follows:\n\n**Invoice 2024-117**\nGreenhouse heater repair\nTotal due: 245.80 USD\nPay by 15 March 2024",
+        "prompt_tokens": 264,
+        "image_tokens": 241,
+        "output_tokens": 49,
+        "prefill_ms": 13425,
+        "generate_ms": 3648
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 4856,
+    "log_tail": ""
+  },
+  "phi-4-mini": {
+    "probed_at": "2026-12-20T21:30:38Z",
+    "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{% for message in messages %}{% if message['role'] == 'system' and 'tools' in message and message['tools'] is not none %}{{ '<|' + message['role'] + '|>' + message['content'] + '<|tool|>' + message['tools'] + '<|/tool|>' + '<|end|>' }}{% else %}{{ '<|' + message['role'] + '|>' + message['content'] + '<|end|>' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|assistant|>' }}{% endif %}"
+      },
+      {
+        "mode": "ask",
+        "input": "In one sentence, what is a greenhouse used for?",
+        "ok": true,
+        "reply": "A greenhouse is used for cultivating plants in controlled environmental conditions.",
+        "prompt_tokens": 27,
+        "image_tokens": 0,
+        "output_tokens": 12,
+        "prefill_ms": 400,
+        "generate_ms": 1098
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "You owe 245.80 USD for the greenhouse heater repair, and it is due by March 15th, 2024 [n].",
+        "prompt_tokens": 86,
+        "image_tokens": 0,
+        "output_tokens": 29,
+        "prefill_ms": 921,
+        "generate_ms": 1841
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 4191,
+    "log_tail": ""
+  },
+  "smollm3-3b": {
+    "probed_at": "2026-12-20T21:30:38Z",
+    "requests": [
+      {
+        "mode": "template",
+        "input": "",
+        "ok": true,
+        "reply": "{# \u2500\u2500\u2500\u2500\u2500 defaults \u2500\u2500\u2500\u2500\u2500 #}\n{%- if enable_thinking is not defined -%}\n{%- set enable_thinking = true -%}\n{%- endif -%}\n\n{# \u2500\u2500\u2500\u2500\u2500 reasoning mode \u2500\u2500\u2500\u2500\u2500 #}\n{%- if enable_thinking -%}\n  {%- set reasoning_mode = \"/think\" -%}\n{%- else -%}\n  {%- set reasoning_mode = \"/no_think\" -%}\n{%- endif -%}\n\n{# \u2500\u2500\u2500\u2500\u2500 header (system message) \u2500\u2500\u2500\u2500\u2500 #}\n{{- \"<|im_start|>system\\n\" -}}\n\n{%- if messages[0].role == \"system\" -%}\n  {%- set system_message = messages[0].content -%}\n  {%- if \"/no_think\" in system_message -%}\n    {%- set reasoning_mode = \"/no_think\" -%}\n  {%- elif \"/think\" in system_message -%}\n    {%- set reasoning_mode = \"/think\" -%}\n  {%- endif -%}\n  {%- set custom_instructions = system_message.replace(\"/no_think\", \"\").replace(\"/think\", \"\").rstrip() -%}\n{%- endif -%}\n\n{%- if \"/system_override\" in system_message -%}\n  {{- custom_instructions.replace(\"/system_override\", \"\").rstrip() -}}\n  {{- \"<|im_end|>\\n\" -}}\n{%- else -%}\n  {{- \"## Metadata\\n\\n\" -}}\n  {{- \"Knowledge Cutoff Date: June 2025\\n\" -}}\n  {%- set today = strftime_now(\"%d %B %Y\") -%}\n  {{- \"Today Date: \" ~ today ~ \"\\n\" -}}\n  {{- \"Reasoning Mode: \" + reasoning_mode + \"\\n\\n\" -}}\n  \n  {{- \"## Custom Instructions\\n\\n\" -}}\n  {%- if custom_instructions -%}\n    {{- custom_instructions + \"\\n\\n\" -}}\n  {%- elif reasoning_mode == \"/think\" -%}\n    {{- \"You are a helpful AI assistant named SmolLM, trained by Hugging Face. Your role as an assistant involves thoroughly exploring questions through a systematic thinking process before providing the final precise and accurate solutions. This requires engaging in a comprehensive cycle of analysis, summarizing, exploration, reassessment, reflection, backtracking, and iteration to develop well-considered thinking process. Please structure your response into two main sections: Thought and Solution using the specified format: <think> Thought section </think> Solution section. In the Thought section, detail your reasoning process in steps. Each step should include detailed considerations such as analysing questions, summarizing relevant findings, brainstorming new ideas, verifying the accuracy of the current steps, refining any errors, and revisiting previous steps. In the Solution section, based on various attempts, explorations, and reflections from the Thought section, systematically present the final solution that you deem correct. The Solution section should be logical, accurate, and concise and detail necessary steps needed to reach the conclusion.\\n\\n\" -}}\n  {%- else -%}\n    {{- \"You are a helpful AI assistant named SmolLM, trained by Hugging Face.\\n\\n\" -}}\n  {%- endif -%}\n\n  {%- if xml_tools or python_tools -%}\n    {{- \"### Tools\\n\\n\" -}}\n    {%- if xml_tools -%}\n      {%- set ns = namespace(xml_tool_string=\"You may call one or more functions to assist with the user query.\\nYou are provided with function signatures within <tools></tools> XML tags:\\n\\n<tools>\\n\") -%}\n      {%- for tool in xml_tools -%} {# The "
+      },
+      {
+        "mode": "ask",
+        "input": "In one sentence, what is a greenhouse used for?",
+        "ok": true,
+        "reply": "<think>\n\n</think>\nA greenhouse is a structure used to grow plants in controlled environments, typically for agriculture or horticulture purposes.",
+        "prompt_tokens": 30,
+        "image_tokens": 0,
+        "output_tokens": 26,
+        "prefill_ms": 1049,
+        "generate_ms": 1484
+      },
+      {
+        "mode": "ask",
+        "input": "Answer from these notes only and cite them as [n]. [1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024. [2] The bakery receipt from 16 March lists bread and coffee. Question: how much do I owe for the heater and by when?",
+        "ok": true,
+        "reply": "<think>\n\n</think>\nTo answer your question, let's refer to the notes provided:\n\n[1] Invoice 2024-117: greenhouse heater repair, total 245.80 USD, due 15 March 2024.\n\nThis note indicates that you owe a total of $245.80 for the greenhouse heater repair and that this amount is due by 15th of March 2024.\n\nSo, to answer your question:\n\nYou owe $245.80 for the greenhouse heater repair, and it must be paid by 15 March 2024.",
+        "prompt_tokens": 89,
+        "image_tokens": 0,
+        "output_tokens": 112,
+        "prefill_ms": 2641,
+        "generate_ms": 7272
+      },
+      {
+        "mode": "settings",
+        "input": "",
+        "ok": true,
+        "reply": "no_think=0"
+      }
+    ],
+    "ok": true,
+    "peak_rss_mb": 3469,
+    "log_tail": ""
   }
 }
