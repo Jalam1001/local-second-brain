@@ -1,0 +1,46 @@
+name: Translation model comparison - score
+# Scores the artifacts of a finished "Translation model comparison" run and commits the results
+# (used when that run's own commit step could not push).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the comparison"
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/in
+          pattern: translate-*
+          merge-multiple: true
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Score
+        run: |
+          python3 -m pip install --quiet sacrebleu
+          mkdir -p tools/translate-probe/results/raw
+          cp /tmp/in/items-*.json /tmp/in/probe-*.jsonl /tmp/in/stderr-tail-*.txt tools/translate-probe/results/raw/ 2>/dev/null || true
+          python3 tools/translate-probe/score.py /tmp/in tools/translate-probe/results
+          python3 - <<'PY'
+          import glob, json
+          pins_path = "models/llm-pins.json"
+          pins = json.load(open(pins_path)); have = {m["id"] for m in pins["models"]}
+          for f in sorted(glob.glob("/tmp/in/pins-*.json")):
+              for m in json.load(open(f)):
+                  if m["id"] not in have: pins["models"].append(m); have.add(m["id"])
+          json.dump(pins, open(pins_path, "w"), indent=2); open(pins_path, "a").write("\n")
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/llm-pins.json tools/translate-probe/results
+          git commit -m "Translation model comparison results [skip ci]" || echo "no change"
+          git pull --rebase -q origin main && git push
