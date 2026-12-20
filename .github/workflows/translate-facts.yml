@@ -1,0 +1,48 @@
+name: Translation model facts
+# Records the model pages, file lists and llama.cpp support of the translation models compared for v0.3.0,
+# so the comparison is built on what the pages say. Reads public endpoints only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -x
+          d=tools/translate-probe/facts; mkdir -p $d
+          H="User-Agent: local-second-brain-ci"
+          for r in tencent/Hy-MT2-1.8B-GGUF tencent/Hy-MT2-1.8B google/translategemma-4b-it; do
+            f=$(echo $r | tr '/' '_')
+            curl -sSL -H "$H" "https://huggingface.co/$r/raw/main/README.md" > $d/readme-$f.md || true
+            curl -sS -H "$H" "https://huggingface.co/api/models/$r?expand[]=sha&expand[]=gguf&expand[]=gated&expand[]=cardData&expand[]=downloads" > $d/info-$f.json || true
+            curl -sS -H "$H" "https://huggingface.co/api/models/$r/tree/main" > $d/tree-$f.json || true
+          done
+          for w in translategemma-4b Hy-MT2; do
+            curl -sS -H "$H" "https://huggingface.co/api/models?search=$w&filter=gguf&sort=downloads&direction=-1&limit=8&expand[]=downloads&expand[]=gguf&expand[]=gated&expand[]=sha" > $d/search-$w.json
+            python3 -c "import json,sys;[print(m['id']) for m in json.load(open(sys.argv[1]))[:4]]" $d/search-$w.json | while read -r id; do
+              f=$(echo $id | tr '/' '_')
+              curl -sS -H "$H" "https://huggingface.co/api/models/$id/tree/main" > $d/tree-$f.json
+              curl -sSL -H "$H" "https://huggingface.co/$id/raw/main/README.md" | head -c 60000 > $d/readme-$f.md || true
+            done
+          done
+          curl -sS -H "$H" https://api.github.com/repos/ggml-org/llama.cpp/pulls/22836 > $d/llama-pr-22836.json
+          python3 -c "import json;d=json.load(open('$d/llama-pr-22836.json'));print(d.get('title'),d.get('state'),d.get('merged'),d.get('merge_commit_sha'),d.get('merged_at'))" | tee $d/llama-pr-22836.txt
+          tag=$(sed -n 's/.*set(LLAMA_CPP_TAG "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          git clone -q --filter=blob:none https://github.com/ggml-org/llama.cpp.git /tmp/l
+          mc=$(python3 -c "import json;print(json.load(open('$d/llama-pr-22836.json')).get('merge_commit_sha') or '')")
+          { echo "app tag $tag at $(git -C /tmp/l rev-parse $tag)"; echo "latest tag $(git -C /tmp/l describe --tags --abbrev=0 origin/master)";
+            [ -n "$mc" ] && { git -C /tmp/l merge-base --is-ancestor $mc $tag && echo "PR merge commit $mc IS in $tag" || echo "PR merge commit $mc is NOT in $tag"; git -C /tmp/l tag --contains $mc | sort -V | head -3 | sed 's/^/first tags with it: /'; }
+            git -C /tmp/l log -1 --format='%h %ci %s' $tag; } | tee $d/llama-support.txt
+          git -C /tmp/l show $tag:src/llama-arch.cpp | grep -oE '\{ *LLM_ARCH_[A-Z0-9_]+, *"[^"]+"' | sed -E 's/.*"([^"]+)"/\1/' > $d/llama-archs-$tag.txt; wc -l $d/llama-archs-$tag.txt
+          ls -la $d
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/translate-probe
+          git commit -m "Translation model facts [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push

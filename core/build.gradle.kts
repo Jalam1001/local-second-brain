@@ -15,6 +15,8 @@ dependencies {
     // ai.onnxruntime package); desktop tests use the JVM build.
     compileOnly("com.microsoft.onnxruntime:onnxruntime:$ortVersion")
     implementation("org.jsoup:jsoup:1.18.3")
+    // org.json is part of Android; desktop tests add the same package.
+    compileOnly("org.json:json:20240303")
 
     testImplementation("com.microsoft.onnxruntime:onnxruntime:$ortVersion")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.1.0")

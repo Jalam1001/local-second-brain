@@ -30,7 +30,12 @@ object LlmCatalog {
         val minDeviceRamBytes: Long = 0,
         /** Who makes it, for grouping in the model list: Qwen, Liquid AI, OpenBMB or Google. */
         val family: String = "Qwen",
+        /** Size of the language part in billions of parameters, used to order models from faster to more accurate. */
+        val paramsBillions: Double = 0.0,
+        /** For a model added from Hugging Face: the repository's downloads when it was added. */
+        val downloads: Long = 0,
     ) {
+        val fromHuggingFace: Boolean get() = family == HF_FAMILY
         val files: List<LlmFile> get() = listOfNotNull(main, projector)
         val bytes: Long get() = files.sumOf { it.bytes }
         val vision: Boolean get() = projector != null
@@ -42,7 +47,16 @@ object LlmCatalog {
 
     private const val GIB = 1L shl 30
 
-    val models: List<LlmModel> = listOf(
+    /** Family of models added from Hugging Face in the app. */
+    const val HF_FAMILY = "From Hugging Face"
+
+    /** Models added from Hugging Face in the app; the app sets this from its saved list. */
+    @Volatile var added: List<LlmModel> = emptyList()
+
+    /** Every model the app knows: the built-in library, then those added from Hugging Face. */
+    val models: List<LlmModel> get() = builtIn + added
+
+    val builtIn: List<LlmModel> = listOf(
         LlmModel(
             id = "qwen3.5-4b-q4_k_m", displayName = "Qwen3.5 4B with picture reading (for 12 GB phones)",
             main = LlmFile("unsloth/Qwen3.5-4B-GGUF", "e87f176479d0855a907a41277aca2f8ee7a09523", "Qwen3.5-4B-Q4_K_M.gguf",
@@ -50,21 +64,21 @@ object LlmCatalog {
             projector = LlmFile("unsloth/Qwen3.5-4B-GGUF", "e87f176479d0855a907a41277aca2f8ee7a09523", "mmproj-F16.gguf",
                 "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864", 672423616L, localName = "Qwen3.5-4B-mmproj-F16.gguf"),
             license = "Apache-2.0", noThink = true, minDeviceRamBytes = 10 * GIB,
-            note = "Describes your photos while indexing and writes the best answers. 3.4 GB download; needs about 4 GB of free memory and is slow.",
+            paramsBillions = 4.0, note = "Describes your photos while indexing and writes the best answers. 3.4 GB download; needs about 4 GB of free memory and is slow.",
         ),
         LlmModel(
             id = "qwen2.5-1.5b-instruct-q4_k_m", displayName = "Qwen2.5 1.5B Instruct (lighter, for 8 GB devices)",
             main = LlmFile("Qwen/Qwen2.5-1.5B-Instruct-GGUF", "91cad51170dc346986eccefdc2dd33a9da36ead9", "qwen2.5-1.5b-instruct-q4_k_m.gguf",
                 "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e", 1117320736L),
             license = "Apache-2.0",
-            note = "Good answers from text, about three times faster than Qwen3.5 4B. Cannot describe pictures. Needs about 1.5 GB of free memory.",
+            paramsBillions = 1.5, note = "Good answers from text, about three times faster than Qwen3.5 4B. Cannot describe pictures. Needs about 1.5 GB of free memory.",
         ),
         LlmModel(
             id = "qwen2.5-0.5b-instruct-q4_k_m", displayName = "Qwen2.5 0.5B Instruct (small)",
             main = LlmFile("Qwen/Qwen2.5-0.5B-Instruct-GGUF", "9217f5db79a29953eb74d5343926648285ec7e67", "qwen2.5-0.5b-instruct-q4_k_m.gguf",
                 "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db", 491400032L),
             license = "Apache-2.0",
-            note = "Fastest and smallest, but its answers are less reliable. Cannot describe pictures.",
+            paramsBillions = 0.5, note = "Fastest and smallest, but its answers are less reliable. Cannot describe pictures.",
         ),
         LlmModel(
             id = "lfm3-vl-2b-q4_k_m", displayName = "LFM3-VL 2B with picture reading (Liquid AI)", family = "Liquid AI",
@@ -73,14 +87,14 @@ object LlmCatalog {
             projector = LlmFile("LiquidAI/LFM3-VL-2B-GGUF", "1add221a5ea6c047fcf1eaaf2d247939d7cf8849", "mmproj-LFM3-VL-2B-BF16.gguf",
                 "8e75a88afc0e6a3bcd637becbe720447ea0794934b7b417a1f42d5cfe0d9c288", 378996032L),
             license = "LFM Open License v1.0", noThink = true,
-            note = "Liquid AI's newest small model that reads pictures. 1.5 GB download, about 2.5 GB of memory. In our test it described photos and invoices well and answered with sources.",
+            paramsBillions = 2.0, note = "Liquid AI's newest small model that reads pictures. 1.5 GB download, about 2.5 GB of memory. In our test it described photos and invoices well and answered with sources.",
         ),
         LlmModel(
             id = "lfm3-1.7b-q4_k_m", displayName = "LFM3 1.7B (Liquid AI, text only)", family = "Liquid AI",
             main = LlmFile("LiquidAI/LFM3-1.7B-GGUF", "cd0c74c575b5c416f3011b5b4c298077f26ca8c2", "LFM3-1.7B-Q4_K_M.gguf",
                 "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4", 1099627808L),
             license = "LFM Open License v1.0", noThink = true,
-            note = "Liquid AI's small text model. 1.1 GB download, about 2 GB of memory. It reasons briefly before answering, so it is slower than its size suggests. Cannot describe pictures.",
+            paramsBillions = 1.7, note = "Liquid AI's small text model. 1.1 GB download, about 2 GB of memory. It reasons briefly before answering, so it is slower than its size suggests. Cannot describe pictures.",
         ),
         LlmModel(
             id = "minicpm-v-4.6-q4_k_m", displayName = "MiniCPM-V 4.6 with picture reading (OpenBMB)", family = "OpenBMB",
@@ -89,14 +103,14 @@ object LlmCatalog {
             projector = LlmFile("openbmb/MiniCPM-V-4.6-gguf", "ac0c3e0252360919973176bf63a2dbffdc67d6bd", "mmproj-model-f16.gguf",
                 "ca931d861d0801d9003e50697cd764721a334107c0e0415a51168ee1938462de", 1108746944L, localName = "MiniCPM-V-4.6-mmproj-F16.gguf"),
             license = "Apache-2.0",
-            note = "OpenBMB's small picture model (0.8B language part). 1.6 GB download, about 2 GB of memory. Clear descriptions in our test; answers tend to be wordy.",
+            paramsBillions = 0.8, note = "OpenBMB's small picture model (0.8B language part). 1.6 GB download, about 2 GB of memory. Clear descriptions in our test; answers tend to be wordy.",
         ),
         LlmModel(
             id = "minicpm5-2b-q4_k_m", displayName = "MiniCPM5 2B (OpenBMB, text only)", family = "OpenBMB",
             main = LlmFile("openbmb/MiniCPM5-2B-GGUF", "8ad02b786ab81e33d465e1c80562640c55ab2877", "MiniCPM5-2B-Q4_K_M.gguf",
                 "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd", 1561318368L),
             license = "Apache-2.0", noThink = true,
-            note = "OpenBMB's newest small text model. 1.6 GB download, about 2.5 GB of memory. Short, correct answers with sources in our test. Cannot describe pictures.",
+            paramsBillions = 2.0, note = "OpenBMB's newest small text model. 1.6 GB download, about 2.5 GB of memory. Short, correct answers with sources in our test. Cannot describe pictures.",
         ),
         LlmModel(
             id = "gemma-4-e2b-q4_k_m", displayName = "Gemma 4 E2B with picture reading (Google)", family = "Google",
@@ -105,16 +119,16 @@ object LlmCatalog {
             projector = LlmFile("unsloth/gemma-4-E2B-it-GGUF", "0314792d7f1f7e229411f620751375812bb9faf2", "mmproj-F16.gguf",
                 "140be8d7849741f88c50757d529b84373ee8e27052cc2236855b537f4a8215fa", 985654080L, localName = "gemma-4-E2B-mmproj-F16.gguf"),
             license = "Gemma Terms of Use", minDeviceRamBytes = 10 * GIB,
-            note = "Google's phone-first model that reads pictures. 4.1 GB download, needs about 5.5 GB of memory. Detailed descriptions and good answers in our test.",
+            paramsBillions = 2.0, note = "Google's phone-first model that reads pictures. 4.1 GB download, needs about 5.5 GB of memory. Detailed descriptions and good answers in our test.",
         ),
     )
 
     /** The answer model used when none was chosen: the 1.5B model, which runs on every supported device. */
-    val default: LlmModel get() = models[1]
+    val default: LlmModel get() = builtIn[1]
 
     /** The model suggested for a device with [totalRamBytes] of memory. */
     fun recommendedFor(totalRamBytes: Long): LlmModel =
-        models.firstOrNull { it.family == "Qwen" && it.minDeviceRamBytes > 0 && totalRamBytes >= it.minDeviceRamBytes } ?: default
+        builtIn.firstOrNull { it.family == "Qwen" && it.minDeviceRamBytes > 0 && totalRamBytes >= it.minDeviceRamBytes } ?: default
 
     /** Families in the order the model list shows them. */
     val families: List<String> get() = models.map { it.family }.distinct()
