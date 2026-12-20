@@ -1,0 +1,29 @@
+name: Hugging Face API probe
+# Records what the Hugging Face model search and file list return, so the in-app search (v0.3.0) is
+# built on answers seen, not assumed. Reads public endpoints only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query
+        run: |
+          mkdir -p tools/hf-probe
+          H="User-Agent: local-second-brain-ci"
+          curl -sS -H "$H" "https://huggingface.co/api/models?search=qwen3.5&filter=gguf&sort=downloads&direction=-1&limit=5" > tools/hf-probe/search-qwen3.5-gguf.json
+          curl -sS -H "$H" "https://huggingface.co/api/models?search=gemma&library=gguf&sort=downloads&limit=5&full=true" > tools/hf-probe/search-gemma-library-gguf.json
+          curl -sS -H "$H" "https://huggingface.co/api/models?filter=gguf&sort=downloads&direction=-1&limit=20&expand[]=downloads&expand[]=likes&expand[]=gguf&expand[]=tags" > tools/hf-probe/top-gguf-expand.json
+          curl -sS -H "$H" "https://huggingface.co/api/models/unsloth/Qwen3.5-4B-GGUF/tree/main" > tools/hf-probe/tree-qwen3.5-4b.json
+          curl -sS -H "$H" "https://huggingface.co/api/models/unsloth/Qwen3.5-4B-GGUF?expand[]=gguf&expand[]=cardData" > tools/hf-probe/info-qwen3.5-4b.json
+          for f in tools/hf-probe/*.json; do echo "== $f"; head -c 1500 "$f"; echo; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/hf-probe
+          git commit -m "Hugging Face API probe results [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push
