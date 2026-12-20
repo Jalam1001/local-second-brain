@@ -36,9 +36,23 @@ Adding a folder: tap Download, Documents, DCIM or another common folder on the F
 
 ## Answer models and the Compare tab
 
-Setup lists every answer model by maker (Qwen, Liquid AI, OpenBMB, Google), marked In use, Available (on the phone) or Download from source. Tap an available model to use it; Remove frees its space. Downloaded models are kept in the LocalSecondBrain folder and survive updates and reinstalls.
+Setup lists every answer model by maker (Qwen, Liquid AI, OpenBMB, Google, Popular on Hugging Face, Translation, and those you added From Hugging Face), marked In use, Available (on the phone) or Download from source. Tap an available model to use it; Remove frees its space. Downloaded models are kept in the LocalSecondBrain folder and survive updates and reinstalls.
 
-The Compare tab gives the models you tick the same questions and pictures, and shows for each answer and description the time, tokens per second and memory used. Rate each answer Good, So-so or Wrong; runs and ratings are kept in LocalSecondBrain/bench, so you can compare phones too.
+The Compare tab gives the models you tick the same questions and pictures, and shows for each answer and description the time, tokens per second and memory used. Turn on the translation switch to also translate one sentence into the 10 other translator languages with each model (translation models only translate). Rate each answer Good, So-so or Wrong; runs and ratings are kept in LocalSecondBrain/bench, so you can compare phones too.
+
+## Chat (from 0.3.0)
+
+The Chat tab talks to the answer model directly; your folders are not searched. Tap "Picture or PDF" to attach a file and ask about it. A picture goes to the answer model's picture reader, so the answer model must be one with picture reading (Qwen3.5 4B, LFM3-VL 2B, MiniCPM-V 4.6, Gemma 4 E2B or Ministral 3 3B). A PDF, or a text file, is read the way indexing reads it, text in scanned pages included, and the passages closest to your question are given to the model with their page numbers. Earlier messages of the chat are kept while they fit; "New chat" starts over. Attached files are copied into the app's cache for a day and are not added to the index.
+
+## Translate (from 0.3.0)
+
+The Translate tab, beside Chat, translates between English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean. Leave "From" on Detect, or pick the language; pick "To"; type or paste the text, or attach a picture or PDF and its text is read first so you can check it; then tap Translate. Arabic is shown right to left. Long text is translated in pieces. Any model on the phone can translate; two models made only for translation are in Setup under Translation: Hy-MT2 1.8B (Tencent) and TranslateGemma 4B (Google). How they compared with Qwen on the 11 languages is in tools/translate-probe/results/RESULTS.md.
+
+## Models from Hugging Face and the phone's own recommendation (from 0.3.0)
+
+Setup starts with "Recommended for this phone": how much memory, free storage and which chip the phone has, how large a model it can run, what the compressed versions (quantizations such as Q4_K_M) mean, and one best pick with a faster and a more accurate alternative, each with a Download button.
+
+"Models from Hugging Face" searches Hugging Face for models this app can run (GGUF files). Your search words are sent to Hugging Face, only when you tap Search. Open a result to see its files with their size, whether each fits this phone, and its quantization in plain words; a repository name (owner/name) opens it directly. "Add and download" downloads the file from the repository's current commit and checks it against the SHA-256 that Hugging Face gives for it; the picture part (mmproj) comes with it when the repository has one. Added models appear in the model list under "From Hugging Face", where Remove deletes them. Repositories that need a sign-in, files split into parts and architectures this app's llama.cpp does not know are shown but cannot be added. Five popular models from other makers, each checked with the app's llama.cpp, are listed under "Popular on Hugging Face": Llama 3.2 3B (Meta), Phi-4-mini (Microsoft), SmolLM3 3B (Hugging Face), Granite 4.2 3B (IBM) and Ministral 3 3B with picture reading (Mistral AI).
 
 ## Search inside pictures, audio and video
 
@@ -46,4 +60,4 @@ Photos, screenshots, diagrams and the four sampled frames of each video are sear
 
 ## Privacy
 
-Files are read, never modified, moved or uploaded. The index lives in the app's private storage and is excluded from Android backups. After the model downloads the app needs no network, including for written answers; the API answers only on this device.
+Files are read, never modified, moved or uploaded. The index lives in the app's private storage and is excluded from Android backups. After the model downloads the app needs no network, including for written answers, chat and translation; searching Hugging Face sends your search words to Hugging Face; the API answers only on this device.

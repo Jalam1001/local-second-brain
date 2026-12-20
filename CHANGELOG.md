@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 (not released yet)
+
+Chat tab: talk to the answer model directly, without searching your folders, and attach a picture or a PDF to ask about it. A picture goes to a model that reads pictures; a document is read as indexing reads it (scanned pages included) and the passages closest to the question are given to the model with their page numbers. Earlier messages are kept while they fit. Nothing is added to the index.
+
+Translator, beside the chat: typed text, or the text read from an attached picture or PDF, between English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean (the 11 the tester chose), with the source language detected or chosen; Arabic is shown right to left; long text is translated in pieces. Two translation models are in the library: Hy-MT2 1.8B (Tencent) and TranslateGemma 4B (Google). Compared with Qwen3.5 4B and Qwen2.5 1.5B on 210 translations each (NTREX-128 news sentences, both directions, chrF++, tools/translate-probe/results/RESULTS.md): Hy-MT2 1.8B 44.5 from English and 53.4 into English, Qwen3.5 4B 43.4 and 57.1, TranslateGemma 4B 42.6 and 52.8, Qwen2.5 1.5B 31.8 and 46.9; Hy-MT2 was twice as fast as Qwen3.5 4B with half the memory.
+
+Models from Hugging Face: search Hugging Face from Setup (GGUF files only, sending only the search words), see each file's size, whether it fits this phone and its quantization in plain words, and add one by search or by repository name. It is downloaded from the repository's current commit, checked against Hugging Face's SHA-256 and listed under "From Hugging Face" with Remove. Five popular models from other makers, each checked with the app's llama.cpp first, are listed under "Popular on Hugging Face": Llama 3.2 3B, Phi-4-mini, SmolLM3 3B, Granite 4.2 3B and Ministral 3 3B (reads pictures).
+
+Recommended for this phone: Setup reads the phone's memory, free storage and chip, explains how large a model it can run and what quantizations mean, and offers one best pick with a faster and a more accurate alternative, each with a Download button.
+
+The Compare tab can also translate one sentence into the 10 other translator languages with each chosen model, so the translation models can be compared on a phone.
+
+REST API: POST /chat, /chat/reset, /translate, /translate/model, /hf/search, /hf/files and /hf/add; GET /advice (docs/api.md).
+
 ## 0.2.1 (2026-12-20)
 
 Folder mode for every folder: a request about every file in "the folders" or "all my folders" lists every indexed file of every listed folder, grouped by folder. Wording that says how to describe ("a one line description of each file", "all files in each format", "images too") no longer turns the request into a search; on the v0.2.0 release this request was answered with one file.
