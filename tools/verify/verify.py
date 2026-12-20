@@ -1214,7 +1214,7 @@ def main():
         metrics["bench"] = {"report": rid, "seconds": round(bench_secs, 1), "download_seconds": round(dl_secs, 1), "summary": rep.get("summary"),
                             "answers": [{"model": r["model"], "text": r["text"][:300], "ms": r["ms"], "tps": r["output_tokens_per_s"]} for r in rows if r["kind"] == "answer"],
                             "descriptions": [{"model": r["model"], "text": r["text"][:300], "ms": r["ms"]} for r in rows if r["kind"] == "describe"]}
-        ok = (st == 202 and sb == 202 and fams == ["Google", "Liquid AI", "OpenBMB", "Popular on Hugging Face", "Qwen"] and bool(ans) and ans[0]["ok"] and ans[0]["output_tokens_per_s"] > 0
+        ok = (st == 202 and sb == 202 and fams == ["Google", "Liquid AI", "OpenBMB", "Popular on Hugging Face", "Qwen", "Translation"] and bool(ans) and ans[0]["ok"] and ans[0]["output_tokens_per_s"] > 0
               and bool(desc) and desc[0]["ok"] and len(desc[0]["text"]) > 10 and all(summ.get(m, {}).get("loaded") for m in models)
               and sr == 200 and rated.get("rows", [{}] * (idx + 1))[idx].get("rating") == 1 and l3.get("selected") == main_id)
         record("V35", "Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings",

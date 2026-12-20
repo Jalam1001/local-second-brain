@@ -63,7 +63,7 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
     val recommended: LlmCatalog.LlmModel get() = LlmCatalog.recommendedFor(deviceRamBytes)
 
     var selectedId: String
-        get() = prefs.getString("selected", null)?.takeIf { LlmCatalog.byId(it) != null } ?: (installed().firstOrNull()?.id ?: recommended.id)
+        get() = prefs.getString("selected", null)?.takeIf { LlmCatalog.byId(it) != null } ?: (installed().firstOrNull { !it.translationOnly }?.id ?: recommended.id)
         set(v) { require(LlmCatalog.byId(v) != null); prefs.edit().putString("selected", v).apply(); unload() }
 
     // ---- models added from Hugging Face (v0.3.0) ----
@@ -131,7 +131,7 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
                     state = state.copy(bytesDone = base)
                 }
                 // After a reinstall nothing is selected yet: use the largest model found that fits this device.
-                if (!hadSelection) installed().firstOrNull { deviceRamBytes == 0L || deviceRamBytes >= it.minDeviceRamBytes }?.let { prefs.edit().putString("selected", it.id).apply() }
+                if (!hadSelection) installed().firstOrNull { !it.translationOnly && (deviceRamBytes == 0L || deviceRamBytes >= it.minDeviceRamBytes) }?.let { prefs.edit().putString("selected", it.id).apply() }
                 state = state.copy(running = false, phase = "done", finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
                 state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
@@ -271,7 +271,9 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
                     state = state.copy(bytesDone = base)
                 }
                 // The model just installed is the one to use (first phone test of v0.1.1: Qwen3.5 4B was installed but the old model stayed selected).
-                if (prefs.getString("selected", null) != m.id) { prefs.edit().putString("selected", m.id).apply(); unload() }
+                // A translation model becomes the translator instead.
+                if (m.translationOnly) prefs.edit().putString("translator", m.id).apply()
+                else if (prefs.getString("selected", null) != m.id) { prefs.edit().putString("selected", m.id).apply(); unload() }
                 state = state.copy(running = false, phase = "done", bytesDone = m.bytes, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
                 state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())

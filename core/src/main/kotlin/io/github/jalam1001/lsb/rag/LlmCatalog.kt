@@ -37,6 +37,8 @@ object LlmCatalog {
         /** The model's own chat template asks for a thinking step; the app drops what it thinks. */
         val thinks: Boolean = false,
     ) {
+        /** A model made only for translation: offered in the translator, not as the answer model. */
+        val translationOnly: Boolean get() = family == TRANSLATION_FAMILY
         val fromHuggingFace: Boolean get() = family == HF_FAMILY
         val files: List<LlmFile> get() = listOfNotNull(main, projector)
         val bytes: Long get() = files.sumOf { it.bytes }
@@ -51,6 +53,9 @@ object LlmCatalog {
 
     /** Family of models added from Hugging Face in the app. */
     const val HF_FAMILY = "From Hugging Face"
+
+    /** Models made only for translation (v0.3.0 translator; compared in tools/translate-probe). */
+    const val TRANSLATION_FAMILY = "Translation"
 
     /** Popular models from other makers, pinned and probed like the rest of the library. */
     const val POPULAR_FAMILY = "Popular on Hugging Face"
@@ -164,6 +169,21 @@ object LlmCatalog {
                 "5ddb0f568242657aa527c6dadafd5d0fd55438d68d7b40830dc502b8d7231b88", 840296608L, localName = "Ministral-3-3B-mmproj-F16.gguf"),
             license = "Apache-2.0", paramsBillions = 3.0, minDeviceRamBytes = 10 * GIB,
             note = "Mistral AI's small model that reads pictures. 3.0 GB download, about 4.9 GB of memory in our check. It read an invoice photo word for word.",
+        ),
+        // Translation models (v0.3.0), compared with Qwen on the 11 chosen languages in tools/translate-probe/results.
+        LlmModel(
+            id = "hy-mt2-1.8b-q4_k_m", displayName = "Hy-MT2 1.8B translator (Tencent)", family = TRANSLATION_FAMILY,
+            main = LlmFile("tencent/Hy-MT2-1.8B-GGUF", "6c541cd9ceb0f6ae60efb2c29fb597a498203db1", "Hy-MT2-1.8B-Q4_K_M.gguf",
+                "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699", 1133080448L),
+            license = "Apache-2.0", paramsBillions = 1.8,
+            note = "Made only for translation, 33 languages including all 11 of the translator. 1.1 GB download, about 2.1 GB of memory in our test. Best from English in our comparison and twice as fast as Qwen3.5 4B.",
+        ),
+        LlmModel(
+            id = "translategemma-4b-q4_k_m", displayName = "TranslateGemma 4B translator (Google)", family = TRANSLATION_FAMILY,
+            main = LlmFile("mradermacher/translategemma-4b-it-GGUF", "d37868f759d2f817a43d28dd80cf9f982ffa62fd", "translategemma-4b-it.Q4_K_M.gguf",
+                "81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330", 2489909760L),
+            license = "Gemma Terms of Use", paramsBillions = 4.0,
+            note = "Google's translation model, 55 languages. 2.5 GB download, about 5.4 GB of memory in our test. Slowest of the translators we compared.",
         ),
     )
 

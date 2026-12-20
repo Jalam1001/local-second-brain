@@ -31,13 +31,14 @@ class BenchRunner(private val app: LsbApp) {
 
     fun cancel() { cancel = true }
 
-    @Synchronized fun start(models: List<String>, questions: List<String>, pictures: Int): Boolean {
+    @Synchronized fun start(models: List<String>, questions: List<String>, pictures: Int, translate: Boolean = false): Boolean {
         if (state.running || app.llm.state.running) return false
         val chosen = models.filter { id -> LlmCatalog.byId(id)?.let { app.llm.isInstalled(it) } == true }
         val qs = questions.map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { ModelBench.DEFAULT_QUESTIONS }
         if (chosen.isEmpty()) return false
         cancel = false
-        val total = chosen.size * (1 + qs.size) + chosen.count { LlmCatalog.byId(it)!!.vision } * pictures
+        val trs = if (translate) ModelBench.DEFAULT_TRANSLATIONS else emptyList()
+        val total = chosen.size * (1 + trs.size) + chosen.count { !LlmCatalog.byId(it)!!.translationOnly } * qs.size + chosen.count { LlmCatalog.byId(it)!!.vision } * pictures
         state = State(running = true, step = "starting", total = total)
         thread(name = "lsb-bench", isDaemon = true) {
             val before = app.llm.selectedId
@@ -49,10 +50,14 @@ class BenchRunner(private val app: LsbApp) {
                 val rows = ModelBench(app.brain).run(
                     models = chosen, questions = qs, pictures = pics,
                     use = { id ->
-                        app.llm.selectedId = id
-                        val lm = app.llm.model()
-                        ModelBench.Loaded(lm, if (LlmCatalog.byId(id)?.vision == true) app.llm.describer() else null)
+                        val m = LlmCatalog.byId(id)!!
+                        if (m.translationOnly) ModelBench.Loaded(app.llm.loadModel(m), null) else {
+                            app.llm.selectedId = id
+                            val lm = app.llm.model()
+                            ModelBench.Loaded(lm, if (m.vision) app.llm.describer() else null)
+                        }
                     },
+                    translations = trs,
                     memoryMb = { Debug.getPss() / 1024 },
                     progress = { s -> state = state.copy(step = s, done = state.done + 1) },
                     cancelled = { cancel },

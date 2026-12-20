@@ -120,7 +120,7 @@ class BrainService : Service() {
             val models = body?.optJSONArray("models")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: app.llm.installed().map { it.id }
             val questions = body?.optJSONArray("questions")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList()
             val pictures = body?.optInt("pictures", 2) ?: 2
-            if (app.bench.start(models, questions, pictures)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("models", org.json.JSONArray(models)))
+            if (app.bench.start(models, questions, pictures, body?.optBoolean("translate", false) == true)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("models", org.json.JSONArray(models)))
             else throw ApiServer.ApiError(409, "not_started", "a bench run or a model installation is running, or none of the models is installed")
         }
         path == "/bench/rate" && method == "POST" -> {

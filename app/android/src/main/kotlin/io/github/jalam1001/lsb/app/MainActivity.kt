@@ -655,7 +655,7 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
                             Modifier.fillMaxWidth().clickable {
                                 expanded = false; shown = m.id
                                 // Picking a model that is on the phone puts it in use; one to download is shown below with its Download button.
-                                if (m.id in installed && m.id != selected) { selected = m.id; app.llm.selectedId = m.id }
+                                if (m.id in installed && m.id != selected && !m.translationOnly) { selected = m.id; app.llm.selectedId = m.id }
                             }.padding(horizontal = 16.dp, vertical = 8.dp).testTag("llm_item_${m.id}"),
                         ) {
                             Text(m.displayName, style = MaterialTheme.typography.bodyLarge, fontWeight = if (m.id == sm.id) FontWeight.Bold else FontWeight.Normal)
@@ -680,7 +680,8 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
                     OutlinedButton(onClick = { app.llm.cancelInstall() }) { Text("Cancel") }
                 } else if (m.id in installed) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (m.id != selected) Button(onClick = { selected = m.id; app.llm.selectedId = m.id }, modifier = Modifier.testTag("llm_use_${m.id}")) { Text("Use") }
+                        if (m.id != selected && !m.translationOnly) Button(onClick = { selected = m.id; app.llm.selectedId = m.id }, modifier = Modifier.testTag("llm_use_${m.id}")) { Text("Use") }
+                        if (m.translationOnly) Text("Choose it in Chat, Translate.", style = MaterialTheme.typography.bodySmall)
                         OutlinedButton(onClick = { app.llm.remove(m) }) { Text("Remove from phone") }
                     }
                 } else {
@@ -715,6 +716,7 @@ private fun CompareScreen() {
     var chosen by rememberSaveable { mutableStateOf(setOf<String>()) }
     var questions by rememberSaveable { mutableStateOf(io.github.jalam1001.lsb.rag.ModelBench.DEFAULT_QUESTIONS.joinToString("\n")) }
     var pictures by rememberSaveable { mutableStateOf("2") }
+    var translate by rememberSaveable { mutableStateOf(false) }
     var shownId by rememberSaveable { mutableStateOf<String?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
     val reports = remember(tick / 5, refresh) { app.bench.list().map { it.nameWithoutExtension } }
@@ -722,7 +724,7 @@ private fun CompareScreen() {
     val report = remember(reportId, refresh, st.running) { reportId?.let { app.bench.read(it) } }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-      SectionCard("Compare models", "Every chosen model answers the same questions from the same search results and describes the same pictures. Time, speed and memory are measured on this phone; you rate the answers. Results are kept in ${app.bench.dir().absolutePath}.") {
+      SectionCard("Compare models", "Every chosen model answers the same questions from the same search results and describes the same pictures; translation models only translate. Time, speed and memory are measured on this phone; you rate the answers. Results are kept in ${app.bench.dir().absolutePath}.") {
         if (installed.isEmpty()) Notice("Install answer models in Setup first.", error = true)
         installed.forEach { m ->
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -733,13 +735,17 @@ private fun CompareScreen() {
         OutlinedTextField(value = questions, onValueChange = { questions = it }, label = { Text("Questions, one per line") }, modifier = Modifier.fillMaxWidth().testTag("bench_questions"))
         OutlinedTextField(value = pictures, onValueChange = { pictures = it.filter(Char::isDigit).take(2) }, label = { Text("Pictures to describe") }, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number), modifier = Modifier.fillMaxWidth())
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Text("Also translate one sentence from English into the 10 other translator languages", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Switch(checked = translate, onCheckedChange = { translate = it }, modifier = Modifier.testTag("bench_translate"))
+        }
         if (st.running) {
             Text("Running: ${st.step ?: ""} (${st.done} of ${st.total})", modifier = Modifier.testTag("bench_progress"))
             LinearProgressIndicator(progress = { if (st.total > 0) st.done.toFloat() / st.total else 0f }, modifier = Modifier.fillMaxWidth())
             OutlinedButton(onClick = { app.bench.cancel() }) { Text("Stop") }
         } else {
             st.error?.let { Text("Last run failed: $it", color = MaterialTheme.colorScheme.error) }
-            Button(onClick = { if (app.bench.start(chosen.toList(), questions.lines(), pictures.toIntOrNull() ?: 0)) shownId = null },
+            Button(onClick = { if (app.bench.start(chosen.toList(), questions.lines(), pictures.toIntOrNull() ?: 0, translate)) shownId = null },
                 enabled = chosen.isNotEmpty(), modifier = Modifier.testTag("bench_run")) { Text("Run comparison") }
             Text("Each model takes a few minutes on a phone; keep the screen on and the phone charging.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -755,6 +761,7 @@ private fun CompareScreen() {
                     if (!s.isNull("answer_ms_median")) append(", ${"%.0f".format(s.getLong("answer_ms_median") / 1000.0)} s each")
                     if (!s.isNull("output_tokens_per_s_median")) append(", ${s.getDouble("output_tokens_per_s_median")} tokens per second")
                     if (s.optInt("descriptions") > 0) append(", ${s.optInt("descriptions")} pictures at ${"%.0f".format(s.optLong("describe_ms_median") / 1000.0)} s each")
+                    if (s.optInt("translations") > 0) append(", ${s.optInt("translations_checked")} of ${s.optInt("translations")} translations name Friday, ${"%.0f".format(s.optLong("translate_ms_median") / 1000.0)} s each")
                     if (!s.isNull("peak_memory_mb")) append(", up to ${s.getLong("peak_memory_mb")} MB")
                     if (s.optInt("rated") > 0) append(". Your score ${s.optInt("rating_score")} from ${s.optInt("rated")} ratings")
                     append(".")
@@ -772,7 +779,9 @@ private fun CompareScreen() {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val name = LlmCatalog.byId(r.getString("model"))?.displayName?.substringBefore(" (") ?: r.getString("model")
                         Text((if (r.getString("kind") == "describe") "Picture ${r.getString("input")}" else r.getString("input")) + " - $name", style = MaterialTheme.typography.titleSmall)
-                        Text(if (r.optBoolean("ok")) r.optString("text") else "No answer: " + r.optString("error"), style = MaterialTheme.typography.bodyMedium)
+                        val rtl = r.getString("kind") == "translate" && r.optString("input").startsWith("en->ar")
+                        Text(if (r.optBoolean("ok")) r.optString("text") else "No answer: " + r.optString("error"),
+                            style = MaterialTheme.typography.bodyMedium.copy(textDirection = if (rtl) androidx.compose.ui.text.style.TextDirection.Rtl else androidx.compose.ui.text.style.TextDirection.Content))
                         Text("${"%.1f".format(r.optLong("ms") / 1000.0)} s" + (if (r.optDouble("output_tokens_per_s") > 0) ", ${r.optDouble("output_tokens_per_s")} tokens per second" else "") +
                             ", ${r.optLong("peak_memory_mb")} MB", style = MaterialTheme.typography.bodySmall)
                         val rating = if (r.isNull("rating")) null else r.getInt("rating")
