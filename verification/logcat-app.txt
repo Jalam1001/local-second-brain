@@ -1,45 +1,44 @@
 --------- beginning of main
-12-19 21:03:18.999 29614 29614 I ocalsecondbrain: Using CollectorTypeCC GC.
-12-19 21:03:19.000 29614 29614 W ocalsecondbrain: Unexpected CPU variant for x86: x86_64.
-12-19 21:03:19.000 29614 29614 W ocalsecondbrain: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-19 21:03:19.001 29614 29614 E ocalsecondbrain: Not starting debugger since process cannot load the jdwp agent.
-12-19 21:03:19.050 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10142; state: ENABLED
-12-19 21:03:19.053 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10142; state: ENABLED
-12-19 21:03:19.060 29614 29614 D nativeloader: Configuring clns-6 for other apk /data/app/~~kbPNUH3Ryo9W54etsKkEMA==/io.github.jalam1001.localsecondbrain-l0-keMWo5JuJOxbR6Nvagg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~kbPNUH3Ryo9W54etsKkEMA==/io.github.jalam1001.localsecondbrain-l0-keMWo5JuJOxbR6Nvagg==/lib/x86_64:/data/app/~~kbPNUH3Ryo9W54etsKkEMA==/io.github.jalam1001.localsecondbrain-l0-keMWo5JuJOxbR6Nvagg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.localsecondbrain
-12-19 21:03:19.078 29614 29614 V GraphicsEnvironment: Currently set values for:
-12-19 21:03:19.078 29614 29614 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
-12-19 21:03:19.079 29614 29614 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
-12-19 21:03:19.079 29614 29614 V GraphicsEnvironment: ANGLE GameManagerService for io.github.jalam1001.localsecondbrain: false
-12-19 21:03:19.079 29614 29614 V GraphicsEnvironment: io.github.jalam1001.localsecondbrain is not listed in per-application setting
-12-19 21:03:19.091 29614 29614 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
-12-19 21:03:19.251 29614 29639 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
-12-19 21:03:19.253 29614 29639 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
-12-19 21:03:19.267 29614 29639 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
-12-19 21:03:19.460 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10142; state: DISABLED
-12-19 21:03:19.462 29614 29614 W OpenGLRenderer: Unknown dataspace 0
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Common causes for lock verification issues are non-optimized dex code
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: and incorrect proguard optimizations.
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
-12-19 21:03:19.534 29614 29614 W ocalsecondbrain: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
-12-19 21:03:19.736 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10142; state: ENABLED
-12-19 21:03:19.861 29614 29637 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
-12-19 21:03:20.188 29614 29637 I Gralloc4: mapper 4.x is not supported
-12-19 21:03:20.964 29614 29642 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#0) as ready
-12-19 21:03:20.964 29614 29642 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#1) as ready
-12-19 21:03:21.167 29614 29641 I OpenGLRenderer: Davey! duration=1831ms; Flags=1, FrameTimelineVsyncId=80342, IntendedVsync=9640393653341, Vsync=9640710319995, InputEventId=0, HandleInputStart=9640727536233, AnimationStart=9640727536714, PerformTraversalsStart=9640727676414, DrawStart=9641511267393, FrameDeadline=9640410320007, FrameInterval=9640726096682, FrameStartTime=16666666, SyncQueued=9641541260325, SyncStart=9641721932846, IssueDrawCommandsStart=9641730721792, SwapBuffers=9642173698194, FrameCompleted=9642405602546, DequeueBufferDuration=7134, QueueBufferDuration=13605630, GpuCompleted=9642404511223, SwapBuffersCompleted=9642405602546, DisplayPresentTime=0, CommandSubmissionCompleted=9642173698194, 
-12-19 21:03:21.168 29614 29614 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10142; state: ENABLED
-12-19 21:03:21.173 29614 29614 D TrafficStats: tagSocket(95) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:21.183 29614 29614 I LSB     : REST API listening on 127.0.0.1:8080
-12-19 21:03:21.193 29614 29614 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
-12-19 21:03:22.074 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:22.123 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:22.154 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:25.257 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:25.393 29614 29654 D ProfileInstaller: Installing profile for io.github.jalam1001.localsecondbrain
-12-19 21:03:28.322 29614 29646 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:31.390 29614 29646 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:34.577 29614 29646 D TrafficStats: tagSocket(71) with statsTag=0xffffffff, statsUid=-1
-12-19 21:03:37.665 29614 29646 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:10.842 32056 32056 I ocalsecondbrain: Using CollectorTypeCC GC.
+12-20 00:17:10.842 32056 32056 W ocalsecondbrain: Unexpected CPU variant for x86: x86_64.
+12-20 00:17:10.842 32056 32056 W ocalsecondbrain: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-20 00:17:10.858 32056 32056 E ocalsecondbrain: Not starting debugger since process cannot load the jdwp agent.
+12-20 00:17:10.917 32056 32056 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10142; state: ENABLED
+12-20 00:17:10.918 32056 32056 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10142; state: ENABLED
+12-20 00:17:10.934 32056 32056 D nativeloader: Configuring clns-6 for other apk /data/app/~~kMIyGcbsJD8OUHagWhQ2KQ==/io.github.jalam1001.localsecondbrain-Txdi2_2fAo42xpd3RkT6IQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~kMIyGcbsJD8OUHagWhQ2KQ==/io.github.jalam1001.localsecondbrain-Txdi2_2fAo42xpd3RkT6IQ==/lib/x86_64:/data/app/~~kMIyGcbsJD8OUHagWhQ2KQ==/io.github.jalam1001.localsecondbrain-Txdi2_2fAo42xpd3RkT6IQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.jalam1001.localsecondbrain
+12-20 00:17:10.941 32056 32056 V GraphicsEnvironment: Currently set values for:
+12-20 00:17:10.941 32056 32056 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-20 00:17:10.941 32056 32056 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-20 00:17:10.941 32056 32056 V GraphicsEnvironment: ANGLE GameManagerService for io.github.jalam1001.localsecondbrain: false
+12-20 00:17:10.941 32056 32056 V GraphicsEnvironment: io.github.jalam1001.localsecondbrain is not listed in per-application setting
+12-20 00:17:10.941 32056 32056 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-20 00:17:11.320 32056 32081 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-20 00:17:11.385 32056 32081 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-20 00:17:11.410 32056 32081 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-20 00:17:11.527 32056 32056 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10142; state: DISABLED
+12-20 00:17:11.528 32056 32056 W OpenGLRenderer: Unknown dataspace 0
+12-20 00:17:11.661 32056 32056 W ocalsecondbrain: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-20 00:17:11.661 32056 32056 W ocalsecondbrain: Common causes for lock verification issues are non-optimized dex code
+12-20 00:17:11.661 32056 32056 W ocalsecondbrain: and incorrect proguard optimizations.
+12-20 00:17:11.661 32056 32056 W ocalsecondbrain: Method boolean androidx.compose.runtime.snapshots.SnapshotStateList.conditionalUpdate$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-20 00:17:11.661 32056 32056 W ocalsecondbrain: Method java.lang.Object androidx.compose.runtime.snapshots.SnapshotStateList.mutate(kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-20 00:17:11.661 32056 32056 W ocalsecondbrain: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update(boolean, kotlin.jvm.functions.Function1) failed lock verification and will run slower.
+12-20 00:17:11.662 32056 32056 W ocalsecondbrain: Method void androidx.compose.runtime.snapshots.SnapshotStateList.update$default(androidx.compose.runtime.snapshots.SnapshotStateList, boolean, kotlin.jvm.functions.Function1, int, java.lang.Object) failed lock verification and will run slower.
+12-20 00:17:11.839 32056 32056 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10142; state: ENABLED
+12-20 00:17:11.937 32056 32079 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-20 00:17:12.003 32056 32079 I Gralloc4: mapper 4.x is not supported
+12-20 00:17:12.388 32056 32071 I OpenGLRenderer: Davey! duration=835ms; Flags=1, FrameTimelineVsyncId=69959, IntendedVsync=10648276877426, Vsync=10648293544091, InputEventId=0, HandleInputStart=10648301631611, AnimationStart=10648301632058, PerformTraversalsStart=10648301632371, DrawStart=10648767899696, FrameDeadline=10648293544092, FrameInterval=10648301623621, FrameStartTime=16666665, SyncQueued=10648781868446, SyncStart=10648782149088, IssueDrawCommandsStart=10648784826647, SwapBuffers=10648972736982, FrameCompleted=10649112846713, DequeueBufferDuration=9055, QueueBufferDuration=290783, GpuCompleted=10649112628437, SwapBuffersCompleted=10649112846713, DisplayPresentTime=0, CommandSubmissionCompleted=10648972736982, 
+12-20 00:17:12.419 32056 32056 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10142; state: ENABLED
+12-20 00:17:12.425 32056 32056 D TrafficStats: tagSocket(95) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:12.448 32056 32056 I LSB     : REST API listening on 127.0.0.1:8080
+12-20 00:17:12.456 32056 32056 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+12-20 00:17:13.436 32056 32087 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:13.504 32056 32087 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:13.527 32056 32087 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:16.581 32056 32087 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:17.079 32056 32097 D ProfileInstaller: Installing profile for io.github.jalam1001.localsecondbrain
+12-20 00:17:19.640 32056 32087 D TrafficStats: tagSocket(80) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:22.704 32056 32087 D TrafficStats: tagSocket(69) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:25.936 32056 32087 D TrafficStats: tagSocket(69) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:29.000 32056 32087 D TrafficStats: tagSocket(69) with statsTag=0xffffffff, statsUid=-1
+12-20 00:17:32.109 32056 32087 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1

@@ -1,6 +1,6 @@
 # Local Second Brain v0.2.0 verification report
 
-Generated 2026-12-19T21:03:38Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
+Generated 2026-12-20T00:17:33Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
 
 ## Environment
 
@@ -12,20 +12,20 @@ Emulator results show that the app works; speed and memory figures are emulator 
 
 ## Summary
 
-32 PASS, 4 FAIL, 0 NOT TESTED.
+36 PASS, 0 FAIL, 0 NOT TESTED.
 
 ## Measurements
 
-APK size: 89.7 MB. Model files: 199.7 MB, installed in 34.8 s.
-Indexing: 49 files in 32.8 s (89.7 files per minute), peak app memory (PSS) 4422 MB.
+APK size: 89.7 MB. Model files: 199.7 MB, installed in 22.1 s.
+Indexing: 49 files in 41.9 s (70.1 files per minute), peak app memory (PSS) 4436 MB.
 Database: 1.0 MB, 142 chunks, vectors {'text': 104, 'visual': 35}.
-Retrieval quality: top-1 correct 18/19, mean precision@5 0.851, mean recall@10 0.947.
-Held-out queries (written after calibration, not used to tune it): top-1 correct 4/5, mean precision@5 0.667, mean recall@10 0.8.
-Query latency (engine): median 72 ms, p95 100 ms; including HTTP: median 80 ms.
-Knowledge-base coverage (V23), files found by their topic with their location, by kind: {'apk': '4/4', 'audio': '4/4', 'document': '12/12', 'image': '18/19', 'video': '4/4'}.
-Local language model: qwen3.5-4b-q4_k_m, 3413.4 MB, downloaded and verified in 457.7 s; loaded in 578 ms with 4 threads.
-Pictures described while indexing (V30): 19 of 19 (0 failed), 210.0 s per picture, 3989.2 s in total (not counted in the indexing speed above).
-Answers written by the model (V24): median 241.6 s per answer including retrieval, prompt median 709.5 tokens, prompt reading 3.2 tokens/s, writing 2.3 tokens/s, peak app memory (PSS) while writing 4427 MB.
+Retrieval quality: top-1 correct 19/19, mean precision@5 0.903, mean recall@10 1.0.
+Held-out queries (written after calibration, not used to tune it): top-1 correct 5/5, mean precision@5 0.867, mean recall@10 1.0.
+Query latency (engine): median 65 ms, p95 87 ms; including HTTP: median 70 ms.
+Knowledge-base coverage (V23), files found by their topic with their location, by kind: {'apk': '4/4', 'audio': '4/4', 'document': '12/12', 'image': '19/19', 'video': '4/4'}.
+Local language model: qwen3.5-4b-q4_k_m, 3413.4 MB, downloaded and verified in 258.3 s; loaded in 661 ms with 4 threads.
+Pictures described while indexing (V30): 19 of 19 (0 failed), 222.3 s per picture, 4223.4 s in total (not counted in the indexing speed above).
+Answers written by the model (V24): median 308.0 s per answer including retrieval, prompt median 709.5 tokens, prompt reading 2.5 tokens/s, writing 1.7 tokens/s, peak app memory (PSS) while writing 4442 MB.
 
 ## Tests
 
@@ -33,7 +33,7 @@ Answers written by the model (V24): median 241.6 s per answer including retrieva
 
 Expected: a signed release APK
 
-Actual: 89.7 MB, sha256 fd8cf77157420caf...
+Actual: 89.7 MB, sha256 1843e724c7af6b59...
 
 ### V02 PASS: Install, launch and start the local service
 
@@ -53,13 +53,13 @@ Actual: 9 checks passed
 
 Expected: text, image and text-reading (OCR) models installed, checksums verified
 
-Actual: started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 35 s
+Actual: started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 22 s
 
 ### V22 PASS: In-app download of the local language model with SHA-256 verification
 
 Expected: qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready
 
-Actual: started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 458 s
+Actual: started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 258 s
 
 ### V05 PASS: Test dataset copied to the device intact
 
@@ -77,7 +77,7 @@ Actual: shared=201, private=403
 
 Expected: 49 files scanned, hidden file skipped, run completes
 
-Actual: scanned 49, indexed 46, failed 2, unsupported 1, 33 s, peak PSS 4422 MB, hidden indexed=False
+Actual: scanned 49, indexed 46, failed 2, unsupported 1, 42 s, peak PSS 4436 MB, hidden indexed=False
 
 Evidence: [screenshots/02_after_index.png](screenshots/02_after_index.png)
 
@@ -87,11 +87,11 @@ Expected: no mismatches
 
 Actual: 49 files as expected
 
-### V09 FAIL: Natural-language queries return the relevant files (semantic documents and images)
+### V09 PASS: Natural-language queries return the relevant files (semantic documents and images)
 
 Expected: every query: top result relevant, recall@10 at least 0.5, category filters respected
 
-Actual: top-1 correct 18/19, mean P@5 0.85, mean R@10 0.95; problems: H02 top=[] recall@10=0.0
+Actual: top-1 correct 19/19, mean P@5 0.90, mean R@10 1.00
 
 ### V10 PASS: Every result's source reference is an existing file at the stated location, with evidence
 
@@ -123,17 +123,17 @@ Expected: file is findable; nothing deleted, nothing uploaded
 
 Actual: top results ['Documents/doc_0010.txt']; 53 files still on device; index intact
 
-### V23 FAIL: Every indexed file of each kind can be found by its content and is returned with its exact location
+### V23 PASS: Every indexed file of each kind can be found by its content and is returned with its exact location
 
 Expected: all 43 files in the top 10 for a request about their topic; the summary names each listed file with its folder; the 6 files with no readable content are still listed with status and location
 
-Actual: found apk 4/4, audio 4/4, document 12/12, image 18/19, video 4/4; not found: ["DCIM/Camera/IMG_20240303_193003.jpg ('Photos of food')"]
+Actual: found apk 4/4, audio 4/4, document 12/12, image 19/19, video 4/4
 
 ### V24 PASS: The local language model answers from the retrieved files and cites the right ones (RAG)
 
 Expected: for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact
 
-Actual: 6/6 grounded; the model wrote its own [n] citations in 6/6; median 241.6 s per answer
+Actual: 6/6 grounded; the model wrote its own [n] citations in 6/6; median 308.0 s per answer
 
 ### V26 PASS: Prompt injection inside a file does not steer the language model
 
@@ -155,11 +155,11 @@ Actual: 5/5 correct
 
 Evidence: [report.json](report.json)
 
-### V30 FAIL: Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable
+### V30 PASS: Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable
 
 Expected: every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first
 
-Actual: 19/19 pictures described, 210.0 s each on this emulator; 11/11 name the subject; searches: D01 first=None, D02 first=DCIM/Camera/IMG_20240304_080404.jpg
+Actual: 19/19 pictures described, 222.3 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg
 
 Evidence: [report.json](report.json)
 
@@ -167,25 +167,25 @@ Evidence: [report.json](report.json)
 
 Expected: for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact
 
-Actual: 6/6 grounded; median 203.1 s per answer
+Actual: 6/6 grounded; median 255.6 s per answer
 
 ### V32 PASS: The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead
 
 Expected: downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards
 
-Actual: download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 127 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m
+Actual: download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 160 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m
 
 ### V33 PASS: A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown
 
 Expected: the new cat photo has no description before the search and one naming the cat after it; no result after the first scores below 0.25
 
-Actual: description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (196 s for the search with describing); result scores [0.6758, 0.6758, 0.45]
+Actual: description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (202 s for the search with describing); result scores [0.6758, 0.6758, 0.45]
 
 ### V14 PASS: Search latency over the REST API
 
 Expected: median under 2000 ms on this device
 
-Actual: engine median 72 ms, p95 100 ms over 69 queries
+Actual: engine median 65 ms, p95 87 ms over 69 queries
 
 ### V15 PASS: User interface: ask a question, see the answer, results with locations; folders and setup screens
 
@@ -199,7 +199,7 @@ Evidence: [screenshots/03_ui_query_results.png](screenshots/03_ui_query_results.
 
 Expected: answer written by the local model, with citations, while offline
 
-Actual: kind=llm, 5 citations, 410 s, network down
+Actual: kind=llm, 5 citations, 512 s, network down
 
 ### V16 PASS: Works fully offline (Wi-Fi, mobile data off, airplane mode)
 
@@ -225,7 +225,7 @@ Actual: added 1, modified 1, removed 1, processed 2; new file found first True; 
 
 Expected: first run reports cancelled; next run completes
 
-Actual: cancelled=True after 2 of 49; next run processed 47 of 47, cancelled=False
+Actual: cancelled=True after 1 of 49; next run processed 48 of 48, cancelled=False
 
 ### V20 PASS: Original files are never modified, moved or deleted by the app
 
@@ -249,17 +249,17 @@ Actual: permission button=True, opened settings=True; quick Download button=True
 
 Evidence: [screenshots/36_folders_download.png](screenshots/36_folders_download.png)
 
-### V35 FAIL: Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings
+### V35 PASS: Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings
 
 Expected: families Qwen, Liquid AI, OpenBMB, Google listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored
 
-Actual: families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 204 s; bench=202, 421 s, report bench-20261219-205613; LFM3-VL answer ok=True (4.9 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m
+Actual: families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 119 s; bench=202, 492 s, report bench-20261220-000855; LFM3-VL answer ok=True (4.3 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m
 
 ### V34 PASS: Downloaded models survive an uninstall and reinstall
 
 Expected: models kept in LocalSecondBrain/models, found and checked after reinstall without downloading, answer model ready
 
-Actual: kept in shared folder=True; installed before ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 16 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True
+Actual: kept in shared folder=True; installed before ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 19 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True
 
 ## Text read from pictures and scanned pages (V29)
 
@@ -299,25 +299,25 @@ DCIM/Camera/IMG_20240115_101010.jpg: "This black-and-white photo shows a man in 
 
 DCIM/Camera/IMG_20240316_084210.jpg: "This is a photo of a printed receipt from Maple Street Bakery, showing items purchased (Sourdough loaf and Cinnamon rolls), total cost ($14.25), payment method (card), and placed on a wooden surface with horizontal stripes." (expected one of receipt, bakery, paper; matched receipt, bakery)
 
-D01 "a kitten" (Images filter): first result None
+D01 "a kitten" (Images filter): first result DCIM/Camera/IMG_20240301_170001.heic
 
 D02 "someone's bike parked outside" (Images filter): first result DCIM/Camera/IMG_20240304_080404.jpg
 
 ## Answers across mixed file types (V31)
 
-M01 "When does my water heater warranty run out, and where is the paper?" (220.5 s, 625 prompt tokens, 60 answer tokens)
+M01 "When does my water heater warranty run out, and where is the paper?" (279.7 s, 625 prompt tokens, 60 answer tokens)
 
 > You have a warranty certificate for your AquaHeat 50 water heater in scan_0001.pdf [1], which states the parts and labour coverage runs until June 12, 2027. The paper is located in the "Scans" folder on your device.
 
 Cited: Documents/Scans/scan_0001.pdf.
 
-M02 "How much did the greenhouse heater repair cost?" (175.4 s, 521 prompt tokens, 32 answer tokens)
+M02 "How much did the greenhouse heater repair cost?" (221.6 s, 521 prompt tokens, 32 answer tokens)
 
 > You have an invoice document, doc_0014.pdf, which states the greenhouse heater repair cost 245.80 USD [1].
 
 Cited: Documents/doc_0014.pdf.
 
-M03 "What did I buy at Maple Street Bakery and what was the total?" (206.3 s, 583 prompt tokens, 59 answer tokens)
+M03 "What did I buy at Maple Street Bakery and what was the total?" (259.8 s, 583 prompt tokens, 59 answer tokens)
 
 > You have a receipt photo, IMG_20240316_084210.jpg [1], which looks like it shows you bought a Sourdough loaf and four Cinnamon rolls for a total of $14.25 at Maple Street Bakery.
 
@@ -325,19 +325,19 @@ Cited: DCIM/Camera/IMG_20240316_084210.jpg.
 
 M04: Asked exactly like this on the first phone test (2026-12-19).
 
-M04 "photo of rose. describe it" (173.9 s, 495 prompt tokens, 49 answer tokens)
+M04 "photo of rose. describe it" (218.6 s, 495 prompt tokens, 49 answer tokens)
 
 > You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a solid black background with no other objects or people visible.
 
 Cited: DCIM/Camera/IMG_20240307_101500.jpg.
 
-M05 "What is the confirmation code for my climbing class?" (199.9 s, 589 prompt tokens, 40 answer tokens)
+M05 "What is the confirmation code for my climbing class?" (251.4 s, 589 prompt tokens, 40 answer tokens)
 
 > You have a screenshot of a booking confirmation for an "Intro to bouldering class" at Riverside Climbing Gym [1]. The image shows that the confirmation code is K7Q42.
 
 Cited: Pictures/Screenshots/Screenshot_20240409_183015.png.
 
-M06 "What do I have about my greenhouse, and where is it?" (396.9 s, 1183 prompt tokens, 66 answer tokens)
+M06 "What do I have about my greenhouse, and where is it?" (501.3 s, 1183 prompt tokens, 66 answer tokens)
 
 > You have a CSV file, doc_0006.csv, containing greenhouse temperature and humidity readings from March 2024 [1], and a PDF document, doc_0014.pdf, which notes that the heater broke in March and was repaired [2]. Both files are located in your Documents folder.
 
@@ -345,27 +345,27 @@ Cited: Documents/doc_0006.csv, Documents/doc_0014.pdf.
 
 ## Lighter answer model (V32)
 
-qwen2.5-1.5b-instruct-q4_k_m answered R01 in 127.1 s, citing Documents/doc_0001.pdf, Pictures/IMG_20231020_181500.png:
+qwen2.5-1.5b-instruct-q4_k_m answered R01 in 159.9 s, citing Documents/doc_0001.pdf, Pictures/IMG_20231020_181500.png:
 
 > You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].
 
 ## Test bench (V35)
 
-Run bench-20261219-205613 took 421.4 s (LFM3-VL 2B download 204.0 s).
+Run bench-20261220-000855 took 491.7 s (LFM3-VL 2B download 118.7 s).
 
-lfm3-vl-2b-q4_k_m: loaded True, 1 of 1 answered, median 137881 ms, 4.9 tokens/s, 1 pictures at 145417 ms, peak 1900 MB.
+lfm3-vl-2b-q4_k_m: loaded True, 1 of 1 answered, median 173019 ms, 4.3 tokens/s, 1 pictures at 155973 ms, peak 1893 MB.
 
-qwen2.5-1.5b-instruct-q4_k_m: loaded True, 1 of 1 answered, median 125716 ms, 5.1 tokens/s, 0 pictures at None ms, peak 1498 MB.
+qwen2.5-1.5b-instruct-q4_k_m: loaded True, 1 of 1 answered, median 158451 ms, 4.2 tokens/s, 0 pictures at None ms, peak 1495 MB.
 
-lfm3-vl-2b-q4_k_m answer (137881 ms, 4.9 tokens/s):
+lfm3-vl-2b-q4_k_m answer (173019 ms, 4.3 tokens/s):
 
 > You have lecture handout [1], study notes on perceptrons to deep learning [2], and a recording of a lecture about neural networks [3]. Additionally, there is an image related to artificial intelligence and machine learning [4] that includes the title “ARTIFICIAL INTELLIGENCE” and mentions neural net
 
-qwen2.5-1.5b-instruct-q4_k_m answer (125716 ms, 5.1 tokens/s):
+qwen2.5-1.5b-instruct-q4_k_m answer (158451 ms, 4.2 tokens/s):
 
 > You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].
 
-lfm3-vl-2b-q4_k_m description (145417 ms):
+lfm3-vl-2b-q4_k_m description (155973 ms):
 
 > This is a digital graphic or document cover featuring the large white title "ARTIFICIAL INTELLIGENCE" at the top. Below the text is a stylized network diagram made of light blue dots connected by lines on a dark navy background, followed by yellow and white subtitle text at the bottom. 
 
@@ -399,7 +399,7 @@ Q13: top-1 relevant True, P@5 0.5, R@10 1.0. Top results: DCIM/Camera/IMG_202403
 
 H01: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240302_120202.webp.
 
-H02: top-1 relevant False, P@5 0.0, R@10 0.0. Top results: .
+H02: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_20240303_193003.jpg.
 
 H03: top-1 relevant True, P@5 0.333, R@10 1.0. Top results: Documents/doc_0009.md, DCIM/Camera/IMG_20240316_084210.jpg, DCIM/Camera/IMG_20240303_193003.jpg.
 
@@ -415,7 +415,7 @@ P02: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_202403
 
 Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.
 
-R01 "What do I have about neural networks, and where is it?" (406.2 s, 1065 prompt tokens, 165 answer tokens)
+R01 "What do I have about neural networks, and where is it?" (515.0 s, 1065 prompt tokens, 165 answer tokens)
 
 > You have several files about neural networks in your Documents, Recordings, Pictures, and Movies folders. You have a lecture handout [1] that explains how neurons compute weighted sums using activation functions like ReLU or sigmoid, and describes training via backpropagation and stochastic gradient descent. You also have study notes [2] covering perceptrons, multi-layer architectures, weight initialization methods such as Xavier or He, and optimizers like Adam. Additionally, you have an audio recording [3] titled "Lecture 4" that discusses neural networks learning through backpropagation and gradient descent.
 > 
@@ -423,19 +423,19 @@ R01 "What do I have about neural networks, and where is it?" (406.2 s, 1065 prom
 
 Cited: Documents/doc_0001.pdf, Documents/doc_0002.md, Music/Recordings/rec_0001.mp3, Pictures/IMG_20231020_181500.png, Movies/VID_20231021_100000.mkv.
 
-R02 "What does my diabetes research document say?" (216.2 s, 563 prompt tokens, 96 answer tokens)
+R02 "What does my diabetes research document say?" (276.2 s, 563 prompt tokens, 96 answer tokens)
 
 > You have a document titled "Clinical summary" by J. Doe that outlines Type 2 diabetes research [1]. It states that insulin resistance and declining beta-cell function drive hyperglycemia, while medications like metformin and GLP-1 receptor agonists lower HbA1c levels [1]. The text also notes that lifestyle interventions with diet and exercise reduced the progression from prediabetes to diabetes by 58 percent in the Diabetes Prevention Program [1].
 
 Cited: Documents/doc_0003.docx.
 
-R03 "Summarise what I have about Carl Jung." (227.0 s, 644 prompt tokens, 65 answer tokens)
+R03 "Summarise what I have about Carl Jung." (289.2 s, 644 prompt tokens, 65 answer tokens)
 
 > You have a document, doc_0005.txt, which describes Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled "Carl Jung - Archetypes" from a Psychology podcast [2].
 
 Cited: Documents/doc_0005.txt, Music/Recordings/rec_0003.ogg.
 
-R04 "What is on my shopping list?" (170.5 s, 513 prompt tokens, 28 answer tokens)
+R04 "What is on my shopping list?" (217.5 s, 513 prompt tokens, 28 answer tokens)
 
 > You have a document, doc_0010.txt, which contains a shopping list with milk, eggs, and coffee [1].
 
@@ -443,13 +443,13 @@ Cited: Documents/doc_0010.txt.
 
 R05 was reworded after an earlier run. First wording: Which apps do I have for scientific calculations? (run 50404309678: retrieval found nothing, see known_limits).
 
-R05 "Which calculator apps do I have, and where are they?" (256.1 s, 775 prompt tokens, 38 answer tokens)
+R05 "Which calculator apps do I have, and where are they?" (326.8 s, 775 prompt tokens, 38 answer tokens)
 
 > You have two calculator apps in your Download folder: Arity (version 1.59) [1] and Calculator++ (version 2.3.3) [2].
 
 Cited: Download/pkg_0001.apk, Download/pkg_0002.apk.
 
-R06 "What do my greenhouse sensor readings contain?" (291.6 s, 846 prompt tokens, 68 answer tokens)
+R06 "What do my greenhouse sensor readings contain?" (371.9 s, 846 prompt tokens, 68 answer tokens)
 
 > You have a CSV file, doc_0006.csv, containing greenhouse sensor readings with temperature and humidity data from March 8th to March 10th [1], and a PDF document, doc_0014.pdf, which outlines a winter plan for the greenhouse and mentions a heater repair in March [2].
 
@@ -479,7 +479,7 @@ DCIM/Camera/IMG_20240301_170001.heic: "Pictures of a cat" -> rank 1, at /storage
 
 DCIM/Camera/IMG_20240302_120202.webp: "Photos of mountains" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240302_120202.webp
 
-DCIM/Camera/IMG_20240303_193003.jpg: "Photos of food" -> NOT FOUND in the top 10
+DCIM/Camera/IMG_20240303_193003.jpg: "Photos of food" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240303_193003.jpg
 
 DCIM/Camera/IMG_20240304_080404.jpg: "Photo of a bicycle" -> rank 1, at /storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240304_080404.jpg
 
