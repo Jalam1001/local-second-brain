@@ -25,6 +25,11 @@ jobs:
           - { family: minicpm-v-4.6, main: minicpm-v-4.6-q4_k_m, proj: minicpm-v-4.6-mmproj }
           - { family: minicpm5-2b, nothink: '1', main: minicpm5-2b-q4_k_m, proj: "" }
           - { family: gemma-4-e2b, main: gemma-4-e2b-q4_k_m, proj: gemma-4-e2b-mmproj }
+          - { family: llama-3.2-3b, main: llama-3.2-3b-q4_k_m, proj: "" }
+          - { family: phi-4-mini, main: phi-4-mini-q4_k_m, proj: "" }
+          - { family: smollm3-3b, main: smollm3-3b-q4_k_m, proj: "" }
+          - { family: granite-4.2-3b, main: granite-4.2-3b-q4_k_m, proj: "" }
+          - { family: ministral-3-3b, main: ministral-3-3b-q4_k_m, proj: ministral-3-3b-mmproj }
     steps:
       - uses: actions/checkout@v4
         if: inputs.families == '' || contains(format(' {0} ', inputs.families), format(' {0} ', matrix.family))

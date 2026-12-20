@@ -33,6 +33,14 @@ MODELS = [
     # repository needs a sign-in to accept its licence, so the most downloaded GGUF conversion is used.
     ("hy-mt2-1.8b-q4_k_m", "tencent/Hy-MT2-1.8B-GGUF", "Hy-MT2-1.8B-Q4_K_M.gguf", "Apache-2.0"),
     ("translategemma-4b-q4_k_m", "mradermacher/translategemma-4b-it-GGUF", "translategemma-4b-it.Q4_K_M.gguf", "Gemma Terms of Use"),
+    # Popular models from other makers, pre-listed under "Popular on Hugging Face" in v0.3.0 (most downloaded GGUF
+    # of each, Dec 20, tools/hf-probe); each probed with the app's llama.cpp before it is listed.
+    ("llama-3.2-3b-q4_k_m", "bartowski/Llama-3.2-3B-Instruct-GGUF", "Llama-3.2-3B-Instruct-Q4_K_M.gguf", "Llama 3.2 Community License"),
+    ("phi-4-mini-q4_k_m", "unsloth/Phi-4-mini-instruct-GGUF", "Phi-4-mini-instruct-Q4_K_M.gguf", "MIT"),
+    ("smollm3-3b-q4_k_m", "ggml-org/SmolLM3-3B-GGUF", "SmolLM3-Q4_K_M.gguf", "Apache-2.0"),
+    ("granite-4.2-3b-q4_k_m", "ibm-granite/granite-4.2-3b-GGUF", "granite-4.2-3b-Q4_K_M.gguf", "Apache-2.0"),
+    ("ministral-3-3b-q4_k_m", "unsloth/Ministral-3-3B-Instruct-2512-GGUF", "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf", "Apache-2.0"),
+    ("ministral-3-3b-mmproj", "unsloth/Ministral-3-3B-Instruct-2512-GGUF", "mmproj-F16.gguf", "Apache-2.0"),
 ]
 
 
