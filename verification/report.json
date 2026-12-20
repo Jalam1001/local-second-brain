@@ -32,7 +32,7 @@
   "metrics": {
     "apk_bytes": 89749094,
     "model_bytes": 199721978,
-    "model_install_seconds": 24.9,
+    "model_install_seconds": 24.7,
     "llm_files": [
       {
         "file": "Qwen3.5-4B-Q4_K_M.gguf",
@@ -49,16 +49,16 @@
     "describe_status": "on",
     "llm_model": "qwen3.5-4b-q4_k_m",
     "llm_bytes": 3413361504,
-    "llm_install_seconds": 306.6,
+    "llm_install_seconds": 256.8,
     "describe_total": 19,
     "described": 19,
     "describe_failed": 0,
-    "describe_seconds_total": 3269.3,
-    "describe_seconds_per_picture": 172.1,
-    "index_seconds": 27.7,
+    "describe_seconds_total": 2829.9,
+    "describe_seconds_per_picture": 148.9,
+    "index_seconds": 25.8,
     "index_files": 49,
-    "peak_pss_mb": 4423,
-    "files_per_minute": 106.2,
+    "peak_pss_mb": 4419,
+    "files_per_minute": 114.0,
     "database_bytes": 994048,
     "chunks": 142,
     "vectors": {
@@ -191,14 +191,13 @@
       },
       "Q13": {
         "top": [
-          "DCIM/Camera/IMG_20240301_170001.heic",
-          "DCIM/Camera/IMG_20240210_091233.jpg"
+          "DCIM/Camera/IMG_20240301_170001.heic"
         ],
-        "precision_at_5": 0.5,
+        "precision_at_5": 1.0,
         "recall_at_10": 1.0,
         "top1_relevant": true,
         "found": true,
-        "answer": "You have 2 files about \"cat\": 2 images. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240301_170001.heic and IMG_20240210_091233.jpg."
+        "answer": "You have 1 file about \"cat\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240301_170001.heic."
       },
       "H01": {
         "top": [
@@ -275,7 +274,7 @@
         "answer": "You have 1 file about \"red rose\": 1 image. In /storage/emulated/0/LSBTest/DCIM/Camera: IMG_20240307_101500.jpg."
       }
     },
-    "mean_precision_at_5": 0.903,
+    "mean_precision_at_5": 0.93,
     "mean_recall_at_10": 1.0,
     "top1_correct": "19/19",
     "heldout_top1_correct": "5/5",
@@ -578,14 +577,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 342.4,
-        "peak_pss_mb": 4409,
+        "seconds": 309.3,
+        "peak_pss_mb": 4406,
         "prompt_tokens": 1065,
         "output_tokens": 165,
-        "prefill_ms": 277798,
-        "generate_ms": 64439,
-        "prefill_tokens_per_s": 3.8337,
-        "output_tokens_per_s": 2.5606
+        "prefill_ms": 249369,
+        "generate_ms": 59806,
+        "prefill_tokens_per_s": 4.2708,
+        "output_tokens_per_s": 2.7589
       },
       {
         "id": "R02",
@@ -599,14 +598,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 182.8,
-        "peak_pss_mb": 4392,
+        "seconds": 166.9,
+        "peak_pss_mb": 4388,
         "prompt_tokens": 563,
         "output_tokens": 96,
-        "prefill_ms": 146659,
-        "generate_ms": 35986,
-        "prefill_tokens_per_s": 3.8388,
-        "output_tokens_per_s": 2.6677
+        "prefill_ms": 132894,
+        "generate_ms": 33925,
+        "prefill_tokens_per_s": 4.2365,
+        "output_tokens_per_s": 2.8298
       },
       {
         "id": "R03",
@@ -621,14 +620,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 191.4,
-        "peak_pss_mb": 4392,
+        "seconds": 176.7,
+        "peak_pss_mb": 4388,
         "prompt_tokens": 644,
         "output_tokens": 65,
-        "prefill_ms": 167029,
-        "generate_ms": 24241,
-        "prefill_tokens_per_s": 3.8556,
-        "output_tokens_per_s": 2.6814
+        "prefill_ms": 152964,
+        "generate_ms": 23641,
+        "prefill_tokens_per_s": 4.2101,
+        "output_tokens_per_s": 2.7495
       },
       {
         "id": "R04",
@@ -642,14 +641,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 143.4,
-        "peak_pss_mb": 4391,
+        "seconds": 131.7,
+        "peak_pss_mb": 4388,
         "prompt_tokens": 513,
         "output_tokens": 28,
-        "prefill_ms": 132724,
-        "generate_ms": 10525,
-        "prefill_tokens_per_s": 3.8652,
-        "output_tokens_per_s": 2.6603
+        "prefill_ms": 121628,
+        "generate_ms": 9988,
+        "prefill_tokens_per_s": 4.2178,
+        "output_tokens_per_s": 2.8034
       },
       {
         "id": "R05",
@@ -664,14 +663,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 215.4,
-        "peak_pss_mb": 4392,
+        "seconds": 196.6,
+        "peak_pss_mb": 4388,
         "prompt_tokens": 775,
         "output_tokens": 38,
-        "prefill_ms": 200886,
-        "generate_ms": 14342,
-        "prefill_tokens_per_s": 3.8579,
-        "output_tokens_per_s": 2.6496
+        "prefill_ms": 182644,
+        "generate_ms": 13797,
+        "prefill_tokens_per_s": 4.2432,
+        "output_tokens_per_s": 2.7542
       },
       {
         "id": "R06",
@@ -686,23 +685,23 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 245.1,
-        "peak_pss_mb": 4391,
+        "seconds": 225.8,
+        "peak_pss_mb": 4388,
         "prompt_tokens": 846,
         "output_tokens": 68,
-        "prefill_ms": 219100,
-        "generate_ms": 25895,
-        "prefill_tokens_per_s": 3.8613,
-        "output_tokens_per_s": 2.626
+        "prefill_ms": 201136,
+        "generate_ms": 24578,
+        "prefill_tokens_per_s": 4.2061,
+        "output_tokens_per_s": 2.7667
       }
     ],
     "rag_cited_by_model": "6/6",
-    "llm_answer_seconds_median": 203.4,
-    "llm_prefill_tokens_per_s_median": 3.9,
-    "llm_output_tokens_per_s_median": 2.7,
+    "llm_answer_seconds_median": 186.6,
+    "llm_prefill_tokens_per_s_median": 4.2,
+    "llm_output_tokens_per_s_median": 2.8,
     "llm_prompt_tokens_median": 709.5,
-    "llm_peak_pss_mb": 4409,
-    "llm_load_ms": 512,
+    "llm_peak_pss_mb": 4406,
+    "llm_load_ms": 533,
     "llm_threads": 4,
     "rag_not_found": [
       {
@@ -995,14 +994,14 @@
           "Documents/Scans/scan_0001.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 184.1,
-        "peak_pss_mb": 4401,
+        "seconds": 168.7,
+        "peak_pss_mb": 4398,
         "prompt_tokens": 625,
         "output_tokens": 60,
-        "prefill_ms": 161586,
-        "generate_ms": 22370,
-        "prefill_tokens_per_s": 3.8679,
-        "output_tokens_per_s": 2.6822
+        "prefill_ms": 148228,
+        "generate_ms": 20368,
+        "prefill_tokens_per_s": 4.2165,
+        "output_tokens_per_s": 2.9458
       },
       {
         "id": "M02",
@@ -1014,14 +1013,14 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 147.2,
-        "peak_pss_mb": 4392,
+        "seconds": 132.7,
+        "peak_pss_mb": 4389,
         "prompt_tokens": 521,
         "output_tokens": 32,
-        "prefill_ms": 134889,
-        "generate_ms": 12172,
-        "prefill_tokens_per_s": 3.8624,
-        "output_tokens_per_s": 2.629
+        "prefill_ms": 121424,
+        "generate_ms": 11130,
+        "prefill_tokens_per_s": 4.2907,
+        "output_tokens_per_s": 2.8751
       },
       {
         "id": "M03",
@@ -1033,33 +1032,33 @@
           "DCIM/Camera/IMG_20240316_084210.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 173.8,
-        "peak_pss_mb": 4392,
+        "seconds": 161.6,
+        "peak_pss_mb": 4389,
         "prompt_tokens": 583,
         "output_tokens": 59,
-        "prefill_ms": 151271,
-        "generate_ms": 22354,
-        "prefill_tokens_per_s": 3.854,
-        "output_tokens_per_s": 2.6393
+        "prefill_ms": 139795,
+        "generate_ms": 21704,
+        "prefill_tokens_per_s": 4.1704,
+        "output_tokens_per_s": 2.7184
       },
       {
         "id": "M04",
         "question": "photo of rose. describe it",
         "first_worded": "Asked exactly like this on the first phone test (2026-12-19)",
-        "answer": "You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a solid black background. The image is identified as a \"Red rose (Kardinal)\" hybrid tea rose raised by R.Kordes in Germany, and it contains no other objects or people visible.",
+        "answer": "You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a solid black background with no other objects or people visible.",
         "kind": "llm",
         "cited": [
           "DCIM/Camera/IMG_20240307_101500.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 178.9,
-        "peak_pss_mb": 4392,
-        "prompt_tokens": 574,
-        "output_tokens": 77,
-        "prefill_ms": 149673,
-        "generate_ms": 29072,
-        "prefill_tokens_per_s": 3.835,
-        "output_tokens_per_s": 2.6486
+        "seconds": 133.7,
+        "peak_pss_mb": 4388,
+        "prompt_tokens": 495,
+        "output_tokens": 49,
+        "prefill_ms": 116586,
+        "generate_ms": 17019,
+        "prefill_tokens_per_s": 4.2458,
+        "output_tokens_per_s": 2.8791
       },
       {
         "id": "M05",
@@ -1071,14 +1070,14 @@
           "Pictures/Screenshots/Screenshot_20240409_183015.png"
         ],
         "cited_by_model": true,
-        "seconds": 167.6,
-        "peak_pss_mb": 4392,
+        "seconds": 151.8,
+        "peak_pss_mb": 4389,
         "prompt_tokens": 589,
         "output_tokens": 40,
-        "prefill_ms": 152472,
-        "generate_ms": 14972,
-        "prefill_tokens_per_s": 3.863,
-        "output_tokens_per_s": 2.6717
+        "prefill_ms": 137545,
+        "generate_ms": 14098,
+        "prefill_tokens_per_s": 4.2822,
+        "output_tokens_per_s": 2.8373
       },
       {
         "id": "M06",
@@ -1091,20 +1090,20 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 334.1,
-        "peak_pss_mb": 4392,
+        "seconds": 302.6,
+        "peak_pss_mb": 4389,
         "prompt_tokens": 1183,
         "output_tokens": 66,
-        "prefill_ms": 308392,
-        "generate_ms": 25621,
-        "prefill_tokens_per_s": 3.836,
-        "output_tokens_per_s": 2.576
+        "prefill_ms": 278896,
+        "generate_ms": 23571,
+        "prefill_tokens_per_s": 4.2417,
+        "output_tokens_per_s": 2.8001
       }
     ],
     "light_model": {
       "model": "qwen2.5-1.5b-instruct-q4_k_m",
-      "seconds": 106.1,
-      "peak_pss_mb": 2031,
+      "seconds": 95.5,
+      "peak_pss_mb": 2028,
       "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
       "cited": [
         "Documents/doc_0001.pdf",
@@ -1113,23 +1112,44 @@
       "describe_status_with_light_model": "selected model cannot see pictures",
       "prompt_tokens": 1035,
       "output_tokens": 49,
-      "prefill_ms": 97550,
-      "generate_ms": 8177,
-      "prefill_tokens_per_s": 10.6099,
-      "output_tokens_per_s": 5.9924
+      "prefill_ms": 87527,
+      "generate_ms": 7586,
+      "prefill_tokens_per_s": 11.8249,
+      "output_tokens_per_s": 6.4593
     },
     "describe_on_demand": {
-      "seconds": 161.0,
+      "seconds": 139.9,
       "description": "This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the background.",
       "result_scores": [
         0.6758,
-        0.6758,
-        0.45
+        0.6758
       ]
     },
     "query_ms_median": 64,
-    "query_ms_p95": 85,
-    "query_wall_ms_median": 70,
+    "query_ms_p95": 89,
+    "query_wall_ms_median": 76,
+    "pictures_by_look": {
+      "page": [
+        "/storage/emulated/0/LSBRoseTest/IMG_20240610_120000.png",
+        "/storage/emulated/0/LSBRoseTest/rose_notes.txt",
+        "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg"
+      ],
+      "photo_of_a_red_rose": [
+        "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+        "/storage/emulated/0/LSBRoseTest/IMG_20240610_120000.png"
+      ],
+      "rose_pictures_filter": [
+        "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+        "/storage/emulated/0/LSBRoseTest/IMG_20240610_120000.png"
+      ],
+      "rose_plain": [
+        "/storage/emulated/0/LSBTest/DCIM/Camera/IMG_20240307_101500.jpg",
+        "/storage/emulated/0/LSBRoseTest/IMG_20240610_120000.png",
+        "/storage/emulated/0/LSBRoseTest/rose_notes.txt",
+        "/storage/emulated/0/LSBTest/Documents/doc_0002.md",
+        "/storage/emulated/0/LSBTest/Documents/doc_0008.txt"
+      ]
+    },
     "folder_mode": {
       "folder": "/storage/emulated/0/LSBTest/Pictures/Screenshots",
       "files_on_device": [
@@ -1145,39 +1165,39 @@
       "answer": "The folder Screenshots (/storage/emulated/0/LSBTest/Pictures/Screenshots) has 3 files: 3 images.\n\n1. Screenshot_20240311_101512.png: This is a screenshot of Python code displayed on a dark-themed IDE, showing a `train` function that uses PyTorch for model training with Adam optimizer and cross-entropy loss. The left sidebar lists project files like... Text in it: \"src T def train(model\uff0c loader,epochs=10): main.py optimizer =...\"\n2. Screenshot_20240402_220341.png: This is a screenshot of a code editor displaying Kotlin programming code, including a `main` function that generates prime numbers and the beginning of a `Cache` class definition. The interface shows syntax highlighting... Text in it: \"src H fun main() main.py val primes = generateSequence(2) { it + model.py...\"\n3. Screenshot_20240409_183015.png: This is a screenshot of a booking confirmation message for an \u201cIntro to bouldering class\u201d at Riverside Climbing Gym, scheduled for Saturday 13 April at 10:00, with confirmation code K7Q42 and a note to bring indoor... Text in it: \"9:41 Booking confi rmed Riverside Climbing Gym Intro to bouldering class...\""
     },
     "bench": {
-      "report": "bench-20261220-102946",
-      "seconds": 350.8,
-      "download_seconds": 136.9,
+      "report": "bench-20261220-145054",
+      "seconds": 300.8,
+      "download_seconds": 111.7,
       "summary": [
         {
           "model": "lfm3-vl-2b-q4_k_m",
           "loaded": true,
-          "load_ms": 587,
+          "load_ms": 661,
           "answers": 1,
           "answers_asked": 1,
-          "answer_ms_median": 115494,
-          "output_tokens_per_s_median": 6.2,
+          "answer_ms_median": 106297,
+          "output_tokens_per_s_median": 6.5,
           "cites_first_result": 1,
           "cited_by_model": 1,
           "descriptions": 1,
-          "describe_ms_median": 125155,
-          "peak_memory_mb": 1865,
+          "describe_ms_median": 91530,
+          "peak_memory_mb": 1864,
           "rated": 0,
           "rating_score": null
         },
         {
           "model": "qwen2.5-1.5b-instruct-q4_k_m",
           "loaded": true,
-          "load_ms": 1110,
+          "load_ms": 990,
           "answers": 1,
           "answers_asked": 1,
-          "answer_ms_median": 105850,
-          "output_tokens_per_s_median": 5.9,
+          "answer_ms_median": 97835,
+          "output_tokens_per_s_median": 6.1,
           "cites_first_result": 1,
           "cited_by_model": 1,
           "descriptions": 0,
           "describe_ms_median": null,
-          "peak_memory_mb": 1446,
+          "peak_memory_mb": 1461,
           "rated": 0,
           "rating_score": null
         }
@@ -1186,32 +1206,32 @@
         {
           "model": "lfm3-vl-2b-q4_k_m",
           "text": "You have lecture handout [1], study notes on perceptrons to deep learning [2], and a recording of a lecture about neural networks [3]. Additionally, there is an image related to artificial intelligence and machine learning [4] that includes the title \u201cARTIFICIAL INTELLIGENCE\u201d and mentions neural net",
-          "ms": 115494,
-          "tps": 6.2
+          "ms": 106297,
+          "tps": 6.5
         },
         {
           "model": "qwen2.5-1.5b-instruct-q4_k_m",
           "text": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
-          "ms": 105850,
-          "tps": 5.9
+          "ms": 97835,
+          "tps": 6.1
         }
       ],
       "descriptions": [
         {
           "model": "lfm3-vl-2b-q4_k_m",
-          "text": "This is a digital graphic or document cover featuring the large white title \"ARTIFICIAL INTELLIGENCE\" at the top. Below the text is a stylized network diagram made of light blue dots connected by lines on a dark navy background, followed by yellow and white subtitle text at the bottom. \n\nNote: The i",
-          "ms": 125155
+          "text": "This image shows a white background with three mathematical equations written in black text, including probability notation, an integral equal to square root pi, and an infinite series sum equal to pi squared over six. It appears to be a digital screenshot of math formulas, likely from a textbook or",
+          "ms": 91530
         }
       ]
     },
-    "models_kept_check_seconds": 15.4
+    "models_kept_check_seconds": 15.2
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "89.7 MB, sha256 d8e8db8f95abc5cb...",
+      "actual": "89.7 MB, sha256 9e5d18359851ffc4...",
       "status": "PASS",
       "evidence": []
     },
@@ -1245,7 +1265,7 @@
       "id": "V22",
       "objective": "In-app download of the local language model with SHA-256 verification",
       "expected": "qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready",
-      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 307 s",
+      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 257 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1269,7 +1289,7 @@
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
       "expected": "49 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 28 s, peak PSS 4423 MB, hidden indexed=False",
+      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 26 s, peak PSS 4419 MB, hidden indexed=False",
       "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
@@ -1287,7 +1307,7 @@
       "id": "V09",
       "objective": "Natural-language queries return the relevant files (semantic documents and images)",
       "expected": "every query: top result relevant, recall@10 at least 0.5, category filters respected",
-      "actual": "top-1 correct 19/19, mean P@5 0.90, mean R@10 1.00",
+      "actual": "top-1 correct 19/19, mean P@5 0.93, mean R@10 1.00",
       "status": "PASS",
       "evidence": []
     },
@@ -1343,7 +1363,7 @@
       "id": "V24",
       "objective": "The local language model answers from the retrieved files and cites the right ones (RAG)",
       "expected": "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 203.4 s per answer",
+      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 186.6 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1377,7 +1397,7 @@
       "id": "V30",
       "objective": "Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable",
       "expected": "every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first",
-      "actual": "19/19 pictures described, 172.1 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
+      "actual": "19/19 pictures described, 148.9 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
       "status": "PASS",
       "evidence": [
         "report.json"
@@ -1387,7 +1407,7 @@
       "id": "V31",
       "objective": "Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model",
       "expected": "for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact",
-      "actual": "6/6 grounded; median 176.4 s per answer",
+      "actual": "6/6 grounded; median 156.7 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1395,7 +1415,7 @@
       "id": "V32",
       "objective": "The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead",
       "expected": "downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards",
-      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 106 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
+      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 95 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
       "status": "PASS",
       "evidence": []
     },
@@ -1403,7 +1423,7 @@
       "id": "V33",
       "objective": "A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown",
       "expected": "the new cat photo has no description before the search and one naming the cat after it; no result after the first scores below 0.25",
-      "actual": "description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (161 s for the search with describing); result scores [0.6758, 0.6758, 0.45]",
+      "actual": "description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (140 s for the search with describing); result scores [0.6758, 0.6758]",
       "status": "PASS",
       "evidence": []
     },
@@ -1411,7 +1431,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 64 ms, p95 85 ms over 69 queries",
+      "actual": "engine median 64 ms, p95 89 ms over 69 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -1433,7 +1453,7 @@
       "id": "V27",
       "objective": "The language model answers with the network off",
       "expected": "answer written by the local model, with citations, while offline",
-      "actual": "kind=llm, 5 citations, 344 s, network down",
+      "actual": "kind=llm, 5 citations, 310 s, network down",
       "status": "PASS",
       "evidence": []
     },
@@ -1498,6 +1518,14 @@
       "evidence": []
     },
     {
+      "id": "V40",
+      "objective": "A request for pictures finds pictures that show the thing, not pages or notes with its name",
+      "expected": "the rose photo first; the photo of a page about a rose and the note about roses left out; a plain question still finds both",
+      "actual": "page found by its words=True; 'photo of a red rose': rose photo in top 3 and no page or note=False; 'rose' with Pictures: False; plain 'rose' finds the page or note=True",
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
       "id": "V39",
       "objective": "Folder mode: a request about every file in a folder lists and describes each file there",
       "expected": "kind folder, exactly the folder's files, one line each; several folders listed: asks which; a topic question stays a search; the app shows it",
@@ -1511,7 +1539,7 @@
       "id": "V37",
       "objective": "An answer being written can be stopped; the search results stay",
       "expected": "Stop shows while writing; after Stop the app is back within 2 minutes with the results, a note, no written answer, and can be asked again",
-      "actual": "Stop offered=True; back in 37 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True",
+      "actual": "Stop offered=True; back in 33 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True",
       "status": "PASS",
       "evidence": [
         "screenshots/37_writing_with_stop.png",
@@ -1532,7 +1560,7 @@
       "id": "V35",
       "objective": "Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings",
       "expected": "families Qwen, Liquid AI, OpenBMB, Google listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored",
-      "actual": "families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 137 s; bench=202, 351 s, report bench-20261220-102946; LFM3-VL answer ok=True (6.2 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m",
+      "actual": "families ['Google', 'Liquid AI', 'OpenBMB', 'Qwen']; download=202 in 112 s; bench=202, 301 s, report bench-20261220-145054; LFM3-VL answer ok=True (6.5 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m",
       "status": "PASS",
       "evidence": []
     },
@@ -1545,5 +1573,5 @@
       "evidence": []
     }
   ],
-  "generated_at": "2026-12-20T10:35:58Z"
+  "generated_at": "2026-12-20T14:56:15Z"
 }
