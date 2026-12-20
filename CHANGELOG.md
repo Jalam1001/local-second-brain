@@ -16,6 +16,8 @@ A Stop button appears next to Ask while pictures are being described or the answ
 
 Folder mode: a question about every file, or about a named folder ("describe each file in second_brain", "list all pictures in Holidays"), lists every indexed file of that folder with a line on each, taken from what the index already holds: the picture description, text read in the picture, or the start of a document with its title and page count. Pictures without a description yet are described in the app five at a time, and Stop ends that. When several folders are listed and the question names none, the app asks which one.
 
+A new look: a calm blue and grey palette in light and dark mode, a title bar, the four tabs at the bottom with icons, each part of a screen in its own card, and the common folders as chips. Features and text sizes are unchanged. Stop now takes effect within seconds also while the model is still reading a long prompt.
+
 Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.
 
 Every build gets a higher version number, so a newer APK installs as an update over an older one.
