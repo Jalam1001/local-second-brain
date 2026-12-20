@@ -51,7 +51,7 @@ jobs:
           cp app/android/build/outputs/apk/release/app-release.apk "local-second-brain-$TAG.apk"
           sha256sum "local-second-brain-$TAG.apk" > "local-second-brain-$TAG.apk.sha256"
           files="local-second-brain-$TAG.apk local-second-brain-$TAG.apk.sha256"
-          [ -f verification/REPORT.md ] && cp verification/REPORT.md "verification-report-$TAG.md" && files="$files verification-report-$TAG.md"
+          [ -f verification/REPORT.md ] && { cp verification/REPORT.md "verification-report-$TAG.md"; [ -f verification/REAL-DEVICE.md ] && { printf '\n\n' >> "verification-report-$TAG.md"; cat verification/REAL-DEVICE.md >> "verification-report-$TAG.md"; }; files="$files verification-report-$TAG.md"; }
           # The test dataset, frozen with this release: copy it to a phone to run the same searches.
           # Photos and APKs keep their own licences, listed in ATTRIBUTION.md inside the zip.
           ( cd ~/lsb-dataset && cp "$GITHUB_WORKSPACE/tools/dataset/queries.json" . && \

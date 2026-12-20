@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not released yet)
+## 0.2.0 (2026-12-20)
 
 Replaces 0.1.1, which was never released; everything listed under 0.1.1 is part of 0.2.0.
 
@@ -23,6 +23,10 @@ Pictures by what they show: a question about photos, pictures or images ("photos
 Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.
 
 Every build gets a higher version number, so a newer APK installs as an update over an older one.
+
+Second phone round (OnePlus 8 Pro, measured by the tester, on Download/second_brain with 38 of the tester's own pictures and one book-length PDF): text in the pictures was read, Qwen3.5 4B wrote an answer in 273 s at 3.4 tokens per second and described pictures at about 40 to 54 s each; the stale index (80 files shown for 39), the missing Stop button and the "describe each file" request found there are fixed in this release. On the picture-only build the tester found relevance correct, switched to a 2B answer model for speed, and still saw rose results for files that contain the word rose (see Known issues).
+
+Known issues. On the tester's phone, files that contain the word "rose" still came up in a rose search on the picture-only build; it is not recorded whether the question used a picture word or the Pictures filter, which is where words are left out (emulator check V40 passes). To be looked at after 0.2.0. Qwen3.5 4B is slow on a OnePlus 8 Pro (3.4 tokens per second); the 2B models are faster.
 
 First phone results (OnePlus 8 Pro, measured by the tester; the picture had been described at indexing time by Qwen3.5 4B, and each model then wrote the answer from that description): for "find rose image describe it", each model found only the right rose and described it correctly. Qwen3.5 4B 74 s, LFM3-VL 2B 51.8 s at 9.8 tokens per second, MiniCPM-V 4.6 33.6 s at 12.9 tokens per second.
 

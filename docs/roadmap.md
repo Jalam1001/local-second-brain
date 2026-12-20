@@ -8,6 +8,7 @@ v0.2.0 became the model-library release after the phone tests: answer models fro
 
 Next after v0.2.0, queued by the tester (Dec 19):
 - Tencent WeMM-Embedding-Omni (0.9B, GGUF published) as one search model for text, pictures and documents, later audio and video, in place of CLIP plus MiniLM. Before adopting it: check the model files' licence, the download size and the speed on a phone, and compare it in the Compare tab against the current models on the tester's own questions.
+- Rose search on the tester's phone (Dec 20): files that contain the word "rose" still came up on the picture-only build. Find out whether the question used a picture word or the Pictures filter, reproduce it on his files, and fix it.
 - sqlite-vector (sqliteai) for quantized vector search inside SQLite as the index grows. Before adopting it: check its licence (LICENSE.md) and measure search time and index size against the current search on the same files.
 
 v0.1.1 brought forward two v0.3 items after the first phone test: on-device OCR for screenshots, photos of text and scanned PDFs, and a larger answer model (Qwen3.5 4B) that also describes pictures.
