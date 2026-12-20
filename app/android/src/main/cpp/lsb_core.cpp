@@ -145,10 +145,13 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
         const std::string prompt = apply_template(s->model, system, user, no_think);
         std::vector<llama_token> tokens = tokenize(s->vocab, prompt, true);
         if (tokens.empty() || static_cast<int>(tokens.size()) + 8 >= n_ctx) { llama_batch_ext_free(batch); return false; }
-        for (size_t i = 0; i < tokens.size(); i += static_cast<size_t>(n_batch)) {
-            // A long prompt is read in batches; the caller can stop between them (the sink gets no text yet).
+        // A long prompt is read in steps of 128 tokens so that Stop takes effect within seconds: a 512-token
+        // batch of a 4B model took over two minutes on the emulator (V37 of the v0.2.0 suite).
+        const size_t step = static_cast<size_t>(std::min(n_batch, 128));
+        for (size_t i = 0; i < tokens.size(); i += step) {
+            // The caller can stop between steps (the sink gets no text yet).
             if (i > 0 && sink && !sink(out)) { llama_batch_ext_free(batch); s->stats.prompt_tokens = static_cast<int64_t>(i); return true; }
-            size_t end = std::min(tokens.size(), i + static_cast<size_t>(n_batch));
+            size_t end = std::min(tokens.size(), i + step);
             fill(batch, tokens.data(), i, end, static_cast<llama_pos>(i), end == tokens.size());
             if (llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) { llama_batch_ext_free(batch); return false; }
         }

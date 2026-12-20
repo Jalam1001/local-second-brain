@@ -878,10 +878,11 @@ def main():
         # With two folders listed, a request that names none asks which one.
         sh("mkdir -p /sdcard/LSBFolderTwo && echo 'A second listed folder.' > /sdcard/LSBFolderTwo/note.txt", check=False)
         _, r2 = api("POST", "/roots", {"path": "/storage/emulated/0/LSBFolderTwo", "label": "Second folder"})
-        _, w = api("POST", "/query", {"query": "describe each file in the folder"})
+        _, w = api("POST", "/query", {"query": "describe each file in the folder"}, timeout=600)
         asks = w.get("answer", {}).get("kind") == "folder" and w.get("answer", {}).get("text", "").startswith("Which folder")
         if r2.get("id") is not None: api("DELETE", f"/roots/{r2.get('id')}")
-        _, t = api("POST", "/query", {"query": "find all pictures of a cat"})
+        # A topic question searches (and may describe the top pictures first, minutes each on the emulator).
+        _, t = api("POST", "/query", {"query": "find all pictures of a cat", "answer": "summary"}, timeout=1800)
         topic_search = t.get("answer", {}).get("kind") != "folder"
         # The same request in the app.
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
@@ -927,7 +928,8 @@ def main():
         stopped = 'resource-id="answer_stopped"' in xml
         results = 'resource-id="result_0"' in xml or "You have" in xml
         no_answer = "Written on this device" not in xml
-        ready = re.search(r'resource-id="ask"[^>]*enabled="true"|enabled="true"[^>]*resource-id="ask"', xml) is not None or ">Ask<" in xml or 'text="Ask"' in xml
+        # Only the Ask button counts (the tab is labelled Ask too): it is enabled again once the app stopped.
+        ready = re.search(r'enabled="true"[^>]*resource-id="ask"|resource-id="ask"[^>]*enabled="true"', xml) is not None
         alive = api("GET", "/status")[0] == 200
         record("V37", "An answer being written can be stopped; the search results stay", "Stop shows while writing; after Stop the app is back within 2 minutes with the results, a note, no written answer, and can be asked again",
                f"Stop offered={offered}; back in {secs:.0f} s; note shown={stopped}; results shown={results}; no written answer={no_answer}; Ask ready={ready}; API up={alive}",

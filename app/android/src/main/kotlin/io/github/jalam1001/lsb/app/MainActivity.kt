@@ -231,6 +231,7 @@ private fun AskScreen() {
     // over a book-length PDF had no way to be interrupted). The search results stay.
     val stop = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     var stopped by remember { mutableStateOf(false) }
+    var stopping by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -240,7 +241,7 @@ private fun AskScreen() {
         // Hide the keyboard so the answer and results are visible.
         focus.clearFocus(); keyboard?.hide()
         busy = true
-        stop.set(false); stopped = false
+        stop.set(false); stopped = false; stopping = false
         scope.launch {
             val cats = filter?.let { Category.parse(it) }?.let { setOf(it) }
             // First the results and the summary of what was found and where, then the local model's answer.
@@ -279,6 +280,7 @@ private fun AskScreen() {
                 writing = false
             }
             if (stop.get()) stopped = true
+            stopping = false
             busy = false
         }
     }
@@ -309,7 +311,7 @@ private fun AskScreen() {
                 Text(if (writing) "Writing answer..." else if (describing > 0) "Describing pictures..." else if (busy) "Searching..." else "Ask")
             }
             if (busy && (writing || describing > 0)) {
-                OutlinedButton(onClick = { stop.set(true) }, enabled = !stop.get(), modifier = Modifier.height(48.dp).testTag("stop_answer")) { Text("Stop") }
+                OutlinedButton(onClick = { stop.set(true); stopping = true }, enabled = !stopping, modifier = Modifier.height(48.dp).testTag("stop_answer")) { Text(if (stopping) "Stopping..." else "Stop") }
             }
             if (busy) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)
         }
