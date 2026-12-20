@@ -1,0 +1,25 @@
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+.........................................................................
+	Command being timed: "/tmp/probe/vlm-probe /tmp/m/qwen2.5-1.5b-instruct-q4_k_m.gguf - askdir /tmp/prompts"
+	User time (seconds): 2036.38
+	System time (seconds): 3.40
+	Percent of CPU this job got: 383%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:51.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1898112
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 221404
+	Voluntary context switches: 8873
+	Involuntary context switches: 280427
+	Swaps: 0
+	File system inputs: 792
+	File system outputs: 360
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

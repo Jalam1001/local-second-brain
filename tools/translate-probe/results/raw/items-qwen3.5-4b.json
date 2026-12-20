@@ -1,0 +1,2109 @@
+{
+ "kind": "general",
+ "system": "You are a translator. Translate the user's text faithfully, keeping its meaning and tone. Write only the translation.",
+ "items": [
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "A los Miembros de la Asamblea (AM, por sus siglas en inglés) de Gales les preocupa “parecer muppets”",
+   "file": "0000.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "Sin embargo, Rosa dejará lluvias torrenciales por todo el norte de México y el suroeste de EE. UU. en los próximos días.",
+   "file": "0001.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "“El tsunami no llegó solo, arrastró coches, troncos, casas, asoló todo lo que estaba en tierra”, comentó Nugroho. El tsunami se había desplazado por el mar abierto a una velocidad de 800 km/h antes de llegar a la costa.",
+   "file": "0002.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "El dúo ha anunciado que la novena temporada será la última de la serie, y parece que Kiernan está haciendo planes para su vida después de Craiglang.",
+   "file": "0003.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "Keaghan Jacobs sacó una falta en profundidad para el capitán Craig Halket, pero su compañero en la defensa, Alan Lithgow, solo pudo enviarla fuera por el palo largo.",
+   "file": "0004.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "El Kremlin defiende que la ferviente oposición de Washington al proyecto responde únicamente a motivos económicos y es una muestra más de competencia desleal.",
+   "file": "0005.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "\"Recuerdo cada palabra\", nos dijo cuando le preguntamos cómo Ben Crenshaw, el capitán en 1999, logró motivar a sus jugadores en el último día.",
+   "file": "0006.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "Uno de cada cinco niños (algunos incluso de 11 años) crean cuentas en redes sociales que ocultan a los adultos.",
+   "file": "0007.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "Hubo cientos de víctimas mortales en la isla de Nias, frente a la costa de Sumatra.",
+   "file": "0008.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-es",
+   "src": "en",
+   "tgt": "es",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "Un trío de hip hop quiere llenar su música con mensajes positivos para retar la imagen negativa del género.",
+   "file": "0009.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 0,
+   "source": "A los Miembros de la Asamblea (AM, por sus siglas en inglés) de Gales les preocupa “parecer muppets”",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0010.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nA los Miembros de la Asamblea (AM, por sus siglas en inglés) de Gales les preocupa “parecer muppets”"
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 200,
+   "source": "Sin embargo, Rosa dejará lluvias torrenciales por todo el norte de México y el suroeste de EE. UU. en los próximos días.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0011.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nSin embargo, Rosa dejará lluvias torrenciales por todo el norte de México y el suroeste de EE. UU. en los próximos días."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 400,
+   "source": "“El tsunami no llegó solo, arrastró coches, troncos, casas, asoló todo lo que estaba en tierra”, comentó Nugroho. El tsunami se había desplazado por el mar abierto a una velocidad de 800 km/h antes de llegar a la costa.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0012.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\n“El tsunami no llegó solo, arrastró coches, troncos, casas, asoló todo lo que estaba en tierra”, comentó Nugroho. El tsunami se había desplazado por el mar abierto a una velocidad de 800 km/h antes de llegar a la costa."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 600,
+   "source": "El dúo ha anunciado que la novena temporada será la última de la serie, y parece que Kiernan está haciendo planes para su vida después de Craiglang.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0013.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nEl dúo ha anunciado que la novena temporada será la última de la serie, y parece que Kiernan está haciendo planes para su vida después de Craiglang."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 800,
+   "source": "Keaghan Jacobs sacó una falta en profundidad para el capitán Craig Halket, pero su compañero en la defensa, Alan Lithgow, solo pudo enviarla fuera por el palo largo.",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0014.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nKeaghan Jacobs sacó una falta en profundidad para el capitán Craig Halket, pero su compañero en la defensa, Alan Lithgow, solo pudo enviarla fuera por el palo largo."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 1000,
+   "source": "El Kremlin defiende que la ferviente oposición de Washington al proyecto responde únicamente a motivos económicos y es una muestra más de competencia desleal.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0015.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nEl Kremlin defiende que la ferviente oposición de Washington al proyecto responde únicamente a motivos económicos y es una muestra más de competencia desleal."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 1200,
+   "source": "\"Recuerdo cada palabra\", nos dijo cuando le preguntamos cómo Ben Crenshaw, el capitán en 1999, logró motivar a sus jugadores en el último día.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0016.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\n\"Recuerdo cada palabra\", nos dijo cuando le preguntamos cómo Ben Crenshaw, el capitán en 1999, logró motivar a sus jugadores en el último día."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 1400,
+   "source": "Uno de cada cinco niños (algunos incluso de 11 años) crean cuentas en redes sociales que ocultan a los adultos.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0017.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nUno de cada cinco niños (algunos incluso de 11 años) crean cuentas en redes sociales que ocultan a los adultos."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 1600,
+   "source": "Hubo cientos de víctimas mortales en la isla de Nias, frente a la costa de Sumatra.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0018.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nHubo cientos de víctimas mortales en la isla de Nias, frente a la costa de Sumatra."
+  },
+  {
+   "dir": "es-en",
+   "src": "es",
+   "tgt": "en",
+   "line": 1800,
+   "source": "Un trío de hip hop quiere llenar su música con mensajes positivos para retar la imagen negativa del género.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0019.txt",
+   "prompt": "Translate this text from Spanish to English. Write only the English translation.\n\nUn trío de hip hop quiere llenar su música con mensajes positivos para retar la imagen negativa del género."
+  },
+  {
+   "dir": "day-es",
+   "src": "en",
+   "tgt": "es",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0020.txt",
+   "prompt": "Translate this text from English to Spanish. Write only the Spanish translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "威尔士国民议会议员(AM)担心“看起来像笨蛋”",
+   "file": "0021.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "不过，“罗莎”将在未来几天会给整个墨西哥北部地区以及美国西南地区带来暴雨。",
+   "file": "0022.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "\"海啸来者不善，它裹挟着汽车、木头、房屋，冲上陆地后如入无人之境\" ，Nugroho 说，他补充道，海啸以 800 kph (497 mph)时速横穿公海后冲击海岸线。",
+   "file": "0023.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "这对喜剧搭档已宣布即将播出的第九季将是该电视节目的最后一季，看来随着 Craiglang 落幕， Kiernan 将会重新规划人生。",
+   "file": "0024.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "雅克布斯将任意球传给队长克雷格·哈克特，但随后防守队员艾伦·利思戈拦截，雷格·哈克特将球射偏击在了后门柱。",
+   "file": "0025.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "克里姆林宫则认为华盛顿强烈反对此项目仅仅是出于经济原因，而且显然这有违公平竞争原则。",
+   "file": "0026.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "当他被问及1999年本·克兰肖队长是如何在比赛的最后一天团结他的队员时他回答“我现在记得当时的每一个细节”。",
+   "file": "0027.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "有五分之一的孩子，有些甚至年仅11岁，隐瞒父母，创建了社交媒体账户。",
+   "file": "0028.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "数百人死于苏门答腊岛附近的尼亚斯岛。",
+   "file": "0029.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "一个嘻哈三人组想要挑战有关嘻哈的负面观点，那就是往他们的音乐中填满积极的信息。.",
+   "file": "0030.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 0,
+   "source": "威尔士国民议会议员(AM)担心“看起来像笨蛋”",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0031.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n威尔士国民议会议员(AM)担心“看起来像笨蛋”"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 200,
+   "source": "不过，“罗莎”将在未来几天会给整个墨西哥北部地区以及美国西南地区带来暴雨。",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0032.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n不过，“罗莎”将在未来几天会给整个墨西哥北部地区以及美国西南地区带来暴雨。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 400,
+   "source": "\"海啸来者不善，它裹挟着汽车、木头、房屋，冲上陆地后如入无人之境\" ，Nugroho 说，他补充道，海啸以 800 kph (497 mph)时速横穿公海后冲击海岸线。",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0033.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n\"海啸来者不善，它裹挟着汽车、木头、房屋，冲上陆地后如入无人之境\" ，Nugroho 说，他补充道，海啸以 800 kph (497 mph)时速横穿公海后冲击海岸线。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 600,
+   "source": "这对喜剧搭档已宣布即将播出的第九季将是该电视节目的最后一季，看来随着 Craiglang 落幕， Kiernan 将会重新规划人生。",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0034.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n这对喜剧搭档已宣布即将播出的第九季将是该电视节目的最后一季，看来随着 Craiglang 落幕， Kiernan 将会重新规划人生。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 800,
+   "source": "雅克布斯将任意球传给队长克雷格·哈克特，但随后防守队员艾伦·利思戈拦截，雷格·哈克特将球射偏击在了后门柱。",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0035.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n雅克布斯将任意球传给队长克雷格·哈克特，但随后防守队员艾伦·利思戈拦截，雷格·哈克特将球射偏击在了后门柱。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 1000,
+   "source": "克里姆林宫则认为华盛顿强烈反对此项目仅仅是出于经济原因，而且显然这有违公平竞争原则。",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0036.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n克里姆林宫则认为华盛顿强烈反对此项目仅仅是出于经济原因，而且显然这有违公平竞争原则。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 1200,
+   "source": "当他被问及1999年本·克兰肖队长是如何在比赛的最后一天团结他的队员时他回答“我现在记得当时的每一个细节”。",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0037.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n当他被问及1999年本·克兰肖队长是如何在比赛的最后一天团结他的队员时他回答“我现在记得当时的每一个细节”。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 1400,
+   "source": "有五分之一的孩子，有些甚至年仅11岁，隐瞒父母，创建了社交媒体账户。",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0038.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n有五分之一的孩子，有些甚至年仅11岁，隐瞒父母，创建了社交媒体账户。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 1600,
+   "source": "数百人死于苏门答腊岛附近的尼亚斯岛。",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0039.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n数百人死于苏门答腊岛附近的尼亚斯岛。"
+  },
+  {
+   "dir": "zh-en",
+   "src": "zh",
+   "tgt": "en",
+   "line": 1800,
+   "source": "一个嘻哈三人组想要挑战有关嘻哈的负面观点，那就是往他们的音乐中填满积极的信息。.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0040.txt",
+   "prompt": "Translate this text from Chinese to English. Write only the English translation.\n\n一个嘻哈三人组想要挑战有关嘻哈的负面观点，那就是往他们的音乐中填满积极的信息。."
+  },
+  {
+   "dir": "day-zh",
+   "src": "en",
+   "tgt": "zh",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0041.txt",
+   "prompt": "Translate this text from English to Chinese. Write only the Chinese translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "वेल्श के AM (विधानसभा सदस्य) 'मपेट जैसी छवियों’ से चिंतित हैं",
+   "file": "0042.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "हालांकि, रोसा की वजह से आने वाले दिनों में उत्तरी मेक्सिको और दक्षिण-पश्चिमी अमेरिका में बाढ़ आएगी।",
+   "file": "0043.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "नुग्रोहो ने कहा, \"सुनामी सिर्फ़ लोगों की मृत्यु की वजह ही नहीं बनी, बल्कि इसने कारों, लॉग्स और घरों को भी लपेटते हुए जमीन पर खींचती चली गई। समुद्र तट पर हमला करने से पहले सुनामी ने 800 कि.मी. प्रति घंटे (497 मील प्रति घंटे) की रफ़्तार से खुले समुद्र पर यात्रा की।",
+   "file": "0044.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "दोनों ने यह बताया है कि आने वाली नौवीं सीरीज़ शो की दुनिया में उनकी आखिरी सीरीज़ होगी, और ऐसा प्रतीत हो रहा है कि किएर्नन को क्रेगलैंग के बाद क्या करना है वे इसकी योजना बना रहे हैं।",
+   "file": "0045.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "डीप में मौजूद कीगन जैकब्स ने जब फ़्री-किक किया, तो यह किक कप्तान क्रेग हलकेट के पास गया, लेकिन बैक पोस्ट पर मौजूद उनके डिफेंसिव पार्टनर एलन लिथगो सिर्फ़ स्टैब वाइड कर सकते थें।",
+   "file": "0046.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "क्रेमलिन का तर्क है कि परियोजना के लिए वाशिंगटन का व्यापक विरोध केवल आर्थिक कारणों से प्रेरित है और अनुचित प्रतिस्पर्धा का एक उदाहरण है।",
+   "file": "0047.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "\"मुझे उसका हर लफ्ज़ याद है,\" उन्होंने यह पूछे जाने के जवाब में कहा कि 1999 में कप्तान बेन क्रैनशॉ ने किस तरह अपने खिलाड़ियों को आख़िरी दिन संभाला था।",
+   "file": "0048.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "पाँच बच्चों में से एक - जिनमें कुछ 11 की कम उम्र वाले  युवा हैं - सोशल मीडिया अकाउंट बना रहे हैं कि वे वयस्कों से गुप्त रहते हैं।",
+   "file": "0049.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "सुमात्रा के तट पर नियास के द्वीप पर सैकड़ों मारे गए।",
+   "file": "0050.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "हिप हॉप की तिकड़ी अपने संगीत में सकारात्मक संदेशों को भरकर शैली के नकारात्मक दृश्य को बदलना चाहती है।",
+   "file": "0051.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 0,
+   "source": "वेल्श के AM (विधानसभा सदस्य) 'मपेट जैसी छवियों’ से चिंतित हैं",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0052.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nवेल्श के AM (विधानसभा सदस्य) 'मपेट जैसी छवियों’ से चिंतित हैं"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 200,
+   "source": "हालांकि, रोसा की वजह से आने वाले दिनों में उत्तरी मेक्सिको और दक्षिण-पश्चिमी अमेरिका में बाढ़ आएगी।",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0053.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nहालांकि, रोसा की वजह से आने वाले दिनों में उत्तरी मेक्सिको और दक्षिण-पश्चिमी अमेरिका में बाढ़ आएगी।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 400,
+   "source": "नुग्रोहो ने कहा, \"सुनामी सिर्फ़ लोगों की मृत्यु की वजह ही नहीं बनी, बल्कि इसने कारों, लॉग्स और घरों को भी लपेटते हुए जमीन पर खींचती चली गई। समुद्र तट पर हमला करने से पहले सुनामी ने 800 कि.मी. प्रति घंटे (497 मील प्रति घंटे) की रफ़्तार से खुले समुद्र पर यात्रा की।",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0054.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nनुग्रोहो ने कहा, \"सुनामी सिर्फ़ लोगों की मृत्यु की वजह ही नहीं बनी, बल्कि इसने कारों, लॉग्स और घरों को भी लपेटते हुए जमीन पर खींचती चली गई। समुद्र तट पर हमला करने से पहले सुनामी ने 800 कि.मी. प्रति घंटे (497 मील प्रति घंटे) की रफ़्तार से खुले समुद्र पर यात्रा की।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 600,
+   "source": "दोनों ने यह बताया है कि आने वाली नौवीं सीरीज़ शो की दुनिया में उनकी आखिरी सीरीज़ होगी, और ऐसा प्रतीत हो रहा है कि किएर्नन को क्रेगलैंग के बाद क्या करना है वे इसकी योजना बना रहे हैं।",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0055.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nदोनों ने यह बताया है कि आने वाली नौवीं सीरीज़ शो की दुनिया में उनकी आखिरी सीरीज़ होगी, और ऐसा प्रतीत हो रहा है कि किएर्नन को क्रेगलैंग के बाद क्या करना है वे इसकी योजना बना रहे हैं।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 800,
+   "source": "डीप में मौजूद कीगन जैकब्स ने जब फ़्री-किक किया, तो यह किक कप्तान क्रेग हलकेट के पास गया, लेकिन बैक पोस्ट पर मौजूद उनके डिफेंसिव पार्टनर एलन लिथगो सिर्फ़ स्टैब वाइड कर सकते थें।",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0056.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nडीप में मौजूद कीगन जैकब्स ने जब फ़्री-किक किया, तो यह किक कप्तान क्रेग हलकेट के पास गया, लेकिन बैक पोस्ट पर मौजूद उनके डिफेंसिव पार्टनर एलन लिथगो सिर्फ़ स्टैब वाइड कर सकते थें।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 1000,
+   "source": "क्रेमलिन का तर्क है कि परियोजना के लिए वाशिंगटन का व्यापक विरोध केवल आर्थिक कारणों से प्रेरित है और अनुचित प्रतिस्पर्धा का एक उदाहरण है।",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0057.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nक्रेमलिन का तर्क है कि परियोजना के लिए वाशिंगटन का व्यापक विरोध केवल आर्थिक कारणों से प्रेरित है और अनुचित प्रतिस्पर्धा का एक उदाहरण है।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 1200,
+   "source": "\"मुझे उसका हर लफ्ज़ याद है,\" उन्होंने यह पूछे जाने के जवाब में कहा कि 1999 में कप्तान बेन क्रैनशॉ ने किस तरह अपने खिलाड़ियों को आख़िरी दिन संभाला था।",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0058.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\n\"मुझे उसका हर लफ्ज़ याद है,\" उन्होंने यह पूछे जाने के जवाब में कहा कि 1999 में कप्तान बेन क्रैनशॉ ने किस तरह अपने खिलाड़ियों को आख़िरी दिन संभाला था।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 1400,
+   "source": "पाँच बच्चों में से एक - जिनमें कुछ 11 की कम उम्र वाले  युवा हैं - सोशल मीडिया अकाउंट बना रहे हैं कि वे वयस्कों से गुप्त रहते हैं।",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0059.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nपाँच बच्चों में से एक - जिनमें कुछ 11 की कम उम्र वाले  युवा हैं - सोशल मीडिया अकाउंट बना रहे हैं कि वे वयस्कों से गुप्त रहते हैं।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 1600,
+   "source": "सुमात्रा के तट पर नियास के द्वीप पर सैकड़ों मारे गए।",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0060.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nसुमात्रा के तट पर नियास के द्वीप पर सैकड़ों मारे गए।"
+  },
+  {
+   "dir": "hi-en",
+   "src": "hi",
+   "tgt": "en",
+   "line": 1800,
+   "source": "हिप हॉप की तिकड़ी अपने संगीत में सकारात्मक संदेशों को भरकर शैली के नकारात्मक दृश्य को बदलना चाहती है।",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0061.txt",
+   "prompt": "Translate this text from Hindi to English. Write only the English translation.\n\nहिप हॉप की तिकड़ी अपने संगीत में सकारात्मक संदेशों को भरकर शैली के नकारात्मक दृश्य को बदलना चाहती है।"
+  },
+  {
+   "dir": "day-hi",
+   "src": "en",
+   "tgt": "hi",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0062.txt",
+   "prompt": "Translate this text from English to Hindi. Write only the Hindi translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "أعرب أعضاء جمعية ويلز الوطنية عن قلقهم من \"أنهم يبدون كالدمى\"",
+   "file": "0063.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "ومع ذلك، سيجلب إعصار روزا خلال الأيام القادمة أمطارًا وفيضانات عبر شمال المكسيك وجنوب غرب الولايات المتحدة.",
+   "file": "0064.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "وقال نوجرو \"إن تسونامي لم تمر مرور الكرام وإنما قامت بجرف السيارات، وجذوع الشجر، والمنازل، وجميع ما كان على الأرض\" مضيفًا أن تسونامي قد انتقلت عبر البحر المفتوح بسرعة 800 كيلو متر في الساعة (497 ميلاً في الساعة) قبل الاصطدام بحافة الساحل.",
+   "file": "0065.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "أعلن الثنائي أن السلسلة التاسعة القادمة ستكون الأخيرة في سلسلة البرنامج، ويبدو أن كيرنان يخطط لحياته الوظيفية بعد Craiglang.",
+   "file": "0066.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "ركلة حرة قوية من كيغان جاكوبس، ثم قابلت الكرةاللاعب المتخطي كريج هالكيت، لكن لم يتمكن شريكه لاعب الدفاع آلان ليثجو من الركل بقوة في القائم الخلفي.",
+   "file": "0067.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "يجادل \"الكرملين\" بأن معارضة واشنطن القوية للمشروع تُحفّزها أسباب اقتصادية فقط، وأن هذا مثال على المنافسة غير العادلة.",
+   "file": "0068.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "\"أتذكر كل كلمة لعينة نُطق بها\"، قالها ردًا على سؤال حول كيفية قيام بن كرينشو، كابتن الفريق عام 1999، بحشد لاعبيه متجهين إلى اليوم الأخير.",
+   "file": "0069.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "حيث يقوم واحد من كل خمسة أطفال - بعضهم لا يتجاوز عمره 11 عامًا –بإنشاء حسابات على وسائل التواصل الاجتماعي يخفونها عن البالغين.",
+   "file": "0070.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "المئات لقوا مصرعهم بجزيرة نياس، بساحل سومطرة.",
+   "file": "0071.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "يرغب ثلاثي الهيب هوب في التغلب على النظارة السوداء”السلبية\" لهذه النوعية من الموسيقى من خلال نشر الرسائل الإيجابية.",
+   "file": "0072.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 0,
+   "source": "أعرب أعضاء جمعية ويلز الوطنية عن قلقهم من \"أنهم يبدون كالدمى\"",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0073.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nأعرب أعضاء جمعية ويلز الوطنية عن قلقهم من \"أنهم يبدون كالدمى\""
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 200,
+   "source": "ومع ذلك، سيجلب إعصار روزا خلال الأيام القادمة أمطارًا وفيضانات عبر شمال المكسيك وجنوب غرب الولايات المتحدة.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0074.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nومع ذلك، سيجلب إعصار روزا خلال الأيام القادمة أمطارًا وفيضانات عبر شمال المكسيك وجنوب غرب الولايات المتحدة."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 400,
+   "source": "وقال نوجرو \"إن تسونامي لم تمر مرور الكرام وإنما قامت بجرف السيارات، وجذوع الشجر، والمنازل، وجميع ما كان على الأرض\" مضيفًا أن تسونامي قد انتقلت عبر البحر المفتوح بسرعة 800 كيلو متر في الساعة (497 ميلاً في الساعة) قبل الاصطدام بحافة الساحل.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0075.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nوقال نوجرو \"إن تسونامي لم تمر مرور الكرام وإنما قامت بجرف السيارات، وجذوع الشجر، والمنازل، وجميع ما كان على الأرض\" مضيفًا أن تسونامي قد انتقلت عبر البحر المفتوح بسرعة 800 كيلو متر في الساعة (497 ميلاً في الساعة) قبل الاصطدام بحافة الساحل."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 600,
+   "source": "أعلن الثنائي أن السلسلة التاسعة القادمة ستكون الأخيرة في سلسلة البرنامج، ويبدو أن كيرنان يخطط لحياته الوظيفية بعد Craiglang.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0076.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nأعلن الثنائي أن السلسلة التاسعة القادمة ستكون الأخيرة في سلسلة البرنامج، ويبدو أن كيرنان يخطط لحياته الوظيفية بعد Craiglang."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 800,
+   "source": "ركلة حرة قوية من كيغان جاكوبس، ثم قابلت الكرةاللاعب المتخطي كريج هالكيت، لكن لم يتمكن شريكه لاعب الدفاع آلان ليثجو من الركل بقوة في القائم الخلفي.",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0077.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nركلة حرة قوية من كيغان جاكوبس، ثم قابلت الكرةاللاعب المتخطي كريج هالكيت، لكن لم يتمكن شريكه لاعب الدفاع آلان ليثجو من الركل بقوة في القائم الخلفي."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 1000,
+   "source": "يجادل \"الكرملين\" بأن معارضة واشنطن القوية للمشروع تُحفّزها أسباب اقتصادية فقط، وأن هذا مثال على المنافسة غير العادلة.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0078.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nيجادل \"الكرملين\" بأن معارضة واشنطن القوية للمشروع تُحفّزها أسباب اقتصادية فقط، وأن هذا مثال على المنافسة غير العادلة."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 1200,
+   "source": "\"أتذكر كل كلمة لعينة نُطق بها\"، قالها ردًا على سؤال حول كيفية قيام بن كرينشو، كابتن الفريق عام 1999، بحشد لاعبيه متجهين إلى اليوم الأخير.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0079.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\n\"أتذكر كل كلمة لعينة نُطق بها\"، قالها ردًا على سؤال حول كيفية قيام بن كرينشو، كابتن الفريق عام 1999، بحشد لاعبيه متجهين إلى اليوم الأخير."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 1400,
+   "source": "حيث يقوم واحد من كل خمسة أطفال - بعضهم لا يتجاوز عمره 11 عامًا –بإنشاء حسابات على وسائل التواصل الاجتماعي يخفونها عن البالغين.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0080.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nحيث يقوم واحد من كل خمسة أطفال - بعضهم لا يتجاوز عمره 11 عامًا –بإنشاء حسابات على وسائل التواصل الاجتماعي يخفونها عن البالغين."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 1600,
+   "source": "المئات لقوا مصرعهم بجزيرة نياس، بساحل سومطرة.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0081.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nالمئات لقوا مصرعهم بجزيرة نياس، بساحل سومطرة."
+  },
+  {
+   "dir": "ar-en",
+   "src": "ar",
+   "tgt": "en",
+   "line": 1800,
+   "source": "يرغب ثلاثي الهيب هوب في التغلب على النظارة السوداء”السلبية\" لهذه النوعية من الموسيقى من خلال نشر الرسائل الإيجابية.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0082.txt",
+   "prompt": "Translate this text from Arabic to English. Write only the English translation.\n\nيرغب ثلاثي الهيب هوب في التغلب على النظارة السوداء”السلبية\" لهذه النوعية من الموسيقى من خلال نشر الرسائل الإيجابية."
+  },
+  {
+   "dir": "day-ar",
+   "src": "en",
+   "tgt": "ar",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0083.txt",
+   "prompt": "Translate this text from English to Arabic. Write only the Arabic translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "Des membres de l’Assemblée du pays de Galles inquiets de « passer pour des marionnettes »",
+   "file": "0084.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "Toutefois, Rosa entraînera des averses dans le nord-est du Mexique et le sud-ouest des États-Unis au cours des jours à venir.",
+   "file": "0085.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "« Le tsunami n’est pas arrivé seul. Il a entraîné voitures, morceaux de bois, habitations, il a tout emporté avec lui», a expliqué Nugroho, précisant que le tsunami s’était déplacé en pleine mer à la vitesse de 800 km/h avant de frapper la côte.",
+   "file": "0086.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "Le duo a annoncé que la neuvième série qui arrive sera le final du show. Et Kiernan semble se préparer à l’après-Craiglang.",
+   "file": "0087.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "Keaghan Jacobs a ensuite tiré un puissant coup en direction du capitaine Craig Halkett, mais son coéquipier défenseur Alan Lithgow n'a pu qu'atteindre le deuxième poteau",
+   "file": "0088.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "Le Kremlin affirme que l’opposition fervente de Washington au projet est simplement motivée par des raisons économiques et constitue un exemple de compétition déloyale.",
+   "file": "0089.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "« Je me souviens de chaque mot », explique-t-il en réponse à la question de savoir comment Ben Crenshaw, le capitaine en 1999, avait fait pour rallier ses joueurs le dernier jour.",
+   "file": "0090.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "Un enfant sur cinq - dont certains n’ont que 11 ans - ouvre un compte sur les médias sociaux qu’il garde caché aux adultes.",
+   "file": "0091.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "Quelques centaines de personnes sont décédées sur l’île de Nias, au large de Sumatra.",
+   "file": "0092.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "Un trio hip hop veut défier la vision négative du genre en imprégnant sa musique de messages positifs.",
+   "file": "0093.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 0,
+   "source": "Des membres de l’Assemblée du pays de Galles inquiets de « passer pour des marionnettes »",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0094.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nDes membres de l’Assemblée du pays de Galles inquiets de « passer pour des marionnettes »"
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 200,
+   "source": "Toutefois, Rosa entraînera des averses dans le nord-est du Mexique et le sud-ouest des États-Unis au cours des jours à venir.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0095.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nToutefois, Rosa entraînera des averses dans le nord-est du Mexique et le sud-ouest des États-Unis au cours des jours à venir."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 400,
+   "source": "« Le tsunami n’est pas arrivé seul. Il a entraîné voitures, morceaux de bois, habitations, il a tout emporté avec lui», a expliqué Nugroho, précisant que le tsunami s’était déplacé en pleine mer à la vitesse de 800 km/h avant de frapper la côte.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0096.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\n« Le tsunami n’est pas arrivé seul. Il a entraîné voitures, morceaux de bois, habitations, il a tout emporté avec lui», a expliqué Nugroho, précisant que le tsunami s’était déplacé en pleine mer à la vitesse de 800 km/h avant de frapper la côte."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 600,
+   "source": "Le duo a annoncé que la neuvième série qui arrive sera le final du show. Et Kiernan semble se préparer à l’après-Craiglang.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0097.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nLe duo a annoncé que la neuvième série qui arrive sera le final du show. Et Kiernan semble se préparer à l’après-Craiglang."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 800,
+   "source": "Keaghan Jacobs a ensuite tiré un puissant coup en direction du capitaine Craig Halkett, mais son coéquipier défenseur Alan Lithgow n'a pu qu'atteindre le deuxième poteau",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0098.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nKeaghan Jacobs a ensuite tiré un puissant coup en direction du capitaine Craig Halkett, mais son coéquipier défenseur Alan Lithgow n'a pu qu'atteindre le deuxième poteau"
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 1000,
+   "source": "Le Kremlin affirme que l’opposition fervente de Washington au projet est simplement motivée par des raisons économiques et constitue un exemple de compétition déloyale.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0099.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nLe Kremlin affirme que l’opposition fervente de Washington au projet est simplement motivée par des raisons économiques et constitue un exemple de compétition déloyale."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 1200,
+   "source": "« Je me souviens de chaque mot », explique-t-il en réponse à la question de savoir comment Ben Crenshaw, le capitaine en 1999, avait fait pour rallier ses joueurs le dernier jour.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0100.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\n« Je me souviens de chaque mot », explique-t-il en réponse à la question de savoir comment Ben Crenshaw, le capitaine en 1999, avait fait pour rallier ses joueurs le dernier jour."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 1400,
+   "source": "Un enfant sur cinq - dont certains n’ont que 11 ans - ouvre un compte sur les médias sociaux qu’il garde caché aux adultes.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0101.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nUn enfant sur cinq - dont certains n’ont que 11 ans - ouvre un compte sur les médias sociaux qu’il garde caché aux adultes."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 1600,
+   "source": "Quelques centaines de personnes sont décédées sur l’île de Nias, au large de Sumatra.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0102.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nQuelques centaines de personnes sont décédées sur l’île de Nias, au large de Sumatra."
+  },
+  {
+   "dir": "fr-en",
+   "src": "fr",
+   "tgt": "en",
+   "line": 1800,
+   "source": "Un trio hip hop veut défier la vision négative du genre en imprégnant sa musique de messages positifs.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0103.txt",
+   "prompt": "Translate this text from French to English. Write only the English translation.\n\nUn trio hip hop veut défier la vision négative du genre en imprégnant sa musique de messages positifs."
+  },
+  {
+   "dir": "day-fr",
+   "src": "en",
+   "tgt": "fr",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0104.txt",
+   "prompt": "Translate this text from English to French. Write only the French translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "Deputados da Assembleia do País de Gales receiam “passar por Marretas”",
+   "file": "0105.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "No entanto, trará chuvas torrenciais a todo o norte mexicano e ao sudoeste dos EUA nos próximos dias.",
+   "file": "0106.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "\"O tsunami não se movia sozinho: arrastou carros, troncos, casas, atingiu tudo em terra\", afirmou Nugroho, acrescentando que o tsunami se deslocava no mar aberto a velocidades de 800 km/h antes de atingir a linha costeira.",
+   "file": "0107.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "O par anunciou que a nona temporada, a estrear em breve, será a última da série, e parece que Kiernan está a planear a sua vida depois de Craiglang.",
+   "file": "0108.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "Um longo pontapé livre de Keaghan Jacobs foi ao encontro do capitão Craig Halkett, mas o seu parceiro defensivo Alan Lithgow conseguiu apenas rematar para fora em direção à segunda trave.",
+   "file": "0109.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "O Kremlin argumenta que a fervente oposição de Washington ao projeto é motivada simplesmente por motivos económicos, tratando-se de um exemplo de concorrência desleal.",
+   "file": "0110.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "\"Lembro-me de todas as palavras\", afirmou em resposta a uma pergunta sobre a forma como Ben Crenshaw, capitão em 1999, motivou os seus jogadores para o último dia.",
+   "file": "0111.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "Uma em cada cinco crianças - algumas com apenas 11 anos de idade - cria contas nas redes sociais que oculta dos adultos.",
+   "file": "0112.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "Morreram centenas de pessoas na Ilha Nias, ao largo de Sumatra.",
+   "file": "0113.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "Um trio do hip hop quer mudar o tom negativo do género ao encher a sua música de mensagens positivas.",
+   "file": "0114.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 0,
+   "source": "Deputados da Assembleia do País de Gales receiam “passar por Marretas”",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0115.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nDeputados da Assembleia do País de Gales receiam “passar por Marretas”"
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 200,
+   "source": "No entanto, trará chuvas torrenciais a todo o norte mexicano e ao sudoeste dos EUA nos próximos dias.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0116.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nNo entanto, trará chuvas torrenciais a todo o norte mexicano e ao sudoeste dos EUA nos próximos dias."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 400,
+   "source": "\"O tsunami não se movia sozinho: arrastou carros, troncos, casas, atingiu tudo em terra\", afirmou Nugroho, acrescentando que o tsunami se deslocava no mar aberto a velocidades de 800 km/h antes de atingir a linha costeira.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0117.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\n\"O tsunami não se movia sozinho: arrastou carros, troncos, casas, atingiu tudo em terra\", afirmou Nugroho, acrescentando que o tsunami se deslocava no mar aberto a velocidades de 800 km/h antes de atingir a linha costeira."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 600,
+   "source": "O par anunciou que a nona temporada, a estrear em breve, será a última da série, e parece que Kiernan está a planear a sua vida depois de Craiglang.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0118.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nO par anunciou que a nona temporada, a estrear em breve, será a última da série, e parece que Kiernan está a planear a sua vida depois de Craiglang."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 800,
+   "source": "Um longo pontapé livre de Keaghan Jacobs foi ao encontro do capitão Craig Halkett, mas o seu parceiro defensivo Alan Lithgow conseguiu apenas rematar para fora em direção à segunda trave.",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0119.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nUm longo pontapé livre de Keaghan Jacobs foi ao encontro do capitão Craig Halkett, mas o seu parceiro defensivo Alan Lithgow conseguiu apenas rematar para fora em direção à segunda trave."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 1000,
+   "source": "O Kremlin argumenta que a fervente oposição de Washington ao projeto é motivada simplesmente por motivos económicos, tratando-se de um exemplo de concorrência desleal.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0120.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nO Kremlin argumenta que a fervente oposição de Washington ao projeto é motivada simplesmente por motivos económicos, tratando-se de um exemplo de concorrência desleal."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 1200,
+   "source": "\"Lembro-me de todas as palavras\", afirmou em resposta a uma pergunta sobre a forma como Ben Crenshaw, capitão em 1999, motivou os seus jogadores para o último dia.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0121.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\n\"Lembro-me de todas as palavras\", afirmou em resposta a uma pergunta sobre a forma como Ben Crenshaw, capitão em 1999, motivou os seus jogadores para o último dia."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 1400,
+   "source": "Uma em cada cinco crianças - algumas com apenas 11 anos de idade - cria contas nas redes sociais que oculta dos adultos.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0122.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nUma em cada cinco crianças - algumas com apenas 11 anos de idade - cria contas nas redes sociais que oculta dos adultos."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 1600,
+   "source": "Morreram centenas de pessoas na Ilha Nias, ao largo de Sumatra.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0123.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nMorreram centenas de pessoas na Ilha Nias, ao largo de Sumatra."
+  },
+  {
+   "dir": "pt-en",
+   "src": "pt",
+   "tgt": "en",
+   "line": 1800,
+   "source": "Um trio do hip hop quer mudar o tom negativo do género ao encher a sua música de mensagens positivas.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0124.txt",
+   "prompt": "Translate this text from Portuguese to English. Write only the English translation.\n\nUm trio do hip hop quer mudar o tom negativo do género ao encher a sua música de mensagens positivas."
+  },
+  {
+   "dir": "day-pt",
+   "src": "en",
+   "tgt": "pt",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0125.txt",
+   "prompt": "Translate this text from English to Portuguese. Write only the Portuguese translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "Члены Ассамблеи Уэльса не хотят «походить на маппетов»",
+   "file": "0126.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "Тем не менее, в следующие несколько дней он принесет ливни и наводнения на территорию северной Мексики и юго-запада США.",
+   "file": "0127.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "«Цунами не пришло одно, в потоке воды были машины, бревна, целые дома, стихия разрушила все на своем пути», — объяснил Нугрохо, добавив, что цунами пересекло океан со скоростью 497 км/ч и со всей силой обрушилось на побережье.",
+   "file": "0128.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "Дуэт объявил, что предстоящая девятая серия станет последней в шоу, и похоже, что Кирнан планирует жизнь после Крейгланга.",
+   "file": "0129.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "Киган Джакобс выполнил  штрафной удар на капитана команды Крейгу Халкетту, но его партнер по обороне, Алан Литгоу, сумел только отправить мяч в сторону дальней штанги.",
+   "file": "0130.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "Кремль утверждает, что яростное сопротивление Вашингтона этому проекту обусловлено экономическими причинами и является примером недобросовестной конкуренции.",
+   "file": "0131.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "«Я помню каждое чертово слово об этом», — сказал он в ответ на вопрос о том, как Бен Креншоу, капитан в 1999 году, сплотил своих игроков перед последним днем.",
+   "file": "0132.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "Однако каждый пятый ребенок — некоторым из них всего 11 лет — создает аккаунты в соцсетях, которые он скрывает от взрослых.",
+   "file": "0133.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "Сотни людей погибли на острове Ниас, у побережья Суматры.",
+   "file": "0134.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "Трио хип-хопперов собирается бороться с негативным отношением к этому жанру, наполняя свою музыку позитивным содержанием.",
+   "file": "0135.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 0,
+   "source": "Члены Ассамблеи Уэльса не хотят «походить на маппетов»",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0136.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nЧлены Ассамблеи Уэльса не хотят «походить на маппетов»"
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 200,
+   "source": "Тем не менее, в следующие несколько дней он принесет ливни и наводнения на территорию северной Мексики и юго-запада США.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0137.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nТем не менее, в следующие несколько дней он принесет ливни и наводнения на территорию северной Мексики и юго-запада США."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 400,
+   "source": "«Цунами не пришло одно, в потоке воды были машины, бревна, целые дома, стихия разрушила все на своем пути», — объяснил Нугрохо, добавив, что цунами пересекло океан со скоростью 497 км/ч и со всей силой обрушилось на побережье.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0138.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\n«Цунами не пришло одно, в потоке воды были машины, бревна, целые дома, стихия разрушила все на своем пути», — объяснил Нугрохо, добавив, что цунами пересекло океан со скоростью 497 км/ч и со всей силой обрушилось на побережье."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 600,
+   "source": "Дуэт объявил, что предстоящая девятая серия станет последней в шоу, и похоже, что Кирнан планирует жизнь после Крейгланга.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0139.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nДуэт объявил, что предстоящая девятая серия станет последней в шоу, и похоже, что Кирнан планирует жизнь после Крейгланга."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 800,
+   "source": "Киган Джакобс выполнил  штрафной удар на капитана команды Крейгу Халкетту, но его партнер по обороне, Алан Литгоу, сумел только отправить мяч в сторону дальней штанги.",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0140.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nКиган Джакобс выполнил  штрафной удар на капитана команды Крейгу Халкетту, но его партнер по обороне, Алан Литгоу, сумел только отправить мяч в сторону дальней штанги."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 1000,
+   "source": "Кремль утверждает, что яростное сопротивление Вашингтона этому проекту обусловлено экономическими причинами и является примером недобросовестной конкуренции.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0141.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nКремль утверждает, что яростное сопротивление Вашингтона этому проекту обусловлено экономическими причинами и является примером недобросовестной конкуренции."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 1200,
+   "source": "«Я помню каждое чертово слово об этом», — сказал он в ответ на вопрос о том, как Бен Креншоу, капитан в 1999 году, сплотил своих игроков перед последним днем.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0142.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\n«Я помню каждое чертово слово об этом», — сказал он в ответ на вопрос о том, как Бен Креншоу, капитан в 1999 году, сплотил своих игроков перед последним днем."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 1400,
+   "source": "Однако каждый пятый ребенок — некоторым из них всего 11 лет — создает аккаунты в соцсетях, которые он скрывает от взрослых.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0143.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nОднако каждый пятый ребенок — некоторым из них всего 11 лет — создает аккаунты в соцсетях, которые он скрывает от взрослых."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 1600,
+   "source": "Сотни людей погибли на острове Ниас, у побережья Суматры.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0144.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nСотни людей погибли на острове Ниас, у побережья Суматры."
+  },
+  {
+   "dir": "ru-en",
+   "src": "ru",
+   "tgt": "en",
+   "line": 1800,
+   "source": "Трио хип-хопперов собирается бороться с негативным отношением к этому жанру, наполняя свою музыку позитивным содержанием.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0145.txt",
+   "prompt": "Translate this text from Russian to English. Write only the English translation.\n\nТрио хип-хопперов собирается бороться с негативным отношением к этому жанру, наполняя свою музыку позитивным содержанием."
+  },
+  {
+   "dir": "day-ru",
+   "src": "en",
+   "tgt": "ru",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0146.txt",
+   "prompt": "Translate this text from English to Russian. Write only the Russian translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "恥さらしを危惧するウェールズ議会議員 (AM)",
+   "file": "0147.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "しかし、ロザは今後数日の間、洪水のような雨が北メキシコとアメリカ南西部に振り続けるだろう。",
+   "file": "0148.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "「津波は単体で来ず、車、材木、家を引きずり、陸の全てにぶつかった。」とヌグロホは述べ、津波は岸にぶつかる前に800 kph (497 mph)のスピードで外界をやってきたと付け加えた。",
+   "file": "0149.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "そのデュオは、行われる第9シリーズがショーの最後の1つになると発表した、 そしてキエナンはクレイグランの後の生活の計画をしているようだ。",
+   "file": "0150.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "その後、キーガン・ジェイコブスのペナルティエリアでのフリーキックを主将クレイグ・ハルケットが受け、ディフェンダーのアラン・リスゴーがシュートしたが、バックポストに当たったのみだった。",
+   "file": "0151.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "クレムリンは、このプロジェクトに対するワシントンの強い反発は単に経済的理由によるものであり、不正競争の一例であると主張している。",
+   "file": "0152.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "1999年のキャプテン、ベン・クレンショー氏が最終日に向けて選手を呼び集めたときのことを尋ねられると「一言一句をはっきりと覚えています」と答えた。",
+   "file": "0153.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "子どもの5人に1人が大人に隠してソーシャルメディアアカウントを作成している。その中には11歳という低年齢の子どもも含まれる。",
+   "file": "0154.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "スマトラ海岸沖のニアス島で数百人が死亡した。",
+   "file": "0155.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "ヒップホップの 3 人組が、音楽にポジティブなメッセージを込めて、このジャンルのマイナスのイメージに挑もうとしている。",
+   "file": "0156.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 0,
+   "source": "恥さらしを危惧するウェールズ議会議員 (AM)",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0157.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\n恥さらしを危惧するウェールズ議会議員 (AM)"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 200,
+   "source": "しかし、ロザは今後数日の間、洪水のような雨が北メキシコとアメリカ南西部に振り続けるだろう。",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0158.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\nしかし、ロザは今後数日の間、洪水のような雨が北メキシコとアメリカ南西部に振り続けるだろう。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 400,
+   "source": "「津波は単体で来ず、車、材木、家を引きずり、陸の全てにぶつかった。」とヌグロホは述べ、津波は岸にぶつかる前に800 kph (497 mph)のスピードで外界をやってきたと付け加えた。",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0159.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\n「津波は単体で来ず、車、材木、家を引きずり、陸の全てにぶつかった。」とヌグロホは述べ、津波は岸にぶつかる前に800 kph (497 mph)のスピードで外界をやってきたと付け加えた。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 600,
+   "source": "そのデュオは、行われる第9シリーズがショーの最後の1つになると発表した、 そしてキエナンはクレイグランの後の生活の計画をしているようだ。",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0160.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\nそのデュオは、行われる第9シリーズがショーの最後の1つになると発表した、 そしてキエナンはクレイグランの後の生活の計画をしているようだ。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 800,
+   "source": "その後、キーガン・ジェイコブスのペナルティエリアでのフリーキックを主将クレイグ・ハルケットが受け、ディフェンダーのアラン・リスゴーがシュートしたが、バックポストに当たったのみだった。",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0161.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\nその後、キーガン・ジェイコブスのペナルティエリアでのフリーキックを主将クレイグ・ハルケットが受け、ディフェンダーのアラン・リスゴーがシュートしたが、バックポストに当たったのみだった。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 1000,
+   "source": "クレムリンは、このプロジェクトに対するワシントンの強い反発は単に経済的理由によるものであり、不正競争の一例であると主張している。",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0162.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\nクレムリンは、このプロジェクトに対するワシントンの強い反発は単に経済的理由によるものであり、不正競争の一例であると主張している。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 1200,
+   "source": "1999年のキャプテン、ベン・クレンショー氏が最終日に向けて選手を呼び集めたときのことを尋ねられると「一言一句をはっきりと覚えています」と答えた。",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0163.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\n1999年のキャプテン、ベン・クレンショー氏が最終日に向けて選手を呼び集めたときのことを尋ねられると「一言一句をはっきりと覚えています」と答えた。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 1400,
+   "source": "子どもの5人に1人が大人に隠してソーシャルメディアアカウントを作成している。その中には11歳という低年齢の子どもも含まれる。",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0164.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\n子どもの5人に1人が大人に隠してソーシャルメディアアカウントを作成している。その中には11歳という低年齢の子どもも含まれる。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 1600,
+   "source": "スマトラ海岸沖のニアス島で数百人が死亡した。",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0165.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\nスマトラ海岸沖のニアス島で数百人が死亡した。"
+  },
+  {
+   "dir": "ja-en",
+   "src": "ja",
+   "tgt": "en",
+   "line": 1800,
+   "source": "ヒップホップの 3 人組が、音楽にポジティブなメッセージを込めて、このジャンルのマイナスのイメージに挑もうとしている。",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0166.txt",
+   "prompt": "Translate this text from Japanese to English. Write only the English translation.\n\nヒップホップの 3 人組が、音楽にポジティブなメッセージを込めて、このジャンルのマイナスのイメージに挑もうとしている。"
+  },
+  {
+   "dir": "day-ja",
+   "src": "en",
+   "tgt": "ja",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0167.txt",
+   "prompt": "Translate this text from English to Japanese. Write only the Japanese translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "Mitglieder der Nationalversammlung für Wales befürchten Verwechslungen mit den Muppets",
+   "file": "0168.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "Rosa wird jedoch in den kommenden Tagen Überflutungen auslösende Regenfälle in Nordmexiko und den Südwesten der USA bringen.",
+   "file": "0169.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "„Der Tsunami kam nicht allein, er schwemmte Autos, Baumstämme und Häuser mit, er traf an Land alles“, sagte Nugroho. Er fügte hinzu, dass der Tsunami mit einer Geschwindigkeit von 800 km/h über das offene Meer gezogen war, bevor er auf die Küste traf.",
+   "file": "0170.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "Die beiden haben angekündigt, dass die bevorstehende neunte Staffel die letzte der Sendung sein wird, und Kiernan scheint ein Leben nach Craiglang zu planen.",
+   "file": "0171.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "Dann erreichte ein langer Freistoß von Keaghan Jacobs den Kapitän Craig Halkett, aber sein Abwehrpartner Alan Lithgow konnte nur am hinteren Pfosten vorbeischießen.",
+   "file": "0172.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "Der Kreml argumentiert, dass der massive Widerstand Washingtons gegen das Projekt auf wirtschaftliche Gründe zurückzuführen ist und ein Beispiel für unlauteren Wettbewerb ist.",
+   "file": "0173.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "„Ich erinnere mich an jedes verdammte Wort“, antwortete er auf die Frage wie Ben Crenshaw, der Kapitän im Jahr 1999, seine Spieler vor dem letzten Tag motivierte.",
+   "file": "0174.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "Eines von fünf Kindern, manche gerade einmal 11 Jahre alt, erstellt Konten auf sozialen Medien, die es vor Erwachsenen geheim halten kann.",
+   "file": "0175.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "Hunderte Personen starben auf den Nias Inseln vor der Küste Sumatras.",
+   "file": "0176.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-de",
+   "src": "en",
+   "tgt": "de",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "Ein Hip Hop-Trio möchte das negative Image des Genres herausfordern, indem es seine Musik mit positiven Botschaften füllt.",
+   "file": "0177.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 0,
+   "source": "Mitglieder der Nationalversammlung für Wales befürchten Verwechslungen mit den Muppets",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0178.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nMitglieder der Nationalversammlung für Wales befürchten Verwechslungen mit den Muppets"
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 200,
+   "source": "Rosa wird jedoch in den kommenden Tagen Überflutungen auslösende Regenfälle in Nordmexiko und den Südwesten der USA bringen.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0179.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nRosa wird jedoch in den kommenden Tagen Überflutungen auslösende Regenfälle in Nordmexiko und den Südwesten der USA bringen."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 400,
+   "source": "„Der Tsunami kam nicht allein, er schwemmte Autos, Baumstämme und Häuser mit, er traf an Land alles“, sagte Nugroho. Er fügte hinzu, dass der Tsunami mit einer Geschwindigkeit von 800 km/h über das offene Meer gezogen war, bevor er auf die Küste traf.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0180.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\n„Der Tsunami kam nicht allein, er schwemmte Autos, Baumstämme und Häuser mit, er traf an Land alles“, sagte Nugroho. Er fügte hinzu, dass der Tsunami mit einer Geschwindigkeit von 800 km/h über das offene Meer gezogen war, bevor er auf die Küste traf."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 600,
+   "source": "Die beiden haben angekündigt, dass die bevorstehende neunte Staffel die letzte der Sendung sein wird, und Kiernan scheint ein Leben nach Craiglang zu planen.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0181.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nDie beiden haben angekündigt, dass die bevorstehende neunte Staffel die letzte der Sendung sein wird, und Kiernan scheint ein Leben nach Craiglang zu planen."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 800,
+   "source": "Dann erreichte ein langer Freistoß von Keaghan Jacobs den Kapitän Craig Halkett, aber sein Abwehrpartner Alan Lithgow konnte nur am hinteren Pfosten vorbeischießen.",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0182.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nDann erreichte ein langer Freistoß von Keaghan Jacobs den Kapitän Craig Halkett, aber sein Abwehrpartner Alan Lithgow konnte nur am hinteren Pfosten vorbeischießen."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 1000,
+   "source": "Der Kreml argumentiert, dass der massive Widerstand Washingtons gegen das Projekt auf wirtschaftliche Gründe zurückzuführen ist und ein Beispiel für unlauteren Wettbewerb ist.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0183.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nDer Kreml argumentiert, dass der massive Widerstand Washingtons gegen das Projekt auf wirtschaftliche Gründe zurückzuführen ist und ein Beispiel für unlauteren Wettbewerb ist."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 1200,
+   "source": "„Ich erinnere mich an jedes verdammte Wort“, antwortete er auf die Frage wie Ben Crenshaw, der Kapitän im Jahr 1999, seine Spieler vor dem letzten Tag motivierte.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0184.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\n„Ich erinnere mich an jedes verdammte Wort“, antwortete er auf die Frage wie Ben Crenshaw, der Kapitän im Jahr 1999, seine Spieler vor dem letzten Tag motivierte."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 1400,
+   "source": "Eines von fünf Kindern, manche gerade einmal 11 Jahre alt, erstellt Konten auf sozialen Medien, die es vor Erwachsenen geheim halten kann.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0185.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nEines von fünf Kindern, manche gerade einmal 11 Jahre alt, erstellt Konten auf sozialen Medien, die es vor Erwachsenen geheim halten kann."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 1600,
+   "source": "Hunderte Personen starben auf den Nias Inseln vor der Küste Sumatras.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0186.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nHunderte Personen starben auf den Nias Inseln vor der Küste Sumatras."
+  },
+  {
+   "dir": "de-en",
+   "src": "de",
+   "tgt": "en",
+   "line": 1800,
+   "source": "Ein Hip Hop-Trio möchte das negative Image des Genres herausfordern, indem es seine Musik mit positiven Botschaften füllt.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0187.txt",
+   "prompt": "Translate this text from German to English. Write only the English translation.\n\nEin Hip Hop-Trio möchte das negative Image des Genres herausfordern, indem es seine Musik mit positiven Botschaften füllt."
+  },
+  {
+   "dir": "day-de",
+   "src": "en",
+   "tgt": "de",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0188.txt",
+   "prompt": "Translate this text from English to German. Write only the German translation.\n\nThe meeting is on Friday at three in the afternoon."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 0,
+   "source": "Welsh AMs worried about 'looking like muppets'",
+   "reference": "웨일스 상원 의원들은 ‘멍청이처럼 보이는 것’을 걱정했다",
+   "file": "0189.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nWelsh AMs worried about 'looking like muppets'"
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 200,
+   "source": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "reference": "그러나, 로사는 다가오는 며칠 간 멕시코 북부와 미국 남서부에 홍수를 가져올 예정이다.",
+   "file": "0190.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nHowever, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 400,
+   "source": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "reference": "\"쓰나미는 단독으로 오지 않았습니다 쓰나미는 자동차, 나무, 집을 끌고 왔습니다. 쓰나미는 땅에 있던 모든 것을 강타했습니다.” 해안선을 강타하기 전 쓰나미가 800kph(497mhp)의 속도로 공해상을 횡단했다는 것을 덧붙이며 누그로호가 말했습니다.",
+   "file": "0191.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\n\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 600,
+   "source": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "reference": "그 2인조는 오는 아홉번 째 시리즈가 해당 쇼 상영 중 마지막 쇼가 될 것이라고 발표했습니다. 그리고 키어런은 크래이그렁(Craiglang) 이후의 삶을 준비하는 것 같습니다.",
+   "file": "0192.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nThe duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 800,
+   "source": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "reference": "키한 제이콥스(Keaghan Jacobs)의 깊은 프리킥이 주장 크레이그 할킷(Craig Halkett)을 발견했지만, 수비 파트너인 앨런 리스고(Alan Lithgow)는 뒤쪽을 크게 찔렀습니다.",
+   "file": "0193.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nA deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 1000,
+   "source": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "reference": "크렘린은 이 사업에 대한 미국의 열렬한 반대는 단순히 경제적 이유 때문에 추진되며 불공정한 경쟁의 한 예라고 주장합니다.",
+   "file": "0194.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nThe Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 1200,
+   "source": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "reference": "그는 1999년 주장 벤 크렌쇼(Ben Crenshaw)가 마지막 날까지 어떻게 선수들을 모았느냐는 질문에 대해 \"나는 모든 빌어먹을 말을 기억합니다.\"라고 말했습니다.",
+   "file": "0195.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\n\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 1400,
+   "source": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "reference": "5명 중 1명의 어린이, 일부는 11살 정도 밖에 되지 않았지만 어른들 몰래 보유한 소셜 미디어 계정이 있다고 말했다.",
+   "file": "0196.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nOne in five children - some as young as 11 - are creating social media accounts that they keep secret from adults."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 1600,
+   "source": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "reference": "수마트라 해안의 니아스섬에서 수백 명이 사망했다.",
+   "file": "0197.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nHundreds died in Nias Island, off the coast of Sumatra."
+  },
+  {
+   "dir": "en-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": 1800,
+   "source": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "reference": "어느 힙합 3인조는 그들의 음악을 긍정적인 메시지로 채워줌으로써 그 장르에 대한 부정적인 시각에 도전하고 싶어한다.",
+   "file": "0198.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nA hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 0,
+   "source": "웨일스 상원 의원들은 ‘멍청이처럼 보이는 것’을 걱정했다",
+   "reference": "Welsh AMs worried about 'looking like muppets'",
+   "file": "0199.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n웨일스 상원 의원들은 ‘멍청이처럼 보이는 것’을 걱정했다"
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 200,
+   "source": "그러나, 로사는 다가오는 며칠 간 멕시코 북부와 미국 남서부에 홍수를 가져올 예정이다.",
+   "reference": "However, Rosa will bring flooding rains across northern Mexico and the southwest U.S. over the coming days.",
+   "file": "0200.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n그러나, 로사는 다가오는 며칠 간 멕시코 북부와 미국 남서부에 홍수를 가져올 예정이다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 400,
+   "source": "\"쓰나미는 단독으로 오지 않았습니다 쓰나미는 자동차, 나무, 집을 끌고 왔습니다. 쓰나미는 땅에 있던 모든 것을 강타했습니다.” 해안선을 강타하기 전 쓰나미가 800kph(497mhp)의 속도로 공해상을 횡단했다는 것을 덧붙이며 누그로호가 말했습니다.",
+   "reference": "\"The tsunami didn't come by itself, it dragged cars, logs, houses, it hit everything on land,\" Nugroho said, adding that the tsunami had traveled across the open sea at speeds of 800 kph (497 mph) before striking the shoreline.",
+   "file": "0201.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n\"쓰나미는 단독으로 오지 않았습니다 쓰나미는 자동차, 나무, 집을 끌고 왔습니다. 쓰나미는 땅에 있던 모든 것을 강타했습니다.” 해안선을 강타하기 전 쓰나미가 800kph(497mhp)의 속도로 공해상을 횡단했다는 것을 덧붙이며 누그로호가 말했습니다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 600,
+   "source": "그 2인조는 오는 아홉번 째 시리즈가 해당 쇼 상영 중 마지막 쇼가 될 것이라고 발표했습니다. 그리고 키어런은 크래이그렁(Craiglang) 이후의 삶을 준비하는 것 같습니다.",
+   "reference": "The duo have announced that the upcoming ninth series will be the final one in the show's run, and it appears Kiernan is planning for life after Craiglang.",
+   "file": "0202.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n그 2인조는 오는 아홉번 째 시리즈가 해당 쇼 상영 중 마지막 쇼가 될 것이라고 발표했습니다. 그리고 키어런은 크래이그렁(Craiglang) 이후의 삶을 준비하는 것 같습니다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 800,
+   "source": "키한 제이콥스(Keaghan Jacobs)의 깊은 프리킥이 주장 크레이그 할킷(Craig Halkett)을 발견했지만, 수비 파트너인 앨런 리스고(Alan Lithgow)는 뒤쪽을 크게 찔렀습니다.",
+   "reference": "A deep Keaghan Jacobs free-kick then found skipper Craig Halkett but his defensive partner Alan Lithgow could only stab wide at the back post.",
+   "file": "0203.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n키한 제이콥스(Keaghan Jacobs)의 깊은 프리킥이 주장 크레이그 할킷(Craig Halkett)을 발견했지만, 수비 파트너인 앨런 리스고(Alan Lithgow)는 뒤쪽을 크게 찔렀습니다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 1000,
+   "source": "크렘린은 이 사업에 대한 미국의 열렬한 반대는 단순히 경제적 이유 때문에 추진되며 불공정한 경쟁의 한 예라고 주장합니다.",
+   "reference": "The Kremlin argues that Washington's fervent opposition to the project is simply driven by economic reasons and is an example of unfair competition.",
+   "file": "0204.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n크렘린은 이 사업에 대한 미국의 열렬한 반대는 단순히 경제적 이유 때문에 추진되며 불공정한 경쟁의 한 예라고 주장합니다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 1200,
+   "source": "그는 1999년 주장 벤 크렌쇼(Ben Crenshaw)가 마지막 날까지 어떻게 선수들을 모았느냐는 질문에 대해 \"나는 모든 빌어먹을 말을 기억합니다.\"라고 말했습니다.",
+   "reference": "\"I remember every damn word of it,\" he said in reply to being asked how Ben Crenshaw, the captain in 1999, had rallied his players heading into the last day.",
+   "file": "0205.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n그는 1999년 주장 벤 크렌쇼(Ben Crenshaw)가 마지막 날까지 어떻게 선수들을 모았느냐는 질문에 대해 \"나는 모든 빌어먹을 말을 기억합니다.\"라고 말했습니다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 1400,
+   "source": "5명 중 1명의 어린이, 일부는 11살 정도 밖에 되지 않았지만 어른들 몰래 보유한 소셜 미디어 계정이 있다고 말했다.",
+   "reference": "One in five children - some as young as 11 - are creating social media accounts that they keep secret from adults.",
+   "file": "0206.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n5명 중 1명의 어린이, 일부는 11살 정도 밖에 되지 않았지만 어른들 몰래 보유한 소셜 미디어 계정이 있다고 말했다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 1600,
+   "source": "수마트라 해안의 니아스섬에서 수백 명이 사망했다.",
+   "reference": "Hundreds died in Nias Island, off the coast of Sumatra.",
+   "file": "0207.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n수마트라 해안의 니아스섬에서 수백 명이 사망했다."
+  },
+  {
+   "dir": "ko-en",
+   "src": "ko",
+   "tgt": "en",
+   "line": 1800,
+   "source": "어느 힙합 3인조는 그들의 음악을 긍정적인 메시지로 채워줌으로써 그 장르에 대한 부정적인 시각에 도전하고 싶어한다.",
+   "reference": "A hip hop trio wants to challenge the negative view of the genre by filling their music with positive messages.",
+   "file": "0208.txt",
+   "prompt": "Translate this text from Korean to English. Write only the English translation.\n\n어느 힙합 3인조는 그들의 음악을 긍정적인 메시지로 채워줌으로써 그 장르에 대한 부정적인 시각에 도전하고 싶어한다."
+  },
+  {
+   "dir": "day-ko",
+   "src": "en",
+   "tgt": "ko",
+   "line": -1,
+   "source": "The meeting is on Friday at three in the afternoon.",
+   "reference": "",
+   "file": "0209.txt",
+   "prompt": "Translate this text from English to Korean. Write only the Korean translation.\n\nThe meeting is on Friday at three in the afternoon."
+  }
+ ],
+ "file": "Qwen3.5-4B-Q4_K_M.gguf",
+ "repo": "unsloth/Qwen3.5-4B-GGUF",
+ "file_bytes": 2740937888
+}
