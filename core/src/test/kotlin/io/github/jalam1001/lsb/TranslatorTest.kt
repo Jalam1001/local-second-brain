@@ -78,3 +78,19 @@ class TranslatorTest {
         assertEquals("Hello there my friend", same.text); assertEquals(1, seen.size)
     }
 }
+
+/** The app writes exactly the prompts that the comparison measured (tools/translate-probe/results/raw). */
+class TranslatorPromptParityTest {
+    @Test fun samePromptsAsTheComparison() {
+        for ((file, kind) in listOf("hy-mt2-1.8b" to Translator.Kind.HY_MT, "translategemma-4b" to Translator.Kind.TRANSLATE_GEMMA, "qwen3.5-4b" to Translator.Kind.GENERAL)) {
+            val o = org.json.JSONObject(java.io.File("../tools/translate-probe/results/raw/items-$file.json").readText())
+            val items = o.getJSONArray("items")
+            for (i in 0 until items.length()) {
+                val it = items.getJSONObject(i)
+                val (system, user) = Translator.prompt(kind, Translator.byCode(it.getString("src"))!!, Translator.byCode(it.getString("tgt"))!!, it.getString("source"))
+                assertEquals(it.getString("prompt"), user, "$file item $i")
+                assertEquals(o.getString("system"), system, "$file system")
+            }
+        }
+    }
+}
