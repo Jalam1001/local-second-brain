@@ -17,6 +17,8 @@ data class ParsedQuery(
     val visualIntent: Boolean = false,
     /** Only words like "good" or "some" are left: there is nothing to compare with the files' content. */
     val needsTopic: Boolean = false,
+    /** Names a kind of picture whose words matter ("screenshots", "posters", "scans"): text read in pictures counts. */
+    val textInPictures: Boolean = false,
 )
 
 /**
@@ -62,6 +64,10 @@ object QueryParser {
         "screenshot", "screenshots", "poster", "posters", "drawing", "drawings", "illustration", "illustrations", "video", "videos",
         "footage", "clip", "clips", "movie", "movies", "film", "films")
 
+    /** Kinds of picture that are mostly text, so a request for them is answered by the text read from them too. */
+    private val textPictureWords = setOf("screenshot", "screenshots", "poster", "posters", "scan", "scans", "scanned", "slide", "slides",
+        "receipt", "receipts", "sign", "signs", "meme", "memes")
+
     private val previousRef = Regex("\\b(original\\s+location|where\\s+(?:is|are|was|were|did)|location\\s+of|file\\s+path|which\\s+folder|stored)\\b.*\\b(this|that|these|those|it|them|the\\s+results?)\\b|^where\\s+(?:is|are)\\s+(?:it|this|that|they|these|those)\\b", RegexOption.IGNORE_CASE)
 
     private val trailingWhere = Regex(",?\\s+(?:and\\s+)?(?:where|which\\s+folders?)\\s+(?:is|are|was|were|do\\s+i\\s+keep|did\\s+i\\s+(?:put|save))?\\s*(?:it|they|them|these|those|this|that|the\\s+files?)?(?:\\s+(?:stored|kept|located|saved|placed))?\\s*$", RegexOption.IGNORE_CASE)
@@ -106,6 +112,7 @@ object QueryParser {
             else -> lower.drop(firstVisual).filter { it !in setOf("my", "all", "every", "the") }.joinToString(" ")
         }
         val visualIntent = firstVisual >= 0 || Category.IMAGE in categories || Category.VIDEO in categories
-        return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious, visualIntent, needsTopic)
+        return ParsedQuery(original, subject, visualPhrase, categories, refersToPrevious, visualIntent, needsTopic,
+            textInPictures = lower.any { it in textPictureWords })
     }
 }

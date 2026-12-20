@@ -300,7 +300,7 @@ private fun AskScreen() {
                 unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant),
         )
         Row(Modifier.padding(top = 10.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Images", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
+            listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Pictures", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
                 FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp, maxLines = 1, softWrap = false) },
                     leadingIcon = if (filter == key) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
                     modifier = Modifier.testTag("filter_${key ?: "all"}"))

@@ -93,7 +93,24 @@ class Retriever(
 
     var lastTimings: SearchTimings? = null; private set
 
-    fun scores(q: ParsedQuery): Scores {
+    /**
+     * A request for pictures only ("photos of a rose", or any request with the Pictures filter) is about
+     * what the pictures show: they match by their look and by the description the app wrote, not by
+     * words read in them or their file name (phone test of v0.2.0: "rose" also found pages and
+     * screenshots with the word rose in them). Requests for screenshots, posters or scans keep the
+     * text read in them, since that is what they show.
+     */
+    fun byLook(q: ParsedQuery, categories: Set<Category>) = categories == setOf(Category.IMAGE) && !q.textInPictures
+
+    /**
+     * A picture that is mostly text (a photo of a page, a screenshot), judged by the words read in it.
+     * Its description quotes those words ("a page titled The Rose Garden"), so for a request about
+     * how things look it can match only by its look.
+     */
+    private fun mostlyText(fileId: Long) = store.chunksOf(fileId).any { it.locator == ImageExtractor.TEXT_IN_PICTURE &&
+        it.text.split(Regex("\\s+")).count { w -> w.count(Char::isLetter) >= 2 } >= TEXT_PICTURE_WORDS }
+
+    fun scores(q: ParsedQuery, looks: Boolean = false): Scores {
         val t0 = System.nanoTime()
         val te = textEncoder()
         val ve = visualEncoder()
@@ -105,7 +122,8 @@ class Retriever(
             l2normalize(v)
         }
         val t1 = System.nanoTime()
-        val text = if (qText != null) bestPerFile(topK(matrix(Spaces.TEXT, te.dim), qText, 300)) else emptyMap()
+        val allow: (Chunk) -> Boolean = if (looks) { c -> c.locator == Indexer.DESCRIPTION } else { _ -> true }
+        val text = if (qText != null) bestPerFile(topK(matrix(Spaces.TEXT, te.dim), qText, if (looks) 3000 else 300), allow) else emptyMap()
         val visual = if (qVis != null) bestPerFile(topK(matrix(Spaces.VISUAL, ve.dim), qVis, 300)) else emptyMap()
         val terms = Keywords.queryTerms(q.subject)
         val kwRaw = store.keywordSearch(terms, 300)
@@ -114,6 +132,7 @@ class Retriever(
             val chunks = store.chunks(kwRaw.map { it.first })
             for ((cid, _) in kwRaw) {
                 val c = chunks[cid] ?: continue
+                if (!allow(c)) continue
                 val toks = Keywords.tokens(c.text)
                 val covered = terms.count { t -> toks.any { it.startsWith(t) } }.toFloat() / terms.size
                 val prev = kw[c.fileId]
@@ -137,11 +156,13 @@ class Retriever(
         return sims.indices.sortedByDescending { sims[it] }.take(k).map { m.chunkIds[it] to sims[it] }
     }
 
-    private fun bestPerFile(hits: List<Pair<Long, Float>>): Map<Long, Pair<Long, Float>> {
+    private fun bestPerFile(hits: List<Pair<Long, Float>>, allow: (Chunk) -> Boolean = { true }): Map<Long, Pair<Long, Float>> {
         val chunks = store.chunks(hits.map { it.first })
         val best = HashMap<Long, Pair<Long, Float>>()
         for ((cid, s) in hits) {
-            val fid = chunks[cid]?.fileId ?: continue
+            val ch = chunks[cid] ?: continue
+            if (!allow(ch)) continue
+            val fid = ch.fileId
             if ((best[fid]?.second ?: -2f) < s) best[fid] = cid to s
         }
         return best
@@ -150,7 +171,8 @@ class Retriever(
     private fun conf(s: Float, low: Float, high: Float) = ((s - low) / (high - low)).coerceIn(0f, 1f)
 
     fun search(q: ParsedQuery, categories: Set<Category> = q.categories, limit: Int = config.maxResults): List<Hit> {
-        val sc = scores(q)
+        val looks = byLook(q, categories)
+        val sc = scores(q, looks)
         val c = config
         val bestVisual = sc.visual.values.maxOfOrNull { it.second } ?: 0f
         // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look.
@@ -166,7 +188,7 @@ class Retriever(
             if (categories.isNotEmpty() && file.category !in categories) continue
             val ev = ArrayList<Evidence>()
             var score = 0f
-            sc.text[fid]?.let { (cid, s) ->
+            sc.text[fid]?.takeUnless { looks && file.category == Category.IMAGE && mostlyText(fid) }?.let { (cid, s) ->
                 val low = if (chunks[cid]?.sourceType == io.github.jalam1001.lsb.model.SourceType.GENERATED) c.generatedLow else c.textLow
                 val conf = conf(s, low, c.textHigh)
                 if (conf > 0f) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "semantic_text", s) } }
@@ -175,7 +197,7 @@ class Retriever(
                 val conf = conf(s, vLow, vHigh)
                 if (conf > 0f && s >= bestVisual - c.visualMargin) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "visual", s) } }
             }
-            sc.keyword[fid]?.let { (cid, cov) ->
+            sc.keyword[fid]?.takeUnless { looks && file.category == Category.IMAGE && mostlyText(fid) }?.let { (cid, cov) ->
                 if (cov >= c.keywordCoverage) {
                     score = maxOf(score, 0.35f) + 0.1f
                     if (ev.none { it.chunk.id == cid }) chunks[cid]?.let { ev += Evidence(it, "keyword", cov) }
@@ -202,5 +224,10 @@ class Retriever(
         val matched = h.evidence.filter { it.chunk.text.isNotBlank() }
         val looks = h.evidence.filter { it.chunk.text.isBlank() }
         return h.copy(evidence = matched + extra.map { Evidence(it, "attached", 0f) } + looks)
+    }
+
+    companion object {
+        /** Words read in a picture from which it counts as a picture of text. */
+        const val TEXT_PICTURE_WORDS = 6
     }
 }

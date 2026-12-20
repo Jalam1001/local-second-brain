@@ -12,6 +12,10 @@ When nothing in the index is relevant enough the app says so instead of guessing
 
 A written answer can take a minute or more on a phone, longer for long documents. Stop, next to Ask, ends it at once; the search results and the summary of what was found stay.
 
+## Pictures of something
+
+To find pictures that show something, say so: "photos of a rose", "pictures of my cat", or tap Pictures and type "rose". Pictures then match by what they show (their look and the description written for them), so a photo of a page that mentions roses, or a file named rose, is left out. For screenshots, posters, scans, slides and receipts the text read in them still counts. A question without a picture word ("rose") finds every file that mentions it, documents included.
+
 ## Every file in a folder
 
 Ask about every file, or about a folder by name, for example "describe each file in second_brain" or "list all pictures in Holidays". The app lists every indexed file of that folder with one line each: the picture description, text read in the picture, or the title, page count and opening text of a document. Pictures not described yet are described five at a time, and Stop ends that. If you index several folders and the question names none, the app asks which one you mean.

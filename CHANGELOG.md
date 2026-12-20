@@ -18,6 +18,8 @@ Folder mode: a question about every file, or about a named folder ("describe eac
 
 A new look: a calm blue and grey palette in light and dark mode, a title bar, the four tabs at the bottom with icons, each part of a screen in its own card, and the common folders as chips. Features and text sizes are unchanged. Stop now takes effect within seconds also while the model is still reading a long prompt.
 
+Pictures by what they show: a question about photos, pictures or images ("photos of a rose"), or any question with the Pictures filter (formerly Images), matches pictures by their look and the description the app wrote, not by words read in them or their file name. A photo of a page that mentions a rose, or a picture named rose, no longer comes up for "photos of a rose". Questions about screenshots, posters, scans, slides or receipts still use the text read in them. A plain question ("rose") still finds every file that mentions it.
+
 Each release now carries its test dataset as a zip (test-dataset-TAG.zip, with manifest.json, ATTRIBUTION.md for the photos and APKs, and the test questions), the same files the emulator verification used, so the searches can be run again on a phone.
 
 Every build gets a higher version number, so a newer APK installs as an update over an older one.

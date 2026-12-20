@@ -867,6 +867,42 @@ def main():
                f"files before {before.get('files')}, with the folder {mid.get('files')}, after removing {after.get('files')}, after indexing again {again.get('files')}; dropped {d.get('files_dropped')}; found while listed={found}; gone after={gone}", ok)
     check("V38", "Remove a folder", "dropped", v38)
 
+    # ---------------------------------------------------------------- V40 pictures by what they show (phone test of v0.2.0)
+    def v40():
+        # A photo of a printed page about a rose, and a note about roses: neither is a picture of a rose.
+        from PIL import Image, ImageDraw, ImageFont
+        d = "/tmp/lsb_rose_test"; os.makedirs(d, exist_ok=True)
+        img = Image.new("RGB", (900, 620), "white"); dr = ImageDraw.Draw(img)
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 44)
+        for i, line in enumerate(["The Rose Garden", "A short poem about a rose", "growing by the river in June"]):
+            dr.text((50, 70 + i * 120), line, fill="black", font=font)
+        img.save(f"{d}/IMG_20240610_120000.png")
+        open(f"{d}/rose_notes.txt", "w").write("Notes on pruning rose bushes in early spring, before the buds open.\n")
+        sh("mkdir -p /sdcard/LSBRoseTest", check=False)
+        for n in ("IMG_20240610_120000.png", "rose_notes.txt"):
+            adb("push", f"{d}/{n}", f"/sdcard/LSBRoseTest/{n}", check=False)
+        st, r = api("POST", "/roots", {"path": "/storage/emulated/0/LSBRoseTest", "label": "Rose test"})
+        rid = r.get("id")
+        api("POST", "/index"); poll_index(timeout=5400)
+        def locs(body):
+            _, res = api("POST", "/search", body, timeout=600)
+            return [(h.get("file") or {}).get("location", "") for h in res.get("results", [])]
+        page = locs({"query": "The Rose Garden poem by the river"})
+        photos = locs({"query": "photo of a red rose"})
+        chip = locs({"query": "rose", "categories": ["image"]})
+        plain = locs({"query": "rose"})
+        rose = "DCIM/Camera/IMG_20240307_101500.jpg"
+        page_indexed = any("LSBRoseTest/IMG_20240610_120000.png" in l for l in page[:5])
+        photo_ok = any(l.endswith(rose) for l in photos[:3]) and not any("LSBRoseTest" in l for l in photos)
+        chip_ok = any(l.endswith(rose) for l in chip[:3]) and not any("LSBRoseTest" in l for l in chip)
+        plain_ok = any("LSBRoseTest" in l for l in plain)
+        if rid is not None: api("DELETE", f"/roots/{rid}")
+        metrics["pictures_by_look"] = {"page": page[:5], "photo_of_a_red_rose": photos[:5], "rose_pictures_filter": chip[:5], "rose_plain": plain[:5]}
+        record("V40", "A request for pictures finds pictures that show the thing, not pages or notes with its name", "the rose photo first; the photo of a page about a rose and the note about roses left out; a plain question still finds both",
+               f"page found by its words={page_indexed}; 'photo of a red rose': rose photo in top 3 and no page or note={photo_ok}; 'rose' with Pictures: {chip_ok}; plain 'rose' finds the page or note={plain_ok}",
+               st == 201 and page_indexed and photo_ok and chip_ok and plain_ok)
+    check("V40", "Pictures by what they show", "rose only", v40)
+
     # ---------------------------------------------------------------- V39 folder mode (phone test of v0.2.0)
     def v39():
         folder = f"{DEV_ROOT}/Pictures/Screenshots"

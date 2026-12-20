@@ -1,0 +1,89 @@
+package io.github.jalam1001.lsb
+
+import io.github.jalam1001.lsb.database.MemoryIndexStore
+import io.github.jalam1001.lsb.engine.ModelStatus
+import io.github.jalam1001.lsb.engine.SecondBrain
+import io.github.jalam1001.lsb.extraction.Rgb
+import io.github.jalam1001.lsb.extraction.image.ImageExtractor
+import io.github.jalam1001.lsb.extraction.text.TextExtractor
+import io.github.jalam1001.lsb.indexing.Indexer
+import io.github.jalam1001.lsb.inference.Description
+import io.github.jalam1001.lsb.inference.OcrLine
+import io.github.jalam1001.lsb.inference.OcrResult
+import io.github.jalam1001.lsb.inference.PictureDescriber
+import io.github.jalam1001.lsb.inference.TextReader
+import io.github.jalam1001.lsb.model.Category
+import io.github.jalam1001.lsb.retrieval.QueryParser
+import io.github.jalam1001.lsb.retrieval.RetrievalConfig
+import io.github.jalam1001.lsb.retrieval.Retriever
+import java.io.File
+import java.nio.file.Files
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+/**
+ * Phone test of v0.2.0: "rose" found rose photos and also pages, screenshots and documents with the
+ * word rose in them. A request for pictures ("photos of a rose", or the Pictures filter) matches
+ * pictures by what they show: their look and the description, not words read in them or their name.
+ */
+class LooksTest {
+    private val reader = object : TextReader {
+        override fun read(img: Rgb, maxSide: Int): OcrResult =
+            if (img.argb.firstOrNull() == 0xff00ff00.toInt()) OcrResult(listOf(OcrLine("The Rose Garden, a short poem about a rose by the river", 0.97f, 0, 0, 10, 2))) else OcrResult(emptyList())
+        override fun close() {}
+    }
+    private val describer = object : PictureDescriber {
+        override val id = "fake-vision"
+        override fun describe(img: Rgb): Description? = when (img.argb.firstOrNull()) {
+            0xffff0000.toInt() -> Description("A photo of a single red rose in a glass vase.", 10, 200, 10)
+            0xff00ff00.toInt() -> Description("A page of printed text titled The Rose Garden.", 10, 200, 10)
+            else -> Description("A clear blue sky over an empty field.", 10, 200, 10)
+        }
+    }
+
+    private fun brain(): SecondBrain {
+        val store = MemoryIndexStore()
+        val dir = Files.createTempDirectory("lsb").toFile()
+        File(dir, "IMG_0001.jpg").writeText("red")      // a photo of a rose
+        File(dir, "IMG_0002.jpg").writeText("green")    // a photo of a page about a rose; its description quotes the title
+        File(dir, "rose_card.jpg").writeText("blue")    // named rose, shows the sky
+        File(dir, "pruning.txt").writeText("Notes on pruning rose bushes in early spring.")
+        store.addRoot(dir.absolutePath, "t")
+        val te = HashTextEncoder(); val ve = ColourVisualEncoder()
+        val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(ColourImages) { reader }), { te }, { ve }, LocalAccess,
+            describer = { describer }, decodePicture = { ColourImages.decode(it, 448) })
+        // The look (colour) never matches here, so only the text evidence decides.
+        val retriever = Retriever(store, { te }, { ve }, RetrievalConfig(textLow = 0.2f, textHigh = 0.6f, generatedLow = 0.2f,
+            visualLow = 5f, visualHigh = 6f, visualLowPlain = 5f, visualHighPlain = 6f, minScore = 0.01f))
+        return SecondBrain(store, indexer, retriever, object : ModelStatus {
+            override fun textReady() = true; override fun visualReady() = true; override fun describe() = emptyMap<String, Any?>()
+        }).also { it.indexBlocking() }
+    }
+
+    @Test fun picturesMatchByWhatTheyShow() {
+        val b = brain()
+        fun names(text: String, cats: Set<Category>? = null) = b.search(text, cats).map { it.file.name }
+
+        // A plain topic still finds every file that mentions it.
+        val plain = names("rose")
+        assertTrue("IMG_0001.jpg" in plain && "IMG_0002.jpg" in plain && "pruning.txt" in plain, plain.toString())
+
+        // Asked for photos: only the photo that shows a rose.
+        assertEquals(listOf("IMG_0001.jpg"), names("photos of a rose"))
+        assertEquals(listOf("IMG_0001.jpg"), names("show me a picture of a rose"))
+        // The Pictures filter does the same for a plain topic.
+        assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))
+
+        // Screenshots and scans are about their words, so text read in them still counts.
+        val shots = names("screenshots about rose")
+        assertTrue("IMG_0002.jpg" in shots, shots.toString())
+    }
+
+    @Test fun parser() {
+        assertFalse(QueryParser.parse("photos of a rose").textInPictures)
+        assertTrue(QueryParser.parse("screenshots of the rose poem").textInPictures)
+        assertTrue(QueryParser.parse("a scanned receipt from the florist").textInPictures)
+    }
+}
