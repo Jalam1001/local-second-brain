@@ -1018,6 +1018,160 @@ def main():
                f"permission button={offered}, opened settings={opened}; quick Download button={quick}; root added={added}; folder list shows Download={browse}; top result {top}", offered and opened and quick and added and browse and found, ev)
     check("V36", "Download folder", "added", v36)
 
+    # ---------------------------------------------------------------- v0.3.0: chat, translator, Hugging Face, phone advice
+    def ui_type(rid, text):
+        tap_id(ui_dump(), rid); time.sleep(0.5)
+        sh("input keyevent " + " ".join(["67"] * 120 + ["112"] * 120), check=False)
+        sh("input text '" + "%s".join(text.replace("'", "").split()) + "'"); sh("input keyevent 111", check=False); time.sleep(0.5)
+
+    def v41():
+        st, a = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 120}, timeout=1800)
+        st2, b = api("POST", "/chat", {"message": "And why does it stay warm inside?", "max_tokens": 120}, timeout=1800)
+        first_ok = st == 200 and "plant" in a.get("reply", "").lower()
+        follow_ok = st2 == 200 and b.get("turns") == 2 and len(b.get("reply", "")) > 10
+        # The same in the app: the Chat tab, a message, Send, the reply shows.
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
+        xml = wait_ui("mode_chat", 20)
+        ui_type("chat_input", "Name one vegetable that grows well in a greenhouse.")
+        tap_id(ui_dump(), "chat_send")
+        end = time.time() + 1500; xml = ui_dump()
+        while 'resource-id="chat_reply_0"' not in xml and time.time() < end: time.sleep(5); xml = ui_dump()
+        ev = [shot("41_chat")]
+        ui_ok = 'resource-id="chat_reply_0"' in xml
+        metrics["chat"] = {"first": a, "follow_up": b}
+        record("V41", "Chat mode: the answer model answers directly, keeps the conversation, and the Chat tab shows the reply",
+               "a reply about plants; the follow-up sees the earlier turn; the app shows the reply",
+               f"reply {a.get('reply', '')[:120]!r} ({a.get('tokens_per_s', 0):.1f} tokens/s); follow-up turns={b.get('turns')} {b.get('reply', '')[:80]!r}; app shows reply={ui_ok}",
+               first_ok and follow_ok and ui_ok, ev)
+    check("V41", "Chat mode", "answers", v41)
+
+    def v42():
+        pdf = f"{DEV_ROOT}/Documents/doc_0001.pdf"
+        st, r = api("POST", "/chat", {"message": "What is the main topic of this document? Answer in one sentence.", "path": pdf, "new": True, "max_tokens": 120}, timeout=1800)
+        ok = st == 200 and "neural" in r.get("reply", "").lower() and r.get("attachment") == "doc_0001.pdf"
+        _, n = api("GET", "/stats")
+        metrics["chat_pdf"] = r
+        record("V42", "Chat with an attached PDF: the model answers from the document, which is not added to the index",
+               "reply names neural networks; attachment doc_0001.pdf", f"status {st}; reply {r.get('reply', '')[:160]!r}; attachment {r.get('attachment')}; indexed files still {n.get('files')}", ok)
+    check("V42", "Chat with a PDF", "answers from it", v42)
+
+    def v43():
+        pic = f"{DEV_ROOT}/DCIM/Camera/IMG_20240307_101500.jpg"
+        st, r = api("POST", "/chat", {"message": "What flower is in this picture? Answer in a few words.", "path": pic, "new": True, "max_tokens": 60}, timeout=2400)
+        ok = st == 200 and "rose" in r.get("reply", "").lower()
+        metrics["chat_picture"] = r
+        record("V43", "Chat with an attached picture: a model that reads pictures answers about it", "reply names the rose",
+               f"status {st}; reply {r.get('reply', '')[:160]!r}; model {r.get('model')}; {r.get('ms', 0) / 1000:.0f} s", ok)
+    check("V43", "Chat with a picture", "rose", v43)
+
+    friday = {"es": ["viernes"], "zh": ["星期五", "周五", "礼拜五", "週五"], "hi": ["शुक्रवार"], "ar": ["الجمعة", "جمعة"], "fr": ["vendredi"],
+              "pt": ["sexta"], "ru": ["пятниц"], "ja": ["金曜"], "de": ["freitag"], "ko": ["금요일"]}
+
+    def v44():
+        _, l = api("GET", "/llm")
+        tr = l.get("translator")
+        rows, ok_all = {}, True
+        for code, words in friday.items():
+            st, r = api("POST", "/translate", {"text": "The meeting is on Friday at three in the afternoon.", "from": "en", "to": code}, timeout=1800)
+            good = st == 200 and any(w in r.get("translation", "").lower() for w in words)
+            rows[code] = {"ok": good, "translation": r.get("translation"), "tokens_per_s": round(r.get("tokens_per_s", 0), 1), "ms": r.get("ms"), "rtl": r.get("rtl")}
+            ok_all &= good
+        # Back to English, with the language detected.
+        st, back = api("POST", "/translate", {"text": "الاجتماع يوم الجمعة في الساعة الثالثة بعد الظهر.", "from": "auto", "to": "en"}, timeout=1800)
+        back_ok = st == 200 and back.get("from") == "ar" and back.get("detected") and "friday" in back.get("translation", "").lower()
+        st, es = api("POST", "/translate", {"text": "¿Dónde está la estación de tren más cercana?", "to": "en"}, timeout=1800)
+        es_ok = st == 200 and es.get("from") == "es" and "station" in es.get("translation", "").lower()
+        rtl_ok = rows.get("ar", {}).get("rtl") is True and all(v.get("rtl") is False for k, v in rows.items() if k != "ar")
+        # The translator in the app, into Arabic.
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
+        tap_id(wait_ui("mode_translate", 20), "mode_translate"); time.sleep(1)
+        ui_type("tr_input", "Good morning. The shop opens at nine.")
+        tap_id(ui_dump(), "tr_to"); time.sleep(1); tap_id(wait_ui("tr_to_ar", 10), "tr_to_ar"); time.sleep(1)
+        tap_id(ui_dump(), "tr_go")
+        end = time.time() + 1500; xml = ui_dump()
+        while ('resource-id="tr_output"' not in xml or 'resource-id="tr_stop"' in xml) and time.time() < end: time.sleep(5); xml = ui_dump()
+        ev = [shot("44_translate_arabic")]
+        ui_out = re.search(r'text="([^"]*)"[^>]*resource-id="tr_output"', xml)
+        ui_ok = bool(ui_out) and any("\u0600" <= ch <= "\u06ff" for ch in ui_out.group(1))
+        metrics["translator"] = {"model": tr, "friday": rows, "ar_to_en": back, "es_detected": es, "ui_arabic": ui_out.group(1) if ui_out else None}
+        record("V44", "Translator: English to the 10 other chosen languages, back to English with the language detected, Arabic right to left, and in the app",
+               "every translation names Friday; Arabic and Spanish detected and translated to English; only Arabic marked right to left; the app shows Arabic",
+               f"model {tr}; Friday named in " + ", ".join(f"{k}={'yes' if v['ok'] else 'NO'}" for k, v in rows.items()) +
+               f"; ar->en detected={back.get('from')} {back.get('translation', '')[:60]!r}; es detected={es.get('from')} {es.get('translation', '')[:60]!r}; rtl only Arabic={rtl_ok}; app shows Arabic={ui_ok}",
+               ok_all and back_ok and es_ok and rtl_ok and ui_ok, ev)
+    check("V44", "Translator", "11 languages", v44)
+
+    def v46():
+        st, a = api("GET", "/advice")
+        best = a.get("best") or {}
+        ok = st == 200 and best.get("model") and best.get("fit") in ("fits", "tight") and "GB of memory" in a.get("summary", "") and a.get("sizes") and a.get("quantization")
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(1)
+        xml = seek("advice_summary")
+        ev = [shot("46_advice")]
+        ui_ok = 'resource-id="advice_summary"' in xml and 'resource-id="advice_best"' in xml
+        metrics["advice"] = a
+        record("V46", "Recommended for this phone: memory, storage and chip read, sizes explained, one pick with alternatives", "a best pick that fits, plain explanations, shown in Setup",
+               f"summary {a.get('summary', '')[:160]!r}; best {best.get('model')} ({best.get('fit')}); faster {(a.get('faster') or {}).get('model')}; more accurate {(a.get('more_accurate') or {}).get('model')}; shown={ui_ok}",
+               bool(ok) and ui_ok, ev)
+    check("V46", "Phone advice", "picks", v46)
+
+    def v45():
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        try:
+            _, before = api("GET", "/llm"); selected = before.get("selected")
+            st, s1 = api("POST", "/hf/search", {"q": "Qwen3.5-4B"}, timeout=120)
+            hits = s1.get("hits", [])
+            q4 = next((h for h in hits if h["repo"] == "unsloth/Qwen3.5-4B-GGUF"), None)
+            st2, f1 = api("POST", "/hf/files", {"repo": "unsloth/Qwen3.5-4B-GGUF"}, timeout=120)
+            pinned = next(m for m in before["models"] if m["id"] == "qwen3.5-4b-q4_k_m")
+            q4f = next((f for f in f1.get("files", []) if f["file"] == "Qwen3.5-4B-Q4_K_M.gguf"), {})
+            files_ok = st2 == 200 and q4f.get("sha256") == pinned["sha256"] and q4f.get("quant") == "Q4_K_M" and "phones" in (q4f.get("quant_plain") or "") and q4f.get("projector")
+            # Add a very small model, from its search, through the whole path: download, checksum, load, answer, remove.
+            _, s2 = api("POST", "/hf/search", {"q": "SmolLM2-135M-Instruct"}, timeout=120)
+            small = next((h for h in s2.get("hits", []) if h.get("runnable") and not h.get("gated")), None)
+            added = answered = removed = False; mid = None; reply = None; pick = None
+            if small:
+                _, f2 = api("POST", "/hf/files", {"repo": small["repo"]}, timeout=120)
+                pick = next((f for f in f2.get("files", []) if f.get("quant") in ("Q4_K_M", "Q8_0") and f.get("sha256")), None) or next((f for f in f2.get("files", []) if f.get("sha256")), None)
+                if pick:
+                    sa, ad = api("POST", "/hf/add", {"repo": small["repo"], "file": pick["file"]}, timeout=120)
+                    mid = ad.get("model"); t0 = time.time()
+                    while True:
+                        _, l = api("GET", "/llm")
+                        if not l.get("install", {}).get("running"): break
+                        if time.time() - t0 > 1800: raise RuntimeError("Hugging Face download timed out")
+                        time.sleep(5)
+                    m = next((x for x in l["models"] if x["id"] == mid), {})
+                    added = sa == 202 and m.get("installed") and m.get("from_hugging_face") and m.get("family") == "From Hugging Face" and not l.get("install", {}).get("error")
+                    api("POST", "/llm/select", {"model": mid})
+                    sc, c = api("POST", "/chat", {"message": "Say hello in one short sentence.", "new": True, "max_tokens": 40}, timeout=900)
+                    reply = c.get("reply"); answered = sc == 200 and len(reply or "") > 2 and c.get("model") == mid
+                    api("POST", "/llm/select", {"model": selected})
+                    _, rm = api("POST", "/llm/remove", {"model": mid})
+                    _, l2 = api("GET", "/llm")
+                    removed = rm.get("removed") and all(x["id"] != mid for x in l2["models"])
+            # The search in the app.
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(1)
+            xml = seek("hf_query", 10); ui_type("hf_query", "Qwen3.5-4B"); tap_id(ui_dump(), "hf_search")
+            end = time.time() + 90; xml = ui_dump()
+            while "hf_hit_unsloth/Qwen3.5-4B-GGUF" not in xml and time.time() < end: time.sleep(3); xml = seek("hf_hit_unsloth/Qwen3.5-4B-GGUF", 3)
+            ev = [shot("45_hugging_face")]
+            ui_ok = "hf_hit_unsloth/Qwen3.5-4B-GGUF" in xml
+            metrics["hugging_face"] = {"search": hits[:5], "qwen_q4": q4f, "small": small, "small_file": pick, "added_model": mid, "reply": reply}
+            ok = st == 200 and q4 and q4.get("runnable") and files_ok and added and answered and removed and ui_ok
+            record("V45", "Models from Hugging Face: search, file list with sizes, quantization in plain words and checksums; a model added, checked, used and removed",
+                   "Qwen3.5 4B found and runnable; its Q4_K_M checksum matches the pinned one; a small model downloads, answers in chat and is removed; the app shows the search",
+                   f"search status {st}, Qwen3.5 4B runnable={q4 and q4.get('runnable')}; Q4_K_M checksum matches pin={files_ok}; small model {small and small['repo']} {pick and pick['file']}: added={added}, answered={answered} {reply!r}, removed={removed}; app shows results={ui_ok}",
+                   bool(ok), ev)
+        finally:
+            sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
+    check("V45", "Hugging Face models", "search and add", v45)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.
@@ -1060,11 +1214,11 @@ def main():
         metrics["bench"] = {"report": rid, "seconds": round(bench_secs, 1), "download_seconds": round(dl_secs, 1), "summary": rep.get("summary"),
                             "answers": [{"model": r["model"], "text": r["text"][:300], "ms": r["ms"], "tps": r["output_tokens_per_s"]} for r in rows if r["kind"] == "answer"],
                             "descriptions": [{"model": r["model"], "text": r["text"][:300], "ms": r["ms"]} for r in rows if r["kind"] == "describe"]}
-        ok = (st == 202 and sb == 202 and fams == ["Google", "Liquid AI", "OpenBMB", "Qwen"] and bool(ans) and ans[0]["ok"] and ans[0]["output_tokens_per_s"] > 0
+        ok = (st == 202 and sb == 202 and fams == ["Google", "Liquid AI", "OpenBMB", "Popular on Hugging Face", "Qwen"] and bool(ans) and ans[0]["ok"] and ans[0]["output_tokens_per_s"] > 0
               and bool(desc) and desc[0]["ok"] and len(desc[0]["text"]) > 10 and all(summ.get(m, {}).get("loaded") for m in models)
               and sr == 200 and rated.get("rows", [{}] * (idx + 1))[idx].get("rating") == 1 and l3.get("selected") == main_id)
         record("V35", "Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings",
-               "families Qwen, Liquid AI, OpenBMB, Google listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored",
+               "families Qwen, Liquid AI, OpenBMB, Google and Popular on Hugging Face listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored",
                f"families {fams}; download={st} in {dl_secs:.0f} s; bench={sb}, {bench_secs:.0f} s, report {rid}; LFM3-VL answer ok={bool(ans) and ans[0]['ok']} "
                f"({(ans[0]['output_tokens_per_s'] if ans else 0)} tokens/s), description ok={bool(desc) and desc[0]['ok']}; rating saved={sr == 200}; selected back to {l3.get('selected')}", bool(ok))
     check("V35", "Model library and test bench", "works", v35)

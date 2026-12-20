@@ -52,6 +52,9 @@ object LlmCatalog {
     /** Family of models added from Hugging Face in the app. */
     const val HF_FAMILY = "From Hugging Face"
 
+    /** Popular models from other makers, pinned and probed like the rest of the library. */
+    const val POPULAR_FAMILY = "Popular on Hugging Face"
+
     /** Models added from Hugging Face in the app; the app sets this from its saved list. */
     @Volatile var added: List<LlmModel> = emptyList()
 
@@ -122,6 +125,45 @@ object LlmCatalog {
                 "140be8d7849741f88c50757d529b84373ee8e27052cc2236855b537f4a8215fa", 985654080L, localName = "gemma-4-E2B-mmproj-F16.gguf"),
             license = "Gemma Terms of Use", minDeviceRamBytes = 10 * GIB,
             paramsBillions = 2.0, note = "Google's phone-first model that reads pictures. 4.1 GB download, needs about 5.5 GB of memory. Detailed descriptions and good answers in our test.",
+        ),
+        // Popular on Hugging Face (v0.3.0): the most downloaded GGUF of each maker's small model, Dec 20; each loaded and answered
+        // with the app's llama.cpp in tools/vlm-probe (results/latest.json) before it was listed.
+        LlmModel(
+            id = "llama-3.2-3b-q4_k_m", displayName = "Llama 3.2 3B Instruct (Meta)", family = POPULAR_FAMILY,
+            main = LlmFile("bartowski/Llama-3.2-3B-Instruct-GGUF", "5ab33fa94d1d04e903623ae72c95d1696f09f9e8", "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+                "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff", 2019377696L),
+            license = "Llama 3.2 Community License", paramsBillions = 3.2,
+            note = "Meta's small model, widely used. 2.0 GB download, about 3.8 GB of memory in our check. Clear answers with sources. Cannot describe pictures.",
+        ),
+        LlmModel(
+            id = "phi-4-mini-q4_k_m", displayName = "Phi-4-mini Instruct (Microsoft)", family = POPULAR_FAMILY,
+            main = LlmFile("unsloth/Phi-4-mini-instruct-GGUF", "78eb92a46fc37e6b524df991ed9aca9bc6aa7b80", "Phi-4-mini-instruct-Q4_K_M.gguf",
+                "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a", 2491874272L),
+            license = "MIT", paramsBillions = 3.8,
+            note = "Microsoft's small model, good at reasoning. 2.5 GB download, about 4.2 GB of memory in our check. Short, correct answers. Cannot describe pictures.",
+        ),
+        LlmModel(
+            id = "smollm3-3b-q4_k_m", displayName = "SmolLM3 3B (Hugging Face)", family = POPULAR_FAMILY,
+            main = LlmFile("ggml-org/SmolLM3-3B-GGUF", "4965cb60b150737b68a0408c36aeefb65078f894", "SmolLM3-Q4_K_M.gguf",
+                "8334b850b7bd46238c16b0c550df2138f0889bf433809008cc17a8b05761863e", 1915305312L),
+            license = "Apache-2.0", paramsBillions = 3.0,
+            note = "Hugging Face's own fully open small model. 1.9 GB download, about 3.5 GB of memory in our check. Cannot describe pictures.",
+        ),
+        LlmModel(
+            id = "granite-4.2-3b-q4_k_m", displayName = "Granite 4.2 3B (IBM)", family = POPULAR_FAMILY,
+            main = LlmFile("ibm-granite/granite-4.2-3b-GGUF", "c40945d71cd90f249a56985e8155551a9188dc30", "granite-4.2-3b-Q4_K_M.gguf",
+                "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5", 2244011552L),
+            license = "Apache-2.0", paramsBillions = 3.0,
+            note = "IBM's small business-focused model. 2.2 GB download, about 4.0 GB of memory in our check. Cannot describe pictures.",
+        ),
+        LlmModel(
+            id = "ministral-3-3b-q4_k_m", displayName = "Ministral 3 3B with picture reading (Mistral AI)", family = POPULAR_FAMILY,
+            main = LlmFile("unsloth/Ministral-3-3B-Instruct-2512-GGUF", "7564922f37fa5bbb62b87f09a55c12f1f91d7a6a", "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+                "fd46fc371ff0509bfa8657ac956b7de8534d7d9baaa4947975c0648c3aa397f4", 2146497824L),
+            projector = LlmFile("unsloth/Ministral-3-3B-Instruct-2512-GGUF", "7564922f37fa5bbb62b87f09a55c12f1f91d7a6a", "mmproj-F16.gguf",
+                "5ddb0f568242657aa527c6dadafd5d0fd55438d68d7b40830dc502b8d7231b88", 840296608L, localName = "Ministral-3-3B-mmproj-F16.gguf"),
+            license = "Apache-2.0", paramsBillions = 3.0, minDeviceRamBytes = 10 * GIB,
+            note = "Mistral AI's small model that reads pictures. 3.0 GB download, about 4.9 GB of memory in our check. It read an invoice photo word for word.",
         ),
     )
 

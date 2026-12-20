@@ -109,7 +109,7 @@ class LlmCatalogTest {
         kotlin.test.assertTrue(q.vision && q.noThink)
         assertEquals(q.id, io.github.jalam1001.lsb.rag.LlmCatalog.recommendedFor(12L shl 30).id)
         assertEquals("qwen2.5-1.5b-instruct-q4_k_m", io.github.jalam1001.lsb.rag.LlmCatalog.recommendedFor(8L shl 30).id)
-        assertEquals(listOf("Qwen", "Liquid AI", "OpenBMB", "Google"), io.github.jalam1001.lsb.rag.LlmCatalog.families)
+        assertEquals(listOf("Qwen", "Liquid AI", "OpenBMB", "Google", "Popular on Hugging Face"), io.github.jalam1001.lsb.rag.LlmCatalog.families)
         val local = io.github.jalam1001.lsb.rag.LlmCatalog.models.flatMap { it.files }.map { it.localName }
         assertEquals(local.size, local.toSet().size, "every file is saved under its own name")
         kotlin.test.assertTrue(io.github.jalam1001.lsb.rag.LlmCatalog.models.all { it.bytes < 4_200_000_000L }, "the library keeps to files under 4 GB")

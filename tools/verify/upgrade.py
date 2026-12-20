@@ -208,7 +208,7 @@ def main():
     # Every tab opens without a crash, and an answer is still written.
     mark = time.strftime("%m-%d %H:%M:%S.000")
     tabs = {}
-    for t in ("tab_setup", "tab_compare", "tab_folders", "tab_ask"):
+    for t in ("tab_setup", "tab_compare", "tab_folders", "tab_chat", "tab_ask"):
         xml = ui(); tapped = tap(xml, t); time.sleep(4)
         xml = ui()
         tabs[t] = tapped and PKG in xml and "isn't responding" not in xml and "keeps stopping" not in xml
