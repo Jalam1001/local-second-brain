@@ -1,0 +1,132 @@
+name: Translation model comparison
+# Compares translation models for the v0.3.0 translator on the 11 chosen languages with the app's own native
+# core (tools/vlm-probe): whether each loads, chrF++ against NTREX-128, a check sentence, speed and memory.
+# Results go to tools/translate-probe/results/.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Space-separated models to run (empty: all)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { model: hy-mt2-1.8b, id: hy-mt2-1.8b-q4_k_m, kind: hy, nothink: '0' }
+          - { model: translategemma-4b, id: translategemma-4b-q4_k_m, kind: translategemma, nothink: '0' }
+          - { model: qwen3.5-4b, id: qwen3.5-4b-q4_k_m, kind: general, nothink: '1' }
+          - { model: qwen2.5-1.5b, id: qwen2.5-1.5b-instruct-q4_k_m, kind: general, nothink: '0' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip
+        id: go
+        run: echo "run=${{ inputs.models == '' || contains(format(' {0} ', inputs.models), format(' {0} ', matrix.model)) }}" >> "$GITHUB_OUTPUT"
+      - name: Model file
+        if: steps.go.outputs.run == 'true'
+        env:
+          PIN_KEEP: /tmp/m
+        run: |
+          mkdir -p /tmp/m /tmp/out
+          have=$(python3 -c "import json;print(any(m['id']=='${{ matrix.id }}' for m in json.load(open('models/llm-pins.json'))['models']))")
+          [ "$have" = "True" ] || python3 tools/pin_llm.py pin ${{ matrix.id }}
+          python3 - <<'PY'
+          import json
+          m = next(m for m in json.load(open("models/llm-pins.json"))["models"] if m["id"] == "${{ matrix.id }}")
+          json.dump([m], open("/tmp/out/pins-${{ matrix.model }}.json", "w"), indent=2)
+          open("/tmp/file", "w").write(m["file"]); print(m)
+          PY
+          f=$(cat /tmp/file); [ -f "/tmp/m/$f" ] || python3 tools/pin_llm.py fetch /tmp/m ${{ matrix.id }}
+          ls -la /tmp/m
+      - name: Test sentences (NTREX-128)
+        if: steps.go.outputs.run == 'true'
+        run: |
+          mkdir -p /tmp/ntrex
+          H="User-Agent: local-second-brain-ci"
+          curl -sS -H "$H" https://api.github.com/repos/MicrosoftTranslator/NTREX/contents/NTREX-128 | python3 -c "import json,sys;[print(x['name']) for x in json.load(sys.stdin)]" > /tmp/ntrex/list.txt
+          for c in eng spa zho-CN zho hin arb ara fra por por-BR por-PT rus jpn deu kor; do
+            for n in newstest2019-ref.$c.txt newstest2019-src.$c.txt; do
+              grep -qx "$n" /tmp/ntrex/list.txt && curl -sSL -H "$H" "https://raw.githubusercontent.com/MicrosoftTranslator/NTREX/main/NTREX-128/$n" -o /tmp/ntrex/$n
+            done
+          done
+          ls -la /tmp/ntrex; wc -l /tmp/ntrex/*.txt
+          python3 -m pip install --quiet sacrebleu gguf jinja2
+          python3 tools/translate-probe/make_prompts.py ${{ matrix.kind }} /tmp/ntrex /tmp/prompts /tmp/m/$(cat /tmp/file)
+          python3 - <<'PY'
+          import json, os
+          it = json.load(open("/tmp/prompts/items.json"))
+          pin = json.load(open("/tmp/out/pins-${{ matrix.model }}.json"))[0]
+          it.update(file=pin["file"], repo=pin.get("repo"), file_bytes=pin.get("bytes"))
+          json.dump(it, open("/tmp/out/items-${{ matrix.model }}.json", "w"), ensure_ascii=False, indent=1)
+          open("/tmp/system", "w").write(it["system"])
+          PY
+      - name: llama.cpp at the pinned commit
+        if: steps.go.outputs.run == 'true'
+        run: |
+          tag=$(sed -n 's/.*set(LLAMA_CPP_TAG "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          commit=$(sed -n 's/.*set(LLAMA_CPP_COMMIT "\(.*\)").*/\1/p' app/android/src/main/cpp/CMakeLists.txt)
+          git clone --depth 1 --branch "$tag" https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
+          test "$(git -C /tmp/llama.cpp rev-parse HEAD)" = "$commit"
+          cmake -S tools/vlm-probe -B /tmp/probe -DLLAMA_SRC=/tmp/llama.cpp -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON
+          cmake --build /tmp/probe -j4 --target vlm-probe
+      - name: Run
+        if: steps.go.outputs.run == 'true'
+        env:
+          THREADS: "4"
+          NO_THINK: ${{ matrix.nothink }}
+          PRINT_TEMPLATE: "1"
+          PRINT_PROMPT: "1"
+          MAX_TOKENS: "256"
+        run: |
+          export SYSTEM="$(cat /tmp/system)"
+          set +e
+          /usr/bin/time -v /tmp/probe/vlm-probe /tmp/m/$(cat /tmp/file) - askdir /tmp/prompts > /tmp/out/probe-${{ matrix.model }}.jsonl 2> /tmp/out/stderr-${{ matrix.model }}.txt
+          echo "exit $?"
+          set -e
+          head -c 4000 /tmp/out/probe-${{ matrix.model }}.jsonl; echo; tail -n 5 /tmp/out/probe-${{ matrix.model }}.jsonl
+          grep -E "Maximum resident|Elapsed|did not load|unknown model architecture|error" /tmp/out/stderr-${{ matrix.model }}.txt | head -20
+          tail -c 3000 /tmp/out/stderr-${{ matrix.model }}.txt > /tmp/out/stderr-tail-${{ matrix.model }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.go.outputs.run == 'true'
+        with:
+          name: translate-${{ matrix.model }}
+          path: /tmp/out/
+  collect:
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/in
+          pattern: translate-*
+          merge-multiple: true
+      - name: Score
+        run: |
+          python3 -m pip install --quiet sacrebleu
+          mkdir -p tools/translate-probe/results/raw
+          cp /tmp/in/items-*.json /tmp/in/probe-*.jsonl /tmp/in/stderr-tail-*.txt tools/translate-probe/results/raw/ 2>/dev/null || true
+          python3 tools/translate-probe/score.py /tmp/in tools/translate-probe/results
+          python3 - <<'EOF'
+          import glob, json
+          pins_path = "models/llm-pins.json"
+          pins = json.load(open(pins_path)); have = {m["id"] for m in pins["models"]}
+          for f in sorted(glob.glob("/tmp/in/pins-*.json")):
+              for m in json.load(open(f)):
+                  if m["id"] not in have: pins["models"].append(m); have.add(m["id"])
+          json.dump(pins, open(pins_path, "w"), indent=2); open(pins_path, "a").write("\n")
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/llm-pins.json tools/translate-probe/results
+          git commit -m "Translation model comparison results [skip ci]" || echo "no change"
+          git pull --rebase -q origin main && git push

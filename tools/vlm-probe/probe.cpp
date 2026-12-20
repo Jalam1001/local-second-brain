@@ -1,9 +1,14 @@
 // vlm-probe MODEL [MMPROJ] -- runs the app's native core on this machine:
 //   describe IMAGE.ppm          one description of a picture (binary PPM, P6)
 //   ask "question"              a text-only answer
+//   askdir DIR                  a text-only answer for each DIR/*.txt, in name order (one model load for all)
+// SYSTEM="" sends no system turn. PRINT_PROMPT=1 prints the first prompt as the model gets it.
 // Prints the reply and the timings as one JSON line per request.
 #include <cstdio>
 #include <cstdlib>
+#include <algorithm>
+#include <filesystem>
+#include <vector>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -39,11 +44,30 @@ int main(int argc, char **argv) {
         std::cout << "{\"mode\":\"template\",\"input\":\"\",\"ok\":true,\"reply\":\"" << esc(t ? std::string(t).substr(0, 3000) : std::string("(none)")) << "\"}" << std::endl;
     }
     const std::string system = std::getenv("SYSTEM") ? std::getenv("SYSTEM") : "You are a helpful assistant.";
+    const int max_tokens = std::getenv("MAX_TOKENS") ? std::atoi(std::getenv("MAX_TOKENS")) : 320;
     // NO_THINK=1 (default) writes the prompt as ChatML with an empty think block, as the app does for Qwen3.5;
     // NO_THINK=0 uses the chat template stored in the model file.
     const bool no_think = !std::getenv("NO_THINK") || std::string(std::getenv("NO_THINK")) != "0";
+    std::vector<std::pair<std::string, std::string>> work;
     for (int i = 3; i + 1 < argc; i += 2) {
-        std::string mode = argv[i], arg = argv[i + 1], out;
+        std::string mode = argv[i], arg = argv[i + 1];
+        if (mode != "askdir") { work.emplace_back(mode, arg); continue; }
+        std::vector<std::filesystem::path> files;
+        for (auto &e : std::filesystem::directory_iterator(arg)) if (e.path().extension() == ".txt") files.push_back(e.path());
+        std::sort(files.begin(), files.end());
+        for (auto &f : files) work.emplace_back("file:" + f.string(), "");
+    }
+    bool printed = false;
+    for (auto &w : work) {
+        std::string mode = w.first, arg = w.second, out;
+        if (mode.rfind("file:", 0) == 0) {
+            std::ifstream in(mode.substr(5), std::ios::binary); std::stringstream ss; ss << in.rdbuf();
+            arg = ss.str(); mode = mode.substr(5);
+        }
+        if (std::getenv("PRINT_PROMPT") && !printed && mode != "describe") {
+            printed = true;
+            std::cout << "{\"mode\":\"prompt\",\"input\":\"\",\"ok\":true,\"reply\":\"" << esc(lsb::render_prompt(s, system, arg, no_think)) << "\"}" << std::endl;
+        }
         lsb::Rgb img;
         bool ok;
         if (mode == "describe") {
@@ -51,7 +75,7 @@ int main(int argc, char **argv) {
             const char *prompt = std::getenv("DESCRIBE_PROMPT") ? std::getenv("DESCRIBE_PROMPT") : "Describe this picture in one or two sentences.";
             ok = lsb::generate(s, system, prompt, &img, no_think, 160, nullptr, out);
         } else {
-            ok = lsb::generate(s, system, arg, nullptr, no_think, 320, nullptr, out);
+            ok = lsb::generate(s, system, arg, nullptr, no_think, max_tokens, nullptr, out);
         }
         const lsb::Stats &st = s->stats;
         std::cout << "{\"mode\":\"" << mode << "\",\"input\":\"" << esc(arg) << "\",\"ok\":" << (ok ? "true" : "false")

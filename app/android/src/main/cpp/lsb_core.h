@@ -42,6 +42,8 @@ Session *load(const std::string &path, int n_ctx, int n_threads);
 bool load_vision(Session *s, const std::string &mmproj, int max_image_tokens);
 void free_session(Session *s);
 int count_tokens(Session *s, const std::string &text);
+/** The prompt text that generate() would give the model, for checks and probes. */
+std::string render_prompt(Session *s, const std::string &system, const std::string &user, bool no_think);
 
 /**
  * Writes a reply. no_think: the model thinks before answering by default (Qwen3.5), so the

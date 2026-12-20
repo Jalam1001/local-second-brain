@@ -29,6 +29,10 @@ MODELS = [
     ("minicpm5-2b-q4_k_m", "openbmb/MiniCPM5-2B-GGUF", "*Q4_K_M.gguf", "Apache-2.0"),
     ("gemma-4-e2b-q4_k_m", "unsloth/gemma-4-E2B-it-GGUF", "*Q4_K_M.gguf", "Gemma Terms of Use"),
     ("gemma-4-e2b-mmproj", "unsloth/gemma-4-E2B-it-GGUF", "mmproj-F16.gguf|mmproj*F16.gguf|mmproj*.gguf", "Gemma Terms of Use"),
+    # Translation models compared for the v0.3.0 translator (tools/translate-probe). Google's own TranslateGemma
+    # repository needs a sign-in to accept its licence, so the most downloaded GGUF conversion is used.
+    ("hy-mt2-1.8b-q4_k_m", "tencent/Hy-MT2-1.8B-GGUF", "Hy-MT2-1.8B-Q4_K_M.gguf", "Apache-2.0"),
+    ("translategemma-4b-q4_k_m", "mradermacher/translategemma-4b-it-GGUF", "translategemma-4b-it.Q4_K_M.gguf", "Gemma Terms of Use"),
 ]
 
 

@@ -26,7 +26,7 @@ std::vector<llama_token> tokenize(const llama_vocab *vocab, const std::string &t
 }
 
 std::string chatml(const std::string &system, const std::string &user, bool no_think) {
-    std::string p = "<|im_start|>system\n" + system + "<|im_end|>\n<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n";
+    std::string p = (system.empty() ? std::string() : "<|im_start|>system\n" + system + "<|im_end|>\n") + "<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n";
     if (no_think) p += "<think>\n\n</think>\n\n";
     return p;
 }
@@ -34,12 +34,15 @@ std::string chatml(const std::string &system, const std::string &user, bool no_t
 std::string apply_template(llama_model *model, const std::string &system, const std::string &user, bool no_think) {
     if (no_think) return chatml(system, user, true);
     const char *tmpl = llama_model_chat_template(model, nullptr);
+    // An empty system text sends the user turn alone: translation models (Hy-MT2, TranslateGemma) have no system role.
     llama_chat_message msgs[2] = {{"system", system.c_str()}, {"user", user.c_str()}};
+    const llama_chat_message *first = system.empty() ? msgs + 1 : msgs;
+    const size_t count = system.empty() ? 1 : 2;
     std::vector<char> buf(system.size() * 2 + user.size() * 2 + 1024);
-    int n = llama_chat_apply_template(tmpl, msgs, 2, true, buf.data(), static_cast<int32_t>(buf.size()));
+    int n = llama_chat_apply_template(tmpl, first, count, true, buf.data(), static_cast<int32_t>(buf.size()));
     if (n > static_cast<int>(buf.size())) {
         buf.resize(static_cast<size_t>(n));
-        n = llama_chat_apply_template(tmpl, msgs, 2, true, buf.data(), static_cast<int32_t>(buf.size()));
+        n = llama_chat_apply_template(tmpl, first, count, true, buf.data(), static_cast<int32_t>(buf.size()));
     }
     if (n < 0) return chatml(system, user, false);  // no usable template: ChatML, which Qwen models use
     return std::string(buf.data(), static_cast<size_t>(n));
@@ -56,6 +59,10 @@ void fill(llama_batch_ext *batch, const llama_token *tokens, size_t from, size_t
 }
 
 }  // namespace
+
+std::string render_prompt(Session *s, const std::string &system, const std::string &user, bool no_think) {
+    return apply_template(s->model, system, user, no_think);
+}
 
 void init_backend(Log log) {
     static std::once_flag once;
