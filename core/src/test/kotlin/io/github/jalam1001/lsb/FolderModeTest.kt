@@ -32,6 +32,15 @@ class FolderModeTest {
         assertNull(FolderMode.parse("find all pictures of roses"))
         assertNull(FolderMode.parse("what do I have about Galileo"))
         assertNull(FolderMode.parse("photo of rose. describe it"))
+        assertNull(FolderMode.parse("give a one line description of each picture of a cat"))
+
+        // Phone test of the v0.2.0 release: this was searched for "line description" and answered with one file.
+        val his = FolderMode.parse("do a one line description of each file in the folders . images too")
+        assertEquals(FolderMode.Request(null, emptySet(), allFolders = true), his)
+        assertEquals(true, FolderMode.parse("all files in each format")?.let { it.categories.isEmpty() })
+        assertEquals(true, FolderMode.parse("describe every file in all my folders")?.allFolders)
+        assertEquals(false, FolderMode.parse("write a short summary of each file in second_brain")?.allFolders)
+        assertEquals("second_brain", FolderMode.parse("write a short summary of each file in second_brain")?.folderName)
     }
 
     private fun brain(): Pair<SecondBrain, File> {
@@ -76,5 +85,14 @@ class FolderModeTest {
         assertTrue(r.answer.startsWith("Which folder do you mean?"), r.answer)
         val none = b.query("describe each file in holidays")
         assertTrue(none.answer.contains("couldn't find a folder called \"holidays\""), none.answer)
+    }
+
+    @Test fun listsEveryFileOfEveryFolderWhenAskedForTheFolders() {
+        val (b, sb) = brain()
+        val r = b.query("do a one line description of each file in the folders . images too", mode = AnswerMode.LLM)
+        assertEquals("folder", r.answerKind)
+        assertEquals(listOf("blue.png", "red.png", "tales.txt", "x.txt"), r.hits.map { it.file.name })
+        assertTrue(r.answer.startsWith("Your 2 folders have 4 files"), r.answer)
+        assertTrue(r.answer.contains("second_brain (${sb.absolutePath}):") && r.answer.contains("4. x.txt: "), r.answer)
     }
 }

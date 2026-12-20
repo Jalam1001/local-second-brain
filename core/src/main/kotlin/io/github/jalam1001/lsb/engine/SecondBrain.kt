@@ -126,6 +126,18 @@ class SecondBrain(
                 QueryResult(text, q, FolderMode.summary(listing), listing.files.isNotEmpty(), listing.hits, System.currentTimeMillis() - t0,
                     answerKind = "folder", folder = where.path, undescribed = listing.undescribed.map { it.id })
             }
+            is FolderMode.Resolved.All -> {
+                var ls = FolderMode.listAll(store, r, where.paths, all)
+                val und = ls.flatMap { it.undescribed }
+                if (describePictures > 0 && und.isNotEmpty()) {
+                    und.take(describePictures).forEach { describePicture(it.id) }
+                    ls = FolderMode.listAll(store, r, where.paths, store.files(limit = 1_000_000))
+                }
+                val hits = ls.flatMap { it.hits }
+                if (hits.isNotEmpty()) previous[conversation] = hits
+                QueryResult(text, q, FolderMode.summaryAll(ls), hits.isNotEmpty(), hits, System.currentTimeMillis() - t0,
+                    answerKind = "folder", folder = where.paths.joinToString(", "), undescribed = ls.flatMap { it.undescribed }.map { it.id })
+            }
         }
     }
 

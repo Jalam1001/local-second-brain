@@ -328,7 +328,7 @@ private fun AskScreen() {
                         val label = when {
                             writing -> "Answer, being written"
                             r.answerKind == "llm" -> "Answer"
-                            r.answerKind == "folder" -> "Files in the folder"
+                            r.answerKind == "folder" -> if (r.folder?.contains(", ") == true) "Files in your folders" else "Files in the folder"
                             else -> "What you have"
                         }
                         Text(label.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
@@ -519,11 +519,13 @@ private fun FoldersScreen() {
         if (stats != null) {
             SectionCard("Index") {
                 // The counts that matter first, large; the details under them.
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                // Tiles as wide as their words and wrapping to a new row as needed (phone test of v0.2.0:
+                // in three equal tiles "documents" broke in the middle of the word).
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     listOf("files" to stats.files, "documents" to (stats.byCategory[Category.DOCUMENT] ?: 0), "pictures" to (stats.byCategory[Category.IMAGE] ?: 0)).forEach { (label, n) ->
-                        Column(Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(10.dp)) {
-                            Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Column(Modifier.widthIn(min = 88.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 14.dp, vertical = 10.dp)) {
+                            Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
                         }
                     }
                 }

@@ -18,7 +18,7 @@ To find pictures that show something, say so: "photos of a rose", "pictures of m
 
 ## Every file in a folder
 
-Ask about every file, or about a folder by name, for example "describe each file in second_brain" or "list all pictures in Holidays". The app lists every indexed file of that folder with one line each: the picture description, text read in the picture, or the title, page count and opening text of a document. Pictures not described yet are described five at a time, and Stop ends that. If you index several folders and the question names none, the app asks which one you mean.
+Ask about every file, or about a folder by name, for example "describe each file in second_brain" or "list all pictures in Holidays". The app lists every indexed file of that folder with one line each: the picture description, text read in the picture, or the title, page count and opening text of a document. Pictures not described yet are described five at a time, and Stop ends that. If you index several folders and the question names none, the app asks which one you mean; ask about "the folders" or "all my folders" to list every file of every folder.
 
 ## The answer text
 

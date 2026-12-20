@@ -921,6 +921,10 @@ def main():
         _, r2 = api("POST", "/roots", {"path": "/storage/emulated/0/LSBFolderTwo", "label": "Second folder"})
         _, w = api("POST", "/query", {"query": "describe each file in the folder"}, timeout=600)
         asks = w.get("answer", {}).get("kind") == "folder" and w.get("answer", {}).get("text", "").startswith("Which folder")
+        # Phone test of the v0.2.0 release: about "the folders", in the tester's own words, every file of every folder is listed.
+        _, both = api("POST", "/query", {"query": "do a one line description of each file in the folders . images too"}, timeout=600)
+        _, stn = api("GET", "/stats")
+        every_folder = both.get("answer", {}).get("kind") == "folder" and both.get("count") == stn.get("files") and (stn.get("files") or 0) > 3
         if r2.get("id") is not None: api("DELETE", f"/roots/{r2.get('id')}")
         # A topic question searches (and may describe the top pictures first, minutes each on the emulator).
         _, t = api("POST", "/query", {"query": "find all pictures of a cat", "answer": "summary"}, timeout=1800)
@@ -938,9 +942,9 @@ def main():
         ev = [shot("39_folder_mode")]
         if 'stop_answer' in xml: tap_id(xml, "stop_answer"); time.sleep(3)
         metrics["folder_mode"] = {"folder": a.get("folder"), "files_on_device": on_device, "listed": listed, "answer": a.get("text", "")[:1500]}
-        ok = st == 200 and a.get("kind") == "folder" and str(a.get("folder", "")).endswith("Pictures/Screenshots") and listed == on_device and every_line and asks and topic_search and ui_ok
+        ok = st == 200 and a.get("kind") == "folder" and str(a.get("folder", "")).endswith("Pictures/Screenshots") and listed == on_device and every_line and asks and topic_search and ui_ok and every_folder
         record("V39", "Folder mode: a request about every file in a folder lists and describes each file there", "kind folder, exactly the folder's files, one line each; several folders listed: asks which; a topic question stays a search; the app shows it",
-               f"kind={a.get('kind')}, folder {a.get('folder')}; listed {len(listed)} of {len(on_device)} files, same={listed == on_device}; a line for each={every_line}; asks which folder={asks}; topic stays search={topic_search}; app shows it={ui_ok}", ok, ev)
+               f"kind={a.get('kind')}, folder {a.get('folder')}; listed {len(listed)} of {len(on_device)} files, same={listed == on_device}; a line for each={every_line}; asks which folder={asks}; 'each file in the folders' lists {both.get('count')} of {stn.get('files')} indexed files={every_folder}; topic stays search={topic_search}; app shows it={ui_ok}", ok, ev)
     check("V39", "Folder mode", "lists", v39)
 
     # ---------------------------------------------------------------- V37 stop an answer being written (phone test of v0.2.0)

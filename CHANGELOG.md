@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (not released yet)
+
+Folder mode for every folder: a request about every file in "the folders" or "all my folders" lists every indexed file of every listed folder, grouped by folder. Wording that says how to describe ("a one line description of each file", "all files in each format", "images too") no longer turns the request into a search; on the v0.2.0 release this request was answered with one file.
+
+On the Folders tab the index count tiles are as wide as their words, so "documents" no longer breaks in the middle.
+
 ## 0.2.0 (2026-12-20)
 
 Replaces 0.1.1, which was never released; everything listed under 0.1.1 is part of 0.2.0.
