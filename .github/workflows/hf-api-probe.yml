@@ -3,6 +3,11 @@ name: Hugging Face API probe
 # built on answers seen, not assumed. Reads public endpoints only.
 on:
   workflow_dispatch:
+    inputs:
+      searches:
+        description: "Space-separated search words (each saved as search-WORD.json, with the file list of its top 3 results)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -11,15 +16,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Query
+        env:
+          SEARCHES: ${{ inputs.searches }}
         run: |
           mkdir -p tools/hf-probe
           H="User-Agent: local-second-brain-ci"
-          curl -sS -H "$H" "https://huggingface.co/api/models?search=qwen3.5&filter=gguf&sort=downloads&direction=-1&limit=5" > tools/hf-probe/search-qwen3.5-gguf.json
-          curl -sS -H "$H" "https://huggingface.co/api/models?search=gemma&library=gguf&sort=downloads&limit=5&full=true" > tools/hf-probe/search-gemma-library-gguf.json
-          curl -sS -H "$H" "https://huggingface.co/api/models?filter=gguf&sort=downloads&direction=-1&limit=20&expand[]=downloads&expand[]=likes&expand[]=gguf&expand[]=tags" > tools/hf-probe/top-gguf-expand.json
-          curl -sS -H "$H" "https://huggingface.co/api/models/unsloth/Qwen3.5-4B-GGUF/tree/main" > tools/hf-probe/tree-qwen3.5-4b.json
-          curl -sS -H "$H" "https://huggingface.co/api/models/unsloth/Qwen3.5-4B-GGUF?expand[]=gguf&expand[]=cardData" > tools/hf-probe/info-qwen3.5-4b.json
-          for f in tools/hf-probe/*.json; do echo "== $f"; head -c 1500 "$f"; echo; done
+          if [ -z "$SEARCHES" ]; then
+            curl -sS -H "$H" "https://huggingface.co/api/models?search=qwen3.5&filter=gguf&sort=downloads&direction=-1&limit=5" > tools/hf-probe/search-qwen3.5-gguf.json
+            curl -sS -H "$H" "https://huggingface.co/api/models?filter=gguf&sort=downloads&direction=-1&limit=20&expand[]=downloads&expand[]=likes&expand[]=gguf&expand[]=tags" > tools/hf-probe/top-gguf-expand.json
+            curl -sS -H "$H" "https://huggingface.co/api/models/unsloth/Qwen3.5-4B-GGUF/tree/main" > tools/hf-probe/tree-qwen3.5-4b.json
+            curl -sS -H "$H" "https://huggingface.co/api/models/unsloth/Qwen3.5-4B-GGUF?expand[]=gguf&expand[]=cardData" > tools/hf-probe/info-qwen3.5-4b.json
+          fi
+          for w in $SEARCHES; do
+            safe=$(echo "$w" | tr -c 'A-Za-z0-9._-' '_')
+            curl -sS -H "$H" "https://huggingface.co/api/models?search=$w&filter=gguf&sort=downloads&direction=-1&limit=8&expand[]=downloads&expand[]=likes&expand[]=gguf&expand[]=gated&expand[]=sha&expand[]=cardData" > "tools/hf-probe/search-$safe.json"
+            python3 -c "import json,sys;[print(m['id']) for m in json.load(open(sys.argv[1]))[:3]]" "tools/hf-probe/search-$safe.json" | while read -r id; do
+              fid=$(echo "$id" | tr '/' '_')
+              curl -sS -H "$H" "https://huggingface.co/api/models/$id/tree/main" > "tools/hf-probe/tree-$fid.json"
+            done
+          done
+          ls -la tools/hf-probe
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
