@@ -107,8 +107,8 @@ class Retriever(
      * Its description quotes those words ("a page titled The Rose Garden"), so for a request about
      * how things look it can match only by its look.
      */
-    private fun mostlyText(fileId: Long) = store.chunksOf(fileId).any { it.locator == ImageExtractor.TEXT_IN_PICTURE &&
-        it.text.split(Regex("\\s+")).count { w -> w.count(Char::isLetter) >= 2 } >= TEXT_PICTURE_WORDS }
+    private fun pictureText(fileId: Long) = store.chunksOf(fileId).filter { it.locator == ImageExtractor.TEXT_IN_PICTURE }.joinToString(" ") { it.text }
+    private fun mostlyText(text: String) = text.split(Regex("\\s+")).count { w -> w.count(Char::isLetter) >= 2 } >= TEXT_PICTURE_WORDS
 
     fun scores(q: ParsedQuery, looks: Boolean = false): Scores {
         val t0 = System.nanoTime()
@@ -174,7 +174,13 @@ class Retriever(
         val looks = byLook(q, categories)
         val sc = scores(q, looks)
         val c = config
-        val bestVisual = sc.visual.values.maxOfOrNull { it.second } ?: 0f
+        val terms = if (looks) Keywords.queryTerms(q.subject) else emptyList()
+        // Pictures of text whose words name what was asked for are left out of a request about looks, before
+        // the best look is taken, so that a page saying "rose" does not set the bar for real rose photos.
+        val named = if (looks) sc.visual.keys.union(sc.text.keys).filter { fid ->
+            store.file(fid)?.category == Category.IMAGE && pictureText(fid).let { t -> mostlyText(t) && Keywords.tokens(t).any { tok -> terms.any { tok.startsWith(it) } } }
+        }.toSet() else emptySet()
+        val bestVisual = sc.visual.filterKeys { it !in named }.values.maxOfOrNull { it.second } ?: 0f
         // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look.
         val visual = q.visualIntent || (categories.isNotEmpty() && categories.all { it == Category.IMAGE || it == Category.VIDEO })
         val (vLow, vHigh) = if (visual) c.visualLow to c.visualHigh else c.visualLowPlain to c.visualHighPlain
@@ -186,9 +192,16 @@ class Retriever(
             val file = store.file(fid) ?: continue
             if (file.status != IndexStatus.INDEXED) continue
             if (categories.isNotEmpty() && file.category !in categories) continue
+            // A picture of text (a page, a notice) whose words name what was asked for: the picture model
+            // reads written words too, so its look matches the word, not the thing (emulator run of
+            // v0.2.0: a photo of a page titled "The Rose Garden" came second for "photo of a red rose").
+            // Other pictures of text match only by their look: their description quotes their words.
+            val picText = if (looks && file.category == Category.IMAGE) pictureText(fid) else ""
+            val textPicture = picText.isNotEmpty() && mostlyText(picText)
+            if (fid in named) continue
             val ev = ArrayList<Evidence>()
             var score = 0f
-            sc.text[fid]?.takeUnless { looks && file.category == Category.IMAGE && mostlyText(fid) }?.let { (cid, s) ->
+            sc.text[fid]?.takeUnless { textPicture }?.let { (cid, s) ->
                 val low = if (chunks[cid]?.sourceType == io.github.jalam1001.lsb.model.SourceType.GENERATED) c.generatedLow else c.textLow
                 val conf = conf(s, low, c.textHigh)
                 if (conf > 0f) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "semantic_text", s) } }
@@ -197,7 +210,7 @@ class Retriever(
                 val conf = conf(s, vLow, vHigh)
                 if (conf > 0f && s >= bestVisual - c.visualMargin) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "visual", s) } }
             }
-            sc.keyword[fid]?.takeUnless { looks && file.category == Category.IMAGE && mostlyText(fid) }?.let { (cid, cov) ->
+            sc.keyword[fid]?.takeUnless { textPicture }?.let { (cid, cov) ->
                 if (cov >= c.keywordCoverage) {
                     score = maxOf(score, 0.35f) + 0.1f
                     if (ev.none { it.chunk.id == cid }) chunks[cid]?.let { ev += Evidence(it, "keyword", cov) }

@@ -29,16 +29,28 @@ import kotlin.test.assertTrue
  * pictures by what they show: their look and the description, not words read in them or their name.
  */
 class LooksTest {
+    private val ROSE = 0xffff0000.toInt(); private val PAGE = 0xfffe0000.toInt(); private val NOTES = 0xff00ff00.toInt(); private val SKY = 0xff0000ff.toInt()
+
+    /** Pictures by name of what they show; the page about a rose is red-ish too, so it looks like the rose to the picture model. */
+    private val platform = object : io.github.jalam1001.lsb.extraction.image.ImagePlatform {
+        private fun c(l: String) = when (File(l).readText().trim()) { "rose" -> ROSE; "page" -> PAGE; "notes" -> NOTES; "sky" -> SKY; else -> null }
+        override fun metadata(location: String) = if (c(location) != null) mapOf("width" to "8", "height" to "8") else emptyMap()
+        override fun decode(location: String, minShortSide: Int) = c(location)?.let { v -> Rgb(8, 8, IntArray(64) { v }) }
+    }
     private val reader = object : TextReader {
-        override fun read(img: Rgb, maxSide: Int): OcrResult =
-            if (img.argb.firstOrNull() == 0xff00ff00.toInt()) OcrResult(listOf(OcrLine("The Rose Garden, a short poem about a rose by the river", 0.97f, 0, 0, 10, 2))) else OcrResult(emptyList())
+        override fun read(img: Rgb, maxSide: Int): OcrResult = when (img.argb.firstOrNull()) {
+            PAGE -> OcrResult(listOf(OcrLine("The Rose Garden, a short poem about a rose by the river", 0.97f, 0, 0, 10, 2)))
+            NOTES -> OcrResult(listOf(OcrLine("Weekly notes for the spring market and the price list", 0.97f, 0, 0, 10, 2)))
+            else -> OcrResult(emptyList())
+        }
         override fun close() {}
     }
     private val describer = object : PictureDescriber {
         override val id = "fake-vision"
         override fun describe(img: Rgb): Description? = when (img.argb.firstOrNull()) {
-            0xffff0000.toInt() -> Description("A photo of a single red rose in a glass vase.", 10, 200, 10)
-            0xff00ff00.toInt() -> Description("A page of printed text titled The Rose Garden.", 10, 200, 10)
+            ROSE -> Description("A photo of a single red rose in a glass vase.", 10, 200, 10)
+            PAGE -> Description("A page of printed text titled The Rose Garden.", 10, 200, 10)
+            NOTES -> Description("A printed page of notes with a small drawing of a rose.", 10, 200, 10)
             else -> Description("A clear blue sky over an empty field.", 10, 200, 10)
         }
     }
@@ -46,17 +58,18 @@ class LooksTest {
     private fun brain(): SecondBrain {
         val store = MemoryIndexStore()
         val dir = Files.createTempDirectory("lsb").toFile()
-        File(dir, "IMG_0001.jpg").writeText("red")      // a photo of a rose
-        File(dir, "IMG_0002.jpg").writeText("green")    // a photo of a page about a rose; its description quotes the title
-        File(dir, "rose_card.jpg").writeText("blue")    // named rose, shows the sky
+        File(dir, "IMG_0001.jpg").writeText("rose")     // a photo of a rose
+        File(dir, "IMG_0002.jpg").writeText("page")     // a photo of a page about a rose
+        File(dir, "IMG_0003.jpg").writeText("notes")    // a photo of market notes; its description mentions a rose
+        File(dir, "rose_card.jpg").writeText("sky")     // named rose, shows the sky
         File(dir, "pruning.txt").writeText("Notes on pruning rose bushes in early spring.")
         store.addRoot(dir.absolutePath, "t")
         val te = HashTextEncoder(); val ve = ColourVisualEncoder()
-        val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(ColourImages) { reader }), { te }, { ve }, LocalAccess,
-            describer = { describer }, decodePicture = { ColourImages.decode(it, 448) })
-        // The look (colour) never matches here, so only the text evidence decides.
+        val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(platform) { reader }), { te }, { ve }, LocalAccess,
+            describer = { describer }, decodePicture = { platform.decode(it, 448) })
+        // The look counts for picture requests that name a colour; plain requests never match by look here.
         val retriever = Retriever(store, { te }, { ve }, RetrievalConfig(textLow = 0.2f, textHigh = 0.6f, generatedLow = 0.2f,
-            visualLow = 5f, visualHigh = 6f, visualLowPlain = 5f, visualHighPlain = 6f, minScore = 0.01f))
+            visualLow = 0.7f, visualHigh = 0.9f, visualLowPlain = 5f, visualHighPlain = 6f, minScore = 0.01f))
         return SecondBrain(store, indexer, retriever, object : ModelStatus {
             override fun textReady() = true; override fun visualReady() = true; override fun describe() = emptyMap<String, Any?>()
         }).also { it.indexBlocking() }
@@ -70,8 +83,8 @@ class LooksTest {
         val plain = names("rose")
         assertTrue("IMG_0001.jpg" in plain && "IMG_0002.jpg" in plain && "pruning.txt" in plain, plain.toString())
 
-        // Asked for photos: only the photo that shows a rose.
-        assertEquals(listOf("IMG_0001.jpg"), names("photos of a rose"))
+        // Asked for photos: only the photo that shows a rose, also when the page about a rose looks alike.
+        assertEquals(listOf("IMG_0001.jpg"), names("photos of a red rose"))
         assertEquals(listOf("IMG_0001.jpg"), names("show me a picture of a rose"))
         // The Pictures filter does the same for a plain topic.
         assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))

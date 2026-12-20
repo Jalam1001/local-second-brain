@@ -884,8 +884,13 @@ def main():
         st, r = api("POST", "/roots", {"path": "/storage/emulated/0/LSBRoseTest", "label": "Rose test"})
         rid = r.get("id")
         api("POST", "/index"); poll_index(timeout=5400)
+        seen = {}
         def locs(body):
             _, res = api("POST", "/search", body, timeout=600)
+            # What each result matched by, to tell a look match from a text match in the report.
+            seen[body["query"] + (" [pictures]" if body.get("categories") else "")] = [
+                [(h.get("file") or {}).get("name"), round(h.get("score") or 0, 3), [(e.get("matched_by"), e.get("similarity")) for e in h.get("evidence", [])][:3]]
+                for h in res.get("results", [])[:5]]
             return [(h.get("file") or {}).get("location", "") for h in res.get("results", [])]
         page = locs({"query": "The Rose Garden poem by the river"})
         photos = locs({"query": "photo of a red rose"})
@@ -897,7 +902,7 @@ def main():
         chip_ok = any(l.endswith(rose) for l in chip[:3]) and not any("LSBRoseTest" in l for l in chip)
         plain_ok = any("LSBRoseTest" in l for l in plain)
         if rid is not None: api("DELETE", f"/roots/{rid}")
-        metrics["pictures_by_look"] = {"page": page[:5], "photo_of_a_red_rose": photos[:5], "rose_pictures_filter": chip[:5], "rose_plain": plain[:5]}
+        metrics["pictures_by_look"] = {"page": page[:5], "photo_of_a_red_rose": photos[:5], "rose_pictures_filter": chip[:5], "rose_plain": plain[:5], "evidence": seen}
         record("V40", "A request for pictures finds pictures that show the thing, not pages or notes with its name", "the rose photo first; the photo of a page about a rose and the note about roses left out; a plain question still finds both",
                f"page found by its words={page_indexed}; 'photo of a red rose': rose photo in top 3 and no page or note={photo_ok}; 'rose' with Pictures: {chip_ok}; plain 'rose' finds the page or note={plain_ok}",
                st == 201 and page_indexed and photo_ok and chip_ok and plain_ok)
