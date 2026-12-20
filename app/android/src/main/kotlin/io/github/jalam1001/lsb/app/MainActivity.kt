@@ -12,7 +12,23 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -62,34 +78,90 @@ class MainActivity : ComponentActivity() {
     override fun onResume() { super.onResume(); LsbApp.of(this).adoptModels() }
 }
 
-// Larger type throughout, as requested: body text 18 sp, titles 22 sp.
+// Larger type throughout, as requested: body text 17-19 sp, titles 20-24 sp.
 private val big = Typography().let { t ->
     t.copy(
         bodyLarge = t.bodyLarge.copy(fontSize = 19.sp, lineHeight = 27.sp),
         bodyMedium = t.bodyMedium.copy(fontSize = 17.sp, lineHeight = 24.sp),
-        titleLarge = t.titleLarge.copy(fontSize = 24.sp),
-        titleMedium = t.titleMedium.copy(fontSize = 20.sp),
+        bodySmall = t.bodySmall.copy(fontSize = 15.sp, lineHeight = 21.sp),
+        titleLarge = t.titleLarge.copy(fontSize = 24.sp, fontWeight = FontWeight.SemiBold),
+        titleMedium = t.titleMedium.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold),
+        titleSmall = t.titleSmall.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
         labelLarge = t.labelLarge.copy(fontSize = 17.sp),
+        labelMedium = t.labelMedium.copy(fontSize = 15.sp),
     )
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
+// A calm blue and grey palette with neutral surfaces, in place of the default purple.
+private val lightColors = lightColorScheme(
+    primary = Color(0xFF1F5A8C), onPrimary = Color.White,
+    primaryContainer = Color(0xFFD5E5F5), onPrimaryContainer = Color(0xFF0A2A45),
+    secondary = Color(0xFF4B5F73), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDDE6EF), onSecondaryContainer = Color(0xFF1B2A38),
+    tertiary = Color(0xFF1E7A69), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFCDEDE5), onTertiaryContainer = Color(0xFF0A3A31),
+    background = Color(0xFFF4F6F9), onBackground = Color(0xFF1A1F24),
+    surface = Color(0xFFF4F6F9), onSurface = Color(0xFF1A1F24),
+    surfaceVariant = Color(0xFFE2E7ED), onSurfaceVariant = Color(0xFF47525D),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
+    surfaceContainer = Color(0xFFEDF1F5), surfaceContainerHigh = Color(0xFFE6EBF0), surfaceContainerHighest = Color(0xFFDFE5EB),
+    outline = Color(0xFF79848F), outlineVariant = Color(0xFFD3DAE1),
+    error = Color(0xFFB3261E), onError = Color.White, errorContainer = Color(0xFFF9DEDC), onErrorContainer = Color(0xFF410E0B),
+)
+private val darkColors = darkColorScheme(
+    primary = Color(0xFF9DC4EC), onPrimary = Color(0xFF06304F),
+    primaryContainer = Color(0xFF1F4A70), onPrimaryContainer = Color(0xFFD5E5F5),
+    secondary = Color(0xFFB4C6D8), onSecondary = Color(0xFF1F3243),
+    secondaryContainer = Color(0xFF34475A), onSecondaryContainer = Color(0xFFDDE6EF),
+    tertiary = Color(0xFF80D4C3), onTertiary = Color(0xFF00382F),
+    tertiaryContainer = Color(0xFF115346), onTertiaryContainer = Color(0xFFCDEDE5),
+    background = Color(0xFF101418), onBackground = Color(0xFFE2E6EA),
+    surface = Color(0xFF101418), onSurface = Color(0xFFE2E6EA),
+    surfaceVariant = Color(0xFF2A323A), onSurfaceVariant = Color(0xFFB9C2CB),
+    surfaceContainerLowest = Color(0xFF0B0F12), surfaceContainerLow = Color(0xFF181D22),
+    surfaceContainer = Color(0xFF1C2228), surfaceContainerHigh = Color(0xFF242B32), surfaceContainerHighest = Color(0xFF2E363E),
+    outline = Color(0xFF88929C), outlineVariant = Color(0xFF39424B),
+    error = Color(0xFFF2B8B5), onError = Color(0xFF601410), errorContainer = Color(0xFF8C1D18), onErrorContainer = Color(0xFFF9DEDC),
+)
+private val shapes = Shapes(
+    small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(18.dp),
+)
+
+private data class Dest(val label: String, val icon: ImageVector)
+private val dests = listOf(Dest("Ask", Icons.Filled.Search), Dest("Folders", Icons.Filled.List), Dest("Compare", Icons.Filled.Build), Dest("Setup", Icons.Filled.Settings))
+
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun App() {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
-    MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme(), typography = big) {
+    MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = big, shapes = shapes) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         Scaffold(
             modifier = Modifier.semantics { testTagsAsResourceId = true },
+            containerColor = MaterialTheme.colorScheme.background,
             topBar = {
-                Column(Modifier.statusBarsPadding()) {
-                    // Scrollable: with large system text the four names did not fit ("Folders", "Compa" cut off on a phone).
-                    ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
-                        listOf("Ask", "Folders", "Compare", "Setup").forEachIndexed { i, label ->
-                            Tab(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${label.lowercase()}"),
-                                // One line per tab: with four tabs, 19 sp wrapped "Folders" and "Compare" on a phone.
-                                text = { Text(label, fontSize = 17.sp, maxLines = 1, softWrap = false) })
+                TopAppBar(
+                    title = { Text("Second Brain", style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    actions = {
+                        // Everything runs on this phone; the badge says so where people look first.
+                        Row(Modifier.padding(end = 12.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("On this phone", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onTertiaryContainer, maxLines = 1)
                         }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                    windowInsets = WindowInsets(0, 0, 0, 0),
+                )
+            },
+            bottomBar = {
+                // Four destinations with icons and one-line labels at the bottom, where the thumb is.
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, windowInsets = WindowInsets(0, 0, 0, 0)) {
+                    dests.forEachIndexed { i, d ->
+                        NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
+                            icon = { Icon(d.icon, contentDescription = null) },
+                            label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false) })
                     }
                 }
             },
@@ -99,6 +171,49 @@ private fun App() {
             }
         }
     }
+}
+
+/** One part of a screen: a white card with a title, an optional line under it and its content. */
+@Composable
+private fun SectionCard(title: String? = null, subtitle: String? = null, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Card(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (title != null) Text(title, style = MaterialTheme.typography.titleMedium)
+            subtitle?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            content()
+        }
+    }
+}
+
+/** A small rounded label, such as a file's kind or a model's state. */
+@Composable
+private fun Pill(text: String, color: Color = MaterialTheme.colorScheme.secondaryContainer, onColor: Color = MaterialTheme.colorScheme.onSecondaryContainer, modifier: Modifier = Modifier) {
+    Text(text, style = MaterialTheme.typography.labelMedium, color = onColor, maxLines = 1,
+        modifier = modifier.clip(CircleShape).background(color).padding(horizontal = 10.dp, vertical = 3.dp))
+}
+
+/** A line with a coloured dot for ready (green) or not ready (grey). */
+@Composable
+private fun StatusRow(name: String, ok: Boolean, state: String, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(12.dp).clip(CircleShape).background(if (ok) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outline))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(name, style = MaterialTheme.typography.bodyLarge)
+            Text(state, style = MaterialTheme.typography.bodySmall, color = if (ok) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** A message line in a tinted box: info, or error when [error] is set. */
+@Composable
+private fun Notice(text: String, error: Boolean = false, modifier: Modifier = Modifier) {
+    Text(text, style = MaterialTheme.typography.bodyMedium,
+        color = if (error) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium)
+            .background(if (error) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer).padding(12.dp))
 }
 
 @Composable
@@ -168,39 +283,55 @@ private fun AskScreen() {
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         OutlinedTextField(
             value = text, onValueChange = { text = it },
-            modifier = Modifier.fillMaxWidth().testTag("query"),
-            label = { Text("Ask about your files") },
-            placeholder = { Text("Find everything I have about neural networks") },
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("query"),
+            placeholder = { Text("Ask about your files, for example: what do I have about Carl Jung") },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { run() }),
             singleLine = false, maxLines = 3,
+            shape = RoundedCornerShape(28.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant),
         )
-        Row(Modifier.padding(top = 8.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.padding(top = 10.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Images", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
                 FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp, maxLines = 1, softWrap = false) },
+                    leadingIcon = if (filter == key) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
                     modifier = Modifier.testTag("filter_${key ?: "all"}"))
             }
         }
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { run() }, enabled = !busy, modifier = Modifier.padding(vertical = 8.dp).testTag("ask")) {
+        Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Button(onClick = { run() }, enabled = !busy, modifier = Modifier.height(48.dp).testTag("ask"), contentPadding = PaddingValues(horizontal = 28.dp)) {
                 Text(if (writing) "Writing answer..." else if (describing > 0) "Describing pictures..." else if (busy) "Searching..." else "Ask")
             }
             if (busy && (writing || describing > 0)) {
-                OutlinedButton(onClick = { stop.set(true) }, enabled = !stop.get(), modifier = Modifier.testTag("stop_answer")) { Text("Stop") }
+                OutlinedButton(onClick = { stop.set(true) }, enabled = !stop.get(), modifier = Modifier.height(48.dp).testTag("stop_answer")) { Text("Stop") }
             }
+            if (busy) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)
         }
-        if (stopped && !busy) Text("You stopped the answer. The results below are from search.", style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.secondary, modifier = Modifier.testTag("answer_stopped"))
+        if (stopped && !busy) Notice("You stopped the answer. The results below are from search.", modifier = Modifier.testTag("answer_stopped"))
         val r = result
+        if (r == null && !busy) {
+            Text("Search runs on this phone over the folders you add. Answers name each file and where it is.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+        }
         if (r != null) {
-            LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
-                    Column {
+                    SectionCard {
+                        val label = when {
+                            writing -> "Answer, being written"
+                            r.answerKind == "llm" -> "Answer"
+                            r.answerKind == "folder" -> "Files in the folder"
+                            else -> "What you have"
+                        }
+                        Text(label.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         val shown = if (writing && partial.isNotBlank()) partial else r.answer
-                        Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer").padding(bottom = 4.dp))
+                        Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer"))
                         val how = when {
                             writing -> "The local model is writing an answer from the results below."
                             r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${"%.1f".format(r.tookMillis / 1000.0)} s${r.rag?.stats?.takeIf { it.outputTokens > 0 }?.let { ", %.1f tokens per second".format(it.outputTokensPerSecond) } ?: ""})"
@@ -209,22 +340,36 @@ private fun AskScreen() {
                             else -> "Summary of what you have and where, from the ${r.hits.size} results below (${r.tookMillis} ms)." + (r.llmNote?.let { " Note: $it." } ?: "")
                         }
                         Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_kind"))
-                        if (r.answerKind == "llm" && r.summary != r.answer)
-                            Text(r.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp).testTag("summary"))
+                        if (r.answerKind == "llm" && r.summary != r.answer) {
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                            Text(r.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("summary"))
+                        }
                     }
                 }
+                if (r.hits.isNotEmpty()) item {
+                    Text("${r.hits.size} results", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 4.dp, top = 6.dp))
+                }
                 itemsIndexed(r.hits) { i, hit ->
-                    Card(Modifier.fillMaxWidth().testTag("result_$i")) {
-                        Column(Modifier.padding(12.dp)) {
-                            Text("[${i + 1}] ${hit.file.name}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text("${hit.file.category.label} · ${hit.file.format.uppercase()} · relevance %.2f".format(hit.score) + if (hit.score < io.github.jalam1001.lsb.retrieval.Answer.WEAK) " · weak match" else "",
-                                style = MaterialTheme.typography.bodyMedium)
-                            Text(hit.file.location, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                            hit.evidence.firstOrNull { it.matchedBy != "attached" }?.let { ev ->
-                                val where = ev.chunk.locator?.let { " ($it)" } ?: ""
-                                Text("Matched by ${ev.matchedBy.replace('_', ' ')}, from ${Answer.provenance(ev.chunk.sourceType)}$where",
-                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val weak = hit.score < io.github.jalam1001.lsb.retrieval.Answer.WEAK
+                    Card(Modifier.fillMaxWidth().testTag("result_$i"), shape = MaterialTheme.shapes.large,
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                // The number the answer cites as [n].
+                                Box(Modifier.size(30.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                                    Text("${i + 1}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                Text(hit.file.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Pill("${hit.file.category.label} · ${hit.file.format.uppercase()}")
+                                if (weak) Pill("weak match", MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
+                                Text("relevance %.2f".format(hit.score), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Text(hit.file.location.substringBeforeLast('/'), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                             // What the passage says; for a picture, its description and the text read from it.
                             hit.evidence.filter { it.chunk.text.isNotBlank() }.take(2).forEach { ev ->
                                 val label = when (ev.chunk.locator) {
@@ -232,10 +377,17 @@ private fun AskScreen() {
                                     io.github.jalam1001.lsb.extraction.image.ImageExtractor.TEXT_IN_PICTURE -> "Text in the picture: "
                                     else -> ""
                                 }
-                                Text(label + ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4,
-                                    modifier = Modifier.padding(top = 4.dp).testTag("evidence_${i}_${ev.chunk.locator ?: "text"}"))
+                                Text(label + ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.testTag("evidence_${i}_${ev.chunk.locator ?: "text"}"))
                             }
-                            TextButton(onClick = { openFile(context, hit.file.location) }) { Text("Open") }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                hit.evidence.firstOrNull { it.matchedBy != "attached" }?.let { ev ->
+                                    val where = ev.chunk.locator?.let { " ($it)" } ?: ""
+                                    Text("Matched by ${ev.matchedBy.replace('_', ' ')}, from ${Answer.provenance(ev.chunk.sourceType)}$where",
+                                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                                } ?: Spacer(Modifier.weight(1f))
+                                FilledTonalButton(onClick = { openFile(context, hit.file.location) }) { Text("Open") }
+                            }
                         }
                     }
                 }
@@ -289,79 +441,98 @@ private fun FoldersScreen() {
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let { treeToPath(it) }?.let { add(it) } }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (!granted) {
-            Text("Second Brain needs \"All files access\" to read the folders you choose. It only reads them and never changes or uploads your files.")
-            Button(onClick = {
-                context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
-            }, modifier = Modifier.testTag("grant_access")) { Text("Allow all files access") }
-        }
-        Text("Folders to index", style = MaterialTheme.typography.titleLarge)
-        if (roots.isEmpty()) Text("No folders yet.")
-        roots.forEach { r ->
-            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                Text(r.location, Modifier.weight(1f))
-                TextButton(onClick = {
-                    // Files are dropped off the main thread: a large folder has many passages and vectors.
-                    scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; tick++ }
-                }, modifier = Modifier.testTag("remove_root")) { Text("Remove") }
+            SectionCard("Allow access to your files", "Second Brain needs \"All files access\" to read the folders you choose. It only reads them and never changes or uploads your files.") {
+                Button(onClick = {
+                    context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
+                }, modifier = Modifier.testTag("grant_access")) { Text("Allow all files access") }
             }
+        }
+        SectionCard("Folders to index", if (roots.isEmpty()) "No folders yet. Add one below." else null) {
+            roots.forEachIndexed { i, r ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(r.location.substringAfterLast('/').ifEmpty { r.location }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                        Text(r.location, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = {
+                        // Files are dropped off the main thread: a large folder has many passages and vectors.
+                        scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; tick++ }
+                    }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("remove_root")) { Text("Remove") }
+                }
+            }
+            message?.let { Notice(it) }
         }
         // Android's own folder picker refuses Download and the top of internal storage ("Can't use this
         // folder", phone test of v0.1.1). The app has All files access, so it lists folders itself.
-        if (granted) {
-            Text("Common folders", style = MaterialTheme.typography.titleMedium)
-            val base = Environment.getExternalStorageDirectory()
-            val common = listOf("Download", "Documents", "DCIM", "Pictures", "Movies", "Music").map { File(base, it) }.filter { it.isDirectory }
-            val have = roots.map { it.location }.toSet()
-            // Buttons wrap to the next line as needed, each name on one line (phone test of v0.2.0: in rows of
-            // three the third button was cut off and "Music" broke in two).
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                common.forEach { d ->
-                    val added = d.absolutePath in have
-                    OutlinedButton(onClick = { if (!added) add(d.absolutePath) }, enabled = !added, modifier = Modifier.testTag("quick_${d.name}")) {
-                        Text(if (added) "${d.name} added" else d.name, maxLines = 1, softWrap = false)
+        SectionCard("Add a folder") {
+            if (granted) {
+                Text("Common folders", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val base = Environment.getExternalStorageDirectory()
+                val common = listOf("Download", "Documents", "DCIM", "Pictures", "Movies", "Music").map { File(base, it) }.filter { it.isDirectory }
+                val have = roots.map { it.location }.toSet()
+                // Chips wrap to the next line as needed, each name on one line (phone test of v0.2.0: in rows of
+                // three the third button was cut off and "Music" broke in two).
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    common.forEach { d ->
+                        val added = d.absolutePath in have
+                        FilterChip(selected = added, onClick = { if (!added) add(d.absolutePath) }, enabled = !added,
+                            label = { Text(if (added) "${d.name} added" else d.name, maxLines = 1, softWrap = false) },
+                            leadingIcon = if (added) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
+                            modifier = Modifier.testTag("quick_${d.name}"))
                     }
                 }
+                FolderBrowser(app.storageRoots(), have, onAdd = { add(it) })
             }
-            FolderBrowser(app.storageRoots(), have, onAdd = { add(it) })
+            OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Folder path") },
+                placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
+                OutlinedButton(onClick = { picker.launch(null) }) { Text("Android's folder picker") }
+            }
         }
-        OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Folder path") },
-            placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
-            OutlinedButton(onClick = { picker.launch(null) }) { Text("Android's folder picker") }
-        }
-        message?.let { Text(it, color = MaterialTheme.colorScheme.secondary) }
-        HorizontalDivider()
         val ready = app.models.textReady() && app.models.visualReady()
-        if (!ready) Text("Install the models on the Setup tab before indexing.", color = MaterialTheme.colorScheme.error)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { BrainService.start(context, BrainService.ACTION_INDEX); tick++ }, enabled = ready && granted && roots.isNotEmpty() && !p.running,
-                modifier = Modifier.testTag("index")) { Text("Index now") }
-            OutlinedButton(onClick = { app.brain.cancelIndexing() }, enabled = p.running) { Text("Cancel") }
+        SectionCard("Indexing") {
+            if (!ready) Notice("Install the models on the Setup tab before indexing.", error = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { BrainService.start(context, BrainService.ACTION_INDEX); tick++ }, enabled = ready && granted && roots.isNotEmpty() && !p.running,
+                    modifier = Modifier.testTag("index")) { Text("Index now") }
+                OutlinedButton(onClick = { app.brain.cancelIndexing() }, enabled = p.running) { Text("Cancel") }
+            }
+            val progressText = if (p.running && p.phase == "describing") "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}." +
+                (p.lastDescribeMillis?.let { " The last one took ${it / 1000} s." } ?: "") + (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
+            else if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
+                (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
+            else if (p.finishedAtMillis != null) "Last run: scanned ${p.scanned}, new ${p.added}, changed ${p.modified}, unchanged ${p.unchanged}, removed ${p.removed}, " +
+                "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.toDescribe > 0) ", pictures described ${p.described} of ${p.toDescribe}" else "") +
+                (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
+            else "Not indexed yet."
+            if (p.running && p.phase == "describing" && p.toDescribe > 0) LinearProgressIndicator(progress = { (p.described + p.describeFailed).toFloat() / p.toDescribe }, modifier = Modifier.fillMaxWidth())
+            else if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
+            Text(progressText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("progress"))
+            p.recentErrors.takeIf { it.isNotEmpty() }?.let { Text("Recent problems:\n" + it.takeLast(5).joinToString("\n"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         }
-        val progressText = if (p.running && p.phase == "describing") "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}." +
-            (p.lastDescribeMillis?.let { " The last one took ${it / 1000} s." } ?: "") + (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
-        else if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
-            (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
-        else if (p.finishedAtMillis != null) "Last run: scanned ${p.scanned}, new ${p.added}, changed ${p.modified}, unchanged ${p.unchanged}, removed ${p.removed}, " +
-            "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.toDescribe > 0) ", pictures described ${p.described} of ${p.toDescribe}" else "") +
-            (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
-        else "Not indexed yet."
-        Text(progressText, modifier = Modifier.testTag("progress"))
-        if (p.running && p.phase == "describing" && p.toDescribe > 0) LinearProgressIndicator(progress = { (p.described + p.describeFailed).toFloat() / p.toDescribe }, modifier = Modifier.fillMaxWidth())
-        else if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
-        p.recentErrors.takeIf { it.isNotEmpty() }?.let { Text("Recent problems:\n" + it.takeLast(5).joinToString("\n"), style = MaterialTheme.typography.bodySmall) }
-        HorizontalDivider()
         if (stats != null) {
-            Text("Index", style = MaterialTheme.typography.titleLarge)
-            Text(
-                "${stats.files} files: " + Category.entries.joinToString(", ") { "${stats.byCategory[it] ?: 0} ${it.label}" } +
-                    ".\nChunks ${stats.chunks}, text vectors ${stats.vectors["text"] ?: 0}, visual vectors ${stats.vectors["visual"] ?: 0}." +
-                    "\nDatabase ${"%.1f".format(stats.databaseBytes / 1e6)} MB.",
-                modifier = Modifier.testTag("stats"),
-            )
+            SectionCard("Index") {
+                // The counts that matter first, large; the details under them.
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    listOf("files" to stats.files, "documents" to (stats.byCategory[Category.DOCUMENT] ?: 0), "pictures" to (stats.byCategory[Category.IMAGE] ?: 0)).forEach { (label, n) ->
+                        Column(Modifier.weight(1f).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(10.dp)) {
+                            Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                Text(
+                    "${stats.files} files: " + Category.entries.joinToString(", ") { "${stats.byCategory[it] ?: 0} ${it.label}" } +
+                        ".\nChunks ${stats.chunks}, text vectors ${stats.vectors["text"] ?: 0}, visual vectors ${stats.vectors["visual"] ?: 0}." +
+                        "\nDatabase ${"%.1f".format(stats.databaseBytes / 1e6)} MB.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("stats"),
+                )
+            }
         }
     }
 }
@@ -380,43 +551,45 @@ private fun SetupScreen() {
     var apiOn by remember { mutableStateOf(app.settings.apiEnabled) }
     var token by remember { mutableStateOf(app.settings.apiToken) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Models", style = MaterialTheme.typography.titleLarge)
-        Text("Text model (all-MiniLM-L6-v2): " + if (textOk) "installed" else "not installed", modifier = Modifier.testTag("model_text"))
-        Text("Image model (CLIP ViT-B/32): " + if (visOk) "installed" else "not installed", modifier = Modifier.testTag("model_visual"))
-        Text("Text reader for pictures and scanned pages (PP-OCRv5): " + if (ocrOk) "installed" else "not installed, download the models again to add it", modifier = Modifier.testTag("model_ocr"))
-        if (st.running && st.source == "found on phone") Text("Checking models kept on this phone from an earlier install")
-        Text("They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
-            style = MaterialTheme.typography.bodyMedium)
-        if (st.running) {
-            Text("Installing ${st.currentFile ?: ""}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
-            LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
-            OutlinedButton(onClick = { app.models.cancelInstall() }) { Text("Cancel") }
-        } else {
-            st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
-            Button(onClick = { app.models.startDownload() }, enabled = !(textOk && visOk && ocrOk), modifier = Modifier.testTag("download_models")) { Text("Download models") }
-            OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Or import from folder") },
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        SectionCard("Search models", "They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.") {
+            StatusRow("Text model (all-MiniLM-L6-v2)", textOk, if (textOk) "installed" else "not installed", Modifier.testTag("model_text"))
+            StatusRow("Image model (CLIP ViT-B/32)", visOk, if (visOk) "installed" else "not installed", Modifier.testTag("model_visual"))
+            StatusRow("Text reader for pictures and scanned pages (PP-OCRv5)", ocrOk, if (ocrOk) "installed" else "not installed, download the models to add it", Modifier.testTag("model_ocr"))
+            if (st.running && st.source == "found on phone") Notice("Checking models kept on this phone from an earlier install")
+            if (st.running) {
+                Text("Installing ${st.currentFile ?: ""}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", style = MaterialTheme.typography.bodyMedium)
+                LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
+                OutlinedButton(onClick = { app.models.cancelInstall() }) { Text("Cancel") }
+            } else {
+                st.error?.let { Notice("Last attempt failed: $it", error = true) }
+                val all = textOk && visOk && ocrOk
+                if (!all) Button(onClick = { app.models.startDownload() }, modifier = Modifier.testTag("download_models")) { Text("Download models") }
+                else OutlinedButton(onClick = { }, enabled = false, modifier = Modifier.testTag("download_models")) { Text("All search models installed") }
+                if (!all) {
+                    OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Or import from folder") },
+                        modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    OutlinedButton(onClick = { app.models.startImport(File(importPath)) }) { Text("Import models") }
+                }
+            }
+        }
+        SectionCard("Answer model (optional)") { AnswerModelSection(app, tick) }
+        SectionCard("Local REST API") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
+            }
+            OutlinedTextField(value = token, onValueChange = { token = it }, label = { Text("Access token (optional)") },
+                supportingText = { Text("When set, requests must send: Authorization: Bearer <token>") },
                 modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedButton(onClick = { app.models.startImport(File(importPath)) }, enabled = !(textOk && visOk && ocrOk)) { Text("Import models") }
+            OutlinedButton(onClick = { app.settings.apiToken = token; BrainService.start(context, BrainService.ACTION_RESTART_API) }) { Text("Save token") }
+            BrainService.apiError?.let { Notice("API problem: $it", error = true) }
         }
-        HorizontalDivider()
-        AnswerModelSection(app, tick)
-        HorizontalDivider()
-        Text("Local REST API", style = MaterialTheme.typography.titleLarge)
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f))
-            Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
+        SectionCard("Privacy") {
+            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads; answers are written on this device.",
+                style = MaterialTheme.typography.bodyMedium)
+            Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        OutlinedTextField(value = token, onValueChange = { token = it }, label = { Text("Access token (optional)") },
-            supportingText = { Text("When set, requests must send: Authorization: Bearer <token>") },
-            modifier = Modifier.fillMaxWidth(), singleLine = true)
-        OutlinedButton(onClick = { app.settings.apiToken = token; BrainService.start(context, BrainService.ACTION_RESTART_API) }) { Text("Save token") }
-        BrainService.apiError?.let { Text("API problem: $it", color = MaterialTheme.colorScheme.error) }
-        HorizontalDivider()
-        Text("Privacy", style = MaterialTheme.typography.titleLarge)
-        Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads; answers are written on this device.",
-            style = MaterialTheme.typography.bodyMedium)
-        Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -430,16 +603,15 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
     var enabled by remember { mutableStateOf(app.llm.enabled) }
     var describe by remember { mutableStateOf(app.llm.describePictures) }
     var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download") }
-    Text("Answer model (optional)", style = MaterialTheme.typography.titleLarge)
     Text("A language model that runs on this device and writes the answer from the files that search found, naming each file. Search works without it. " +
         "Suggested for this device: ${app.llm.recommended.displayName}.",
-        style = MaterialTheme.typography.bodyMedium)
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-        Text("Write answers with the model", Modifier.weight(1f))
+        Text("Write answers with the model", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Switch(checked = enabled, onCheckedChange = { enabled = it; app.llm.enabled = it }, modifier = Modifier.testTag("llm_enabled"))
     }
     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-        Text("Describe pictures while indexing (models that read pictures; slow, best while charging)", Modifier.weight(1f))
+        Text("Describe pictures while indexing (models that read pictures; slow, best while charging)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Switch(checked = describe, onCheckedChange = { describe = it; app.llm.describePictures = it }, modifier = Modifier.testTag("llm_describe"))
     }
     Text("Picture descriptions: " + app.llm.describeStatus(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("describe_status"))
@@ -466,7 +638,7 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
         }
     }
     if (expanded) {
-        Card(Modifier.fillMaxWidth().testTag("llm_list")) {
+        Card(Modifier.fillMaxWidth().testTag("llm_list"), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
             Column(Modifier.padding(vertical = 6.dp)) {
                 LlmCatalog.families.forEach { fam ->
                     Text(fam, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
@@ -489,11 +661,12 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
         }
     }
     LlmCatalog.models.filter { it.id == sm.id }.forEach { m ->
-        Card(Modifier.fillMaxWidth()) {
+        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(m.displayName, style = MaterialTheme.typography.titleMedium)
                 Text("${m.bytes / 1_000_000} MB, ${m.license}. ${m.note}", style = MaterialTheme.typography.bodyMedium)
-                Text(standing(m), modifier = Modifier.testTag("llm_state_${m.id}"))
+                Pill(standing(m), if (m.id in installed) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+                    if (m.id in installed) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSecondaryContainer, Modifier.testTag("llm_state_${m.id}"))
                 if (st.running && st.model == m.id) {
                     Text("${st.phase ?: ""} ${st.file ?: ""} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
                     LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
@@ -518,7 +691,7 @@ private fun AnswerModelSection(app: LsbApp, tick: Int) {
     if (st.running && st.source == "found on phone") Text("Checking models kept on this phone from an earlier install: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", modifier = Modifier.testTag("llm_adopting"))
     Text("Models are kept in " + (app.sharedModels("answer")?.absolutePath ?: "this app's private storage (allow All files access to keep them when the app is uninstalled)") + ".",
         style = MaterialTheme.typography.bodySmall)
-    if (!st.running) st.error?.let { Text("Last attempt failed: $it", color = MaterialTheme.colorScheme.error) }
+    if (!st.running) st.error?.let { Notice("Last attempt failed: $it", error = true) }
     OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Import from (file or folder)") },
         modifier = Modifier.fillMaxWidth(), singleLine = true)
 }
@@ -541,11 +714,9 @@ private fun CompareScreen() {
     val reportId = shownId ?: reports.firstOrNull()
     val report = remember(reportId, refresh, st.running) { reportId?.let { app.bench.read(it) } }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Compare models", style = MaterialTheme.typography.titleLarge)
-        Text("Every chosen model answers the same questions from the same search results and describes the same pictures. Time, speed and memory are measured on this phone; you rate the answers. Results are kept in ${app.bench.dir().absolutePath}.",
-            style = MaterialTheme.typography.bodyMedium)
-        if (installed.isEmpty()) Text("Install answer models in Setup first.", color = MaterialTheme.colorScheme.error)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+      SectionCard("Compare models", "Every chosen model answers the same questions from the same search results and describes the same pictures. Time, speed and memory are measured on this phone; you rate the answers. Results are kept in ${app.bench.dir().absolutePath}.") {
+        if (installed.isEmpty()) Notice("Install answer models in Setup first.", error = true)
         installed.forEach { m ->
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Checkbox(checked = m.id in chosen, onCheckedChange = { c -> chosen = if (c) chosen + m.id else chosen - m.id }, modifier = Modifier.testTag("bench_pick_${m.id}"))
@@ -563,11 +734,11 @@ private fun CompareScreen() {
             st.error?.let { Text("Last run failed: $it", color = MaterialTheme.colorScheme.error) }
             Button(onClick = { if (app.bench.start(chosen.toList(), questions.lines(), pictures.toIntOrNull() ?: 0)) shownId = null },
                 enabled = chosen.isNotEmpty(), modifier = Modifier.testTag("bench_run")) { Text("Run comparison") }
-            Text("Each model takes a few minutes on a phone; keep the screen on and the phone charging.", style = MaterialTheme.typography.bodySmall)
+            Text("Each model takes a few minutes on a phone; keep the screen on and the phone charging.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        HorizontalDivider()
+      }
         if (report != null) {
-            Text("Results " + (reportId ?: ""), style = MaterialTheme.typography.titleMedium)
+          SectionCard("Results", reportId) {
             val summary = report.optJSONArray("summary")
             for (i in 0 until (summary?.length() ?: 0)) {
                 val s = summary!!.getJSONObject(i)
@@ -583,12 +754,15 @@ private fun CompareScreen() {
                 }
                 Text(line, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("bench_summary_$i"))
             }
+          }
             val rows = report.optJSONArray("rows")
             for (i in 0 until (rows?.length() ?: 0)) {
                 val r = rows!!.getJSONObject(i)
                 if (r.getString("kind") == "load") continue
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val name = LlmCatalog.byId(r.getString("model"))?.displayName?.substringBefore(" (") ?: r.getString("model")
                         Text((if (r.getString("kind") == "describe") "Picture ${r.getString("input")}" else r.getString("input")) + " - $name", style = MaterialTheme.typography.titleSmall)
                         Text(if (r.optBoolean("ok")) r.optString("text") else "No answer: " + r.optString("error"), style = MaterialTheme.typography.bodyMedium)
@@ -620,7 +794,7 @@ private fun FolderBrowser(volumes: List<String>, added: Set<String>, onAdd: (Str
     if (!open) return
     val here = File(dir)
     val subdirs = remember(dir) { here.listFiles()?.filter { it.isDirectory && !it.name.startsWith(".") && it.name != "Android" }?.sortedBy { it.name.lowercase() } ?: emptyList() }
-    Card(Modifier.fillMaxWidth()) {
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(dir, style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("browse_here"))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
