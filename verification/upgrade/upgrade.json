@@ -11,7 +11,7 @@
     "states_2": [
       {
         "t": 0,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           true,
@@ -22,18 +22,18 @@
           true,
           "found on phone",
           "moving",
-          655360000,
+          570425344,
           null
         ]
       },
       {
         "t": 5,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -45,12 +45,12 @@
       },
       {
         "t": 10,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -61,13 +61,13 @@
         ]
       },
       {
-        "t": 15,
-        "pid": "2813",
+        "t": 16,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -78,13 +78,13 @@
         ]
       },
       {
-        "t": 20,
-        "pid": "2813",
+        "t": 21,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -96,12 +96,12 @@
       },
       {
         "t": 26,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -113,12 +113,12 @@
       },
       {
         "t": 31,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -130,12 +130,12 @@
       },
       {
         "t": 36,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -147,12 +147,12 @@
       },
       {
         "t": 41,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -164,12 +164,12 @@
       },
       {
         "t": 46,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -181,12 +181,12 @@
       },
       {
         "t": 51,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -198,12 +198,12 @@
       },
       {
         "t": 56,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -215,12 +215,12 @@
       },
       {
         "t": 61,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -232,12 +232,12 @@
       },
       {
         "t": 66,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -249,12 +249,12 @@
       },
       {
         "t": 71,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -266,12 +266,12 @@
       },
       {
         "t": 76,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -283,12 +283,12 @@
       },
       {
         "t": 81,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -300,12 +300,12 @@
       },
       {
         "t": 86,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -317,12 +317,12 @@
       },
       {
         "t": 91,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -334,12 +334,12 @@
       },
       {
         "t": 96,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -351,12 +351,12 @@
       },
       {
         "t": 101,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -367,13 +367,13 @@
         ]
       },
       {
-        "t": 106,
-        "pid": "2813",
+        "t": 107,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -384,13 +384,13 @@
         ]
       },
       {
-        "t": 111,
-        "pid": "2813",
+        "t": 112,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -401,13 +401,13 @@
         ]
       },
       {
-        "t": 116,
-        "pid": "2813",
+        "t": 117,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -418,13 +418,13 @@
         ]
       },
       {
-        "t": 121,
-        "pid": "2813",
+        "t": 122,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -435,13 +435,13 @@
         ]
       },
       {
-        "t": 126,
-        "pid": "2813",
+        "t": 127,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -452,13 +452,13 @@
         ]
       },
       {
-        "t": 131,
-        "pid": "2813",
+        "t": 132,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -469,13 +469,13 @@
         ]
       },
       {
-        "t": 136,
-        "pid": "2813",
+        "t": 137,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -486,13 +486,13 @@
         ]
       },
       {
-        "t": 141,
-        "pid": "2813",
+        "t": 142,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -503,13 +503,13 @@
         ]
       },
       {
-        "t": 146,
-        "pid": "2813",
+        "t": 147,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -520,13 +520,13 @@
         ]
       },
       {
-        "t": 151,
-        "pid": "2813",
+        "t": 152,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -537,13 +537,13 @@
         ]
       },
       {
-        "t": 156,
-        "pid": "2813",
+        "t": 157,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -554,13 +554,13 @@
         ]
       },
       {
-        "t": 161,
-        "pid": "2813",
+        "t": 162,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -571,13 +571,13 @@
         ]
       },
       {
-        "t": 166,
-        "pid": "2813",
+        "t": 167,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -588,13 +588,13 @@
         ]
       },
       {
-        "t": 171,
-        "pid": "2813",
+        "t": 172,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -605,13 +605,13 @@
         ]
       },
       {
-        "t": 176,
-        "pid": "2813",
+        "t": 177,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -622,13 +622,13 @@
         ]
       },
       {
-        "t": 181,
-        "pid": "2813",
+        "t": 182,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -640,12 +640,12 @@
       },
       {
         "t": 187,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -657,12 +657,12 @@
       },
       {
         "t": 192,
-        "pid": "2813",
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -673,13 +673,13 @@
         ]
       },
       {
-        "t": 197,
-        "pid": "2813",
+        "t": 198,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -690,13 +690,13 @@
         ]
       },
       {
-        "t": 202,
-        "pid": "2813",
+        "t": 203,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -707,13 +707,13 @@
         ]
       },
       {
-        "t": 207,
-        "pid": "2813",
+        "t": 208,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -724,13 +724,13 @@
         ]
       },
       {
-        "t": 212,
-        "pid": "2813",
+        "t": 213,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -741,13 +741,13 @@
         ]
       },
       {
-        "t": 217,
-        "pid": "2813",
+        "t": 218,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -758,13 +758,13 @@
         ]
       },
       {
-        "t": 222,
-        "pid": "2813",
+        "t": 223,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -775,13 +775,13 @@
         ]
       },
       {
-        "t": 227,
-        "pid": "2813",
+        "t": 228,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -792,13 +792,13 @@
         ]
       },
       {
-        "t": 232,
-        "pid": "2813",
+        "t": 233,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -809,13 +809,13 @@
         ]
       },
       {
-        "t": 237,
-        "pid": "2813",
+        "t": 238,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -826,13 +826,13 @@
         ]
       },
       {
-        "t": 242,
-        "pid": "2813",
+        "t": 243,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -843,13 +843,13 @@
         ]
       },
       {
-        "t": 247,
-        "pid": "2813",
+        "t": 248,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -860,13 +860,13 @@
         ]
       },
       {
-        "t": 252,
-        "pid": "2813",
+        "t": 253,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -877,13 +877,13 @@
         ]
       },
       {
-        "t": 257,
-        "pid": "2813",
+        "t": 258,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -894,13 +894,13 @@
         ]
       },
       {
-        "t": 262,
-        "pid": "2813",
+        "t": 263,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -911,13 +911,13 @@
         ]
       },
       {
-        "t": 267,
-        "pid": "2813",
+        "t": 268,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -928,13 +928,13 @@
         ]
       },
       {
-        "t": 272,
-        "pid": "2813",
+        "t": 273,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -945,13 +945,13 @@
         ]
       },
       {
-        "t": 277,
-        "pid": "2813",
+        "t": 278,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -962,13 +962,13 @@
         ]
       },
       {
-        "t": 282,
-        "pid": "2813",
+        "t": 283,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -979,13 +979,13 @@
         ]
       },
       {
-        "t": 287,
-        "pid": "2813",
+        "t": 289,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -996,13 +996,13 @@
         ]
       },
       {
-        "t": 292,
-        "pid": "2813",
+        "t": 294,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1013,13 +1013,13 @@
         ]
       },
       {
-        "t": 297,
-        "pid": "2813",
+        "t": 299,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1030,13 +1030,13 @@
         ]
       },
       {
-        "t": 302,
-        "pid": "2813",
+        "t": 304,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1047,13 +1047,13 @@
         ]
       },
       {
-        "t": 307,
-        "pid": "2813",
+        "t": 309,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1064,13 +1064,13 @@
         ]
       },
       {
-        "t": 312,
-        "pid": "2813",
+        "t": 314,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1081,13 +1081,13 @@
         ]
       },
       {
-        "t": 317,
-        "pid": "2813",
+        "t": 319,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1098,13 +1098,13 @@
         ]
       },
       {
-        "t": 322,
-        "pid": "2813",
+        "t": 324,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1115,13 +1115,13 @@
         ]
       },
       {
-        "t": 327,
-        "pid": "2813",
+        "t": 329,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1132,13 +1132,13 @@
         ]
       },
       {
-        "t": 332,
-        "pid": "2813",
+        "t": 334,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1149,13 +1149,13 @@
         ]
       },
       {
-        "t": 337,
-        "pid": "2813",
+        "t": 339,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1166,13 +1166,13 @@
         ]
       },
       {
-        "t": 343,
-        "pid": "2813",
+        "t": 344,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1183,13 +1183,13 @@
         ]
       },
       {
-        "t": 348,
-        "pid": "2813",
+        "t": 349,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1200,13 +1200,13 @@
         ]
       },
       {
-        "t": 353,
-        "pid": "2813",
+        "t": 354,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1217,13 +1217,13 @@
         ]
       },
       {
-        "t": 358,
-        "pid": "2813",
+        "t": 359,
+        "pid": "2825",
         "api": 200,
         "search": [
           false,
           "found on phone",
-          "ocr/det.onnx on the phone is damaged; download the models again"
+          null
         ],
         "answer": [
           false,
@@ -1241,7 +1241,7 @@
       "id": "U01",
       "check": "First build 0.1.0 installs, downloads models and indexes",
       "expected": "models installed, index done",
-      "actual": "API up=True, search models in 20 s, qwen2.5-1.5b-instruct-q4_k_m in 70 s, query 200 with 1 results",
+      "actual": "API up=True, search models in 30 s, qwen2.5-1.5b-instruct-q4_k_m in 145 s, query 200 with 1 results",
       "status": "PASS"
     },
     {
@@ -1255,7 +1255,7 @@
       "id": "U02",
       "check": "Update to 0.2.0 keeps running with its models",
       "expected": "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
-      "actual": "install Success; API up=True; processes ['2813']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 358, 'pid': '2813', 'api': 200, 'search': [False, 'found on phone', 'ocr/det.onnx on the phone is damaged; download the models again'], 'answer': [False, 'found on phone', 'done', 1117320736, None]}",
+      "actual": "install Success; API up=True; processes ['2825']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 359, 'pid': '2825', 'api': 200, 'search': [False, 'found on phone', None], 'answer': [False, 'found on phone', 'done', 1117320736, None]}",
       "status": "PASS"
     },
     {
@@ -1268,10 +1268,10 @@
     {
       "id": "U90",
       "check": "After the update every tab opens and the answer model still answers",
-      "expected": "no crash, every tab opens, answer kind llm",
-      "actual": "tabs {'tab_setup': True, 'tab_compare': True, 'tab_folders': True, 'tab_ask': True}; query 200 kind=summary in 1 s; crash lines 0",
-      "status": "FAIL"
+      "expected": "no crash, every tab opens, answer kind llm, no model reported damaged",
+      "actual": "tabs {'tab_setup': True, 'tab_compare': True, 'tab_folders': True, 'tab_ask': True}; query 200 kind=llm in 51 s; note None; search model error None; crash lines 0",
+      "status": "PASS"
     }
   ],
-  "generated_at": "2026-12-20T02:20:25Z"
+  "generated_at": "2026-12-20T02:48:34Z"
 }
