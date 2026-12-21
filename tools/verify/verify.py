@@ -1170,10 +1170,15 @@ def main():
                     _, rm = api("POST", "/llm/remove", {"model": mid})
                     _, l2 = api("GET", "/llm")
                     removed = rm.get("removed") and all(x["id"] != mid for x in l2["models"])
+            log(f"V45 API: search {st}, qwen runnable={q4 and q4.get('runnable')}, files_ok={files_ok}, small={small and small['repo']} {pick and pick['file']}, added={added}, answered={answered} {reply!r}, removed={removed}")
             # The search in the app.
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
             tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(1)
-            xml = seek("hf_query", 10); ui_type("hf_query", "Qwen3.5-4B"); tap_id(seek("hf_search", 4), "hf_search")
+            xml = seek("hf_query", 10)
+            tap_id(xml, "hf_query"); time.sleep(0.5)
+            sh("input keyevent " + " ".join(["67"] * 60 + ["112"] * 60), check=False)
+            # Typed and sent with the keyboard's Search key: the keyboard covers the button (run 50704320505).
+            sh("input text 'Qwen3.5-4B'"); time.sleep(0.5); sh("input keyevent 66"); time.sleep(2)
             end = time.time() + 90; xml = ui_dump()
             while "hf_hit_unsloth/Qwen3.5-4B-GGUF" not in xml and time.time() < end: time.sleep(3); xml = seek("hf_hit_unsloth/Qwen3.5-4B-GGUF", 3)
             ev = [shot("45_hugging_face")]

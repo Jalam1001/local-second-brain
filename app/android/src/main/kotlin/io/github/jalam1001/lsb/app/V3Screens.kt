@@ -307,20 +307,27 @@ fun HuggingFaceCard(app: LsbApp, tick: Int) {
     }
     SectionCard("Models from Hugging Face", "Search Hugging Face for models this app can run (GGUF files). Searching sends your search words to Hugging Face; nothing else is sent.",
         modifier = Modifier.testTag("hf")) {
+        val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+        fun search() {
+            if (q.isBlank() || busy) return
+            keyboard?.hide()
+            val repoName = HuggingFace.repoFrom(q)
+            if (repoName != null) open(repoName) else {
+                busy = true; error = null; repo = null; files = null
+                scope.launch {
+                    runCatching { withContext(Dispatchers.IO) { HfClient.search(q) } }.onSuccess { hits = it; if (it.isEmpty()) error = "No GGUF models found for \"$q\"." }
+                        .onFailure { error = "Could not reach Hugging Face: " + (it.message ?: it.toString()) }
+                    busy = false
+                }
+            }
+        }
+        // The keyboard's Search key searches too, so the button need not be found under the keyboard.
         OutlinedTextField(value = q, onValueChange = { q = it }, label = { Text("Search, or a repository name (owner/name)") }, singleLine = true,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { search() }),
             modifier = Modifier.fillMaxWidth().testTag("hf_query"))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(enabled = q.isNotBlank() && !busy, modifier = Modifier.testTag("hf_search"), onClick = {
-                val repoName = HuggingFace.repoFrom(q)
-                if (repoName != null) open(repoName) else {
-                    busy = true; error = null; repo = null; files = null
-                    scope.launch {
-                        runCatching { withContext(Dispatchers.IO) { HfClient.search(q) } }.onSuccess { hits = it; if (it.isEmpty()) error = "No GGUF models found for \"$q\"." }
-                            .onFailure { error = "Could not reach Hugging Face: " + (it.message ?: it.toString()) }
-                        busy = false
-                    }
-                }
-            }) { Text("Search") }
+            Button(enabled = q.isNotBlank() && !busy, modifier = Modifier.testTag("hf_search"), onClick = { search() }) { Text("Search") }
             if (repo != null) OutlinedButton(onClick = { repo = null; files = null }) { Text("Back to results") }
         }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
