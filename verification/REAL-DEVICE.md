@@ -1,5 +1,13 @@
 # Real-device results
 
+## v0.3.0
+
+Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-21, with the v0.3.0 test build (90,027,622 bytes, SHA-256 9f444e60...857a2). Hardware result, not an emulator result.
+
+PASS: the tester's words: "I tested it. Everything checked out. It's all in there." Chat, the translator with Hy-MT2 1.8B, Hugging Face search and the phone recommendation were in the build; which of them were tried one by one is not recorded.
+
+NOT TESTED on hardware: Galaxy Tab A9, Galaxy S26.
+
 ## v0.2.1
 
 Measured by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-20. Hardware result, not an emulator result.
