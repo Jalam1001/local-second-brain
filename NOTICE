@@ -10,6 +10,8 @@ jsoup (Jonathan Hedley), MIT License.
 NanoHTTPD, BSD 3-Clause License.
 org.json (JSON-java), Public Domain.
 AndroidX and Jetpack Compose (Google), Apache License 2.0.
+Inter typeface (Rasmus Andersson), SIL Open Font License 1.1 (docs/licenses/Inter-OFL.txt), bundled as app/android/src/main/res/font/inter.ttf.
+Material Icons (Google), Apache License 2.0; nine outlined icons copied as vector drawables (ic_*.xml).
 
 Models, downloaded at run time and not distributed with this app:
 sentence-transformers/all-MiniLM-L6-v2, Apache License 2.0 (ONNX export by Xenova).

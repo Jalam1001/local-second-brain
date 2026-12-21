@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Second Brain mark for the title bar and the chat (same drawing as the launcher icon, without its padding). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="4.2" android:strokeLineCap="round"
+        android:pathData="M22,3 C10,3 3,11 3,22 C3,35 11,45 22,45" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="4.2" android:strokeLineCap="round"
+        android:pathData="M26,3 C38,3 45,11 45,22 C45,35 37,45 26,45" />
+    <path android:fillColor="#00000000" android:strokeColor="#5EEAD4" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M14,17 L24,31 L34,17" />
+    <path android:fillColor="#5EEAD4" android:pathData="M14,17m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
+    <path android:fillColor="#5EEAD4" android:pathData="M34,17m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M24,31m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+</vector>

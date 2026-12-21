@@ -18,17 +18,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Send
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -79,57 +74,82 @@ class MainActivity : ComponentActivity() {
     override fun onResume() { super.onResume(); LsbApp.of(this).adoptModels() }
 }
 
-// Larger type throughout, as requested: body text 17-19 sp, titles 20-24 sp.
+// Inter (SIL Open Font License, docs/licenses/Inter-OFL.txt), a typeface made for screens, as one variable font
+// file; scripts it does not cover (Arabic, Hindi, Chinese, Japanese, Korean) fall back to the phone's own fonts.
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private fun inter(w: Int) = androidx.compose.ui.text.font.Font(R.font.inter, FontWeight(w),
+    variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(w)))
+internal val Inter = androidx.compose.ui.text.font.FontFamily(inter(400), inter(500), inter(600), inter(700))
+
+// Larger type throughout, as requested: body text 17-19 sp, titles 20-24 sp; set in Inter.
 private val big = Typography().let { t ->
+    val f = Inter
     t.copy(
-        bodyLarge = t.bodyLarge.copy(fontSize = 19.sp, lineHeight = 27.sp),
-        bodyMedium = t.bodyMedium.copy(fontSize = 17.sp, lineHeight = 24.sp),
-        bodySmall = t.bodySmall.copy(fontSize = 15.sp, lineHeight = 21.sp),
-        titleLarge = t.titleLarge.copy(fontSize = 24.sp, fontWeight = FontWeight.SemiBold),
-        titleMedium = t.titleMedium.copy(fontSize = 20.sp, fontWeight = FontWeight.SemiBold),
-        titleSmall = t.titleSmall.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
-        labelLarge = t.labelLarge.copy(fontSize = 17.sp),
-        labelMedium = t.labelMedium.copy(fontSize = 15.sp),
+        displaySmall = t.displaySmall.copy(fontFamily = f, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.5).sp),
+        headlineSmall = t.headlineSmall.copy(fontFamily = f, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp),
+        bodyLarge = t.bodyLarge.copy(fontFamily = f, fontSize = 19.sp, lineHeight = 27.sp),
+        bodyMedium = t.bodyMedium.copy(fontFamily = f, fontSize = 17.sp, lineHeight = 24.sp),
+        bodySmall = t.bodySmall.copy(fontFamily = f, fontSize = 15.sp, lineHeight = 21.sp),
+        titleLarge = t.titleLarge.copy(fontFamily = f, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp),
+        titleMedium = t.titleMedium.copy(fontFamily = f, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.1).sp),
+        titleSmall = t.titleSmall.copy(fontFamily = f, fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
+        labelLarge = t.labelLarge.copy(fontFamily = f, fontSize = 17.sp, fontWeight = FontWeight.Medium),
+        labelMedium = t.labelMedium.copy(fontFamily = f, fontSize = 15.sp, fontWeight = FontWeight.Medium),
+        labelSmall = t.labelSmall.copy(fontFamily = f, fontSize = 13.sp, fontWeight = FontWeight.Medium),
     )
 }
 
-// A calm blue and grey palette with neutral surfaces, in place of the default purple.
+// The Second Brain palette: indigo for actions and the user's own words, teal for "ready" and "on this
+// phone", on cool neutral surfaces. The same colours as the launcher icon, so the app is known at a glance.
+internal val BrandIndigo = Color(0xFF4338CA)
+internal val BrandViolet = Color(0xFF7C3AED)
+internal val BrandTeal = Color(0xFF5EEAD4)
 private val lightColors = lightColorScheme(
-    primary = Color(0xFF1F5A8C), onPrimary = Color.White,
-    primaryContainer = Color(0xFFD5E5F5), onPrimaryContainer = Color(0xFF0A2A45),
-    secondary = Color(0xFF4B5F73), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFDDE6EF), onSecondaryContainer = Color(0xFF1B2A38),
-    tertiary = Color(0xFF1E7A69), onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFCDEDE5), onTertiaryContainer = Color(0xFF0A3A31),
-    background = Color(0xFFF4F6F9), onBackground = Color(0xFF1A1F24),
-    surface = Color(0xFFF4F6F9), onSurface = Color(0xFF1A1F24),
-    surfaceVariant = Color(0xFFE2E7ED), onSurfaceVariant = Color(0xFF47525D),
+    primary = Color(0xFF4F46E5), onPrimary = Color.White,
+    primaryContainer = Color(0xFFE0E7FF), onPrimaryContainer = Color(0xFF1E1B4B),
+    secondary = Color(0xFF5B5F7A), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE6E8F4), onSecondaryContainer = Color(0xFF1F2237),
+    tertiary = Color(0xFF0D9488), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFCCFBF1), onTertiaryContainer = Color(0xFF053B36),
+    background = Color(0xFFF6F7FB), onBackground = Color(0xFF161827),
+    surface = Color(0xFFF6F7FB), onSurface = Color(0xFF161827),
+    surfaceVariant = Color(0xFFE4E6F0), onSurfaceVariant = Color(0xFF4A4E66),
     surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
-    surfaceContainer = Color(0xFFEDF1F5), surfaceContainerHigh = Color(0xFFE6EBF0), surfaceContainerHighest = Color(0xFFDFE5EB),
-    outline = Color(0xFF79848F), outlineVariant = Color(0xFFD3DAE1),
-    error = Color(0xFFB3261E), onError = Color.White, errorContainer = Color(0xFFF9DEDC), onErrorContainer = Color(0xFF410E0B),
+    surfaceContainer = Color(0xFFEEF0F7), surfaceContainerHigh = Color(0xFFE8EAF3), surfaceContainerHighest = Color(0xFFDFE2EE),
+    outline = Color(0xFF7A7F96), outlineVariant = Color(0xFFDCDFEA),
+    error = Color(0xFFB3261E), onError = Color.White, errorContainer = Color(0xFFFCE4E2), onErrorContainer = Color(0xFF410E0B),
 )
 private val darkColors = darkColorScheme(
-    primary = Color(0xFF9DC4EC), onPrimary = Color(0xFF06304F),
-    primaryContainer = Color(0xFF1F4A70), onPrimaryContainer = Color(0xFFD5E5F5),
-    secondary = Color(0xFFB4C6D8), onSecondary = Color(0xFF1F3243),
-    secondaryContainer = Color(0xFF34475A), onSecondaryContainer = Color(0xFFDDE6EF),
-    tertiary = Color(0xFF80D4C3), onTertiary = Color(0xFF00382F),
-    tertiaryContainer = Color(0xFF115346), onTertiaryContainer = Color(0xFFCDEDE5),
-    background = Color(0xFF101418), onBackground = Color(0xFFE2E6EA),
-    surface = Color(0xFF101418), onSurface = Color(0xFFE2E6EA),
-    surfaceVariant = Color(0xFF2A323A), onSurfaceVariant = Color(0xFFB9C2CB),
-    surfaceContainerLowest = Color(0xFF0B0F12), surfaceContainerLow = Color(0xFF181D22),
-    surfaceContainer = Color(0xFF1C2228), surfaceContainerHigh = Color(0xFF242B32), surfaceContainerHighest = Color(0xFF2E363E),
-    outline = Color(0xFF88929C), outlineVariant = Color(0xFF39424B),
+    primary = Color(0xFFA5B4FC), onPrimary = Color(0xFF1E1B4B),
+    primaryContainer = Color(0xFF3730A3), onPrimaryContainer = Color(0xFFE0E7FF),
+    secondary = Color(0xFFB8BCD6), onSecondary = Color(0xFF23263A),
+    secondaryContainer = Color(0xFF2E3248), onSecondaryContainer = Color(0xFFE6E8F4),
+    tertiary = Color(0xFF5EEAD4), onTertiary = Color(0xFF003731),
+    tertiaryContainer = Color(0xFF115E59), onTertiaryContainer = Color(0xFFCCFBF1),
+    background = Color(0xFF0D0F16), onBackground = Color(0xFFE6E8F2),
+    surface = Color(0xFF0D0F16), onSurface = Color(0xFFE6E8F2),
+    surfaceVariant = Color(0xFF2A2E40), onSurfaceVariant = Color(0xFFB9BDD2),
+    surfaceContainerLowest = Color(0xFF090B10), surfaceContainerLow = Color(0xFF141722),
+    surfaceContainer = Color(0xFF1A1E2B), surfaceContainerHigh = Color(0xFF222738), surfaceContainerHighest = Color(0xFF2B3145),
+    outline = Color(0xFF8A8FA8), outlineVariant = Color(0xFF2F3447),
     error = Color(0xFFF2B8B5), onError = Color(0xFF601410), errorContainer = Color(0xFF8C1D18), onErrorContainer = Color(0xFFF9DEDC),
 )
 private val shapes = Shapes(
-    small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(14.dp), large = RoundedCornerShape(18.dp),
+    small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(22.dp),
 )
 
-private data class Dest(val label: String, val icon: ImageVector)
-private val dests = listOf(Dest("Ask", Icons.Filled.Search), Dest("Chat", Icons.Filled.Send), Dest("Folders", Icons.Filled.List), Dest("Compare", Icons.Filled.Build), Dest("Setup", Icons.Filled.Settings))
+private data class Dest(val label: String, val icon: Int)
+private val dests = listOf(Dest("Ask", R.drawable.ic_ask), Dest("Chat", R.drawable.ic_chat), Dest("Folders", R.drawable.ic_folders),
+    Dest("Compare", R.drawable.ic_compare), Dest("Setup", R.drawable.ic_setup))
+
+/** The Second Brain mark on its indigo-to-violet tile, as on the launcher icon. */
+@Composable
+internal fun BrandTile(size: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
+    Box(modifier.size(size).clip(RoundedCornerShape(size * 0.3f))
+        .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(BrandIndigo, BrandViolet))), contentAlignment = Alignment.Center) {
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.brand_mark), contentDescription = null, modifier = Modifier.size(size * 0.62f))
+    }
+}
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -142,7 +162,13 @@ private fun App() {
             containerColor = MaterialTheme.colorScheme.background,
             topBar = {
                 TopAppBar(
-                    title = { Text("Second Brain", style = MaterialTheme.typography.titleLarge, maxLines = 1) },
+                    title = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            BrandTile(36.dp)
+                            Spacer(Modifier.width(12.dp))
+                            Text("Second Brain", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1)
+                        }
+                    },
                     actions = {
                         // Everything runs on this phone; the badge says so where people look first.
                         Row(Modifier.padding(end = 12.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
@@ -158,11 +184,15 @@ private fun App() {
             },
             bottomBar = {
                 // Five destinations with icons and one-line labels at the bottom, where the thumb is.
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer, windowInsets = WindowInsets(0, 0, 0, 0)) {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {
                     dests.forEachIndexed { i, d ->
                         NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
-                            icon = { Icon(d.icon, contentDescription = null) },
-                            label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false) })
+                            icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
+                            label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
                     }
                 }
             },
@@ -319,8 +349,13 @@ private fun AskScreen() {
         if (stopped && !busy) Notice("You stopped the answer. The results below are from search.", modifier = Modifier.testTag("answer_stopped"))
         val r = result
         if (r == null && !busy) {
-            Text("Search runs on this phone over the folders you add. Answers name each file and where it is.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+            Column(Modifier.fillMaxWidth().padding(top = 40.dp, start = 12.dp, end = 12.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                BrandTile(72.dp)
+                Text("Ask your files", style = MaterialTheme.typography.titleLarge)
+                Text("Search runs on this phone over the folders you add. Answers name each file and where it is.",
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
         }
         if (r != null) {
             LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

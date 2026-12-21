@@ -4,7 +4,11 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -17,6 +21,15 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -48,43 +61,130 @@ private fun copyPicked(context: android.content.Context, uri: Uri): File {
 private fun gb(b: Long) = String.format(Locale.US, "%.1f GB", b / 1e9)
 
 /** Chat with the answer model, with a picture or document attached, and the translator beside it. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChatScreen() {
     var mode by rememberSaveable { mutableIntStateOf(0) }
     Column(Modifier.fillMaxSize()) {
-        TabRow(selectedTabIndex = mode, modifier = Modifier.testTag("chat_modes")) {
-            Tab(selected = mode == 0, onClick = { mode = 0 }, text = { Text("Chat") }, modifier = Modifier.testTag("mode_chat"))
-            Tab(selected = mode == 1, onClick = { mode = 1 }, text = { Text("Translate") }, modifier = Modifier.testTag("mode_translate"))
+        // Chat and Translate as one two-part switch under the title bar.
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).testTag("chat_modes")) {
+            listOf(Triple("Chat", R.drawable.ic_chat, "mode_chat"), Triple("Translate", R.drawable.ic_translate, "mode_translate")).forEachIndexed { i, (label, icon, tag) ->
+                SegmentedButton(selected = mode == i, onClick = { mode = i }, shape = SegmentedButtonDefaults.itemShape(i, 2), modifier = Modifier.testTag(tag),
+                    colors = SegmentedButtonDefaults.colors(activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer, inactiveContainerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                    icon = { Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(18.dp)) }) {
+                    Text(label, fontWeight = if (mode == i) FontWeight.SemiBold else FontWeight.Medium)
+                }
+            }
         }
         if (mode == 0) ChatPane() else TranslatePane()
     }
 }
 
+/** Opens Android's file picker for a picture, a PDF or a text file; [compact] shows only the paper clip. */
 @Composable
-private fun AttachRow(att: ChatEngine.Attachment?, onPick: (ChatEngine.Attachment?) -> Unit) {
+private fun AttachButton(compact: Boolean, onPick: (ChatEngine.Attachment) -> Unit, onProblem: (String?) -> Unit) {
     val context = LocalContext.current
     val app = LsbApp.of(context)
     val scope = rememberCoroutineScope()
-    var problem by remember { mutableStateOf<String?>(null) }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
-            problem = null
+            onProblem(null)
             runCatching { withContext(Dispatchers.IO) { app.chat.attachment(copyPicked(context, uri)) } }
-                .onSuccess { onPick(it) }.onFailure { problem = it.message }
+                .onSuccess { onPick(it) }.onFailure { onProblem(it.message) }
         }
     }
+    val launch = { pick.launch(arrayOf("image/*", "application/pdf", "text/*")) }
+    if (compact) IconButton(onClick = launch, modifier = Modifier.testTag("attach")) {
+        Icon(painterResource(R.drawable.ic_attach), contentDescription = "Attach a picture or PDF", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    } else OutlinedButton(onClick = launch, modifier = Modifier.testTag("attach")) {
+        Icon(painterResource(R.drawable.ic_attach), contentDescription = null, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text("Picture or PDF")
+    }
+}
+
+/** The attached file as a chip with a remove button. */
+@Composable
+private fun AttachedChip(att: ChatEngine.Attachment, onRemove: () -> Unit) {
+    Row(Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(R.drawable.ic_attach), contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(att.name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer, maxLines = 1,
+            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).testTag("attached"))
+        IconButton(onClick = onRemove, modifier = Modifier.size(36.dp).testTag("detach")) {
+            Icon(Icons.Filled.Close, contentDescription = "Remove attachment", tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+@Composable
+private fun AttachRow(att: ChatEngine.Attachment?, onPick: (ChatEngine.Attachment?) -> Unit) {
+    var problem by remember { mutableStateOf<String?>(null) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { pick.launch(arrayOf("image/*", "application/pdf", "text/*")) }, modifier = Modifier.testTag("attach")) {
-            Icon(Icons.Filled.Add, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Picture or PDF")
-        }
-        if (att != null) {
-            Pill(att.name, modifier = Modifier.weight(1f, fill = false).testTag("attached"))
-            IconButton(onClick = { onPick(null) }, modifier = Modifier.testTag("detach")) { Icon(Icons.Filled.Close, contentDescription = "Remove attachment") }
-        }
+        AttachButton(false, { onPick(it) }, { problem = it })
+        if (att != null) AttachedChip(att) { onPick(null) }
     }
     problem?.let { Notice(it, error = true) }
 }
 
+/** Light formatting of a model's reply: **bold**, `code`, # headings and - lists, shown without the marks. */
+internal fun markdownLite(text: String, code: Color): AnnotatedString = buildAnnotatedString {
+    text.lines().forEachIndexed { n, raw ->
+        if (n > 0) append("\n")
+        var line = raw
+        val heading = Regex("^#{1,6}\\s+").find(line)
+        if (heading != null) line = line.substring(heading.range.last + 1)
+        Regex("^(\\s*)[-*+]\\s+").find(line)?.let { line = it.groupValues[1] + "\u2022 " + line.substring(it.range.last + 1) }
+        val start = length
+        var i = 0
+        while (i < line.length) {
+            when {
+                line.startsWith("**", i) && line.indexOf("**", i + 2) > i + 2 -> {
+                    val end = line.indexOf("**", i + 2)
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(line.substring(i + 2, end)) }; i = end + 2
+                }
+                line[i] == '`' && line.indexOf('`', i + 1) > i + 1 -> {
+                    val end = line.indexOf('`', i + 1)
+                    withStyle(SpanStyle(fontFamily = FontFamily.Monospace, background = code)) { append(line.substring(i + 1, end)) }; i = end + 1
+                }
+                else -> { append(line[i]); i++ }
+            }
+        }
+        if (heading != null) addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, length)
+    }
+}
+
+private val userBubble = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 6.dp)
+private val modelBubble = RoundedCornerShape(topStart = 6.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 22.dp)
+
+@Composable
+private fun UserBubble(text: String, attachment: String?) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+        Column(Modifier.widthIn(max = 340.dp).padding(start = 40.dp).clip(userBubble).background(MaterialTheme.colorScheme.primary).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            attachment?.let {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_attach), contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onPrimary)
+        }
+    }
+}
+
+@Composable
+private fun ModelBubble(content: @Composable ColumnScope.() -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(end = 24.dp), verticalAlignment = Alignment.Top) {
+        BrandTile(30.dp)
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.clip(modelBubble).background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, modelBubble).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp), content = content)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChatPane() {
     val app = LsbApp.of(LocalContext.current)
@@ -94,43 +194,86 @@ private fun ChatPane() {
     var busy by remember { mutableStateOf(false) }
     var partial by remember { mutableStateOf("") }
     var pendingQuestion by remember { mutableStateOf("") }
+    var pendingAttachment by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    var problem by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf(app.chat.messages) }
     val model = LlmCatalog.byId(app.llm.selectedId)
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Talk to ${model?.displayName ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it. Everything stays on this phone.",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
-        messages.forEachIndexed { i, m ->
-            SectionCard {
-                Text(m.user, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-                m.attachment?.let { Pill(it) }
-                if (m.note != null && m.reply.isBlank()) Notice(m.note, error = true)
-                else SelectionContainer { Text(m.reply, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
-                if (m.tokensPerSecond > 0) Text(String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        if (busy) SectionCard {
-            Text(pendingQuestion, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-            if (partial.isBlank()) Text(if (att?.picture == true) "Looking at the picture..." else "Reading...", style = MaterialTheme.typography.bodyMedium)
-            else Text(partial, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_partial"))
-            LinearProgressIndicator(Modifier.fillMaxWidth())
-        }
-        error?.let { Notice(it, error = true) }
-        AttachRow(att) { att = it }
-        OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text("Message") }, modifier = Modifier.fillMaxWidth().testTag("chat_input"), minLines = 2)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!busy) Button(enabled = text.isNotBlank(), modifier = Modifier.testTag("chat_send"), onClick = {
-                val q = text.trim(); val a = att
-                busy = true; partial = ""; pendingQuestion = q; error = null; text = ""
-                scope.launch {
-                    runCatching { withContext(Dispatchers.IO) { app.chat.send(q, a) { so -> partial = so } } }.onFailure { error = it.message ?: it.toString() }
-                    messages = app.chat.messages; busy = false
+    val scroll = rememberScrollState()
+    val codeBg = MaterialTheme.colorScheme.surfaceContainerHighest
+    // The newest message stays in view while the reply is written.
+    LaunchedEffect(messages.size, partial.length, busy) { scroll.animateScrollTo(scroll.maxValue) }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Pill(model?.displayName?.substringBefore(" (") ?: "No answer model", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer,
+                    Modifier.weight(1f, fill = false))
+                Spacer(Modifier.weight(1f))
+                TextButton(enabled = !busy && messages.isNotEmpty(), onClick = { app.chat.reset(); messages = emptyList(); att = null }, modifier = Modifier.testTag("chat_new")) {
+                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("New chat")
                 }
-            }) { Text("Send") }
-            else OutlinedButton(onClick = { app.chat.stop() }, modifier = Modifier.testTag("chat_stop")) { Text("Stop") }
-            OutlinedButton(enabled = !busy && messages.isNotEmpty(), onClick = { app.chat.reset(); messages = emptyList(); att = null }, modifier = Modifier.testTag("chat_new")) { Text("New chat") }
+            }
+            if (model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
+            if (messages.isEmpty() && !busy) {
+                // A first screen with the mark and a few ideas; a tap only fills in the message.
+                Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    BrandTile(64.dp)
+                    Text("Chat on this phone", style = MaterialTheme.typography.titleLarge)
+                    Text("Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it. Everything stays on this phone.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 6.dp)) {
+                        listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note").forEach { idea ->
+                            SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1) })
+                        }
+                    }
+                }
+            }
+            messages.forEachIndexed { i, m ->
+                UserBubble(m.user, m.attachment)
+                ModelBubble {
+                    if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
+                    else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
+                    if (m.tokensPerSecond > 0) Text(String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0),
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (busy) {
+                UserBubble(pendingQuestion, pendingAttachment)
+                ModelBubble {
+                    if (partial.isBlank()) Text(if (pendingAttachment != null && att?.picture == true) "Looking at the picture..." else "Thinking...",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    else Text(markdownLite(partial, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_partial"))
+                    LinearProgressIndicator(Modifier.width(120.dp).clip(CircleShape))
+                }
+            }
+            error?.let { Notice(it, error = true) }
+        }
+        // The message box stays at the bottom, with the paper clip and the send button beside it.
+        Surface(color = MaterialTheme.colorScheme.background) {
+            Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                problem?.let { Notice(it, error = true) }
+                att?.let { AttachedChip(it) { att = null } }
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(28.dp)).padding(4.dp),
+                    verticalAlignment = Alignment.Bottom) {
+                    AttachButton(true, { att = it }, { problem = it })
+                    TextField(value = text, onValueChange = { text = it }, placeholder = { Text("Message") }, maxLines = 5,
+                        modifier = Modifier.weight(1f).testTag("chat_input"),
+                        colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+                            disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
+                    if (!busy) FilledIconButton(enabled = text.isNotBlank(), modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_send"), onClick = {
+                        val q = text.trim(); val a = att
+                        busy = true; partial = ""; pendingQuestion = q; pendingAttachment = a?.name; error = null; text = ""
+                        scope.launch {
+                            runCatching { withContext(Dispatchers.IO) { app.chat.send(q, a) { so -> partial = so } } }.onFailure { error = it.message ?: it.toString() }
+                            messages = app.chat.messages; busy = false
+                        }
+                    }) { Icon(painterResource(R.drawable.ic_send), contentDescription = "Send") }
+                    else FilledTonalIconButton(onClick = { app.chat.stop() }, modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_stop")) {
+                        Icon(painterResource(R.drawable.ic_stop), contentDescription = "Stop")
+                    }
+                }
+            }
         }
     }
 }
@@ -175,7 +318,9 @@ private fun TranslatePane() {
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             LanguageMenu("From", Translator.byCode(fromCode), true, "tr_from", { fromCode = it?.code }, Modifier.weight(1f))
-            TextButton(enabled = fromCode != null, onClick = { val f = fromCode; fromCode = toCode; toCode = f ?: "en" }, modifier = Modifier.testTag("tr_swap")) { Text("\u21C4") }
+            FilledTonalIconButton(enabled = fromCode != null, onClick = { val f = fromCode; fromCode = toCode; toCode = f ?: "en" }, modifier = Modifier.testTag("tr_swap")) {
+                Text("\u21C4", style = MaterialTheme.typography.titleMedium)
+            }
             LanguageMenu("To", to, false, "tr_to", { toCode = it!!.code }, Modifier.weight(1f))
         }
         AttachRow(att) { a ->
@@ -187,13 +332,25 @@ private fun TranslatePane() {
                     .onFailure { error = it.message; info = null }
             }
         }
-        OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text("Text to translate") }, modifier = Modifier.fillMaxWidth().testTag("tr_input"), minLines = 4)
+        OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text("Text to translate") }, modifier = Modifier.fillMaxWidth().testTag("tr_input"), minLines = 4,
+            shape = MaterialTheme.shapes.large,
+            colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant))
         info?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         // Which model translates: any model on the phone; the answer model unless another is chosen.
-        OutlinedCard(onClick = { modelOpen = !modelOpen }, modifier = Modifier.fillMaxWidth().testTag("tr_model")) {
-            Column(Modifier.padding(12.dp)) {
-                Text("Translation model", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(LlmCatalog.byId(modelId)?.displayName ?: modelId, style = MaterialTheme.typography.bodyLarge)
+        OutlinedCard(onClick = { modelOpen = !modelOpen }, modifier = Modifier.fillMaxWidth().testTag("tr_model"), shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiaryContainer), contentAlignment = Alignment.Center) {
+                    Icon(painterResource(R.drawable.ic_translate), contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.size(20.dp))
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("Translation model", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(LlmCatalog.byId(modelId)?.displayName ?: modelId, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+                }
+                Text(if (modelOpen) "Close" else "Change", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
         }
         val trModel = LlmCatalog.byId(modelId)
@@ -218,7 +375,7 @@ private fun TranslatePane() {
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!busy) Button(enabled = text.isNotBlank(), modifier = Modifier.testTag("tr_go"), onClick = {
+            if (!busy) Button(enabled = text.isNotBlank(), modifier = Modifier.weight(1f).height(52.dp).testTag("tr_go"), onClick = {
                 busy = true; out = ""; error = null
                 val src = text; val from = Translator.byCode(fromCode)
                 scope.launch {
@@ -232,12 +389,15 @@ private fun TranslatePane() {
                         }.onFailure { error = it.message ?: it.toString() }
                     busy = false
                 }
-            }) { Text("Translate") }
-            else OutlinedButton(onClick = { app.chat.stop() }, modifier = Modifier.testTag("tr_stop")) { Text("Stop") }
+            }) { Icon(painterResource(R.drawable.ic_translate), contentDescription = null, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text("Translate") }
+            else OutlinedButton(onClick = { app.chat.stop() }, modifier = Modifier.weight(1f).height(52.dp).testTag("tr_stop")) {
+                Icon(painterResource(R.drawable.ic_stop), contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Stop")
+            }
         }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         error?.let { Notice(it, error = true) }
-        if (out.isNotBlank()) SectionCard(to.english) {
+        if (out.isNotBlank()) SectionCard {
+            Pill(to.english + if (to.native != to.english) " \u00B7 ${to.native}" else "", MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
             // Arabic is shown right to left.
             SelectionContainer {
                 Text(out, style = MaterialTheme.typography.bodyLarge.copy(textDirection = if (to.rtl) TextDirection.Rtl else TextDirection.Content),
