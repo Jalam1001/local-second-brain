@@ -63,13 +63,12 @@ private fun gb(b: Long) = String.format(Locale.US, "%.1f GB", b / 1e9)
 /** Chat with the answer model, with a picture or document attached, and the translator beside it. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ChatScreen() {
-    var mode by rememberSaveable { mutableIntStateOf(0) }
+fun ChatScreen(mode: Int = 0, onMode: (Int) -> Unit = {}) {
     Column(Modifier.fillMaxSize()) {
         // Chat and Translate as one two-part switch under the title bar.
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).testTag("chat_modes")) {
             listOf(Triple("Chat", R.drawable.ic_chat, "mode_chat"), Triple("Translate", R.drawable.ic_translate, "mode_translate")).forEachIndexed { i, (label, icon, tag) ->
-                SegmentedButton(selected = mode == i, onClick = { mode = i }, shape = SegmentedButtonDefaults.itemShape(i, 2), modifier = Modifier.testTag(tag),
+                SegmentedButton(selected = mode == i, onClick = { onMode(i) }, shape = SegmentedButtonDefaults.itemShape(i, 2), modifier = Modifier.testTag(tag),
                     colors = SegmentedButtonDefaults.colors(activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer, inactiveContainerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                     icon = { Icon(painterResource(icon), contentDescription = null, modifier = Modifier.size(18.dp)) }) {
@@ -201,6 +200,7 @@ private fun ChatPane() {
     val model = LlmCatalog.byId(app.llm.selectedId)
     val scroll = rememberScrollState()
     val codeBg = MaterialTheme.colorScheme.surfaceContainerHighest
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     // The newest message stays in view while the reply is written.
     LaunchedEffect(messages.size, partial.length, busy) { scroll.animateScrollTo(scroll.maxValue) }
     Column(Modifier.fillMaxSize()) {
@@ -233,8 +233,14 @@ private fun ChatPane() {
                 ModelBubble {
                     if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
-                    if (m.tokensPerSecond > 0) Text(String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0),
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (m.tokensPerSecond > 0) String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0) else "",
+                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
+                        // Copy the whole reply, as other chat apps offer.
+                        if (m.reply.isNotBlank()) IconButton(onClick = { clipboard.setText(AnnotatedString(m.reply)) }, modifier = Modifier.size(36.dp)) {
+                            Icon(painterResource(R.drawable.ic_copy), contentDescription = "Copy reply", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                        }
+                    }
                 }
             }
             if (busy) {

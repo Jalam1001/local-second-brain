@@ -14,6 +14,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -157,6 +158,7 @@ private fun App() {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
     MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = big, shapes = shapes) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
+        var chatMode by rememberSaveable { mutableIntStateOf(0) }
         Scaffold(
             modifier = Modifier.semantics { testTagsAsResourceId = true },
             containerColor = MaterialTheme.colorScheme.background,
@@ -198,7 +200,7 @@ private fun App() {
             },
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
-                when (tab) { 0 -> AskScreen(); 1 -> ChatScreen(); 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen() }
+                when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen() }
             }
         }
     }
@@ -248,7 +250,7 @@ internal fun Notice(text: String, error: Boolean = false, modifier: Modifier = M
 }
 
 @Composable
-private fun AskScreen() {
+private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
     val app = LsbApp.of(LocalContext.current)
     val scope = rememberCoroutineScope()
     var text by rememberSaveable { mutableStateOf("") }
@@ -348,15 +350,7 @@ private fun AskScreen() {
         }
         if (stopped && !busy) Notice("You stopped the answer. The results below are from search.", modifier = Modifier.testTag("answer_stopped"))
         val r = result
-        if (r == null && !busy) {
-            Column(Modifier.fillMaxWidth().padding(top = 40.dp, start = 12.dp, end = 12.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                BrandTile(72.dp)
-                Text("Ask your files", style = MaterialTheme.typography.titleLarge)
-                Text("Search runs on this phone over the folders you add. Answers name each file and where it is.",
-                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-        }
+        if (r == null && !busy) HomeLaunchpad(onOpen)
         if (r != null) {
             LazyColumn(Modifier.fillMaxSize().testTag("results"), contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
@@ -429,6 +423,62 @@ private fun AskScreen() {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** One thing the app can do, as a tile on the Ask tab: a tap opens it. New functions get a tile here. */
+private data class Tool(val tag: String, val title: String, val line: String, val icon: Int, val tab: Int, val chatMode: Int = 0)
+private val tools = listOf(
+    Tool("home_chat", "Chat", "Talk to the model, attach a picture or PDF", R.drawable.ic_chat, 1, 0),
+    Tool("home_translate", "Translate", "11 languages, typed or from a photo", R.drawable.ic_translate, 1, 1),
+    Tool("home_folders", "Folders", "Choose what search can see", R.drawable.ic_folders, 2),
+    Tool("home_compare", "Compare", "Test models on this phone", R.drawable.ic_compare, 3),
+    Tool("home_models", "Models", "Find, add and pick models", R.drawable.ic_setup, 4),
+)
+
+/** The Ask tab before a question: what is ready on this phone, then every function as a tile. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HomeLaunchpad(onOpen: (Int, Int) -> Unit) {
+    val app = LsbApp.of(LocalContext.current)
+    val files = remember { runCatching { app.brain.stats().files }.getOrNull() }
+    val model = remember { LlmCatalog.byId(app.llm.selectedId)?.takeIf { app.llm.ready() }?.displayName?.substringBefore(" (") }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 8.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // What is ready, in one row of status chips.
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill(if (files == null || files == 0) "No files indexed yet" else "$files files indexed",
+                if ((files ?: 0) > 0) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+                if ((files ?: 0) > 0) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSecondaryContainer)
+            Pill(model?.let { "$it ready" } ?: "Search only, no answer model",
+                if (model != null) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
+                if (model != null) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSecondaryContainer)
+            Pill("Works offline")
+        }
+        Text("Ask a question above, or open one of these.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Two tiles to a row; each with its own coloured mark so it is found by colour as well as by name.
+        val accents = listOf(
+            MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer,
+            MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer,
+            MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+        tools.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { t ->
+                    val (bg, fg) = accents[tools.indexOf(t) % accents.size]
+                    Column(Modifier.weight(1f).heightIn(min = 132.dp).clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
+                        .clickable { onOpen(t.tab, t.chatMode) }.padding(16.dp).testTag(t.tag),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(bg), contentAlignment = Alignment.Center) {
+                            Icon(androidx.compose.ui.res.painterResource(t.icon), contentDescription = null, tint = fg, modifier = Modifier.size(24.dp))
+                        }
+                        Text(t.title, style = MaterialTheme.typography.titleSmall)
+                        Text(t.line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
     }
