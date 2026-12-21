@@ -1034,7 +1034,7 @@ def main():
         tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
         xml = wait_ui("mode_chat", 20)
         ui_type("chat_input", "Name one vegetable that grows well in a greenhouse.")
-        tap_id(ui_dump(), "chat_send")
+        tap_id(seek("chat_send", 4), "chat_send")
         end = time.time() + 1500; xml = ui_dump()
         while 'resource-id="chat_reply_0"' not in xml and time.time() < end: time.sleep(5); xml = ui_dump()
         ev = [shot("41_chat")]
@@ -1100,10 +1100,14 @@ def main():
         tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
         tap_id(wait_ui("mode_translate", 20), "mode_translate"); time.sleep(1)
         ui_type("tr_input", "Good morning. The shop opens at nine.")
-        tap_id(ui_dump(), "tr_to"); time.sleep(1); tap_id(wait_ui("tr_to_ar", 10), "tr_to_ar"); time.sleep(1)
-        tap_id(ui_dump(), "tr_go")
+        tap_id(ui_dump(), "tr_to"); time.sleep(1.5)
+        # The language menu opens in a pop-up window: its items are found by their text.
+        xml = ui_dump(); m = re.search(r'text="Arabic \(العربية\)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if not m: raise RuntimeError("Arabic not in the language menu")
+        x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); time.sleep(1)
+        tap_id(seek("tr_go"), "tr_go")
         end = time.time() + 1500; xml = ui_dump()
-        while ('resource-id="tr_output"' not in xml or 'resource-id="tr_stop"' in xml) and time.time() < end: time.sleep(5); xml = ui_dump()
+        while ('resource-id="tr_output"' not in xml or 'resource-id="tr_stop"' in xml) and time.time() < end: time.sleep(5); xml = seek("tr_output", 2)
         ev = [shot("44_translate_arabic")]
         ui_out = re.search(r'text="([^"]*)"[^>]*resource-id="tr_output"', xml)
         ui_ok = bool(ui_out) and any("\u0600" <= ch <= "\u06ff" for ch in ui_out.group(1))
@@ -1169,7 +1173,7 @@ def main():
             # The search in the app.
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
             tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(1)
-            xml = seek("hf_query", 10); ui_type("hf_query", "Qwen3.5-4B"); tap_id(ui_dump(), "hf_search")
+            xml = seek("hf_query", 10); ui_type("hf_query", "Qwen3.5-4B"); tap_id(seek("hf_search", 4), "hf_search")
             end = time.time() + 90; xml = ui_dump()
             while "hf_hit_unsloth/Qwen3.5-4B-GGUF" not in xml and time.time() < end: time.sleep(3); xml = seek("hf_hit_unsloth/Qwen3.5-4B-GGUF", 3)
             ev = [shot("45_hugging_face")]
