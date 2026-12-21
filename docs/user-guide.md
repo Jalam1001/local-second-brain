@@ -1,10 +1,14 @@
 # User guide
 
+## Finding your way (from 0.3.0)
+
+Five tabs: Ask, Chat, Folders, Compare and Setup. On a phone they are along the bottom; on a tablet or an unfolded phone (600 dp wide or more) they are down the left side and the screens stay a readable width in the middle. Before you ask anything, the Ask tab shows what is ready (files indexed, the answer model, offline) and a tile for each function; tap a tile to open it. Details that most people do not need every time wait behind a tap: "Details" on a search result shows its relevance and how it matched, a tap on the line under an answer shows how it was made, the menu (three dots) on the Chat tab holds New chat and Copy the whole chat, and the Local REST API settings in Setup open with "Show settings".
+
 ## Asking
 
 Type what you remember, in plain English, on the Ask tab. Examples that work well: "find everything I have about neural networks", "show me photos of circuit boards", "which recordings talk about blood sugar", "documents about Claude Shannon", "apps for calculations". Category words narrow the search: documents, notes, PDFs; photos, pictures, screenshots, images; recordings, audio, songs; videos, clips; apps, APKs. The filter chips above the results do the same.
 
-Each result shows the file, its category and format, a relevance score, and the passage or picture that matched, with where it was found: page, section, timestamp, filename, metadata or a video frame. Tap Open to open the original file in another app.
+Each result shows the file, its category and format, its folder and the passage or picture that matched; "Details" adds its relevance score and how it matched, with where it was found: page, section, timestamp, filename, metadata or a video frame. Tap Open to open the original file in another app.
 
 After a search you can ask where the results are: "show me the original location of this information", "where are these stored?". The app answers with the full paths of the previous results instead of searching again. Other follow-ups, such as narrowing to one kind of file, are asked as a new question with a category word.
 
@@ -42,7 +46,7 @@ The Compare tab gives the models you tick the same questions and pictures, and s
 
 ## Chat (from 0.3.0)
 
-The Chat tab talks to the answer model directly; your folders are not searched. Tap "Picture or PDF" to attach a file and ask about it. A picture goes to the answer model's picture reader, so the answer model must be one with picture reading (Qwen3.5 4B, LFM3-VL 2B, MiniCPM-V 4.6, Gemma 4 E2B or Ministral 3 3B). A PDF, or a text file, is read the way indexing reads it, text in scanned pages included, and the passages closest to your question are given to the model with their page numbers. Earlier messages of the chat are kept while they fit; "New chat" starts over. Attached files are copied into the app's cache for a day and are not added to the index.
+The Chat tab talks to the answer model directly; your folders are not searched. Tap the paper clip beside the message box to attach a picture or a PDF and ask about it. A picture goes to the answer model's picture reader, so the answer model must be one with picture reading (Qwen3.5 4B, LFM3-VL 2B, MiniCPM-V 4.6, Gemma 4 E2B or Ministral 3 3B). A PDF, or a text file, is read the way indexing reads it, text in scanned pages included, and the passages closest to your question are given to the model with their page numbers. Earlier messages of the chat are kept while they fit; "New chat", in the menu (three dots), starts over. Each reply has a copy button. Attached files are copied into the app's cache for a day and are not added to the index.
 
 ## Translate (from 0.3.0)
 
@@ -52,7 +56,7 @@ The Translate tab, beside Chat, translates between English, Spanish, Chinese, Hi
 
 Setup starts with "Recommended for this phone": how much memory, free storage and which chip the phone has, how large a model it can run, what the compressed versions (quantizations such as Q4_K_M) mean, and one best pick with a faster and a more accurate alternative, each with a Download button.
 
-"Models from Hugging Face" searches Hugging Face for models this app can run (GGUF files). Your search words are sent to Hugging Face, only when you tap Search. Open a result to see its files with their size, whether each fits this phone, and its quantization in plain words; a repository name (owner/name) opens it directly. "Add and download" downloads the file from the repository's current commit and checks it against the SHA-256 that Hugging Face gives for it; the picture part (mmproj) comes with it when the repository has one. Added models appear in the model list under "From Hugging Face", where Remove deletes them. Repositories that need a sign-in, files split into parts and architectures this app's llama.cpp does not know are shown but cannot be added. Five popular models from other makers, each checked with the app's llama.cpp, are listed under "Popular on Hugging Face": Llama 3.2 3B (Meta), Phi-4-mini (Microsoft), SmolLM3 3B (Hugging Face), Granite 4.2 3B (IBM) and Ministral 3 3B with picture reading (Mistral AI).
+"Models from Hugging Face" starts with a row of popular models that fit this phone's memory, each one the app has been checked with; a tap opens its repository with its files. Below it, it searches Hugging Face for models this app can run (GGUF files). Your search words are sent to Hugging Face, only when you tap Search. Open a result to see its files with their size, whether each fits this phone, and its quantization in plain words; a repository name (owner/name) opens it directly. "Add and download" downloads the file from the repository's current commit and checks it against the SHA-256 that Hugging Face gives for it; the picture part (mmproj) comes with it when the repository has one. Added models appear in the model list under "From Hugging Face", where Remove deletes them. Repositories that need a sign-in, files split into parts and architectures this app's llama.cpp does not know are shown but cannot be added. Five popular models from other makers, each checked with the app's llama.cpp, are listed under "Popular on Hugging Face": Llama 3.2 3B (Meta), Phi-4-mini (Microsoft), SmolLM3 3B (Hugging Face), Granite 4.2 3B (IBM) and Ministral 3 3B with picture reading (Mistral AI).
 
 ## Search inside pictures, audio and video
 

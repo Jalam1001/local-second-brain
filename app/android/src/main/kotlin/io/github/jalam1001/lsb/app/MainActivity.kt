@@ -159,6 +159,13 @@ private fun App() {
     MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = big, shapes = shapes) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var chatMode by rememberSaveable { mutableIntStateOf(0) }
+        // Phones (under 600 dp wide) get the tab bar at the bottom; tablets and unfolded phones a rail at the side
+        // (Android's window size classes), and the content is kept to a readable width in the middle.
+        val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
+        val navColors = NavigationBarItemDefaults.colors(
+            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
+            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant)
         Scaffold(
             modifier = Modifier.semantics { testTagsAsResourceId = true },
             containerColor = MaterialTheme.colorScheme.background,
@@ -186,21 +193,34 @@ private fun App() {
             },
             bottomBar = {
                 // Five destinations with icons and one-line labels at the bottom, where the thumb is.
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {
+                if (!wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {
                     dests.forEachIndexed { i, d ->
                         NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
                             icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
                             label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
-                            colors = NavigationBarItemDefaults.colors(
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
-                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
+                            colors = navColors)
                     }
                 }
             },
         ) { pad ->
-            Box(Modifier.padding(pad).fillMaxSize()) {
-                when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen() }
+            Row(Modifier.padding(pad).fillMaxSize()) {
+                if (wide) NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, windowInsets = WindowInsets(0, 0, 0, 0)) {
+                    Spacer(Modifier.height(8.dp))
+                    dests.forEachIndexed { i, d ->
+                        NavigationRailItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.padding(vertical = 4.dp).testTag("tab_${d.label.lowercase()}"),
+                            icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
+                            label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
+                            colors = NavigationRailItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
+                                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
+                    }
+                }
+                // Lines of about 70 to 90 characters read best; on a tablet the screen is centred at 760 dp.
+                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
+                    Box(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
+                        when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen() }
+                    }
+                }
             }
         }
     }
@@ -371,7 +391,11 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                                 (if (r.undescribed.isNotEmpty() && describing == 0 && !busy) " Ask again to describe the pictures that have none yet." else "")
                             else -> "Summary of what you have and where, from the ${r.hits.size} results below (${r.tookMillis} ms)." + (r.llmNote?.let { " Note: $it." } ?: "")
                         }
-                        Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_kind"))
+                        // How the answer was made: two lines, the rest on a tap (details wait until asked for).
+                        var howOpen by remember { mutableStateOf(false) }
+                        Text(how, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = if (howOpen) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.clickable { howOpen = !howOpen }.testTag("answer_kind"))
                         if (r.answerKind == "llm" && r.summary != r.answer) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             Text(r.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("summary"))
@@ -399,7 +423,6 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Pill("${hit.file.category.label} · ${hit.file.format.uppercase()}")
                                 if (weak) Pill("weak match", MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer)
-                                Text("relevance %.2f".format(hit.score), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Text(hit.file.location.substringBeforeLast('/'), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                             // What the passage says; for a picture, its description and the text read from it.
@@ -412,13 +435,20 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                                 Text(label + ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.testTag("evidence_${i}_${ev.chunk.locator ?: "text"}"))
                             }
+                            // How it matched and its score are details: shown on a tap, so the card leads with the file.
+                            var details by remember { mutableStateOf(false) }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                hit.evidence.firstOrNull { it.matchedBy != "attached" }?.let { ev ->
-                                    val where = ev.chunk.locator?.let { " ($it)" } ?: ""
-                                    Text("Matched by ${ev.matchedBy.replace('_', ' ')}, from ${Answer.provenance(ev.chunk.sourceType)}$where",
-                                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                                } ?: Spacer(Modifier.weight(1f))
+                                TextButton(onClick = { details = !details }, contentPadding = PaddingValues(horizontal = 4.dp)) {
+                                    Text(if (details) "Hide details" else "Details", style = MaterialTheme.typography.labelLarge)
+                                }
+                                Spacer(Modifier.weight(1f))
                                 FilledTonalButton(onClick = { openFile(context, hit.file.location) }) { Text("Open") }
+                            }
+                            if (details) {
+                                val ev = hit.evidence.firstOrNull { it.matchedBy != "attached" }
+                                Text("Relevance %.2f".format(hit.score) + (ev?.let { e ->
+                                    ". Matched by ${e.matchedBy.replace('_', ' ')}, from ${Answer.provenance(e.chunk.sourceType)}" + (e.chunk.locator?.let { " ($it)" } ?: "") } ?: "") + ".",
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -666,15 +696,22 @@ private fun SetupScreen() {
         PhoneAdviceCard(app, tick)
         SectionCard("Answer model (optional)") { AnswerModelSection(app, tick) }
         HuggingFaceCard(app, tick)
-        SectionCard("Local REST API") {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
+        // For people who script the app: folded away until opened.
+        var apiOpen by rememberSaveable { mutableStateOf(false) }
+        SectionCard("Local REST API", if (apiOn) "On, at 127.0.0.1:${app.settings.apiPort}, this device only" else "Off") {
+            TextButton(onClick = { apiOpen = !apiOpen }, modifier = Modifier.testTag("api_open"), contentPadding = PaddingValues(horizontal = 4.dp)) {
+                Text(if (apiOpen) "Hide settings" else "Show settings")
             }
-            OutlinedTextField(value = token, onValueChange = { token = it }, label = { Text("Access token (optional)") },
-                supportingText = { Text("When set, requests must send: Authorization: Bearer <token>") },
-                modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedButton(onClick = { app.settings.apiToken = token; BrainService.start(context, BrainService.ACTION_RESTART_API) }) { Text("Save token") }
+            if (apiOpen) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
+                }
+                OutlinedTextField(value = token, onValueChange = { token = it }, label = { Text("Access token (optional)") },
+                    supportingText = { Text("When set, requests must send: Authorization: Bearer <token>") },
+                    modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedButton(onClick = { app.settings.apiToken = token; BrainService.start(context, BrainService.ACTION_RESTART_API) }) { Text("Save token") }
+            }
             BrainService.apiError?.let { Notice("API problem: $it", error = true) }
         }
         SectionCard("Privacy") {

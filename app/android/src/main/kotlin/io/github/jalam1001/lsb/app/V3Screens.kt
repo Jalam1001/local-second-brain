@@ -10,12 +10,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -209,8 +211,18 @@ private fun ChatPane() {
                 Pill(model?.displayName?.substringBefore(" (") ?: "No answer model", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer,
                     Modifier.weight(1f, fill = false))
                 Spacer(Modifier.weight(1f))
-                TextButton(enabled = !busy && messages.isNotEmpty(), onClick = { app.chat.reset(); messages = emptyList(); att = null }, modifier = Modifier.testTag("chat_new")) {
-                    Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp)); Text("New chat")
+                // Less-used actions wait in the menu.
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    IconButton(onClick = { menu = true }, modifier = Modifier.testTag("chat_menu")) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text("New chat") }, enabled = !busy && messages.isNotEmpty(), modifier = Modifier.testTag("chat_new"),
+                            leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                            onClick = { menu = false; app.chat.reset(); messages = emptyList(); att = null })
+                        DropdownMenuItem(text = { Text("Copy the whole chat") }, enabled = messages.isNotEmpty(),
+                            leadingIcon = { Icon(painterResource(R.drawable.ic_copy), contentDescription = null) },
+                            onClick = { menu = false; clipboard.setText(AnnotatedString(messages.joinToString("\n\n") { "You: ${it.user}\n\n${it.reply}" })) })
+                    }
                 }
             }
             if (model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
@@ -492,6 +504,20 @@ fun HuggingFaceCard(app: LsbApp, tick: Int) {
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { search() }),
             modifier = Modifier.fillMaxWidth().testTag("hf_query"))
+        // A start for beginners: models the app has been checked with that fit this phone's memory; a tap opens the repository.
+        val starters = remember(ram) {
+            LlmCatalog.builtIn.filter { !it.translationOnly && PhoneAdvisor.fit(it.main.bytes + (it.projector?.bytes ?: 0), ram) == PhoneAdvisor.Fit.FITS }
+                .distinctBy { it.main.repo }.take(8)
+        }
+        if (starters.isNotEmpty() && repo == null) {
+            Text("Popular models that fit this phone", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("hf_starters"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                starters.forEach { m ->
+                    SuggestionChip(onClick = { q = m.main.repo; search() }, modifier = Modifier.testTag("hf_starter_${m.id}"),
+                        label = { Text(m.displayName.substringBefore(" with").substringBefore(" (") + " \u00B7 " + gb(m.main.bytes + (m.projector?.bytes ?: 0)), maxLines = 1) })
+                }
+            }
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(enabled = q.isNotBlank() && !busy, modifier = Modifier.testTag("hf_search"), onClick = { search() }) { Text("Search") }
             if (repo != null) OutlinedButton(onClick = { repo = null; files = null }) { Text("Back to results") }

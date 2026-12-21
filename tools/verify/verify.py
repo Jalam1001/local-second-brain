@@ -1193,6 +1193,50 @@ def main():
             sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
     check("V45", "Hugging Face models", "search and add", v45)
 
+    # ---------------------------------------------------------------- V47 the new look at phone and tablet sizes (v0.3.0 redesign)
+    def v47():
+        def bounds(xml, rid):
+            m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml) or \
+                re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return tuple(map(int, m.groups())) if m else None
+        sizes = {"small_phone": ("720x1520", 320), "tablet": ("1600x2560", 320)}   # 360 dp and 800 dp wide
+        rows, ev, ok_all = {}, [], True
+        try:
+            for name, (size, dpi) in sizes.items():
+                w = int(size.split("x")[0])
+                sh(f"wm size {size}"); sh(f"wm density {dpi}"); time.sleep(2)
+                wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+                xml = wait_ui("tab_ask", 60)
+                a, z = bounds(xml, "tab_ask"), bounds(xml, "tab_setup")
+                # Phone: the five tabs side by side at the bottom. Tablet: a rail down the left side.
+                nav_ok = bool(a and z) and ((a[1] == z[1] and a[0] < z[0]) if name == "small_phone" else (a[2] <= w * 0.25 and z[1] > a[1]))
+                tiles_ok = all(f'resource-id="{t}"' in seek(t, 3) for t in ("home_chat", "home_translate", "home_models"))
+                ev.append(shot(f"47_{name}_home"))
+                # A tile opens its function: Translate opens the Chat tab on Translate.
+                sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+                tap_id(seek("home_translate", 3), "home_translate"); time.sleep(2)
+                xml = ui_dump(); tile_opens = 'resource-id="tr_input"' in xml
+                ev.append(shot(f"47_{name}_translate"))
+                tap_id(xml, "mode_chat"); time.sleep(1.5); xml = ui_dump()
+                composer = bounds(xml, "chat_input"); send = bounds(xml, "chat_send")
+                chat_ok = bool(composer and send) and 'resource-id="attach"' in xml
+                ev.append(shot(f"47_{name}_chat"))
+                tap_id(xml, "tab_setup"); time.sleep(2)
+                xml = seek("hf_starters", 12); starters = re.findall(r'resource-id="hf_starter_([^"]+)"', xml)
+                ev.append(shot(f"47_{name}_setup_hf"))
+                tap_id(ui_dump(), "tab_folders"); time.sleep(1.5); ev.append(shot(f"47_{name}_folders"))
+                tap_id(ui_dump(), "tab_compare"); time.sleep(1.5); ev.append(shot(f"47_{name}_compare"))
+                alive = sh(f"pidof {PKG}", check=False).strip() != ""
+                good = nav_ok and tiles_ok and tile_opens and chat_ok and bool(starters) and alive
+                rows[name] = {"nav": nav_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
+                ok_all &= good
+        finally:
+            sh("wm size reset", check=False); sh("wm density reset", check=False); time.sleep(2)
+        metrics["layout"] = rows
+        record("V47", "The new look at a small phone size (360 dp) and a tablet size (800 dp): bottom bar on the phone, side rail on the tablet, function tiles that open, chat message box with attach and send, popular models that fit on the Hugging Face card",
+               "every part present at both sizes and the app still running", "; ".join(f"{k}: " + ", ".join(f"{a}={b}" for a, b in v.items()) for k, v in rows.items()), ok_all, ev)
+    check("V47", "Phone and tablet layout", "both sizes", v47)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.
