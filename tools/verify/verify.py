@@ -1208,6 +1208,10 @@ def main():
             m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml) or \
                 re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*resource-id="' + re.escape(rid) + '"', xml)
             return tuple(map(int, m.groups())) if m else None
+        def hide_keyboard():
+            # Back closes the keyboard; it is pressed only while the keyboard shows, so it never leaves the app.
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""):
+                sh("input keyevent 4", check=False); time.sleep(1)
         sizes = {"small_phone": ("720x1520", 320), "tablet": ("1600x2560", 320)}   # 360 dp and 800 dp wide
         rows, ev, ok_all = {}, [], True
         try:
@@ -1216,17 +1220,18 @@ def main():
                 sh(f"wm size {size}"); sh(f"wm density {dpi}"); time.sleep(2)
                 wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
                 xml = wait_ui("tab_ask", 60)
-                sh("input keyevent 111", check=False); time.sleep(1); xml = ui_dump()   # no keyboard over the page
+                kb_at_launch = "mInputShown=true" in (sh("dumpsys input_method", check=False) or "")   # recorded: the app should not open it
+                hide_keyboard(); xml = ui_dump()   # no keyboard over the page
                 a, z = bounds(xml, "tab_ask"), bounds(xml, "tab_setup")
                 # Phone: the five tabs side by side at the bottom. Tablet: a rail down the left side.
                 nav_ok = bool(a and z) and ((a[1] == z[1] and a[0] < z[0]) if name == "small_phone" else (a[2] <= w * 0.25 and z[1] > a[1]))
-                tiles_ok = all(f'resource-id="{t}"' in seek(t, 4) for t in ("home_chat", "home_translate", "home_models"))
+                tiles_ok = all(hide_keyboard() or f'resource-id="{t}"' in seek(t, 4) for t in ("home_chat", "home_translate", "home_models"))
                 # Nothing cut off: the whole app name in the title bar and every tab name whole.
                 names_ok = all(f'text="{t}"' in xml for t in ("Second Brain", "Ask", "Chat", "Folders", "Compare", "Setup"))
                 ev.append(shot(f"47_{name}_home"))
                 # A tile opens its function: Translate opens the Chat tab on Translate.
                 sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
-                sh("input keyevent 111", check=False); time.sleep(1)
+                hide_keyboard()
                 tap_id(seek("home_translate", 4), "home_translate"); time.sleep(2)
                 xml = ui_dump(); tile_opens = 'resource-id="tr_input"' in xml
                 ev.append(shot(f"47_{name}_translate"))
@@ -1234,14 +1239,14 @@ def main():
                 composer = bounds(xml, "chat_input"); send = bounds(xml, "chat_send")
                 chat_ok = bool(composer and send) and 'resource-id="attach"' in xml
                 ev.append(shot(f"47_{name}_chat"))
-                tap_id(xml, "tab_setup"); time.sleep(2)
+                tap_id(xml, "tab_setup"); time.sleep(2); hide_keyboard()
                 xml = seek("hf_starters", 12); starters = re.findall(r'resource-id="hf_starter_([^"]+)"', xml)
                 ev.append(shot(f"47_{name}_setup_hf"))
                 tap_id(ui_dump(), "tab_folders"); time.sleep(1.5); ev.append(shot(f"47_{name}_folders"))
                 tap_id(ui_dump(), "tab_compare"); time.sleep(1.5); ev.append(shot(f"47_{name}_compare"))
                 alive = sh(f"pidof {PKG}", check=False).strip() != ""
-                good = nav_ok and names_ok and tiles_ok and tile_opens and chat_ok and bool(starters) and alive
-                rows[name] = {"nav": nav_ok, "names_whole": names_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
+                good = nav_ok and names_ok and tiles_ok and tile_opens and chat_ok and bool(starters) and alive and not kb_at_launch
+                rows[name] = {"keyboard_at_launch": kb_at_launch, "nav": nav_ok, "names_whole": names_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
                 ok_all &= good
         finally:
             sh("wm size reset", check=False); sh("wm density reset", check=False); time.sleep(2)

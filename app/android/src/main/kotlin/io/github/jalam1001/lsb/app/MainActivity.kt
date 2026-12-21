@@ -165,7 +165,7 @@ private fun App() {
         val wide = widthDp >= 600
         val narrow = widthDp < 400
         // Tab names stay whole on narrow phones: five tabs share 360 dp there.
-        val navLabel = if (narrow) 13.sp else 15.sp
+        val navLabel = if (narrow) 12.sp else 15.sp
         val navColors = NavigationBarItemDefaults.colors(
             indicatorColor = MaterialTheme.colorScheme.primaryContainer,
             selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -205,7 +205,7 @@ private fun App() {
                     dests.forEachIndexed { i, d ->
                         NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
                             icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
-                            label = { Text(d.label, fontSize = navLabel, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
+                            label = { Text(d.label, fontSize = navLabel, letterSpacing = 0.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
                             colors = navColors)
                     }
                 }
@@ -217,7 +217,7 @@ private fun App() {
                     dests.forEachIndexed { i, d ->
                         NavigationRailItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.padding(vertical = 4.dp).testTag("tab_${d.label.lowercase()}"),
                             icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
-                            label = { Text(d.label, fontSize = navLabel, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
+                            label = { Text(d.label, fontSize = navLabel, letterSpacing = 0.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
                             colors = NavigationRailItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
