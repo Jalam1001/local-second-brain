@@ -161,7 +161,11 @@ private fun App() {
         var chatMode by rememberSaveable { mutableIntStateOf(0) }
         // Phones (under 600 dp wide) get the tab bar at the bottom; tablets and unfolded phones a rail at the side
         // (Android's window size classes), and the content is kept to a readable width in the middle.
-        val wide = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600
+        val widthDp = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+        val wide = widthDp >= 600
+        val narrow = widthDp < 400
+        // Tab names stay whole on narrow phones: five tabs share 360 dp there.
+        val navLabel = if (narrow) 13.sp else 15.sp
         val navColors = NavigationBarItemDefaults.colors(
             indicatorColor = MaterialTheme.colorScheme.primaryContainer,
             selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -175,16 +179,20 @@ private fun App() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BrandTile(36.dp)
                             Spacer(Modifier.width(12.dp))
-                            Text("Second Brain", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1)
+                            Text("Second Brain", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
                         }
                     },
                     actions = {
-                        // Everything runs on this phone; the badge says so where people look first.
-                        Row(Modifier.padding(end = 12.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
+                        // Everything runs on this phone; the badge says so where people look first. On narrow phones
+                        // (under 400 dp) the lock alone, so the name is never cut.
+                        Row(Modifier.padding(end = 12.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiaryContainer)
+                            .padding(horizontal = if (narrow) 8.dp else 10.dp, vertical = if (narrow) 6.dp else 4.dp),
                             verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text("On this phone", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onTertiaryContainer, maxLines = 1)
+                            Icon(Icons.Filled.Lock, contentDescription = if (narrow) "On this phone" else null, tint = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.size(16.dp))
+                            if (!narrow) {
+                                Spacer(Modifier.width(6.dp))
+                                Text("On this phone", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onTertiaryContainer, maxLines = 1)
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -197,7 +205,7 @@ private fun App() {
                     dests.forEachIndexed { i, d ->
                         NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
                             icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
-                            label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
+                            label = { Text(d.label, fontSize = navLabel, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
                             colors = navColors)
                     }
                 }
@@ -209,7 +217,7 @@ private fun App() {
                     dests.forEachIndexed { i, d ->
                         NavigationRailItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.padding(vertical = 4.dp).testTag("tab_${d.label.lowercase()}"),
                             icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
-                            label = { Text(d.label, fontSize = 15.sp, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
+                            label = { Text(d.label, fontSize = navLabel, maxLines = 1, softWrap = false, fontWeight = if (tab == i) FontWeight.SemiBold else FontWeight.Medium) },
                             colors = NavigationRailItemDefaults.colors(indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
                                 unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant, unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant))
@@ -342,7 +350,8 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
         OutlinedTextField(
             value = text, onValueChange = { text = it },
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("query"),
-            placeholder = { Text("Ask about your files, for example: what do I have about Carl Jung") },
+            placeholder = { Text(if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 400) "Ask about your files"
+                else "Ask about your files, for example: what do I have about Carl Jung", maxLines = 2) },
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { run() }),

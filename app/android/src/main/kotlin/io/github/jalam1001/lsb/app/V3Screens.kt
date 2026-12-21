@@ -301,7 +301,8 @@ private fun ChatPane() {
 private fun LanguageMenu(label: String, value: Translator.Language?, allowAuto: Boolean, tag: String, onChange: (Translator.Language?) -> Unit, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
-        OutlinedTextField(value = value?.let { "${it.english} (${it.native})" } ?: "Detect", onValueChange = {}, readOnly = true, label = { Text(label) },
+        // The field shows the English name so it fits beside the other one; the list adds each language's own name.
+        OutlinedTextField(value = value?.english ?: "Detect", onValueChange = {}, readOnly = true, label = { Text(label) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(open) }, singleLine = true,
             modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag(tag))
         ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }) {

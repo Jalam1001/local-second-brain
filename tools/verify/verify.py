@@ -118,12 +118,21 @@ def tap_id(xml, rid):
     sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
 
 
+def screen_size():
+    """The screen size in pixels, the override when one is set (the phone and tablet sizes of V47)."""
+    out = sh("wm size", check=False)
+    m = re.findall(r"(\d+)x(\d+)", out or "")
+    return tuple(map(int, m[-1])) if m else (1080, 2400)
+
+
 def seek(rid, tries=6):
-    """The screen with element rid on it, scrolling down the page until it shows (pages are taller than the screen)."""
+    """The screen with element rid on it, scrolling down the page until it shows (pages are taller than the screen).
+    The swipe runs over the middle of the screen, from 65% to 35% of its height, whatever its size."""
     xml = ui_dump()
+    w, h = screen_size()
     for _ in range(tries):
         if f'resource-id="{rid}"' in xml: break
-        sh("input swipe 540 1500 540 800 400", check=False); time.sleep(1); xml = ui_dump()
+        sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
     return xml
 
 
@@ -1207,14 +1216,18 @@ def main():
                 sh(f"wm size {size}"); sh(f"wm density {dpi}"); time.sleep(2)
                 wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
                 xml = wait_ui("tab_ask", 60)
+                sh("input keyevent 111", check=False); time.sleep(1); xml = ui_dump()   # no keyboard over the page
                 a, z = bounds(xml, "tab_ask"), bounds(xml, "tab_setup")
                 # Phone: the five tabs side by side at the bottom. Tablet: a rail down the left side.
                 nav_ok = bool(a and z) and ((a[1] == z[1] and a[0] < z[0]) if name == "small_phone" else (a[2] <= w * 0.25 and z[1] > a[1]))
-                tiles_ok = all(f'resource-id="{t}"' in seek(t, 3) for t in ("home_chat", "home_translate", "home_models"))
+                tiles_ok = all(f'resource-id="{t}"' in seek(t, 4) for t in ("home_chat", "home_translate", "home_models"))
+                # Nothing cut off: the whole app name in the title bar and every tab name whole.
+                names_ok = all(f'text="{t}"' in xml for t in ("Second Brain", "Ask", "Chat", "Folders", "Compare", "Setup"))
                 ev.append(shot(f"47_{name}_home"))
                 # A tile opens its function: Translate opens the Chat tab on Translate.
                 sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
-                tap_id(seek("home_translate", 3), "home_translate"); time.sleep(2)
+                sh("input keyevent 111", check=False); time.sleep(1)
+                tap_id(seek("home_translate", 4), "home_translate"); time.sleep(2)
                 xml = ui_dump(); tile_opens = 'resource-id="tr_input"' in xml
                 ev.append(shot(f"47_{name}_translate"))
                 tap_id(xml, "mode_chat"); time.sleep(1.5); xml = ui_dump()
@@ -1227,8 +1240,8 @@ def main():
                 tap_id(ui_dump(), "tab_folders"); time.sleep(1.5); ev.append(shot(f"47_{name}_folders"))
                 tap_id(ui_dump(), "tab_compare"); time.sleep(1.5); ev.append(shot(f"47_{name}_compare"))
                 alive = sh(f"pidof {PKG}", check=False).strip() != ""
-                good = nav_ok and tiles_ok and tile_opens and chat_ok and bool(starters) and alive
-                rows[name] = {"nav": nav_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
+                good = nav_ok and names_ok and tiles_ok and tile_opens and chat_ok and bool(starters) and alive
+                rows[name] = {"nav": nav_ok, "names_whole": names_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
                 ok_all &= good
         finally:
             sh("wm size reset", check=False); sh("wm density reset", check=False); time.sleep(2)
