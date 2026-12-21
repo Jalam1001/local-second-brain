@@ -1218,7 +1218,13 @@ def main():
             for name, (size, dpi) in sizes.items():
                 w = int(size.split("x")[0])
                 sh(f"wm size {size}"); sh(f"wm density {dpi}"); time.sleep(2)
-                wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+                wake(); sh(f"am force-stop {PKG}")
+                # wake() and earlier checks press keys, which takes Android out of touch mode, and then it gives the
+                # first text box focus on its own. People open the app with a touch, so the device is put back in
+                # touch mode first (a tap on the status bar does nothing else); both states are recorded.
+                kb_before = "mInputShown=true" in (sh("dumpsys input_method", check=False) or "")
+                sh(f"input tap {w // 2} 10", check=False); time.sleep(1)
+                launch(); time.sleep(3)
                 xml = wait_ui("tab_ask", 60)
                 kb_at_launch = "mInputShown=true" in (sh("dumpsys input_method", check=False) or "")   # recorded: the app should not open it
                 hide_keyboard(); xml = ui_dump()   # no keyboard over the page
@@ -1246,7 +1252,7 @@ def main():
                 tap_id(ui_dump(), "tab_compare"); time.sleep(1.5); ev.append(shot(f"47_{name}_compare"))
                 alive = sh(f"pidof {PKG}", check=False).strip() != ""
                 good = nav_ok and names_ok and tiles_ok and tile_opens and chat_ok and bool(starters) and alive and not kb_at_launch
-                rows[name] = {"keyboard_at_launch": kb_at_launch, "nav": nav_ok, "names_whole": names_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
+                rows[name] = {"keyboard_before_launch": kb_before, "keyboard_at_launch": kb_at_launch, "nav": nav_ok, "names_whole": names_ok, "tiles": tiles_ok, "tile_opens_translate": tile_opens, "chat_composer": chat_ok, "starters": starters, "running": alive}
                 ok_all &= good
         finally:
             sh("wm size reset", check=False); sh("wm density reset", check=False); time.sleep(2)
