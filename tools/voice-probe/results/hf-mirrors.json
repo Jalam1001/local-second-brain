@@ -1,0 +1,6580 @@
+{
+ "search": {
+  "supertonic": [
+   "ABISH101/supertonic-2",
+   "DevParker/Supertonic-2-Saftetensor",
+   "FluidInference/supertonic-3-coreml",
+   "Gittiwilo/Supertonic-TTS-ONNX",
+   "IsGarrido/supertonic",
+   "IsGarrido/supertonic-2",
+   "JohnnyHustle/supertonic-3",
+   "LanguaMan/supertonic-3",
+   "Nooder/supertonic-2-coreml",
+   "Reza2kn/supertonic-3-coreml",
+   "Reza2kn/supertonic-3-litert",
+   "Sail2Dream/supertonic-rknn-rk3588",
+   "Sky-Kim/supertonic2-tts-unity",
+   "Sky-Kim/supertonic3-unity",
+   "Supertone/supertonic",
+   "Supertone/supertonic-2",
+   "Supertone/supertonic-3",
+   "Vocabook/supertonic-2",
+   "Vocabook/supertonic-3",
+   "ahk-d/supertonic-3",
+   "ambassadia/supertonic-3-mlx",
+   "aoiandroid/Supertone-supertonic-3-mirror",
+   "aoiandroid/Supertone-supertonic-mirror",
+   "aoiandroid/supertonic-2-coreml",
+   "aoiandroid/supertonic-3",
+   "aoiandroid/supertonic-coreml-fp16",
+   "aoiandroid/supertonic-onnx-fp32",
+   "aoiandroid/supertonic-onnx16",
+   "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+   "csukuangfj2/sherpa-onnx-supertonic-tts-int8-2026-03-06",
+   "eborges78/supertonic-v1-coreml",
+   "johhnydinh/supertonic-3",
+   "likelion-axp/supertonic-2-fp16",
+   "mlx-community/supertonic-2",
+   "nik2999/supertonic-3",
+   "onnx-community/Supertonic-TTS-2-ONNX",
+   "onnx-community/Supertonic-TTS-ONNX",
+   "sebylg5/supertonic-3",
+   "square-zero-labs/Supertonic-TTS-ONNX",
+   "streamkit/supertonic-models",
+   "supertone-oss-archive/supertonic-3",
+   "thy025/supertonic-3",
+   "typomonster/supertonic-2-mlx",
+   "wakirin/supertonic-2-trt-engines-fp16-sm86-cuda12",
+   "wakirin/supertonic-2-trt-engines-fp16-sm89-cuda12",
+   "wakirin/supertonic-3-coreml",
+   "wakirin/supertonic-3-trt-engines-fp16-sm86-cuda12",
+   "yunfengwang/supertonic-tts-mnn",
+   "zuhri025/supertonic-tts-3",
+   "zuhri025/supertonic-tts-dial2"
+  ],
+  "pocket-tts": [
+   "3podi/pocket-tts-complete",
+   "FluidInference/pocket-tts-coreml",
+   "KevinAHM/pocket-tts-onnx",
+   "Logan795/pocketttscopy",
+   "Nimaone/pocket-tts-farsi-v2-onnx",
+   "PulpCut/pocket-tts-voice-embeddings",
+   "Ryan2025A/pocket-tts-onnx",
+   "Verylicious/pocket-tts-ungated",
+   "akrv/pocket-tts-onnx",
+   "alexwengg/pocket-tts-coreml",
+   "alperiox/pocket-tts-turkish",
+   "anak10thn/pocket-tts-indonesian",
+   "aoiandroid/pocket-tts-coreml",
+   "cstr/pocket-tts-GGUF",
+   "csukuangfj2/sherpa-onnx-pocket-tts-2026-01-26",
+   "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+   "flyingfishinwater/pocket-tts-4bit",
+   "gaozhongpai/pocket-tts-coreml",
+   "idle-intelligence/pocket-tts-gguf",
+   "idle-intelligence/pocket-tts-int8",
+   "ipsilondev/pocket-tts-spanish-non-streaming",
+   "ipsilondev/pocket-tts-spanish-streaming",
+   "ipsilondev/pocket-tts-spanish-streaming_v2",
+   "kamilobad/pocket-tts",
+   "kyutai/pocket-tts",
+   "kyutai/pocket-tts-without-voice-cloning",
+   "lmz/pocket-tts-without-voice-cloning-q8",
+   "lookbe/pocket-tts-onnx",
+   "lookbe/pocket-tts-onnx-v2",
+   "marcosremar2/pocket-tts-ptbr-tagextended",
+   "mehdi-hf/pocket-tts-farsi",
+   "mehdi-hf/pocket-tts-farsi-v2",
+   "mlx-community/pocket-tts",
+   "mlx-community/pocket-tts-4bit",
+   "mlx-community/pocket-tts-6bit",
+   "mlx-community/pocket-tts-8bit",
+   "mwangiderrick640/pocket-tts-onnx",
+   "myned-ai/pocket-tts-greek",
+   "ottomate/pocket-tts-ONNX",
+   "pocketmonkey/speecht5_tts_urdu",
+   "ragunath-ravi/pocket-tts-tamil-300m-checkpoints",
+   "reiscook/pocket-tts-mlx",
+   "richtext/pocket-tts-coreml",
+   "sivasub987/Pocket-TTS-ExecuTorch",
+   "smdesai/pocket-tts",
+   "smdesai/pocket-tts-coreml",
+   "streamkit/pocket-tts-models",
+   "towhid/pocket-tts-alignment",
+   "veripazari/pocket-tts-turkish",
+   "wite-tech/pocket-tts-turkish"
+  ],
+  "pocket_tts": [
+   "3podi/pocket-tts-complete",
+   "FluidInference/pocket-tts-coreml",
+   "KevinAHM/pocket-tts-onnx",
+   "Logan795/pocketttscopy",
+   "Nimaone/pocket-tts-farsi-v2-onnx",
+   "PulpCut/pocket-tts-voice-embeddings",
+   "Ryan2025A/pocket-tts-onnx",
+   "Verylicious/pocket-tts-ungated",
+   "akrv/pocket-tts-onnx",
+   "alexwengg/pocket-tts-coreml",
+   "alperiox/pocket-tts-turkish",
+   "anak10thn/pocket-tts-indonesian",
+   "aoiandroid/pocket-tts-coreml",
+   "cstr/pocket-tts-GGUF",
+   "csukuangfj2/sherpa-onnx-pocket-tts-2026-01-26",
+   "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+   "flyingfishinwater/pocket-tts-4bit",
+   "gaozhongpai/pocket-tts-coreml",
+   "idle-intelligence/pocket-tts-gguf",
+   "idle-intelligence/pocket-tts-int8",
+   "ipsilondev/pocket-tts-spanish-non-streaming",
+   "ipsilondev/pocket-tts-spanish-streaming",
+   "ipsilondev/pocket-tts-spanish-streaming_v2",
+   "kamilobad/pocket-tts",
+   "kyutai/pocket-tts",
+   "kyutai/pocket-tts-without-voice-cloning",
+   "lmz/pocket-tts-without-voice-cloning-q8",
+   "lookbe/pocket-tts-onnx",
+   "lookbe/pocket-tts-onnx-v2",
+   "marcosremar2/pocket-tts-ptbr-tagextended",
+   "mehdi-hf/pocket-tts-farsi",
+   "mehdi-hf/pocket-tts-farsi-v2",
+   "mlx-community/pocket-tts",
+   "mlx-community/pocket-tts-4bit",
+   "mlx-community/pocket-tts-6bit",
+   "mlx-community/pocket-tts-8bit",
+   "mwangiderrick640/pocket-tts-onnx",
+   "myned-ai/pocket-tts-greek",
+   "ottomate/pocket-tts-ONNX",
+   "pocketmonkey/speecht5_tts_urdu",
+   "ragunath-ravi/pocket-tts-tamil-300m-checkpoints",
+   "reiscook/pocket-tts-mlx",
+   "richtext/pocket-tts-coreml",
+   "sivasub987/Pocket-TTS-ExecuTorch",
+   "smdesai/pocket-tts",
+   "smdesai/pocket-tts-coreml",
+   "streamkit/pocket-tts-models",
+   "towhid/pocket-tts-alignment",
+   "veripazari/pocket-tts-turkish",
+   "wite-tech/pocket-tts-turkish"
+  ]
+ },
+ "pins": {
+  "supertonic": [
+   {
+    "repo": "ABISH101/supertonic-2",
+    "revision": "4c1b0edddc83022b214e4c7fccf9ea6fe958ff63",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "DevParker/Supertonic-2-Saftetensor",
+    "revision": "35c34c6743d452622ef278cca16dd5810ec387db",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "FluidInference/supertonic-3-coreml",
+    "revision": "2b5b939dfa1bca362c5212dcafeb8aadde90b1bc",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "bytes": 8253,
+      "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Gittiwilo/Supertonic-TTS-ONNX",
+    "revision": "d520a27f9005794c666594821d2675dfa6aa1857",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "IsGarrido/supertonic",
+    "revision": "349743b13bbae47251161380e5a5a9f18146eb73",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "IsGarrido/supertonic-2",
+    "revision": "f3130f11b7811dab92420dce99bb702be960d1a1",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "JohnnyHustle/supertonic-3",
+    "revision": "2dd8faace2310fb024acc6227b0a8e6537eccc9f",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "LanguaMan/supertonic-3",
+    "revision": "9479695e4c8fc649403f30f7be78ff25a3bb6c04",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Nooder/supertonic-2-coreml",
+    "revision": "828c04d6228334e56ad420e8932dfeb8d6b5c953",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Reza2kn/supertonic-3-coreml",
+    "revision": "2a9df0d871f698a2c42c2cffa0e1db3d70a93131",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "bytes": 8253,
+      "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Reza2kn/supertonic-3-litert",
+    "revision": "c47c32dad810840bd1516ba901482be2813c4c27",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "bytes": 8253,
+      "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Sail2Dream/supertonic-rknn-rk3588",
+    "revision": "cb7c3b6ad3f8f77b560aa066d48998828f4613d9",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Sky-Kim/supertonic2-tts-unity",
+    "revision": "fbda5de4b5573a428ef3bce5898cd62b7efed43b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Sky-Kim/supertonic3-unity",
+    "revision": "11e3c0678e23b022c67cdafda74373fca2f47d59",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Supertone/supertonic",
+    "revision": "b6856d033f622c63ea29441795be266a1133e227",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Supertone/supertonic-2",
+    "revision": "75e6727618a02f323c720cba9478152d4bc16ca4",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Supertone/supertonic-3",
+    "revision": "3cadd1ee6394adea1bd021217a0e650ede09a323",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Vocabook/supertonic-2",
+    "revision": "7c1ec83a990a1192d915c5d25c2e7f640ac7edc5",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "Vocabook/supertonic-3",
+    "revision": "4afa047856edc26049aaba716eb1355bd3138e47",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "ahk-d/supertonic-3",
+    "revision": "4cb89eb91e92e9a92b60cac890b464f55a5d0064",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "ambassadia/supertonic-3-mlx",
+    "revision": "5112afb02b455ebb00bc6bc3cb181d29d82a8cc3",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/Supertone-supertonic-3-mirror",
+    "revision": "97bc7bb4035dd9d0dadf5b03f1ff95135d6207d5",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/Supertone-supertonic-mirror",
+    "revision": "490e3474cde04637fc455ba2a0daae30a5b69543",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/supertonic-2-coreml",
+    "revision": "1566c3dd43961b9c82028a3370cecf5440339ae3",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/supertonic-3",
+    "revision": "b9e3b22c5ec1631b94b6fcd65896d8a6036c7578",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/supertonic-coreml-fp16",
+    "revision": "25273a7a850bdec30f9f569e901aa87228085961",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/supertonic-onnx-fp32",
+    "revision": "151c4af90cfed8f6cfcd9fe6f2ca6bacdb6a1023",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/supertonic-onnx16",
+    "revision": "29c2d384e2741543d90b66017c7b051870efd68e",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+    "revision": "cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4",
+    "all_match": true,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "bytes": 3700147,
+      "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "bytes": 36416150,
+      "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "bytes": 78400833,
+      "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "bytes": 25991073,
+      "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "tts.json",
+      "bytes": 8253,
+      "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "bytes": 262144,
+      "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "voice.bin",
+      "bytes": 517168,
+      "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "0dfe0d0ba84416fe3879d9a34f4909d8d0137c78d1e95834177b0414ac096fa2",
+      "same_as_release_archive": true
+     }
+    ]
+   },
+   {
+    "repo": "csukuangfj2/sherpa-onnx-supertonic-tts-int8-2026-03-06",
+    "revision": "5dec5897b86e2b293790eedb5e1f561a3295651f",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "bytes": 1521526,
+      "sha256": "6d556b3691165c364be91dc0bd894656b5949f5acd2750d8ec2f954010845011",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "bytes": 27431318,
+      "sha256": "dd5f535ed629f7df86071043e15f541ce1b2ab7f1bdbce4c7892b307bca79fa3",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "bytes": 40686657,
+      "sha256": "9cce89801068dc998719fbc91777f99f3f4d16ee36592281f8703f32e305daa2",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "bytes": 25977132,
+      "sha256": "db99c36fb871fbfb128b903662995f2e22213e875f2434f319f8d10ee0f10e90",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "tts.json",
+      "bytes": 8699,
+      "sha256": "ee531d9af9b80438a2ed703e22155ee6c83b12595ab22fd3bb6de94c7502fe96",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "bytes": 262144,
+      "sha256": "06557ec23778a2c67130a99e28f5f550b9598fc1f04049cbb35d864549913154",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "voice.bin",
+      "bytes": 517168,
+      "sha256": "12e0919ffc641ff20858026a4c655fbd9e5c414800bb1b756c9d4011e2536325",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "0dfe0d0ba84416fe3879d9a34f4909d8d0137c78d1e95834177b0414ac096fa2",
+      "same_as_release_archive": true
+     }
+    ]
+   },
+   {
+    "repo": "eborges78/supertonic-v1-coreml",
+    "revision": "8acba8a79201f99191763f553284e650cec63f69",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "johhnydinh/supertonic-3",
+    "revision": "32d680e750212accc9bdf8dc5abda55f551739ee",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "likelion-axp/supertonic-2-fp16",
+    "revision": "6eff5ebf638c5e90f86cf88779ff5853cc7dfb87",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/supertonic-2",
+    "revision": "7c7e6e19041dd5dee27893cb4b56103de17c9180",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "nik2999/supertonic-3",
+    "revision": "30e5b03e174dc75e017b90cc584069472b20c8dc",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "onnx-community/Supertonic-TTS-2-ONNX",
+    "revision": "68d4d9420d0e0e51d14656e1ec5c9b091490b49e",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "onnx-community/Supertonic-TTS-ONNX",
+    "revision": "cff123c84b0655d9d647641f1b532c3cbb8f7faa",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "sebylg5/supertonic-3",
+    "revision": "1f4442b2ed802f1c42a0939aed007b6411ad9214",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "square-zero-labs/Supertonic-TTS-ONNX",
+    "revision": "cb23798300d6b66a3f35a3ed58ee7cbf89175bb5",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "streamkit/supertonic-models",
+    "revision": "7fd535361afa7623abc81f56432c2f41ceee9898",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "supertone-oss-archive/supertonic-3",
+    "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "thy025/supertonic-3",
+    "revision": "b40ac2bc8af7702d5747f3c362ce271db5949556",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "typomonster/supertonic-2-mlx",
+    "revision": "b28e8c38462784995807f0c6f3c5bf0cb6ce558c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "bytes": 8699,
+      "sha256": "ee531d9af9b80438a2ed703e22155ee6c83b12595ab22fd3bb6de94c7502fe96",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "wakirin/supertonic-2-trt-engines-fp16-sm86-cuda12",
+    "revision": "a8a23d7f7ba6d6859e843bd587b9d0e7e1ba74b7",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "wakirin/supertonic-2-trt-engines-fp16-sm89-cuda12",
+    "revision": "a119e9a40fec87e2eee20769fa85d38b9b414561",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "wakirin/supertonic-3-coreml",
+    "revision": "59a993fcec10ccfb6f23ef8a19f029a35be2bdc5",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 15007,
+      "sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "same_as_release_archive": false
+     }
+    ]
+   },
+   {
+    "repo": "wakirin/supertonic-3-trt-engines-fp16-sm86-cuda12",
+    "revision": "cbd360e6fb26e857d861881f63ff2add751a4b1c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "yunfengwang/supertonic-tts-mnn",
+    "revision": "c0425ea0b5884cdb9c23a99b2373dcdb47f142fa",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "zuhri025/supertonic-tts-3",
+    "revision": "c669300314054a265c599ccd5ab386ef3db8766d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "zuhri025/supertonic-tts-dial2",
+    "revision": "7d28dd87acd47fe650eaec67d9b935b11c2afe55",
+    "all_match": false,
+    "files": [
+     {
+      "path": "duration_predictor.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_encoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vector_estimator.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "tts.json",
+      "missing": true
+     },
+     {
+      "path": "unicode_indexer.bin",
+      "missing": true
+     },
+     {
+      "path": "voice.bin",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   }
+  ],
+  "pocket": [
+   {
+    "repo": "3podi/pocket-tts-complete",
+    "revision": "a1bda6620bc91d967e1c7779db9908a97212acd0",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "FluidInference/pocket-tts-coreml",
+    "revision": "c2e998e269e4d4b51f74061faddb8450cd8f9a9a",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "KevinAHM/pocket-tts-onnx",
+    "revision": "58a6d00cf13d239b6748cb0769f35c580a8f606c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Logan795/pocketttscopy",
+    "revision": "18af5f82f5f3f8ecac1b7d8ad1f33a4f2914c95d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Nimaone/pocket-tts-farsi-v2-onnx",
+    "revision": "c9ab49b418c551b003b8711fad9545f9518b9607",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "PulpCut/pocket-tts-voice-embeddings",
+    "revision": "6f64d8d456a7dca9b07def0507664eca4eff3412",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Ryan2025A/pocket-tts-onnx",
+    "revision": "c5e233c87c3e56d32138ad77cdf014e151b3d8aa",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Verylicious/pocket-tts-ungated",
+    "revision": "fa5a0a3a8c5f8abb79ad6706cf5744fc370ee32c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "akrv/pocket-tts-onnx",
+    "revision": "34ab731a24fa3c1aed4716ba8b91d653fce930fd",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "alexwengg/pocket-tts-coreml",
+    "revision": "1987697d398f371c9ecd043822dfa730f3a55ccf",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "alperiox/pocket-tts-turkish",
+    "revision": "13d9b4ad051ce9d5ef5bfb8af9724be01ad2fd31",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "anak10thn/pocket-tts-indonesian",
+    "revision": "382fe85ca848546efb04bf1b7fdba78c6396e2ce",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/pocket-tts-coreml",
+    "revision": "11096e9f79586d07e519def6fe5cc44d83710f38",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "cstr/pocket-tts-GGUF",
+    "revision": "d10681033bba2211a03e65a741a7951462b04252",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "csukuangfj2/sherpa-onnx-pocket-tts-2026-01-26",
+    "revision": "5a22659f9d846e970383c8efdb80d9b705a191ee",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "bytes": 72713165,
+      "sha256": "e8f2f6d301ffb96e398b138a7dc6d3038622d236044636b73d920bab85890260",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388343,
+      "sha256": "0b84e837d7bfaf2c896627b03e3f080320309f37f4fc7df7698c644f7ba5e6b1",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "vocab.json",
+      "bytes": 69478,
+      "sha256": "6fb646346cf931016f70c4921aab0900ce7a304b893cb02135c74e294abfea01",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "token_scores.json",
+      "bytes": 123616,
+      "sha256": "5be2f278caf9b9800741f0fd82bff677f4943ec764c356f907213434b622d958",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "bytes": 2152986,
+      "sha256": "4ff24b228cd0e44e9174689ce5c4aa8c00a570554aed39044cb76d9640e6896d",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 18655,
+      "sha256": "fe7b4ce83b8381cc5b216bbb4af73c570688d1b819c73bbaed8ca401f4677cd6",
+      "same_as_release_archive": true
+     }
+    ]
+   },
+   {
+    "repo": "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+    "revision": "4145e1e8ec6c81dc73a28641c6ab031ab57ea5b3",
+    "all_match": true,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "bytes": 9962530,
+      "sha256": "8d627d235c44a597da908e1085ebe241cbbe358964c502c5a5063d18851a5529",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "bytes": 76341079,
+      "sha256": "bfc0c7e7e3d72864fa3bb2ee499f62f21ddc1474b885f5f3ca570f8be73e787e",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "encoder.onnx",
+      "bytes": 72713165,
+      "sha256": "e8f2f6d301ffb96e398b138a7dc6d3038622d236044636b73d920bab85890260",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "bytes": 22693618,
+      "sha256": "12b0857402d31aead94df19d6783b4350d1f740e811f3a3202c70ad89ae11eea",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388343,
+      "sha256": "0b84e837d7bfaf2c896627b03e3f080320309f37f4fc7df7698c644f7ba5e6b1",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "vocab.json",
+      "bytes": 69478,
+      "sha256": "6fb646346cf931016f70c4921aab0900ce7a304b893cb02135c74e294abfea01",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "token_scores.json",
+      "bytes": 123616,
+      "sha256": "5be2f278caf9b9800741f0fd82bff677f4943ec764c356f907213434b622d958",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "bytes": 2152986,
+      "sha256": "4ff24b228cd0e44e9174689ce5c4aa8c00a570554aed39044cb76d9640e6896d",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 18655,
+      "sha256": "fe7b4ce83b8381cc5b216bbb4af73c570688d1b819c73bbaed8ca401f4677cd6",
+      "same_as_release_archive": true
+     }
+    ]
+   },
+   {
+    "repo": "flyingfishinwater/pocket-tts-4bit",
+    "revision": "283f58307bd9f247e996287d51350ae924ebfa07",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "gaozhongpai/pocket-tts-coreml",
+    "revision": "5d26acbe9ef1962840edfa635decdb44d0ed0208",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "idle-intelligence/pocket-tts-gguf",
+    "revision": "dab28d3740c448b4932d4414b4e473ee16b14331",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "idle-intelligence/pocket-tts-int8",
+    "revision": "c35d94542c1d4662ac76fc546c8e3cbb9c3c87ba",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ipsilondev/pocket-tts-spanish-non-streaming",
+    "revision": "33485ef7cf1c4337124e8f998c73423349f90998",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ipsilondev/pocket-tts-spanish-streaming",
+    "revision": "1c50ba4ec5c081e40f165c617f057726acc82299",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388309,
+      "sha256": "ab9451531628309cf82f563bdeeacb6c94ff2a38cf3d9bf007aee82e8dbbc845",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ipsilondev/pocket-tts-spanish-streaming_v2",
+    "revision": "b99f234f63382480fd26aabe9e51f6e8dd393f4d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388353,
+      "sha256": "098794770e367191bac2799c88a6bd996c8bb79a8456fbe87cd67510263c0830",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "kamilobad/pocket-tts",
+    "revision": "4331ca2f07459e20a7b10d6b6ddf17c005d3515a",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "kyutai/pocket-tts",
+    "revision": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "kyutai/pocket-tts-without-voice-cloning",
+    "revision": "0fc18535ef60b43603130f82832a2b6dbbe6b04b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "lmz/pocket-tts-without-voice-cloning-q8",
+    "revision": "c2d23606a738c5afb5e24e44f9d2f5d6af1b4528",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "lookbe/pocket-tts-onnx",
+    "revision": "2e0e9d07eaae6307514fc8998d68d5931f67e97b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "lookbe/pocket-tts-onnx-v2",
+    "revision": "8f54b8d43dba8bf0bf0dcdecd3efc205cf0a119d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "marcosremar2/pocket-tts-ptbr-tagextended",
+    "revision": "dea69b2e3f4608a71bb6335ec5849c3a91bc0aef",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mehdi-hf/pocket-tts-farsi",
+    "revision": "4592943e8700efa9d727450eb72aec106f697d98",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mehdi-hf/pocket-tts-farsi-v2",
+    "revision": "134cad15209415c2973f713a5c4c400b95f9bb02",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts",
+    "revision": "cbf71d5f6657bbc3f4bc02f85ee408261225bec7",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts-4bit",
+    "revision": "59592598c532759d2b66a3d8905a612dcbe8419c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts-6bit",
+    "revision": "c1df49a3116dcc84382b78100db4e01de3e663f5",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts-8bit",
+    "revision": "ee0d088c10729a33640bac050b8796993f468a53",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mwangiderrick640/pocket-tts-onnx",
+    "revision": "3f04be39f0a8d04c9f7e8265920deadae53a7fc6",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "myned-ai/pocket-tts-greek",
+    "revision": "36607e4c41841942cae57369f3fa17f4ba620f86",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ottomate/pocket-tts-ONNX",
+    "revision": "fc02990f5ce81d08aa93588c994363d07f473e0a",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "pocketmonkey/speecht5_tts_urdu",
+    "revision": "c252cd9ee9904d9ecb19037e7a6eb9ac722d9f04",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ragunath-ravi/pocket-tts-tamil-300m-checkpoints",
+    "revision": "5db1f0de74bbff0c5d00b14a20f47098d23ec93b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "reiscook/pocket-tts-mlx",
+    "revision": "f3ff377e359c98e5d07372f6eff142278bb54851",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "richtext/pocket-tts-coreml",
+    "revision": "923a7c5f2686eb4bcf95511a204b2b4870a80164",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "sivasub987/Pocket-TTS-ExecuTorch",
+    "revision": "3c7265b23f8b29c995f24b3266b1a33cf3df7f86",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "smdesai/pocket-tts",
+    "revision": "64185d137d6dbb1211a1c83063f4e25970ad202f",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "smdesai/pocket-tts-coreml",
+    "revision": "3c4bd203e165f977eba12eaa343259dbbb4db4c8",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "streamkit/pocket-tts-models",
+    "revision": "585e4c6df89d703675e0713d4989c3b37636734b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "towhid/pocket-tts-alignment",
+    "revision": "b7cb49f03d1d9f9e0599d3eb57d460435226c3cc",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "bytes": 357,
+      "sha256": "f3a569672d9791d425e893bba5112c6de062acd0f2b3aa11e113fc3eeead2d82",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "veripazari/pocket-tts-turkish",
+    "revision": "f900c2395b5a4d5feacc77b8a4a46a749a176cd9",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "wite-tech/pocket-tts-turkish",
+    "revision": "fcbd37c74dc127be846face0ff36062e9a939f7b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "3podi/pocket-tts-complete",
+    "revision": "a1bda6620bc91d967e1c7779db9908a97212acd0",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "FluidInference/pocket-tts-coreml",
+    "revision": "c2e998e269e4d4b51f74061faddb8450cd8f9a9a",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "KevinAHM/pocket-tts-onnx",
+    "revision": "58a6d00cf13d239b6748cb0769f35c580a8f606c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Logan795/pocketttscopy",
+    "revision": "18af5f82f5f3f8ecac1b7d8ad1f33a4f2914c95d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Nimaone/pocket-tts-farsi-v2-onnx",
+    "revision": "c9ab49b418c551b003b8711fad9545f9518b9607",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "PulpCut/pocket-tts-voice-embeddings",
+    "revision": "6f64d8d456a7dca9b07def0507664eca4eff3412",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Ryan2025A/pocket-tts-onnx",
+    "revision": "c5e233c87c3e56d32138ad77cdf014e151b3d8aa",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "Verylicious/pocket-tts-ungated",
+    "revision": "fa5a0a3a8c5f8abb79ad6706cf5744fc370ee32c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "akrv/pocket-tts-onnx",
+    "revision": "34ab731a24fa3c1aed4716ba8b91d653fce930fd",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "alexwengg/pocket-tts-coreml",
+    "revision": "1987697d398f371c9ecd043822dfa730f3a55ccf",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "alperiox/pocket-tts-turkish",
+    "revision": "13d9b4ad051ce9d5ef5bfb8af9724be01ad2fd31",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "anak10thn/pocket-tts-indonesian",
+    "revision": "382fe85ca848546efb04bf1b7fdba78c6396e2ce",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "aoiandroid/pocket-tts-coreml",
+    "revision": "11096e9f79586d07e519def6fe5cc44d83710f38",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "cstr/pocket-tts-GGUF",
+    "revision": "d10681033bba2211a03e65a741a7951462b04252",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "csukuangfj2/sherpa-onnx-pocket-tts-2026-01-26",
+    "revision": "5a22659f9d846e970383c8efdb80d9b705a191ee",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "bytes": 72713165,
+      "sha256": "e8f2f6d301ffb96e398b138a7dc6d3038622d236044636b73d920bab85890260",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388343,
+      "sha256": "0b84e837d7bfaf2c896627b03e3f080320309f37f4fc7df7698c644f7ba5e6b1",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "vocab.json",
+      "bytes": 69478,
+      "sha256": "6fb646346cf931016f70c4921aab0900ce7a304b893cb02135c74e294abfea01",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "token_scores.json",
+      "bytes": 123616,
+      "sha256": "5be2f278caf9b9800741f0fd82bff677f4943ec764c356f907213434b622d958",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "bytes": 2152986,
+      "sha256": "4ff24b228cd0e44e9174689ce5c4aa8c00a570554aed39044cb76d9640e6896d",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 18655,
+      "sha256": "fe7b4ce83b8381cc5b216bbb4af73c570688d1b819c73bbaed8ca401f4677cd6",
+      "same_as_release_archive": true
+     }
+    ]
+   },
+   {
+    "repo": "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26",
+    "revision": "4145e1e8ec6c81dc73a28641c6ab031ab57ea5b3",
+    "all_match": true,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "bytes": 9962530,
+      "sha256": "8d627d235c44a597da908e1085ebe241cbbe358964c502c5a5063d18851a5529",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "bytes": 76341079,
+      "sha256": "bfc0c7e7e3d72864fa3bb2ee499f62f21ddc1474b885f5f3ca570f8be73e787e",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "encoder.onnx",
+      "bytes": 72713165,
+      "sha256": "e8f2f6d301ffb96e398b138a7dc6d3038622d236044636b73d920bab85890260",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "bytes": 22693618,
+      "sha256": "12b0857402d31aead94df19d6783b4350d1f740e811f3a3202c70ad89ae11eea",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388343,
+      "sha256": "0b84e837d7bfaf2c896627b03e3f080320309f37f4fc7df7698c644f7ba5e6b1",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "vocab.json",
+      "bytes": 69478,
+      "sha256": "6fb646346cf931016f70c4921aab0900ce7a304b893cb02135c74e294abfea01",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "token_scores.json",
+      "bytes": 123616,
+      "sha256": "5be2f278caf9b9800741f0fd82bff677f4943ec764c356f907213434b622d958",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "bytes": 2152986,
+      "sha256": "4ff24b228cd0e44e9174689ce5c4aa8c00a570554aed39044cb76d9640e6896d",
+      "same_as_release_archive": true
+     },
+     {
+      "path": "LICENSE",
+      "bytes": 18655,
+      "sha256": "fe7b4ce83b8381cc5b216bbb4af73c570688d1b819c73bbaed8ca401f4677cd6",
+      "same_as_release_archive": true
+     }
+    ]
+   },
+   {
+    "repo": "flyingfishinwater/pocket-tts-4bit",
+    "revision": "283f58307bd9f247e996287d51350ae924ebfa07",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "gaozhongpai/pocket-tts-coreml",
+    "revision": "5d26acbe9ef1962840edfa635decdb44d0ed0208",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "idle-intelligence/pocket-tts-gguf",
+    "revision": "dab28d3740c448b4932d4414b4e473ee16b14331",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "idle-intelligence/pocket-tts-int8",
+    "revision": "c35d94542c1d4662ac76fc546c8e3cbb9c3c87ba",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ipsilondev/pocket-tts-spanish-non-streaming",
+    "revision": "33485ef7cf1c4337124e8f998c73423349f90998",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ipsilondev/pocket-tts-spanish-streaming",
+    "revision": "1c50ba4ec5c081e40f165c617f057726acc82299",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388309,
+      "sha256": "ab9451531628309cf82f563bdeeacb6c94ff2a38cf3d9bf007aee82e8dbbc845",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ipsilondev/pocket-tts-spanish-streaming_v2",
+    "revision": "b99f234f63382480fd26aabe9e51f6e8dd393f4d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "bytes": 16388353,
+      "sha256": "098794770e367191bac2799c88a6bd996c8bb79a8456fbe87cd67510263c0830",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "kamilobad/pocket-tts",
+    "revision": "4331ca2f07459e20a7b10d6b6ddf17c005d3515a",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "kyutai/pocket-tts",
+    "revision": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "kyutai/pocket-tts-without-voice-cloning",
+    "revision": "0fc18535ef60b43603130f82832a2b6dbbe6b04b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "lmz/pocket-tts-without-voice-cloning-q8",
+    "revision": "c2d23606a738c5afb5e24e44f9d2f5d6af1b4528",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "lookbe/pocket-tts-onnx",
+    "revision": "2e0e9d07eaae6307514fc8998d68d5931f67e97b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "lookbe/pocket-tts-onnx-v2",
+    "revision": "8f54b8d43dba8bf0bf0dcdecd3efc205cf0a119d",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "marcosremar2/pocket-tts-ptbr-tagextended",
+    "revision": "dea69b2e3f4608a71bb6335ec5849c3a91bc0aef",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mehdi-hf/pocket-tts-farsi",
+    "revision": "4592943e8700efa9d727450eb72aec106f697d98",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mehdi-hf/pocket-tts-farsi-v2",
+    "revision": "134cad15209415c2973f713a5c4c400b95f9bb02",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts",
+    "revision": "cbf71d5f6657bbc3f4bc02f85ee408261225bec7",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts-4bit",
+    "revision": "59592598c532759d2b66a3d8905a612dcbe8419c",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts-6bit",
+    "revision": "c1df49a3116dcc84382b78100db4e01de3e663f5",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mlx-community/pocket-tts-8bit",
+    "revision": "ee0d088c10729a33640bac050b8796993f468a53",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "mwangiderrick640/pocket-tts-onnx",
+    "revision": "3f04be39f0a8d04c9f7e8265920deadae53a7fc6",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "myned-ai/pocket-tts-greek",
+    "revision": "36607e4c41841942cae57369f3fa17f4ba620f86",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ottomate/pocket-tts-ONNX",
+    "revision": "fc02990f5ce81d08aa93588c994363d07f473e0a",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "pocketmonkey/speecht5_tts_urdu",
+    "revision": "c252cd9ee9904d9ecb19037e7a6eb9ac722d9f04",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "ragunath-ravi/pocket-tts-tamil-300m-checkpoints",
+    "revision": "5db1f0de74bbff0c5d00b14a20f47098d23ec93b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "reiscook/pocket-tts-mlx",
+    "revision": "f3ff377e359c98e5d07372f6eff142278bb54851",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "richtext/pocket-tts-coreml",
+    "revision": "923a7c5f2686eb4bcf95511a204b2b4870a80164",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "sivasub987/Pocket-TTS-ExecuTorch",
+    "revision": "3c7265b23f8b29c995f24b3266b1a33cf3df7f86",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "smdesai/pocket-tts",
+    "revision": "64185d137d6dbb1211a1c83063f4e25970ad202f",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "smdesai/pocket-tts-coreml",
+    "revision": "3c4bd203e165f977eba12eaa343259dbbb4db4c8",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "streamkit/pocket-tts-models",
+    "revision": "585e4c6df89d703675e0713d4989c3b37636734b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "towhid/pocket-tts-alignment",
+    "revision": "b7cb49f03d1d9f9e0599d3eb57d460435226c3cc",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "bytes": 357,
+      "sha256": "f3a569672d9791d425e893bba5112c6de062acd0f2b3aa11e113fc3eeead2d82",
+      "same_as_release_archive": false
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "veripazari/pocket-tts-turkish",
+    "revision": "f900c2395b5a4d5feacc77b8a4a46a749a176cd9",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   },
+   {
+    "repo": "wite-tech/pocket-tts-turkish",
+    "revision": "fcbd37c74dc127be846face0ff36062e9a939f7b",
+    "all_match": false,
+    "files": [
+     {
+      "path": "lm_flow.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "lm_main.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "encoder.onnx",
+      "missing": true
+     },
+     {
+      "path": "decoder.int8.onnx",
+      "missing": true
+     },
+     {
+      "path": "text_conditioner.onnx",
+      "missing": true
+     },
+     {
+      "path": "vocab.json",
+      "missing": true
+     },
+     {
+      "path": "token_scores.json",
+      "missing": true
+     },
+     {
+      "path": "test_wavs/bria.wav",
+      "missing": true
+     },
+     {
+      "path": "LICENSE",
+      "missing": true
+     }
+    ]
+   }
+  ]
+ }
+}

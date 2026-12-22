@@ -6,19 +6,19 @@ Each voice speaks the test sentence; Whisper small writes it back down; CER is t
 
 | Voice | Language | Audio s | Made in s | RTF | Whisper CER | Whisper heard |
 |---|---|---|---|---|---|---|
-| supertonic | en | 5.91 | 0.91 | 0.154 | 0.049 | The library opens at 9 tomorrow morning and the meeting is on the seco |
-| supertonic | es | 5.73 | 0.88 | 0.154 | 0.069 | La biblioteca abre mañana a las 9 y la reunión es en el segundo piso. |
-| supertonic | hi | 5.66 | 0.9 | 0.159 | 0.566 | पुस्तकाले कल सुबहनाव बजे कुलत |
-| supertonic | ar | 6.3 | 0.9 | 0.142 | 0.033 | تفتح المكتبة غدا في التاسعة الصباحا والاجتماع في الطابق الثاني |
-| supertonic | fr | 5.79 | 0.91 | 0.157 | 0.185 | La bibliothèque ouvre demain à 9h et la réunion a lieu au 2ème étage. |
-| supertonic | pt | 5.92 | 0.91 | 0.153 | 0.058 | A biblioteca abre amanhã às 9 horas e a reunião é no segundo andar. |
-| supertonic | ru | 6.37 | 0.92 | 0.144 | 0.077 | Библиотека открывается завтра в 9 утра, а встреча проходит на втором э |
-| supertonic | ja | 5.92 | 0.89 | 0.151 | 0.125 | 図書館は明日の朝9時に開き会議は2回で行われます。 |
-| supertonic | de | 5.79 | 0.88 | 0.152 | 0.052 | Die Bibliothek öffnet morgen um 9 Uhr und das Treffen ist im zweiten S |
-| supertonic | ko | 5.25 | 0.82 | 0.157 | 0.12 | 도서관은 내일 아침 9시에 열고 회의는 2층에서 열립니다. |
-| kokoro | en | 4.05 | 4.36 | 1.076 | 0.123 | The library at 9 tomorrow morning, and the meeting is on the second fl |
-| kokoro | zh | 4.27 | 4.51 | 1.056 | 0.556 | 圖書館明天早上九點開門,會議在二樓舉行。 |
-| pocket | en | 3.98 | 1.21 | 0.303 | 0.049 | The library opens at 9 tomorrow morning and the meeting is on the seco |
+| supertonic | en | 5.91 | 0.89 | 0.151 | 0.049 | The library opens at 9 tomorrow morning, and the meeting is on the sec |
+| supertonic | es | 5.73 | 0.87 | 0.152 | 0.069 | La biblioteca abre mañana a las 9 y la reunión es en el segundo piso. |
+| supertonic | hi | 5.66 | 0.87 | 0.154 | 0.547 | पुस्तकाले कल सुबह नाव बजे कुल |
+| supertonic | ar | 6.3 | 0.91 | 0.144 | 0.05 | تفتح المكتبة غدا في التاسعة الصباحة والاجتماع في الطابق الثاني |
+| supertonic | fr | 5.79 | 0.88 | 0.152 | 0.185 | La bibliothèque ouvre demain à 9h et la réunion a lieu au 2ème étage. |
+| supertonic | pt | 5.92 | 0.89 | 0.15 | 0.058 | A Biblioteca abre amanhã às 9 horas e a reunião é no segundo andar. |
+| supertonic | ru | 6.37 | 0.89 | 0.139 | 0.077 | Библиотека открывается завтра в 9 утра, а встреча проходит на втором э |
+| supertonic | ja | 5.92 | 0.87 | 0.147 | 0.125 | 図書館は明日の朝9時に開き会議は2回で行われます |
+| supertonic | de | 5.79 | 0.89 | 0.154 | 0.052 | Die Bibliothek öffnet morgen um 9 Uhr und das Treffen ist im zweiten S |
+| supertonic | ko | 5.25 | 0.8 | 0.152 | 0.12 | 도서관은 내일 아침 9시에 열고 회의는 2층에서 열립니다. |
+| kokoro | en | 4.05 | 4.32 | 1.066 | 0.123 | The library at 9 tomorrow morning, and the meeting is on the second fl |
+| kokoro | zh | 4.27 | 4.45 | 1.042 | 0.556 | 圖書館明天早上九點開門會議在二樓舉行 |
+| pocket | en | 3.93 | 1.11 | 0.283 | 0.049 | The library opens at 9 tomorrow morning and the meeting is on the seco |
 
 ## Downloads
 

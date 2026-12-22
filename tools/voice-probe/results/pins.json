@@ -215,29 +215,29 @@
   {
    "what": "kokoro single files en sid 0",
    "audio_s": 2.32,
-   "rtf": 1.04,
+   "rtf": 1.029,
    "heard": "The library at 9 tomorrow morning."
   },
   {
    "what": "kokoro single files zh sid 3",
    "audio_s": 4.58,
-   "rtf": 1.008,
+   "rtf": 0.998,
    "heard": "圖書館明天早上9點開門會議在二樓舉行"
   },
   {
    "what": "kokoro single files zh sid 50",
    "audio_s": 4.95,
-   "rtf": 1.168,
-   "heard": "圖書管明天早上9點開門會議在二樓舉行"
+   "rtf": 1.153,
+   "heard": "圖書館明天早上9點開門會議在二樓舉行"
   },
   {
    "what": "supertonic hi, whisper small",
-   "heard": "पूस्तकाले कल सुबहनाव बजे कुलत"
+   "heard": "पुस्तकाले कल सुबह नाव बजे कुल"
   },
   {
    "what": "supertonic hi, whisper turbo",
    "heard": "पुस्तकाले कल सुबह नौ बजे खुल",
-   "s": 3.49,
+   "s": 3.28,
    "archive_bytes": 563790207
   },
   {
@@ -254,8 +254,8 @@
   },
   {
    "what": "whisper small, language detected by itself, en clip",
-   "heard": "The library opens at 9 tomorrow morning and the meeting is on the second floor.",
-   "s": 2.94
+   "heard": "The library opens at 9 tomorrow morning, and the meeting is on the second floor.",
+   "s": 2.26
   }
  ],
  "kokoro_speakers": 103
