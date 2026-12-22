@@ -1314,6 +1314,12 @@ def main():
                 sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.65)} 400", check=False); time.sleep(1); xml = ui_dump()
                 if f'resource-id="{rid}"' in xml: return xml
             return seek(rid, tries)
+        def tap_item(xml, rid, label):
+            # A menu item by its test tag, or by its words if the tag is not shown.
+            if f'resource-id="{rid}"' in xml: return tap_id(xml, rid)
+            m = re.search(r'text="' + re.escape(label) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+            if not m: raise RuntimeError(f"menu item {label!r} not found")
+            x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
         def text_of(xml, rid):
             m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
             return m.group(1) if m else None
@@ -1365,10 +1371,11 @@ def main():
         out["back_in_app"] = PKG in (sh("dumpsys window | grep mCurrentFocus", check=False) or "")
         # More: the less-used actions wait in a menu.
         xml = seek("chat_more_1", 3); tap_id(xml, "chat_more_1"); time.sleep(1.5); xml = ui_dump()
-        out["more_menu"] = all(f'resource-id="{t}"' in xml for t in ("chat_copy_question", "chat_edit", "chat_delete"))
+        out["more_menu"] = all(f'resource-id="{t}"' in xml for t in ("chat_copy_question", "chat_edit", "chat_delete")) or \
+            all(f'text="{t}"' in xml for t in ("Copy the question", "Edit the question", "Delete this answer"))
         ev.append(shot("49_more_menu"))
         # Edit the question: it goes back into the message box and the answer leaves the chat; sending it again answers it.
-        tap_id(xml, "chat_edit"); time.sleep(1.5); xml = ui_dump()
+        tap_item(xml, "chat_edit", "Edit the question"); time.sleep(1.5); xml = ui_dump()
         q = text_of(xml, "chat_input") or ""
         out["edit_puts_question_back"] = "riverside" in q.lower() and 'resource-id="chat_reply_1"' not in xml
         kb_off()
@@ -1384,7 +1391,7 @@ def main():
         out["retry_busy_seen"] = busy_seen
         ev.append(shot("49_after_retry"))
         # Delete: the last answer leaves the chat; the read text stays.
-        xml = seek("chat_more_1", 3); tap_id(xml, "chat_more_1"); time.sleep(1.5); tap_id(ui_dump(), "chat_delete"); time.sleep(1.5)
+        xml = seek("chat_more_1", 3); tap_id(xml, "chat_more_1"); time.sleep(1.5); tap_item(ui_dump(), "chat_delete", "Delete this answer"); time.sleep(1.5)
         xml = ui_dump()
         out["delete"] = 'resource-id="chat_reply_1"' not in xml and 'resource-id="chat_reply_0"' in find("chat_reply_0")
         out["running"] = sh(f"pidof {PKG}", check=False).strip() != ""

@@ -36,6 +36,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -220,7 +222,9 @@ private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled:
             IconButton(onClick = { menu = true }, modifier = Modifier.size(40.dp).testTag("chat_more_$i")) {
                 Icon(Icons.Filled.MoreVert, contentDescription = "More actions", tint = tint, modifier = Modifier.size(18.dp))
             }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false },
+                // A menu opens in a window of its own; its test tags are made visible to tests there too.
+                modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                 if (m.kind != "text") DropdownMenuItem(text = { Text("Copy the question") }, modifier = Modifier.testTag("chat_copy_question"),
                     leadingIcon = { Icon(painterResource(R.drawable.ic_copy), contentDescription = null) }, onClick = { menu = false; onCopyQuestion() })
                 if (last && m.kind != "text") DropdownMenuItem(text = { Text("Edit the question") }, enabled = enabled, modifier = Modifier.testTag("chat_edit"),
@@ -269,7 +273,9 @@ private fun ChatPane() {
                 var menu by remember { mutableStateOf(false) }
                 Box {
                     IconButton(onClick = { menu = true }, modifier = Modifier.testTag("chat_menu")) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false },
+                // A menu opens in a window of its own; its test tags are made visible to tests there too.
+                modifier = Modifier.semantics { testTagsAsResourceId = true }) {
                         DropdownMenuItem(text = { Text("New chat") }, enabled = !busy && messages.isNotEmpty(), modifier = Modifier.testTag("chat_new"),
                             leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null) },
                             onClick = { menu = false; app.chat.reset(); messages = emptyList(); att = null })
