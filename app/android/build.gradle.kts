@@ -1,3 +1,6 @@
+import java.net.URI
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -86,14 +89,14 @@ val fetchSherpa = tasks.register("fetchSherpa") {
     outputs.file(out)
     doLast {
         val f = out.get().asFile
-        fun sha(x: java.io.File) = java.security.MessageDigest.getInstance("SHA-256").let { md ->
+        fun sha(x: File) = MessageDigest.getInstance("SHA-256").let { md ->
             x.inputStream().use { i -> val b = ByteArray(1 shl 16); while (true) { val n = i.read(b); if (n < 0) break; md.update(b, 0, n) } }
             md.digest().joinToString("") { "%02x".format(it) }
         }
         if (f.isFile && sha(f) == sherpaSha256) return@doLast
         f.parentFile.mkdirs()
         val url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaVersion/sherpa-onnx-static-link-onnxruntime-$sherpaVersion.aar"
-        java.net.URI(url).toURL().openStream().use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+        URI(url).toURL().openStream().use { i -> f.outputStream().use { o -> i.copyTo(o) } }
         val got = sha(f)
         if (got != sherpaSha256) { f.delete(); throw GradleException("sherpa-onnx AAR checksum $got, expected $sherpaSha256") }
     }
