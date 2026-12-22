@@ -201,6 +201,7 @@ private fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onCli
  * The row of small icons under an answer, as in other chat apps: Copy, Retry (last answer only), Share, and a More menu
  * with the less-used actions. The speed and time of the answer sit at the end of the row in small type.
  */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled: Boolean, onCopy: () -> Unit, onCopyQuestion: () -> Unit,
                           onShare: () -> Unit, onRetry: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
@@ -240,7 +241,7 @@ private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled:
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun ChatPane() {
     val app = LsbApp.of(LocalContext.current)
