@@ -111,6 +111,42 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
             .put("by_ocr", att.picture).put("lines", m.reply.lines().count { it.isNotBlank() }).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL)
             .put("kind", m.kind).put("turns", app.chat.messages.size))
     }
+    // Voice in and out (v0.3.2).
+    path == "/voice" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.voice.describe()) as JSONObject)
+    path == "/voice/download" && method == "POST" -> {
+        val m = io.github.jalam1001.lsb.voice.VoiceCatalog.byId(body?.optString("id").orEmpty()) ?: throw ApiServer.ApiError(400, "unknown_voice", "give {\"id\": a voice model}")
+        if (app.voice.startDownload(m)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("id", m.id).put("bytes", m.bytes))
+        else throw ApiServer.ApiError(409, "already_running", "a voice download is already running")
+    }
+    path == "/voice/remove" && method == "POST" -> {
+        val m = io.github.jalam1001.lsb.voice.VoiceCatalog.byId(body?.optString("id").orEmpty()) ?: throw ApiServer.ApiError(400, "unknown_voice", "give {\"id\": a voice model}")
+        ApiServer.ApiResponse(200, JSONObject().put("removed", app.voice.remove(m)).put("installed", app.voice.isInstalled(m)))
+    }
+    path == "/voice/select" && method == "POST" -> {
+        val id = body?.optString("id").orEmpty()
+        val ok = id == io.github.jalam1001.lsb.voice.VoiceCatalog.ANDROID || io.github.jalam1001.lsb.voice.VoiceCatalog.byId(id)?.let { it.kind == "speak" && app.voice.isInstalled(it) } == true
+        if (!ok) throw ApiServer.ApiError(400, "not_available", "$id is not a downloaded voice")
+        app.voice.selectedId = id
+        ApiServer.ApiResponse(200, JSONObject().put("selected", app.voice.selectedId))
+    }
+    path == "/voice/speak" && method == "POST" -> {
+        val text = body?.optString("text")?.takeIf { it.isNotBlank() } ?: throw ApiServer.ApiError(400, "missing_text", "give {\"text\": ...}")
+        val out = if (body.optBoolean("save", true)) File(app.cacheDir, "voice-test/" + (body.optString("voice").ifBlank { "chosen" }) + "-" + System.currentTimeMillis() + ".wav") else null
+        val s = try { app.voice.speak(io.github.jalam1001.lsb.voice.VoiceText.forSpeech(text), body.optString("voice").ifBlank { null }, body.optString("lang").ifBlank { null },
+            play = body.optBoolean("play", false), saveTo = out) } catch (e: IllegalStateException) { throw ApiServer.ApiError(409, "not_spoken", e.message ?: "not spoken") }
+        ApiServer.ApiResponse(200, JSONObject().put("voice", s.voice).put("lang", s.lang).put("ms", s.millis).put("first_audio_ms", s.firstAudioMillis)
+            .put("audio_s", s.audioSeconds).put("rtf", s.rtf).put("fell_back_from", s.fellBackFrom ?: JSONObject.NULL).put("reason", s.reason ?: JSONObject.NULL)
+            .put("file", s.file ?: JSONObject.NULL))
+    }
+    path == "/voice/listen" && method == "POST" -> {
+        val p = body?.optString("path")?.takeIf { it.isNotBlank() } ?: throw ApiServer.ApiError(400, "missing_path", "give {\"path\": a WAV file}")
+        val f = File(p)
+        val allowed = f.isFile && (app.storageRoots().any { p.startsWith("$it/") } || f.canonicalPath.startsWith(app.cacheDir.canonicalPath + "/"))
+        if (!allowed) throw ApiServer.ApiError(400, "bad_path", "WAV file not found in shared storage or the app's voice tests")
+        val (samples, rate) = Wav.read(f)
+        val h = try { app.voice.listen(samples, rate, body.optString("lang")) } catch (e: IllegalStateException) { throw ApiServer.ApiError(409, "not_heard", e.message ?: "not heard") }
+        ApiServer.ApiResponse(200, JSONObject().put("text", h.text).put("ms", h.millis).put("audio_s", h.audioSeconds).put("lang", h.lang ?: JSONObject.NULL))
+    }
     path == "/translate" && method == "POST" -> {
         val to = Translator.byCode(body?.optString("to")) ?: throw ApiServer.ApiError(400, "bad_to", "give {\"to\": one of " + Translator.languages.joinToString { it.code } + "}")
         val from = body!!.optString("from").takeIf { it.isNotBlank() && it != "auto" }?.let { Translator.byCode(it) ?: throw ApiServer.ApiError(400, "bad_from", "unknown language $it") }

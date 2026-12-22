@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.2 (not released yet)
+
+Voice in and out (asked for by the tester on Dec 22). Answers can be read aloud with the speaker icon under each answer in the chat, and the microphone beside the message box writes down what you say into the box, so you can check it before sending. Everything runs on the phone through sherpa-onnx 2.0.4; the voices and Whisper are downloaded only when you choose them.
+
+Three voices, compared side by side as the tester chose, with Android's own voice as the fallback (it takes over when a downloaded voice cannot speak the language or fails): Supertonic 3 (Supertone, 145 MB, English, Spanish, Hindi, Arabic, French, Portuguese, Russian, Japanese, German, Korean), Kokoro (176 MB, English and Chinese) and Pocket TTS (Kyutai, 200 MB, English). Whisper small (375 MB) listens in all 11 translator languages, or works the language out itself. Measured on a GitHub server, not a phone (tools/voice-probe/results/RESULTS.md): Supertonic 3 made speech about 12 times faster than it plays, Pocket TTS about 5 times, Kokoro about 1.5 times; Whisper small heard each voice's English back with 5 to 12 percent of characters wrong; Supertonic's Hindi and Whisper small's Hindi are both weak.
+
+Setup has a Voice (optional) card: one drop-down lists the voices and Whisper with their size, languages and whether they are on the phone; pick one, then Download, Use, Try or Remove (the tester asked for "remove option too"). The Compare tab reads one sentence with every downloaded voice and shows how long each took, with Play.
+
+REST API: GET /voice; POST /voice/download, /voice/remove, /voice/select, /voice/speak and /voice/listen (docs/api.md).
+
 ## 0.3.1 (2026-12-22)
 
 OCR in the chat (asked for by the tester on Dec 21): attach a picture or a PDF in the Chat tab and tap OCR (the button was first called Read text; renamed at the tester's request on Dec 22). The text is read on the phone, by PP-OCRv5 for pictures and scanned pages and from the document's own text otherwise, and shown as a message marked as text read on the phone, not written by a model, with how many lines and how long it took. A question after it is about that text: the answer model gets the text as the document, cut to fit. REST API: POST /chat/read {"path": ...}.

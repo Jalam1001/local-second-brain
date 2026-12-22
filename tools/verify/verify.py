@@ -1403,6 +1403,205 @@ def main():
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; pasted {pasted[:50]!r}", all(out.get(k) for k in keys), ev)
     check("V49", "Icons under each answer", "copy, retry, share, edit, delete", v49)
 
+    # ---------------------------------------------------------------- V50 voices and listening (v0.3.2)
+    VOICE_SENT = {
+        "en": "The library opens at nine tomorrow morning, and the meeting is on the second floor.",
+        "es": "La biblioteca abre mañana a las nueve y la reunión es en el segundo piso.",
+        "zh": "图书馆明天早上九点开门，会议在二楼举行。",
+        "hi": "पुस्तकालय कल सुबह नौ बजे खुलता है और बैठक दूसरी मंज़िल पर है।",
+        "ar": "تفتح المكتبة غدا في التاسعة صباحا والاجتماع في الطابق الثاني.",
+        "fr": "La bibliothèque ouvre demain à neuf heures et la réunion a lieu au deuxième étage.",
+        "pt": "A biblioteca abre amanhã às nove horas e a reunião é no segundo andar.",
+        "ru": "Библиотека открывается завтра в девять утра, а встреча проходит на втором этаже.",
+        "ja": "図書館は明日の朝九時に開き、会議は二階で行われます。",
+        "de": "Die Bibliothek öffnet morgen um neun Uhr und das Treffen ist im zweiten Stock.",
+        "ko": "도서관은 내일 아침 아홉 시에 열고 회의는 이층에서 열립니다.",
+    }
+    # Whisper writes numbers as digits and Chinese in traditional characters; both are taken back before comparing.
+    NUM = {"en": [("nine", "9"), ("second", "2nd")], "es": [("nueve", "9")], "fr": [("neuf heures", "9h"), ("neuf", "9"), ("deuxième", "2ème")],
+           "pt": [("nove", "9")], "ru": [("девять", "9")], "de": [("neun", "9")], "ja": [("九", "9"), ("二", "2")], "ko": [("아홉 ", "9"), ("이층", "2층")],
+           "zh": [("九", "9"), ("二", "2")], "hi": [("नौ", "9")]}
+    T2S = str.maketrans("圖書館開會議樓點舉", "图书馆开会议楼点举")
+    def vnorm(t, lang):
+        import unicodedata
+        t = unicodedata.normalize("NFKC", t).lower().translate(T2S)
+        for a, b in NUM.get(lang, []): t = t.replace(a, b)
+        return re.sub(r"[\W_]+", "" if lang in ("zh", "ja", "ko") else " ", t).strip()
+    def vcer(ref, hyp):
+        a, b = list(ref), list(hyp); d = list(range(len(b) + 1))
+        for i in range(1, len(a) + 1):
+            p, d[0] = d[0], i
+            for j in range(1, len(b) + 1):
+                p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] != b[j - 1]))
+        return d[len(b)] / max(1, len(a))
+
+    def v50():
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        st, v = api("GET", "/voice")
+        models = {m["id"]: m for m in v.get("models", [])}
+        dl = {}
+        for mid, m in models.items():
+            if m.get("engine") == "android" or m.get("installed"): continue
+            t0 = time.time(); c, r = api("POST", "/voice/download", {"id": mid})
+            ok = False
+            while c == 202 and time.time() - t0 < 1800:
+                time.sleep(10); _, v = api("GET", "/voice")
+                mm = {x["id"]: x for x in v["models"]}
+                if mm[mid]["installed"]: ok = True; break
+                if not v["install"]["running"]: break
+            dl[mid] = {"ok": ok, "s": round(time.time() - t0), "bytes": m.get("bytes"), "error": v["install"].get("error")}
+        _, v = api("GET", "/voice")
+        voices = [m for m in v["models"] if m["kind"] == "speak" and m.get("engine") != "android"]
+        rows, bad = [], []
+        for m in voices:
+            for lang in m["languages"]:
+                c, s1 = api("POST", "/voice/speak", {"text": VOICE_SENT[lang], "voice": m["id"], "lang": lang, "play": False}, timeout=600)
+                row = {"voice": m["id"], "lang": lang, "status": c, "spoken_by": s1.get("voice"), "audio_s": s1.get("audio_s"), "ms": s1.get("ms"), "rtf": s1.get("rtf"),
+                       "first_audio_ms": s1.get("first_audio_ms")}
+                if c == 200 and s1.get("file"):
+                    c2, h = api("POST", "/voice/listen", {"path": s1["file"], "lang": lang}, timeout=600)
+                    row.update(heard=h.get("text"), listen_ms=h.get("ms"), cer=round(vcer(vnorm(VOICE_SENT[lang], lang), vnorm(h.get("text", ""), lang)), 3) if c2 == 200 else None)
+                rows.append(row)
+                limit = 0.35
+                # Hindi is recorded but not held to the limit: Whisper small hears Hindi poorly (tools/voice-probe/results).
+                if c != 200 or row.get("spoken_by") != m["id"] or not row.get("audio_s"): bad.append(f"{m['id']} {lang}: not spoken ({c} {s1})")
+                elif lang != "hi" and (row.get("cer") is None or row["cer"] > limit): bad.append(f"{m['id']} {lang}: heard {row.get('heard')!r} (CER {row.get('cer')})")
+        # The chosen voice reads every language: a voice that does not speak it hands it to one that does.
+        ids = {m["engine"]: m["id"] for m in voices}
+        route = {}
+        if "pocket" in ids and "supertonic" in ids:
+            api("POST", "/voice/select", {"id": ids["pocket"]})
+            c, r = api("POST", "/voice/speak", {"text": VOICE_SENT["de"], "play": False}, timeout=600)
+            route["pocket_de"] = {"status": c, "voice": r.get("voice"), "fell_back_from": r.get("fell_back_from"), "reason": r.get("reason"), "lang": r.get("lang")}
+            if not (c == 200 and r.get("voice") == ids["supertonic"] and r.get("fell_back_from") == ids["pocket"] and r.get("lang") == "de"): bad.append(f"German with Pocket chosen: {r}")
+        if "supertonic" in ids and "kokoro" in ids:
+            api("POST", "/voice/select", {"id": ids["supertonic"]})
+            c, r = api("POST", "/voice/speak", {"text": VOICE_SENT["zh"], "play": False}, timeout=600)
+            route["supertonic_zh"] = {"status": c, "voice": r.get("voice"), "fell_back_from": r.get("fell_back_from"), "lang": r.get("lang")}
+            if not (c == 200 and r.get("voice") == ids["kokoro"] and r.get("lang") == "zh"): bad.append(f"Chinese with Supertonic chosen: {r}")
+        # Android's own voice: depends on the voice engine of the emulator image, so it is reported, not required here.
+        c, r = api("POST", "/voice/speak", {"text": VOICE_SENT["en"], "voice": "android", "lang": "en", "play": False}, timeout=120)
+        route["android_en"] = {"status": c, "voice": r.get("voice"), "audio_s": r.get("audio_s"), "message": r.get("message") or r.get("error")}
+        # Listening: Whisper finds the language by itself.
+        en = next((x for x in rows if x["voice"] == ids.get("supertonic") and x["lang"] == "en"), None)
+        auto = None
+        if en:
+            _, s1 = api("POST", "/voice/speak", {"text": VOICE_SENT["en"], "voice": ids["supertonic"], "lang": "en", "play": False}, timeout=600)
+            c, h = api("POST", "/voice/listen", {"path": s1.get("file", ""), "lang": ""}, timeout=600)
+            auto = {"status": c, "text": h.get("text"), "lang": h.get("lang"), "ms": h.get("ms")}
+            if c != 200 or vcer(vnorm(VOICE_SENT["en"], "en"), vnorm(h.get("text", ""), "en")) > 0.35: bad.append(f"language found by Whisper: {h}")
+        api("POST", "/voice/select", {"id": ids.get("supertonic", "android")})
+        failed_dl = [k for k, x in dl.items() if not x["ok"]]
+        if failed_dl: bad.append(f"downloads failed: {failed_dl}")
+        alive = sh(f"pidof {PKG}", check=False).strip() != ""
+        metrics["voice"] = {"downloads": dl, "spoken": rows, "routes": route, "listen_auto": auto}
+        per = {}
+        for x in rows: per.setdefault(x["voice"], []).append(x.get("rtf") or 0)
+        record("V50", "Voices and listening (v0.3.2): Supertonic 3, Kokoro and Pocket TTS download, speak every language each covers, and Whisper small writes each recording back; a voice that does not speak a language hands it on",
+               "each voice speaks each of its languages and Whisper hears it back with a character error rate of 0.35 or less (Hindi recorded only); Pocket chosen reads German through Supertonic 3; Supertonic chosen reads Chinese through Kokoro",
+               "downloads " + (", ".join("%s %s %s s" % (k, x["ok"], x["s"]) for k, x in dl.items()) or "already there") + "; " +
+               "; ".join(f"{x['voice']} {x['lang']} CER {x.get('cer')} RTF {x.get('rtf')}" for x in rows) +
+               f"; routes {route}; Whisper by itself: {auto}" + ("; problems: " + " | ".join(bad) if bad else "") + f"; running={alive}",
+               not bad and alive and bool(rows))
+    check("V50", "Voices and listening", "speak and hear back", v50)
+
+    # ---------------------------------------------------------------- V51 voice in the app (v0.3.2)
+    def v51():
+        def kb_off():
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""):
+                sh("input keyevent 4", check=False); time.sleep(1)
+        out, ev = {}, []
+        _, v = api("GET", "/voice")
+        ids = {m["engine"]: m["id"] for m in v["models"]}
+        sh(f"pm grant {PKG} android.permission.RECORD_AUDIO", check=False)
+        wake(); sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        sh(f"input tap {screen_size()[0] // 2} 10", check=False)
+        # Setup: the voice drop-down lists every voice and the listening model.
+        tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2); kb_off()
+        xml = seek("voice_menu", 14); tap_id(xml, "voice_menu"); time.sleep(1.5)
+        xml = seek("voice_item_" + ids["whisper"], 4)
+        out["menu_lists_all"] = all(f'resource-id="voice_item_{i}"' in xml for i in [ids.get("supertonic"), ids.get("kokoro"), ids.get("pocket"), "android", ids.get("whisper")])
+        ev.append(shot("51_voice_menu"))
+        xml = seek("voice_item_" + ids["supertonic"], 3); tap_id(xml, "voice_item_" + ids["supertonic"]); time.sleep(1.5)
+        xml = seek("voice_try_" + ids["supertonic"], 4)
+        out["try_button"] = f'resource-id="voice_try_{ids["supertonic"]}"' in xml
+        if out["try_button"]:
+            tap_id(xml, "voice_try_" + ids["supertonic"])
+            xml = wait_ui("voice_note", 120); xml = seek("voice_note", 2)
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="voice_note"', xml)
+            out["try_result"] = m.group(1) if m else None
+            out["try_spoke"] = bool(m and "Started speaking" in m.group(1))
+        ev.append(shot("51_voice_try"))
+        # Chat: the speaker icon reads an answer aloud; the microphone writes down what is said.
+        api("POST", "/chat", {"message": "Say hello in one short sentence.", "new": True, "max_tokens": 40}, timeout=1800)
+        sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        tap_id(wait_ui("tab_ask", 30), "tab_ask"); time.sleep(1); tap_id(wait_ui("tab_chat", 20), "tab_chat"); time.sleep(1.5)
+        xml = ui_dump()
+        if 'resource-id="mode_chat"' in xml: tap_id(xml, "mode_chat"); time.sleep(1)
+        xml = seek("chat_speak_0", 3)
+        out["speaker_icon"] = 'resource-id="chat_speak_0"' in xml
+        if out["speaker_icon"]:
+            tap_id(xml, "chat_speak_0"); spoke = None
+            for _ in range(30):
+                time.sleep(1); _, vv = api("GET", "/voice")
+                if vv.get("speaking"): spoke = vv["speaking"]; break
+            out["speaker_reads"] = spoke
+            ev.append(shot("51_chat_reading"))
+            for _ in range(60):
+                _, vv = api("GET", "/voice")
+                if not vv.get("speaking"): break
+                time.sleep(1)
+        xml = seek("chat_mic", 2)
+        out["mic_button"] = 'resource-id="chat_mic"' in xml and 'resource-id="chat_send"' in xml
+        mic = None
+        if out["mic_button"]:
+            tap_id(xml, "chat_mic"); time.sleep(2.5); xml = ui_dump()
+            if 'resource-id="chat_mic_row"' in xml:
+                ev.append(shot("51_mic_listening"))
+                tap_id(xml, "chat_mic_stop")
+                for _ in range(60):
+                    time.sleep(1); xml = ui_dump()
+                    if 'resource-id="chat_mic_row"' not in xml: break
+                mic = "recorded and written down" if 'resource-id="chat_mic_row"' not in xml else "still writing after 60 s"
+            else:
+                m = re.search(r'text="([^"]*(microphone|download)[^"]*)"', xml, re.I)
+                mic = "no recording: " + (m.group(1) if m else "nothing shown")
+        out["mic"] = mic
+        ev.append(shot("51_after_mic"))
+        # Compare: every voice on the phone reads the same text, with Play for each.
+        sh(f"input tap {screen_size()[0] // 2} 10", check=False)
+        tap_id(wait_ui("tab_compare", 20), "tab_compare"); time.sleep(2); kb_off()
+        xml = seek("voice_compare_run", 4); tap_id(xml, "voice_compare_run")
+        want = [i for i in [ids.get("supertonic"), ids.get("kokoro"), ids.get("pocket"), "android"] if i]
+        for _ in range(120):
+            time.sleep(2); xml = ui_dump()
+            if 'text="Reading..."' not in xml: break
+        found = set(re.findall(r'resource-id="voice_row_([^"]+)"', seek("voice_row_android", 4) + ui_dump()))
+        out["compare_rows"] = sorted(found)
+        out["compare_all"] = all(i in found for i in want[:3])
+        ev.append(shot("51_voice_compare"))
+        # Remove from the drop-down: Pocket TTS leaves the phone, and its Download button comes back.
+        tap_id(wait_ui("tab_setup", 20), "tab_setup"); time.sleep(2); kb_off()
+        xml = seek("voice_menu", 14); tap_id(xml, "voice_menu"); time.sleep(1.5)
+        xml = seek("voice_item_" + ids["pocket"], 4); tap_id(xml, "voice_item_" + ids["pocket"]); time.sleep(1.5)
+        xml = seek("voice_remove_" + ids["pocket"], 4)
+        if f'resource-id="voice_remove_{ids["pocket"]}"' in xml:
+            tap_id(xml, "voice_remove_" + ids["pocket"]); time.sleep(2)
+            _, vv = api("GET", "/voice")
+            out["removed"] = not {m["id"]: m for m in vv["models"]}[ids["pocket"]]["installed"]
+            xml = seek("voice_download_" + ids["pocket"], 3)
+            out["download_back"] = f'resource-id="voice_download_{ids["pocket"]}"' in xml
+        ev.append(shot("51_voice_removed"))
+        out["running"] = sh(f"pidof {PKG}", check=False).strip() != ""
+        metrics["voice_ui"] = out
+        keys = ["menu_lists_all", "try_spoke", "speaker_icon", "speaker_reads", "mic_button", "compare_all", "removed", "download_back", "running"]
+        record("V51", "Voice in the app (v0.3.2): a drop-down in Setup lists the voices and the listening model with Download, Try and Remove; a speaker icon under each answer; a microphone beside the message box; Compare reads the same text with every voice",
+               "every entry in the drop-down; Try speaks; the speaker icon reads the answer; the microphone button is there; Compare lists a row for each voice; Remove takes Pocket TTS off the phone and offers Download again",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; try: {out.get('try_result')!r}; microphone on the emulator: {mic}; compare rows {out.get('compare_rows')}",
+               all(out.get(k) for k in keys), ev)
+    check("V51", "Voice in the app", "drop-down, speaker, microphone, compare, remove", v51)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.

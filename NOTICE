@@ -9,9 +9,10 @@ Apache PDFBox via pdfbox-android (Tom Roush), Apache License 2.0.
 jsoup (Jonathan Hedley), MIT License.
 NanoHTTPD, BSD 3-Clause License.
 org.json (JSON-java), Public Domain.
+sherpa-onnx (k2-fsa, Next-gen Kaldi), Apache License 2.0, release 2.0.4 (static ONNX Runtime build).
 AndroidX and Jetpack Compose (Google), Apache License 2.0.
 Inter typeface (Rasmus Andersson), SIL Open Font License 1.1 (docs/licenses/Inter-OFL.txt), bundled as app/android/src/main/res/font/inter.ttf.
-Material Icons (Google), Apache License 2.0; fifteen outlined icons copied as vector drawables (ic_*.xml).
+Material Icons (Google), Apache License 2.0; eighteen outlined icons copied as vector drawables (ic_*.xml).
 
 Models, downloaded at run time and not distributed with this app:
 sentence-transformers/all-MiniLM-L6-v2, Apache License 2.0 (ONNX export by Xenova).
@@ -19,5 +20,6 @@ openai/clip-vit-base-patch32, MIT License (ONNX export by Xenova).
 PaddlePaddle PP-OCRv5 mobile text detection and recognition (PaddleOCR authors), Apache License 2.0, official ONNX files.
 Qwen/Qwen3.5-4B (Alibaba Cloud Qwen team), Apache License 2.0; GGUF Q4_K_M and image part (mmproj F16) converted by Unsloth; optional, downloaded only when the person chooses.
 Qwen/Qwen2.5-1.5B-Instruct and Qwen/Qwen2.5-0.5B-Instruct (Alibaba Cloud Qwen team), Apache License 2.0, official GGUF Q4_K_M files; optional, downloaded only when the person chooses.
+Voices and speech to text, optional, downloaded only when the person chooses (sherpa-onnx exports on Hugging Face, pinned): Supertonic 3 (Supertone), OpenRAIL-M; Kokoro v1.1 (hexgrad), Apache License 2.0; Pocket TTS (Kyutai), CC BY 4.0 for the weights; Whisper small (OpenAI), MIT License. Each model's LICENSE file is downloaded with it.
 
 Test dataset (tools/dataset) uses Wikimedia Commons photos and F-Droid apps under their own licenses, listed in the generated ATTRIBUTION.md; none of it is shipped in the app.

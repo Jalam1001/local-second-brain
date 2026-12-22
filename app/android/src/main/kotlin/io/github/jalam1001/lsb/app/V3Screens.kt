@@ -203,7 +203,7 @@ private fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onCli
  */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled: Boolean, onCopy: () -> Unit, onCopyQuestion: () -> Unit,
+private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled: Boolean, speaking: Boolean, onSpeak: () -> Unit, onCopy: () -> Unit, onCopyQuestion: () -> Unit,
                           onShare: () -> Unit, onRetry: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
     val hasText = m.reply.isNotBlank()
@@ -218,6 +218,7 @@ private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled:
             }
         }
         if (last) ActionIcon(R.drawable.ic_retry, if (m.kind == "text") "Read the text again" else "Write the answer again", "chat_retry_$i", enabled, onRetry)
+        if (hasText) ActionIcon(if (speaking) R.drawable.ic_stop else R.drawable.ic_speak, if (speaking) "Stop reading" else "Read aloud", "chat_speak_$i", true, onSpeak)
         if (hasText) ActionIcon(R.drawable.ic_share, "Share", "chat_share_$i", true, onShare)
         Box {
             IconButton(onClick = { menu = true }, modifier = Modifier.size(40.dp).testTag("chat_more_$i")) {
@@ -257,6 +258,20 @@ private fun ChatPane() {
     var messages by remember { mutableStateOf(app.chat.messages) }
     var reading by remember { mutableStateOf(false) }
     var retrying by remember { mutableStateOf(false) }
+    // Voice (v0.3.2): which answer is being read aloud, the microphone, and a line on who read it.
+    var speakingIdx by remember { mutableStateOf<Int?>(null) }
+    var voiceNote by remember { mutableStateOf<String?>(null) }
+    var micState by remember { mutableStateOf("off") }   // off, recording, writing
+    var micHandle by remember { mutableStateOf<VoiceManager.RecordingHandle?>(null) }
+    var micTick by remember { mutableIntStateOf(0) }
+    fun startMic() {
+        if (!app.voice.listenerReady()) { problem = "To speak your question, download ${io.github.jalam1001.lsb.voice.VoiceCatalog.listener.displayName} in Setup, Voice."; return }
+        runCatching { micHandle = app.voice.record(); micState = "recording"; problem = null }.onFailure { problem = it.message ?: it.toString() }
+    }
+    val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) startMic() else problem = "The microphone needs your permission. You can allow it in Android's settings for this app."
+    }
+    LaunchedEffect(micState) { while (micState == "recording") { kotlinx.coroutines.delay(200); micTick++ } }
     val context = LocalContext.current
     val model = LlmCatalog.byId(app.llm.selectedId)
     val scroll = rememberScrollState()
@@ -314,7 +329,19 @@ private fun ChatPane() {
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                 }
                 val last = i == messages.lastIndex
-                AnswerActions(m, i, last, enabled = !busy,
+                AnswerActions(m, i, last, enabled = !busy, speaking = speakingIdx == i,
+                    onSpeak = {
+                        if (speakingIdx == i) { app.voice.stop(); speakingIdx = null }
+                        else {
+                            app.voice.stop(); speakingIdx = i; voiceNote = null
+                            scope.launch {
+                                val r = runCatching { withContext(Dispatchers.IO) { app.voice.speak(io.github.jalam1001.lsb.voice.VoiceText.forSpeech(m.reply)) } }
+                                voiceNote = r.fold({ v -> if (v.fellBackFrom != null) "Read by ${io.github.jalam1001.lsb.voice.VoiceCatalog.displayName(v.voice)}: ${v.reason}." else null },
+                                    { "Could not read it aloud: ${it.message}" })
+                                if (speakingIdx == i) speakingIdx = null
+                            }
+                        }
+                    },
                     onCopy = { clipboard.setText(AnnotatedString(m.reply)) },
                     onCopyQuestion = { clipboard.setText(AnnotatedString(m.user)) },
                     onShare = {
@@ -353,11 +380,37 @@ private fun ChatPane() {
                 }
             }
             error?.let { Notice(it, error = true) }
+            voiceNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("chat_voice_note")) }
         }
         // The message box stays at the bottom, with the paper clip and the send button beside it.
         Surface(color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 problem?.let { Notice(it, error = true) }
+                if (micState != "off") Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.secondaryContainer)
+                    .padding(horizontal = 14.dp, vertical = 6.dp).testTag("chat_mic_row"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (micState == "recording") {
+                        Box(Modifier.size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.error))
+                        val secs = (micHandle?.seconds ?: 0.0).also { micTick }
+                        Text(String.format(Locale.US, "Listening %d:%02d", secs.toInt() / 60, secs.toInt() % 60), style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer)
+                        LinearProgressIndicator(progress = { (app.voice.level * 3f).coerceIn(0f, 1f).also { micTick } }, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { app.voice.stopRecording(); micState = "off"; micHandle = null }, modifier = Modifier.testTag("chat_mic_cancel")) { Text("Cancel") }
+                        FilledTonalButton(onClick = {
+                            val h = micHandle ?: return@FilledTonalButton
+                            app.voice.stopRecording(); micState = "writing"
+                            scope.launch {
+                                val r = runCatching { withContext(Dispatchers.IO) { app.voice.listen(h.samples(), h.rate) } }
+                                r.onSuccess { heard -> if (heard.text.isBlank()) problem = "Nothing was heard. Try again a little closer to the phone."
+                                    else text = (text.trim() + " " + heard.text).trim() }
+                                 .onFailure { problem = it.message ?: it.toString() }
+                                micState = "off"; micHandle = null
+                            }
+                        }, modifier = Modifier.testTag("chat_mic_stop")) { Text("Done") }
+                    } else {
+                        CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                        Text("Writing down what you said...", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    }
+                }
                 att?.let { a ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(Modifier.weight(1f, fill = false)) { AttachedChip(a) { att = null } }
@@ -382,7 +435,13 @@ private fun ChatPane() {
                         modifier = Modifier.weight(1f).testTag("chat_input"),
                         colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
                             disabledContainerColor = Color.Transparent, focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
-                    if (!busy) FilledIconButton(enabled = text.isNotBlank(), modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_send"), onClick = {
+                    if (!busy && text.isBlank() && micState == "off") IconButton(onClick = {
+                        if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) startMic()
+                        else micPermission.launch(android.Manifest.permission.RECORD_AUDIO)
+                    }, modifier = Modifier.padding(vertical = 4.dp).size(48.dp).testTag("chat_mic")) {
+                        Icon(painterResource(R.drawable.ic_mic), contentDescription = "Speak your message", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (!busy) FilledIconButton(enabled = text.isNotBlank() && micState == "off", modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_send"), onClick = {
                         val q = text.trim(); val a = att
                         busy = true; partial = ""; pendingQuestion = q; pendingAttachment = a?.name; error = null; text = ""
                         scope.launch {

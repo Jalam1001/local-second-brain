@@ -34,6 +34,8 @@ class LsbApp : Application() {
     lateinit var settings: Settings; private set
     lateinit var models: ModelManager; private set
     lateinit var llm: LlmManager; private set
+    /** Voice in and out (v0.3.2). */
+    lateinit var voice: VoiceManager; private set
     lateinit var brain: SecondBrain; private set
     /** The test bench that compares answer models on this device. */
     val bench by lazy { BenchRunner(this) }
@@ -52,6 +54,7 @@ class LsbApp : Application() {
         models = ModelManager(File(filesDir, "models"), ModelCache(File(filesDir, "models"), { sharedModels("search") }, record))
         llm = LlmManager(this, ModelCache(File(filesDir, "llm"), { sharedModels("answer") }, record))
         llm.loadAdded()
+        voice = VoiceManager(this, ModelCache(File(filesDir, "voice"), { sharedModels("voice") }, record))
         val store = SqlIndexStore(AndroidSqlDb(this))
         extractors = listOf(
             TextExtractor(PdfBoxReader(this), AndroidPdfPageRenderer) { models.textReader() },

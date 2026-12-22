@@ -717,6 +717,7 @@ private fun SetupScreen() {
         }
         PhoneAdviceCard(app, tick)
         SectionCard("Answer model (optional)") { AnswerModelSection(app, tick) }
+        SectionCard("Voice (optional)") { VoiceSection(app, tick) }
         HuggingFaceCard(app, tick)
         // For people who script the app: folded away until opened.
         var apiOpen by rememberSaveable { mutableStateOf(false) }
@@ -866,6 +867,7 @@ private fun CompareScreen() {
     val report = remember(reportId, refresh, st.running) { reportId?.let { app.bench.read(it) } }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+      VoiceCompareCard(app)
       SectionCard("Compare models", "Every chosen model answers the same questions from the same search results and describes the same pictures; translation models only translate. Time, speed and memory are measured on this phone; you rate the answers. Results are kept in ${app.bench.dir().absolutePath}.") {
         if (installed.isEmpty()) Notice("Install answer models in Setup first.", error = true)
         installed.forEach { m ->
