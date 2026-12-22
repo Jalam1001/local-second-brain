@@ -121,6 +121,27 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
             .also { messages = messages + it }
     }
 
+    /** Takes the message at [index] and every one after it out of the chat (Delete, and Edit question on the last turn). */
+    fun removeFrom(index: Int) { if (index in messages.indices) messages = messages.take(index) }
+
+    /** The attachment of message [m] again, if its file is still there (for Retry and Edit question). */
+    fun attachmentOf(m: Message): Attachment? = m.attachmentPath?.let { File(it) }?.takeIf { it.isFile }?.let { attachment(it, m.attachment ?: it.name) }
+
+    /**
+     * Retry, as other chat apps offer it: the last answer is written again for the same question and attachment,
+     * or the text of the attachment is read again. The new message takes the old one's place.
+     */
+    fun retryLast(maxTokens: Int = 512, onText: ((String) -> Unit)? = null): Message {
+        val last = messages.lastOrNull() ?: throw IllegalStateException("There is nothing to retry yet.")
+        val a = attachmentOf(last)
+        if (last.attachmentPath != null && a == null) throw IllegalStateException("${last.attachment ?: "The attached file"} is no longer on this phone; attach it again.")
+        val before = messages
+        messages = messages.dropLast(1)
+        return try {
+            if (last.kind == "text") readIntoChat(a!!) else send(last.user, a, maxTokens, onText)
+        } catch (e: Throwable) { messages = before; throw e }
+    }
+
     /** Translates [text] (or, when blank, the text of [attachment]) with the chosen translation model. */
     fun translate(text: String, attachment: Attachment?, from: Translator.Language?, to: Translator.Language, modelId: String? = null,
                   onText: ((String) -> Unit)? = null): Pair<Translator.Result?, String?> {

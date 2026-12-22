@@ -1,5 +1,6 @@
 package io.github.jalam1001.lsb.app
 
+import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,6 +17,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
@@ -185,6 +187,55 @@ private fun ModelBubble(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+@Composable
+private fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onClick: () -> Unit) {
+    val tint = MaterialTheme.colorScheme.onSurfaceVariant
+    IconButton(onClick = onClick, enabled = on, modifier = Modifier.size(40.dp).testTag(tag)) {
+        Icon(painterResource(icon), contentDescription = label, tint = if (on) tint else tint.copy(alpha = 0.38f), modifier = Modifier.size(18.dp))
+    }
+}
+
+/**
+ * The row of small icons under an answer, as in other chat apps: Copy, Retry (last answer only), Share, and a More menu
+ * with the less-used actions. The speed and time of the answer sit at the end of the row in small type.
+ */
+@Composable
+private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled: Boolean, onCopy: () -> Unit, onCopyQuestion: () -> Unit,
+                          onShare: () -> Unit, onRetry: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
+    val tint = MaterialTheme.colorScheme.onSurfaceVariant
+    val hasText = m.reply.isNotBlank()
+    var copied by remember { mutableStateOf(false) }
+    LaunchedEffect(copied) { if (copied) { kotlinx.coroutines.delay(1500); copied = false } }
+    var menu by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(start = 36.dp).offset(y = (-8).dp), verticalAlignment = Alignment.CenterVertically) {
+        if (hasText) {
+            IconButton(onClick = { onCopy(); copied = true }, modifier = Modifier.size(40.dp).testTag("chat_copy_$i")) {
+                if (copied) Icon(Icons.Filled.Check, contentDescription = "Copied", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                else Icon(painterResource(R.drawable.ic_copy), contentDescription = if (m.kind == "text") "Copy the text" else "Copy the answer", tint = tint, modifier = Modifier.size(18.dp))
+            }
+        }
+        if (last) ActionIcon(R.drawable.ic_retry, if (m.kind == "text") "Read the text again" else "Write the answer again", "chat_retry_$i", enabled, onRetry)
+        if (hasText) ActionIcon(R.drawable.ic_share, "Share", "chat_share_$i", true, onShare)
+        Box {
+            IconButton(onClick = { menu = true }, modifier = Modifier.size(40.dp).testTag("chat_more_$i")) {
+                Icon(Icons.Filled.MoreVert, contentDescription = "More actions", tint = tint, modifier = Modifier.size(18.dp))
+            }
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                if (m.kind != "text") DropdownMenuItem(text = { Text("Copy the question") }, modifier = Modifier.testTag("chat_copy_question"),
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_copy), contentDescription = null) }, onClick = { menu = false; onCopyQuestion() })
+                if (last && m.kind != "text") DropdownMenuItem(text = { Text("Edit the question") }, enabled = enabled, modifier = Modifier.testTag("chat_edit"),
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_edit), contentDescription = null) }, onClick = { menu = false; onEdit() })
+                DropdownMenuItem(text = { Text(if (last) "Delete this answer" else "Delete this and later messages") }, enabled = enabled, modifier = Modifier.testTag("chat_delete"),
+                    leadingIcon = { Icon(painterResource(R.drawable.ic_delete), contentDescription = null) }, onClick = { menu = false; onDelete() })
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        val meta = if (m.tokensPerSecond > 0) String.format(Locale.US, "%.1f tokens/s, %.0f s", m.tokensPerSecond, m.millis / 1000.0)
+            else if (m.kind == "text" && m.millis > 0) String.format(Locale.US, "%.1f s", m.millis / 1000.0) else ""
+        if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1, modifier = Modifier.padding(end = 28.dp))
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChatPane() {
@@ -200,6 +251,8 @@ private fun ChatPane() {
     var problem by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf(app.chat.messages) }
     var reading by remember { mutableStateOf(false) }
+    var retrying by remember { mutableStateOf(false) }
+    val context = LocalContext.current
     val model = LlmCatalog.byId(app.llm.selectedId)
     val scroll = rememberScrollState()
     val codeBg = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -232,7 +285,7 @@ private fun ChatPane() {
                 Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     BrandTile(64.dp)
                     Text("Chat on this phone", style = MaterialTheme.typography.titleLarge)
-                    Text("Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap Read text to see the words in it. Everything stays on this phone.",
+                    Text("Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap OCR to see the words in it. Everything stays on this phone.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 6.dp)) {
                         listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note").forEach { idea ->
@@ -241,7 +294,9 @@ private fun ChatPane() {
                     }
                 }
             }
-            messages.forEachIndexed { i, m ->
+            // While an answer is written again, the old one leaves the screen; it comes back if the retry fails.
+            val shown = if (busy && retrying) messages.dropLast(1) else messages
+            shown.forEachIndexed { i, m ->
                 UserBubble(m.user, m.attachment)
                 ModelBubble {
                     // Text read from the attachment (OCR or the document's own text): marked as such, since no model wrote it.
@@ -250,16 +305,28 @@ private fun ChatPane() {
                     if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("chat_note_$i"))
                     else if (m.kind == "text") SelectionContainer { Text(m.reply, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (m.tokensPerSecond > 0) String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0)
-                            else if (m.kind == "text") String.format(Locale.US, "%.1f s", m.millis / 1000.0) else "",
-                            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
-                        // Copy the whole reply, as other chat apps offer.
-                        if (m.reply.isNotBlank()) IconButton(onClick = { clipboard.setText(AnnotatedString(m.reply)) }, modifier = Modifier.size(36.dp)) {
-                            Icon(painterResource(R.drawable.ic_copy), contentDescription = "Copy reply", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
-                        }
-                    }
                 }
+                val last = i == messages.lastIndex
+                AnswerActions(m, i, last, enabled = !busy,
+                    onCopy = { clipboard.setText(AnnotatedString(m.reply)) },
+                    onCopyQuestion = { clipboard.setText(AnnotatedString(m.user)) },
+                    onShare = {
+                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, m.reply)
+                        runCatching { context.startActivity(Intent.createChooser(send, if (m.kind == "text") "Share the text" else "Share the answer").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                            .onFailure { error = "Nothing on this phone can take shared text." }
+                    },
+                    onRetry = {
+                        busy = true; retrying = true; reading = m.kind == "text"; partial = ""; pendingQuestion = m.user; pendingAttachment = m.attachment; error = null
+                        scope.launch {
+                            runCatching { withContext(Dispatchers.IO) { app.chat.retryLast { so -> partial = so } } }.onFailure { error = it.message ?: it.toString() }
+                            messages = app.chat.messages; busy = false; retrying = false; reading = false
+                        }
+                    },
+                    onEdit = {
+                        // The question goes back into the message box, with its attachment, and this turn leaves the chat.
+                        text = m.user; att = app.chat.attachmentOf(m); app.chat.removeFrom(i); messages = app.chat.messages
+                    },
+                    onDelete = { app.chat.removeFrom(i); messages = app.chat.messages })
             }
             if (!busy && messages.lastOrNull()?.let { it.kind == "text" && it.note == null } == true) {
                 // The next question is about the text just read; a tap only fills in the message.
@@ -290,13 +357,13 @@ private fun ChatPane() {
                         // OCR in the chat: the text of the picture or PDF is read on the phone (PP-OCRv5 for pictures and
                         // scanned pages) and shown as a message; questions after it are about that text.
                         FilledTonalButton(enabled = !busy, onClick = {
-                            busy = true; reading = true; partial = ""; pendingQuestion = "Read the text in ${a.name}"; pendingAttachment = a.name; error = null
+                            busy = true; retrying = false; reading = true; partial = ""; pendingQuestion = "Read the text in ${a.name}"; pendingAttachment = a.name; error = null
                             scope.launch {
                                 runCatching { withContext(Dispatchers.IO) { app.chat.readIntoChat(a) } }.onSuccess { att = null }.onFailure { error = it.message ?: it.toString() }
                                 messages = app.chat.messages; busy = false; reading = false
                             }
                         }, modifier = Modifier.testTag("chat_read")) {
-                            Icon(painterResource(R.drawable.ic_scan_text), contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Read text")
+                            Icon(painterResource(R.drawable.ic_scan_text), contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("OCR")
                         }
                     }
                 }

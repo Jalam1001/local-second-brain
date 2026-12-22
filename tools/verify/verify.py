@@ -1300,6 +1300,102 @@ def main():
                not bad and follow_ok and ui_ok and answer_shown, ev)
     check("V48", "OCR in the chat", "reads and answers", v48)
 
+    # ---------------------------------------------------------------- V49 icons under each answer (v0.3.1 phone test)
+    def v49():
+        def kb_off():
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""):
+                sh("input keyevent 4", check=False); time.sleep(1)
+        def find(rid, tries=4):
+            # Looks below first, then above (the newest message is at the bottom).
+            xml = ui_dump()
+            if f'resource-id="{rid}"' in xml: return xml
+            w, h = screen_size()
+            for _ in range(tries):
+                sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.65)} 400", check=False); time.sleep(1); xml = ui_dump()
+                if f'resource-id="{rid}"' in xml: return xml
+            return seek(rid, tries)
+        def text_of(xml, rid):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return m.group(1) if m else None
+        def wait_answer(seconds=900):
+            # The answer is done when the send button is back and the second answer is on screen.
+            end = time.time() + seconds
+            while time.time() < end:
+                time.sleep(5); xml = ui_dump()
+                if 'resource-id="chat_stop"' not in xml and 'resource-id="chat_partial"' not in xml:
+                    xml = seek("chat_reply_1", 3)
+                    if 'resource-id="chat_reply_1"' in xml or 'resource-id="chat_note_1"' in xml: return xml
+            return ui_dump()
+        out, ev = {}, []
+        # API: Retry writes the last answer again for the same question; for read text it reads the text again.
+        st, a = api("POST", "/chat", {"message": "Name one colour. Answer with one word.", "new": True, "max_tokens": 20}, timeout=1800)
+        st2, r = api("POST", "/chat/retry", {"max_tokens": 20}, timeout=1800)
+        out["api_retry_answer"] = st2 == 200 and r.get("same_question") is True and r.get("turns") == 1 and r.get("kind") == "answer" and bool(r.get("reply", "").strip() or r.get("note"))
+        shot_file = "Pictures/Screenshots/Screenshot_20240409_183015.png"
+        api("POST", "/chat/read", {"path": f"{DEV_ROOT}/{shot_file}", "new": True}, timeout=600)
+        st3, t = api("POST", "/chat/retry", {}, timeout=600)
+        out["api_retry_text"] = st3 == 200 and t.get("kind") == "text" and t.get("turns") == 1 and "riverside" in t.get("reply", "").lower()
+        # The app: the read text, then a question about it, as in V48.
+        api("POST", "/chat", {"message": "Does this text mention Riverside? Answer yes or no.", "max_tokens": 40}, timeout=1800)
+        wake(); sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        sh(f"input tap {screen_size()[0] // 2} 10", check=False)   # back in touch mode after the wake keys
+        tap_id(wait_ui("tab_ask", 60), "tab_ask"); time.sleep(1)
+        tap_id(wait_ui("tab_chat", 20), "tab_chat"); time.sleep(1.5)
+        xml = ui_dump()
+        if 'resource-id="mode_chat"' in xml: tap_id(xml, "mode_chat"); time.sleep(1)
+        xml = seek("chat_more_1", 3)
+        last_row = all(f'resource-id="{t}"' in xml for t in ("chat_copy_1", "chat_retry_1", "chat_share_1", "chat_more_1"))
+        xml = find("chat_more_0")
+        first_row = all(f'resource-id="{t}"' in xml for t in ("chat_copy_0", "chat_share_0", "chat_more_0")) and 'resource-id="chat_retry_0"' not in xml
+        out["icons"] = last_row and first_row
+        ev.append(shot("49_chat_icons"))
+        # Copy: the read text is copied, then pasted into the message box.
+        tap_id(xml, "chat_copy_0"); time.sleep(1)
+        xml = seek("chat_input", 2); tap_id(xml, "chat_input"); time.sleep(1)
+        sh("input keyevent 279", check=False); time.sleep(1.5)
+        pasted = text_of(ui_dump(), "chat_input") or ""
+        out["copy_pastes_text"] = "riverside" in pasted.lower() and "k7q42" in pasted.lower()
+        kb_off(); sh(f"input tap {screen_size()[0] // 2} 10", check=False); time.sleep(0.5)
+        # Share: Android's share sheet opens with the answer; Back returns to the app.
+        xml = seek("chat_share_1", 3); tap_id(xml, "chat_share_1"); time.sleep(3)
+        focus = sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", check=False) or ""
+        out["share_sheet"] = any(k in focus for k in ("Chooser", "intentresolver", "Resolver"))
+        ev.append(shot("49_share_sheet"))
+        sh("input keyevent 4", check=False); time.sleep(2); sh(f"input tap {screen_size()[0] // 2} 10", check=False); time.sleep(0.5)
+        out["back_in_app"] = PKG in (sh("dumpsys window | grep mCurrentFocus", check=False) or "")
+        # More: the less-used actions wait in a menu.
+        xml = seek("chat_more_1", 3); tap_id(xml, "chat_more_1"); time.sleep(1.5); xml = ui_dump()
+        out["more_menu"] = all(f'resource-id="{t}"' in xml for t in ("chat_copy_question", "chat_edit", "chat_delete"))
+        ev.append(shot("49_more_menu"))
+        # Edit the question: it goes back into the message box and the answer leaves the chat; sending it again answers it.
+        tap_id(xml, "chat_edit"); time.sleep(1.5); xml = ui_dump()
+        q = text_of(xml, "chat_input") or ""
+        out["edit_puts_question_back"] = "riverside" in q.lower() and 'resource-id="chat_reply_1"' not in xml
+        kb_off()
+        tap_id(seek("chat_send", 2), "chat_send")
+        xml = wait_answer()
+        out["sent_again"] = 'resource-id="chat_reply_1"' in xml
+        # Retry: the last answer is written again and takes the old one's place.
+        xml = seek("chat_retry_1", 3); tap_id(xml, "chat_retry_1"); time.sleep(3)
+        during = ui_dump(); busy_seen = 'resource-id="chat_stop"' in during or 'resource-id="chat_partial"' in during
+        xml = wait_answer()
+        retried = text_of(xml, "chat_reply_1")
+        out["retry"] = bool(retried) and 'resource-id="chat_reply_2"' not in xml and 'resource-id="chat_retry_1"' in seek("chat_retry_1", 2)
+        out["retry_busy_seen"] = busy_seen
+        ev.append(shot("49_after_retry"))
+        # Delete: the last answer leaves the chat; the read text stays.
+        xml = seek("chat_more_1", 3); tap_id(xml, "chat_more_1"); time.sleep(1.5); tap_id(ui_dump(), "chat_delete"); time.sleep(1.5)
+        xml = ui_dump()
+        out["delete"] = 'resource-id="chat_reply_1"' not in xml and 'resource-id="chat_reply_0"' in find("chat_reply_0")
+        out["running"] = sh(f"pidof {PKG}", check=False).strip() != ""
+        ev.append(shot("49_after_delete"))
+        metrics["chat_actions"] = {**out, "pasted": pasted[:120], "retried_reply": (retried or "")[:80]}
+        keys = ("api_retry_answer", "api_retry_text", "icons", "copy_pastes_text", "share_sheet", "back_in_app", "more_menu", "edit_puts_question_back", "sent_again", "retry", "delete", "running")
+        record("V49", "Small icons under each answer in the chat: Copy, Retry, Share, and More with Copy the question, Edit the question and Delete",
+               "icons under every answer (Retry on the last only); Copy pastes back the same text; Share opens Android's share sheet; Edit puts the question back and sending it answers again; Retry writes the last answer again in its place; Delete removes it; Retry by the REST API works for answers and for read text",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; pasted {pasted[:50]!r}", all(out.get(k) for k in keys), ev)
+    check("V49", "Icons under each answer", "copy, retry, share, edit, delete", v49)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.

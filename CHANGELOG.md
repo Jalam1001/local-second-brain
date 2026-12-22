@@ -2,9 +2,11 @@
 
 ## 0.3.1 (not released yet)
 
-OCR in the chat (asked for by the tester on Dec 21): attach a picture or a PDF in the Chat tab and tap Read text. The text is read on the phone, by PP-OCRv5 for pictures and scanned pages and from the document's own text otherwise, and shown as a message marked as text read on the phone, not written by a model, with how many lines and how long it took, and a copy button. A question after it is about that text: the answer model gets the text as the document, cut to fit. REST API: POST /chat/read {"path": ...}.
+OCR in the chat (asked for by the tester on Dec 21): attach a picture or a PDF in the Chat tab and tap OCR (the button was first called Read text; renamed at the tester's request on Dec 22). The text is read on the phone, by PP-OCRv5 for pictures and scanned pages and from the document's own text otherwise, and shown as a message marked as text read on the phone, not written by a model, with how many lines and how long it took. A question after it is about that text: the answer model gets the text as the document, cut to fit. REST API: POST /chat/read {"path": ...}.
 
 Type with contrast (the tester asked for "some regular, some smaller to make screen more expressive"): reading text is 16 sp, secondary lines 14 sp, captions and labels 11 to 12.5 sp, titles 16 to 22 sp in SemiBold, close to Material 3's own scale; tab names are 12 sp on every phone.
+
+Small icons under each answer in the chat, as in other chat apps (asked for by the tester on Dec 22): Copy, Retry (the last answer is written again for the same question and attachment, or the text is read again, and takes the old one's place), Share (Android's share sheet), and More, with Copy the question, Edit the question (the last question goes back into the message box with its attachment) and Delete. The speed and time of the answer moved to the end of that row in small type. REST API: POST /chat/retry.
 
 Fewer details on screen (the tester: "You can hide some details in a drop down menu"): a card's long explanation shows two lines and opens with More; the index's detailed counts open with Details.
 

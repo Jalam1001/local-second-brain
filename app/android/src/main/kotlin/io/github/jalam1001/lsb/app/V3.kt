@@ -93,6 +93,14 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
             .put("tokens_per_s", m.tokensPerSecond).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL).put("turns", app.chat.messages.size)
             .put("kind", m.kind).put("about_read_text", att == null && app.chat.messages.dropLast(1).lastOrNull()?.kind == "text"))
     }
+    // Retry (v0.3.1): the last answer written again, or the text read again; it takes the old message's place.
+    path == "/chat/retry" && method == "POST" -> {
+        val before = app.chat.messages.lastOrNull()
+        val m = app.chat.retryLast(body?.optInt("max_tokens", 512) ?: 512)
+        ApiServer.ApiResponse(200, JSONObject().put("reply", m.reply).put("kind", m.kind).put("note", m.note ?: JSONObject.NULL)
+            .put("question", m.user).put("same_question", before?.user == m.user).put("attachment", m.attachment ?: JSONObject.NULL)
+            .put("ms", m.millis).put("turns", app.chat.messages.size))
+    }
     path == "/chat/reset" && method == "POST" -> { app.chat.reset(); ApiServer.ApiResponse(200, JSONObject().put("reset", true)) }
     // OCR in the chat (v0.3.1): the text of a picture (PP-OCRv5) or a document (its text, scanned pages by OCR) as a chat message.
     path == "/chat/read" && method == "POST" -> {
