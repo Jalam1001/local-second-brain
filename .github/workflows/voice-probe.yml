@@ -25,6 +25,8 @@ jobs:
         run: python tools/voice-probe/probe.py tools/voice-probe/results
       - name: Single-file pins
         run: python tools/voice-probe/pins.py tools/voice-probe/results
+      - name: Hugging Face mirrors
+        run: python tools/voice-probe/hfsearch.py tools/voice-probe/results
       - name: Commit results
         if: always()
         run: |
