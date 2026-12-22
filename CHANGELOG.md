@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 (not released yet)
+## 0.3.1 (2026-12-22)
 
 OCR in the chat (asked for by the tester on Dec 21): attach a picture or a PDF in the Chat tab and tap OCR (the button was first called Read text; renamed at the tester's request on Dec 22). The text is read on the phone, by PP-OCRv5 for pictures and scanned pages and from the document's own text otherwise, and shown as a message marked as text read on the phone, not written by a model, with how many lines and how long it took. A question after it is about that text: the answer model gets the text as the document, cut to fit. REST API: POST /chat/read {"path": ...}.
 

@@ -13,7 +13,7 @@ v0.3.0, asked for by the tester on Dec 20, released Dec 21 with a new look for p
 - Translator, beside the chat: translate typed text, or the text in an attached picture or PDF (read by OCR first), with the answer model on the phone. A from/to picker, with the source language detected. Languages, chosen by the tester on Dec 20: English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean; each is tested and reported, Arabic shown right to left.
 - Searching Hugging Face sends the search words to Hugging Face; it happens only when you search.
 
-Next after v0.3.0: OCR as a function in the chat (asked for by the tester on Dec 21). Then, queued by the tester (Dec 19):
+v0.3.1, released Dec 22: OCR as a function in the chat (asked for by the tester on Dec 21), icons under each answer (Copy, Retry, Share) and type with more contrast. Next, queued by the tester (Dec 19):
 - Tencent WeMM-Embedding-Omni (0.9B, GGUF published) as one search model for text, pictures and documents, later audio and video, in place of CLIP plus MiniLM. Before adopting it: check the model files' licence, the download size and the speed on a phone, and compare it in the Compare tab against the current models on the tester's own questions.
 - Rose search on the tester's phone (Dec 20): files that contain the word "rose" still came up on the picture-only build. Find out whether the question used a picture word or the Pictures filter, reproduce it on his files, and fix it.
 - sqlite-vector (sqliteai) for quantized vector search inside SQLite as the index grows. Before adopting it: check its licence (LICENSE.md) and measure search time and index size against the current search on the same files.

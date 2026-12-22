@@ -1,5 +1,15 @@
 # Real-device results
 
+## v0.3.1
+
+Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-22. Hardware results, not emulator results.
+
+PASS, OCR in the chat, with the test build of commit 8df23a1 (90,593,022 bytes, SHA-256 a5d579803d6cbaafd22bccad01907918db4fc74c7a26a2b5408ad4d1a34001f0): a busy poster picture attached through Android's file picker and read with the button then called Read text; the whole text came back in reading order with a few small misreads ("possibities", "fronteed", "AIl", "smalle.chips"). The tester's words: "I tested ocr image to text. That works." A follow-up question about the read text on the phone is not recorded.
+
+PASS, the icons under each answer and the button renamed OCR, with the test build of commit cade14d (90,628,202 bytes, SHA-256 c0dcf59a4854bf97bcfb8db129b8f958e8d575d89197d71e7a3a452982ffe7f5): the tester's words: "I think we good. Can we go for release". Which icons were tried one by one is not recorded; all of them are checked on the emulator (V49).
+
+NOT TESTED on hardware: Galaxy Tab A9, Galaxy S26.
+
 ## v0.3.0
 
 Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-21, with the v0.3.0 test build (90,027,622 bytes, SHA-256 9f444e60...857a2). Hardware result, not an emulator result.
