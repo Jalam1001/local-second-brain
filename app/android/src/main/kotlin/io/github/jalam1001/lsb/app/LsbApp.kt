@@ -84,7 +84,9 @@ class LsbApp : Application() {
         if (!Environment.isExternalStorageManager()) return null
         val root = File(Environment.getExternalStorageDirectory(), "LocalSecondBrain/models")
         val dir = File(root, kind)
-        if (!dir.isDirectory && !dir.mkdirs()) return null
+        // Two threads can ask at once (a download and the screen): mkdirs() is false for the one that lost the race,
+        // although the folder is there, which sent one model file to app storage and split the OCR model (V04, Dec 22).
+        if (!dir.mkdirs() && !dir.isDirectory) return null
         File(root.parentFile, ".nomedia").let { if (!it.exists()) runCatching { it.createNewFile() } }
         return dir.takeIf { it.canWrite() }
     }
