@@ -1,0 +1,271 @@
+{
+ "sherpa_onnx": "2.0.4",
+ "cpu": "Model name:                              AMD EPYC 9V45 96-Core Processor",
+ "threads": 2,
+ "archives": {
+  "supertonic": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+   "bytes": 128774318,
+   "sha256": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427",
+   "dir": "sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+   "files": [
+    "LICENSE",
+    "README.md",
+    "duration_predictor.int8.onnx",
+    "text_encoder.int8.onnx",
+    "tts.json",
+    "unicode_indexer.bin",
+    "vector_estimator.int8.onnx",
+    "vocoder.int8.onnx",
+    "voice.bin"
+   ],
+   "unpacked_bytes": 145316356
+  },
+  "kokoro": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_1.tar.bz2",
+   "bytes": 147052523,
+   "sha256": "259c9c8bc906d6078e4e0570421885dabb68b539c2f970fcbb890a58eeaf3e9c",
+   "dir": "kokoro-int8-multi-lang-v1_1",
+   "files": [
+    "LICENSE",
+    "README.md",
+    "date-zh.fst",
+    "dict",
+    "espeak-ng-data",
+    "lexicon-gb-en.txt",
+    "lexicon-us-en.txt",
+    "lexicon-zh.txt",
+    "model.int8.onnx",
+    "number-zh.fst",
+    "phone-zh.fst",
+    "tokens.txt",
+    "voices.bin"
+   ],
+   "unpacked_bytes": 215227172,
+   "lexicons": "/tmp/voice/kokoro-int8-multi-lang-v1_1/lexicon-gb-en.txt,/tmp/voice/kokoro-int8-multi-lang-v1_1/lexicon-us-en.txt,/tmp/voice/kokoro-int8-multi-lang-v1_1/lexicon-zh.txt",
+   "voices_in_readme": []
+  },
+  "pocket": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2",
+   "bytes": 98337865,
+   "sha256": "f4da7c7bd465f7b91e89191487fe90504396a51d6f0bcf94d0787633e2657293",
+   "dir": "sherpa-onnx-pocket-tts-int8-2026-01-26",
+   "files": [
+    "LICENSE",
+    "README.md",
+    "decoder.int8.onnx",
+    "encoder.onnx",
+    "lm_flow.int8.onnx",
+    "lm_main.int8.onnx",
+    "test_wavs",
+    "text_conditioner.onnx",
+    "token_scores.json",
+    "vocab.json"
+   ],
+   "unpacked_bytes": 203216213,
+   "reference_voice": "bria.wav"
+  },
+  "whisper": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2",
+   "bytes": 639387718,
+   "sha256": "486a46afbb7ba798507190ffe02fea2dd726049af212e774537efac6afb210a6",
+   "dir": "sherpa-onnx-whisper-small",
+   "files": [
+    "small-decoder.int8.onnx",
+    "small-decoder.onnx",
+    "small-encoder.int8.onnx",
+    "small-encoder.onnx",
+    "small-tokens.txt",
+    "test_wavs"
+   ],
+   "unpacked_bytes": 1344966809
+  }
+ },
+ "libs": {
+  "android_static_aar": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-static-link-onnxruntime-2.0.4.aar",
+   "bytes": 42076452,
+   "sha256": "0a8a733aeec4da28f0a22375606ee1c7d8b9c7125babd707a9a0d4e3a3975087"
+  },
+  "android_static_tar": {
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-android-static-link-onnxruntime.tar.bz2",
+   "bytes": 38007270,
+   "sha256": "f2959b88ede92654116c19da10b0acc25022bbe399c289c257e080be3b15d77b"
+  }
+ },
+ "tts": [
+  {
+   "engine": "supertonic",
+   "lang": "en",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.91,
+   "gen_s": 0.47,
+   "rtf": 0.08,
+   "peak": 0.527,
+   "heard": "The library opens at 9 tomorrow morning and the meeting is on the second floor.",
+   "whisper_s": 1.05,
+   "cer": 0.049
+  },
+  {
+   "engine": "supertonic",
+   "lang": "es",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.73,
+   "gen_s": 0.46,
+   "rtf": 0.08,
+   "peak": 0.358,
+   "heard": "La biblioteca abre mañana las 9 y la reunión es en el segundo piso.",
+   "whisper_s": 1.16,
+   "cer": 0.097
+  },
+  {
+   "engine": "supertonic",
+   "lang": "hi",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.66,
+   "gen_s": 0.46,
+   "rtf": 0.081,
+   "peak": 0.4,
+   "heard": "पुस्तकाला एक अल सुबह नोब अजे",
+   "whisper_s": 1.79,
+   "cer": 0.642
+  },
+  {
+   "engine": "supertonic",
+   "lang": "ar",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 6.3,
+   "gen_s": 0.46,
+   "rtf": 0.073,
+   "peak": 0.606,
+   "heard": "تفتح المكتبة غدا في التاسعة صباحا والاجتماع في الطابق الثاني",
+   "whisper_s": 1.72,
+   "cer": 0.0
+  },
+  {
+   "engine": "supertonic",
+   "lang": "fr",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.79,
+   "gen_s": 0.46,
+   "rtf": 0.08,
+   "peak": 0.357,
+   "heard": "La bibliothèque ouvre demain à 9h et la réunion a lieu au 2ème étage.",
+   "whisper_s": 1.33,
+   "cer": 0.185
+  },
+  {
+   "engine": "supertonic",
+   "lang": "pt",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.92,
+   "gen_s": 0.45,
+   "rtf": 0.077,
+   "peak": 0.394,
+   "heard": "A biblioteca abre amanhã às 9 horas e a reunião é no segundo andar.",
+   "whisper_s": 1.2,
+   "cer": 0.058
+  },
+  {
+   "engine": "supertonic",
+   "lang": "ru",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 6.37,
+   "gen_s": 0.48,
+   "rtf": 0.076,
+   "peak": 0.731,
+   "heard": "Библиотека открывается завтра в 9 утра, а встреча проходит на втором этаже.",
+   "whisper_s": 1.44,
+   "cer": 0.077
+  },
+  {
+   "engine": "supertonic",
+   "lang": "ja",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.92,
+   "gen_s": 0.47,
+   "rtf": 0.079,
+   "peak": 0.299,
+   "heard": "図書館は明日の朝9時に開き会議は2回で行われます",
+   "whisper_s": 1.44,
+   "cer": 0.125
+  },
+  {
+   "engine": "supertonic",
+   "lang": "de",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.79,
+   "gen_s": 0.48,
+   "rtf": 0.083,
+   "peak": 0.39,
+   "heard": "Die Bibliothek öffnet morgen um 9 Uhr und das Treffen ist im zweiten Stock.",
+   "whisper_s": 1.38,
+   "cer": 0.052
+  },
+  {
+   "engine": "supertonic",
+   "lang": "ko",
+   "load_s": 0.37,
+   "sample_rate": 44100,
+   "audio_s": 5.25,
+   "gen_s": 0.42,
+   "rtf": 0.08,
+   "peak": 0.537,
+   "heard": "도서관은 내일 아침 9시에 열고 회의는 2층에서 열립니다.",
+   "whisper_s": 1.17,
+   "cer": 0.12
+  },
+  {
+   "engine": "kokoro",
+   "lang": "en",
+   "load_s": 1.46,
+   "voice": null,
+   "sample_rate": 24000,
+   "audio_s": 4.05,
+   "gen_s": 2.65,
+   "rtf": 0.655,
+   "peak": 0.222,
+   "heard": "The library at 9 tomorrow morning and the meeting is on the second floor.",
+   "whisper_s": 0.91,
+   "cer": 0.123
+  },
+  {
+   "engine": "kokoro",
+   "lang": "zh",
+   "load_s": 1.46,
+   "voice": null,
+   "sample_rate": 24000,
+   "audio_s": 4.27,
+   "gen_s": 2.71,
+   "rtf": 0.634,
+   "peak": 0.258,
+   "heard": "圖書館明天早上九點開門會議在二樓舉行",
+   "whisper_s": 1.21,
+   "cer": 0.556
+  },
+  {
+   "engine": "pocket",
+   "lang": "en",
+   "load_s": 0.3,
+   "sample_rate": 24000,
+   "audio_s": 4.0,
+   "gen_s": 0.85,
+   "rtf": 0.213,
+   "peak": 0.627,
+   "heard": "The library opens at 9 tomorrow morning and the meeting is on the second floor.",
+   "whisper_s": 0.99,
+   "cer": 0.049
+  }
+ ],
+ "stt": {},
+ "errors": []
+}
