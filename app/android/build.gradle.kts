@@ -74,6 +74,8 @@ android {
     packaging {
         resources.excludes += listOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.kotlin_module")
         jniLibs.useLegacyPackaging = false
+        // Only arm64-v8a and x86_64 are shipped; the 32-bit folders of the two ONNX Runtime users would clash.
+        jniLibs.excludes += listOf("lib/x86/**", "lib/armeabi-v7a/**")
     }
     lint { abortOnError = false }
 }
