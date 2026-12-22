@@ -199,6 +199,7 @@ private fun ChatPane() {
     var error by remember { mutableStateOf<String?>(null) }
     var problem by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf(app.chat.messages) }
+    var reading by remember { mutableStateOf(false) }
     val model = LlmCatalog.byId(app.llm.selectedId)
     val scroll = rememberScrollState()
     val codeBg = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -231,7 +232,7 @@ private fun ChatPane() {
                 Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     BrandTile(64.dp)
                     Text("Chat on this phone", style = MaterialTheme.typography.titleLarge)
-                    Text("Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it. Everything stays on this phone.",
+                    Text("Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap Read text to see the words in it. Everything stays on this phone.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 6.dp)) {
                         listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note").forEach { idea ->
@@ -243,10 +244,15 @@ private fun ChatPane() {
             messages.forEachIndexed { i, m ->
                 UserBubble(m.user, m.attachment)
                 ModelBubble {
-                    if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
+                    // Text read from the attachment (OCR or the document's own text): marked as such, since no model wrote it.
+                    if (m.kind == "text") Text("Text read on this phone by ${m.model ?: "the text reader"}" + (if (m.note == null) ", ${m.reply.lines().count { it.isNotBlank() }} lines" else ""),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("chat_text_label_$i"))
+                    if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("chat_note_$i"))
+                    else if (m.kind == "text") SelectionContainer { Text(m.reply, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (m.tokensPerSecond > 0) String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0) else "",
+                        Text(if (m.tokensPerSecond > 0) String.format(Locale.US, "%.1f tokens per second, %.0f s", m.tokensPerSecond, m.millis / 1000.0)
+                            else if (m.kind == "text") String.format(Locale.US, "%.1f s", m.millis / 1000.0) else "",
                             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
                         // Copy the whole reply, as other chat apps offer.
                         if (m.reply.isNotBlank()) IconButton(onClick = { clipboard.setText(AnnotatedString(m.reply)) }, modifier = Modifier.size(36.dp)) {
@@ -255,10 +261,18 @@ private fun ChatPane() {
                     }
                 }
             }
+            if (!busy && messages.lastOrNull()?.let { it.kind == "text" && it.note == null } == true) {
+                // The next question is about the text just read; a tap only fills in the message.
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("Summarise this text", "List the key points", "Explain it in simple words").forEach { idea ->
+                        SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1) })
+                    }
+                }
+            }
             if (busy) {
                 UserBubble(pendingQuestion, pendingAttachment)
                 ModelBubble {
-                    if (partial.isBlank()) Text(if (pendingAttachment != null && att?.picture == true) "Looking at the picture..." else "Thinking...",
+                    if (partial.isBlank()) Text(if (reading) "Reading the text..." else if (pendingAttachment != null && att?.picture == true) "Looking at the picture..." else "Thinking...",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else Text(markdownLite(partial, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_partial"))
                     LinearProgressIndicator(Modifier.width(120.dp).clip(CircleShape))
@@ -270,7 +284,22 @@ private fun ChatPane() {
         Surface(color = MaterialTheme.colorScheme.background) {
             Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 problem?.let { Notice(it, error = true) }
-                att?.let { AttachedChip(it) { att = null } }
+                att?.let { a ->
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.weight(1f, fill = false)) { AttachedChip(a) { att = null } }
+                        // OCR in the chat: the text of the picture or PDF is read on the phone (PP-OCRv5 for pictures and
+                        // scanned pages) and shown as a message; questions after it are about that text.
+                        FilledTonalButton(enabled = !busy, onClick = {
+                            busy = true; reading = true; partial = ""; pendingQuestion = "Read the text in ${a.name}"; pendingAttachment = a.name; error = null
+                            scope.launch {
+                                runCatching { withContext(Dispatchers.IO) { app.chat.readIntoChat(a) } }.onSuccess { att = null }.onFailure { error = it.message ?: it.toString() }
+                                messages = app.chat.messages; busy = false; reading = false
+                            }
+                        }, modifier = Modifier.testTag("chat_read")) {
+                            Icon(painterResource(R.drawable.ic_scan_text), contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Read text")
+                        }
+                    }
+                }
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(28.dp)).padding(4.dp),
                     verticalAlignment = Alignment.Bottom) {
@@ -287,7 +316,7 @@ private fun ChatPane() {
                             messages = app.chat.messages; busy = false
                         }
                     }) { Icon(painterResource(R.drawable.ic_send), contentDescription = "Send") }
-                    else FilledTonalIconButton(onClick = { app.chat.stop() }, modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_stop")) {
+                    else FilledTonalIconButton(enabled = !reading, onClick = { app.chat.stop() }, modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_stop")) {
                         Icon(painterResource(R.drawable.ic_stop), contentDescription = "Stop")
                     }
                 }

@@ -82,21 +82,23 @@ private fun inter(w: Int) = androidx.compose.ui.text.font.Font(R.font.inter, Fon
     variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(w)))
 internal val Inter = androidx.compose.ui.text.font.FontFamily(inter(400), inter(500), inter(600), inter(700))
 
-// Larger type throughout, as requested: body text 17-19 sp, titles 20-24 sp; set in Inter.
+// A type scale with contrast (the tester asked, Dec 21, for "some regular, some smaller to make screen more
+// expressive"): titles stand out, reading text is regular (16 sp), and secondary lines, captions and labels are
+// smaller and lighter, close to Material 3's own scale. Set in Inter; the phone's font size setting still applies.
 private val big = Typography().let { t ->
     val f = Inter
     t.copy(
         displaySmall = t.displaySmall.copy(fontFamily = f, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.5).sp),
         headlineSmall = t.headlineSmall.copy(fontFamily = f, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp),
-        bodyLarge = t.bodyLarge.copy(fontFamily = f, fontSize = 19.sp, lineHeight = 27.sp),
-        bodyMedium = t.bodyMedium.copy(fontFamily = f, fontSize = 17.sp, lineHeight = 24.sp),
-        bodySmall = t.bodySmall.copy(fontFamily = f, fontSize = 15.sp, lineHeight = 21.sp),
-        titleLarge = t.titleLarge.copy(fontFamily = f, fontSize = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp),
-        titleMedium = t.titleMedium.copy(fontFamily = f, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.1).sp),
-        titleSmall = t.titleSmall.copy(fontFamily = f, fontSize = 18.sp, fontWeight = FontWeight.SemiBold),
-        labelLarge = t.labelLarge.copy(fontFamily = f, fontSize = 17.sp, fontWeight = FontWeight.Medium),
-        labelMedium = t.labelMedium.copy(fontFamily = f, fontSize = 15.sp, fontWeight = FontWeight.Medium),
-        labelSmall = t.labelSmall.copy(fontFamily = f, fontSize = 13.sp, fontWeight = FontWeight.Medium),
+        titleLarge = t.titleLarge.copy(fontFamily = f, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp),
+        titleMedium = t.titleMedium.copy(fontFamily = f, fontSize = 18.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.1).sp),
+        titleSmall = t.titleSmall.copy(fontFamily = f, fontSize = 16.sp, lineHeight = 22.sp, fontWeight = FontWeight.SemiBold),
+        bodyLarge = t.bodyLarge.copy(fontFamily = f, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.sp),
+        bodyMedium = t.bodyMedium.copy(fontFamily = f, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.sp),
+        bodySmall = t.bodySmall.copy(fontFamily = f, fontSize = 12.5.sp, lineHeight = 17.sp, letterSpacing = 0.1.sp),
+        labelLarge = t.labelLarge.copy(fontFamily = f, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp),
+        labelMedium = t.labelMedium.copy(fontFamily = f, fontSize = 12.5.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.2.sp),
+        labelSmall = t.labelSmall.copy(fontFamily = f, fontSize = 11.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.3.sp),
     )
 }
 
@@ -164,8 +166,8 @@ private fun App() {
         val widthDp = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
         val wide = widthDp >= 600
         val narrow = widthDp < 400
-        // Tab names stay whole on narrow phones: five tabs share 360 dp there.
-        val navLabel = if (narrow) 12.sp else 15.sp
+        // Tab names in the small label size, so all five stay whole even on 360 dp phones.
+        val navLabel = 12.sp
         val navColors = NavigationBarItemDefaults.colors(
             indicatorColor = MaterialTheme.colorScheme.primaryContainer,
             selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -242,7 +244,15 @@ internal fun SectionCard(title: String? = null, subtitle: String? = null, modifi
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (title != null) Text(title, style = MaterialTheme.typography.titleMedium)
-            subtitle?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            subtitle?.let { sub ->
+                // A long explanation shows two lines; More opens the rest, so the card leads with what it is for.
+                val long = sub.length > 140
+                var open by remember { mutableStateOf(false) }
+                Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = if (long && !open) 2 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
+                if (long) Text(if (open) "Less" else "More", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clip(MaterialTheme.shapes.small).clickable { open = !open }.padding(vertical = 2.dp))
+            }
             content()
         }
     }
@@ -363,7 +373,7 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
         )
         Row(Modifier.padding(top = 10.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Pictures", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
-                FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, fontSize = 15.sp, maxLines = 1, softWrap = false) },
+                FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, maxLines = 1, softWrap = false) },
                     leadingIcon = if (filter == key) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
                     modifier = Modifier.testTag("filter_${key ?: "all"}"))
             }
@@ -654,7 +664,10 @@ private fun FoldersScreen() {
                         }
                     }
                 }
-                Text(
+                var details by remember { mutableStateOf(false) }
+                Text(if (details) "Hide details" else "Details", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clip(MaterialTheme.shapes.small).clickable { details = !details }.padding(vertical = 2.dp).testTag("stats_details"))
+                if (details) Text(
                     "${stats.files} files: " + Category.entries.joinToString(", ") { "${stats.byCategory[it] ?: 0} ${it.label}" } +
                         ".\nChunks ${stats.chunks}, text vectors ${stats.vectors["text"] ?: 0}, visual vectors ${stats.vectors["visual"] ?: 0}." +
                         "\nDatabase ${"%.1f".format(stats.databaseBytes / 1e6)} MB.",
@@ -723,9 +736,7 @@ private fun SetupScreen() {
             }
             BrainService.apiError?.let { Notice("API problem: $it", error = true) }
         }
-        SectionCard("Privacy") {
-            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device.",
-                style = MaterialTheme.typography.bodyMedium)
+        SectionCard("Privacy", "Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device.") {
             Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

@@ -26,7 +26,12 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
     }
 
     data class Message(val user: String, val reply: String, val attachment: String?, val model: String?,
-                       val tokensPerSecond: Double, val millis: Long, val note: String? = null)
+                       val tokensPerSecond: Double, val millis: Long, val note: String? = null,
+                       /** "answer" from the model, or "text" read from the attachment (OCR or its text layer), not written by a model. */
+                       val kind: String = "answer", val attachmentPath: String? = null)
+
+    /** Text read from a picture (by OCR, line by line) or a document (its text, and OCR for scanned pages). */
+    data class ReadText(val name: String, val text: String, val lines: Int, val pages: Int?, val byOcr: Boolean, val millis: Long)
 
     @Volatile var messages: List<Message> = emptyList(); private set
     @Volatile private var stop = false
@@ -53,6 +58,32 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
     /** All the text of a document or a picture (read by OCR), for the translator. */
     fun textOf(a: Attachment): String = read(a).passages.joinToString("\n\n") { it.text.trim() }
 
+    /** Reads the text of [a]: a picture with the text reader (PP-OCRv5), keeping its lines; a document as indexing reads it. */
+    fun readText(a: Attachment): ReadText {
+        val t0 = System.currentTimeMillis()
+        if (a.picture) {
+            val reader = app.models.textReader() ?: throw IllegalStateException("The text reader is not installed yet. Download the search models in Setup.")
+            val img = AndroidImagePlatform.decode(a.file.absolutePath, 1080) ?: throw IllegalArgumentException("${a.name} could not be opened as a picture")
+            val r = reader.read(img, 1280)  // the same sizes as indexing uses, so chat reads what search found
+            return ReadText(a.name, r.text.trim(), r.lines.size, null, true, System.currentTimeMillis() - t0)
+        }
+        val d = read(a)
+        // One block per page (or part), in order, with its page label when there is one.
+        val text = d.passages.groupBy { it.locator?.takeIf { l -> l.startsWith("page") } }.entries.joinToString("\n\n") { (loc, ps) ->
+            (if (loc != null && d.passages.any { it.locator != loc }) "[${loc.replaceFirstChar { it.uppercase() }}]\n" else "") + ps.joinToString("\n") { it.text.trim() }
+        }.trim()
+        return ReadText(a.name, text, text.lines().count { it.isNotBlank() }, d.pages, false, System.currentTimeMillis() - t0)
+    }
+
+    /** Reads the text of [a] into the chat as a message of its own (no model writes it). */
+    fun readIntoChat(a: Attachment): Message {
+        val r = readText(a)
+        val m = Message("Read the text in ${a.name}", r.text.ifBlank { "" }, a.name, if (r.byOcr) "Text reader (PP-OCRv5)" else "Document text",
+            0.0, r.millis, if (r.text.isBlank()) "No text was found in ${a.name}." else null, kind = "text", attachmentPath = a.file.absolutePath)
+        messages = messages + m
+        return m
+    }
+
     /** Answers [question], about [attachment] if given. [onText] gets the reply so far; it is not called once Stop was pressed. */
     fun send(question: String, attachment: Attachment?, maxTokens: Int = 512, onText: ((String) -> Unit)? = null): Message {
         stop = false
@@ -60,9 +91,11 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         val picture = attachment?.picture == true
         val (lm, problem) = app.llm.chatModel(picture)
         if (lm == null || (picture && problem != null)) {
-            return Message(question, "", attachment?.name, lm?.id, 0.0, 0, problem ?: "No answer model").also { messages = messages + it }
+            return Message(question, "", attachment?.name, lm?.id, 0.0, 0, problem ?: "No answer model", attachmentPath = attachment?.file?.absolutePath).also { messages = messages + it }
         }
-        val history = messages.filter { it.note == null }.map { Chat.Turn(it.user, it.reply) }
+        // Text just read into the chat is what a follow-up question is about: it is given as the document, cut to fit.
+        val readBefore = messages.lastOrNull()?.takeIf { it.kind == "text" && it.note == null && attachment == null }
+        val history = messages.filter { it.note == null && it !== readBefore }.map { Chat.Turn(it.user, it.reply) }
         val text: String
         var tps = 0.0
         if (picture) {
@@ -73,14 +106,18 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
             text = lm.ask(small, p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop } ?: ""
             val s = lm.lastStats(); if (s[3] > 0) tps = s[1] * 1e6 / s[3]
         } else {
-            val doc = attachment?.let { read(it) }
+            val doc = attachment?.let { read(it) } ?: readBefore?.let { m ->
+                val words = m.reply.split(Regex("\\s+")).filter { it.isNotEmpty() }
+                Chat.Document(m.attachment ?: "the text read before", null, words.chunked(120).map { Chat.Passage(it.joinToString(" "), null) })
+            }
             val embed: ((List<String>) -> List<FloatArray>)? = app.models.textEncoder()?.let { enc -> { xs: List<String> -> enc.encode(xs) } }
             val p = Chat.prompt(question, history, doc, lm::countTokens, lm.contextTokens, maxTokens, embed)
             val g = lm.generate(p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop }
             text = g.text; tps = g.stats.outputTokensPerSecond
         }
         val note = if (stop) "Stopped" else null
-        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, lm.id, tps, System.currentTimeMillis() - t0, note?.takeIf { text.isBlank() })
+        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, lm.id, tps, System.currentTimeMillis() - t0, note?.takeIf { text.isBlank() },
+            attachmentPath = attachment?.file?.absolutePath)
             .also { messages = messages + it }
     }
 

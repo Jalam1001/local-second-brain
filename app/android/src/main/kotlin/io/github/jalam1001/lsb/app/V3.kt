@@ -90,9 +90,19 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         val att = attachmentFrom(app, body)
         val m = app.chat.send(msg, att, body.optInt("max_tokens", 512))
         ApiServer.ApiResponse(200, JSONObject().put("reply", m.reply).put("model", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
-            .put("tokens_per_s", m.tokensPerSecond).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL).put("turns", app.chat.messages.size))
+            .put("tokens_per_s", m.tokensPerSecond).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL).put("turns", app.chat.messages.size)
+            .put("kind", m.kind).put("about_read_text", att == null && app.chat.messages.dropLast(1).lastOrNull()?.kind == "text"))
     }
     path == "/chat/reset" && method == "POST" -> { app.chat.reset(); ApiServer.ApiResponse(200, JSONObject().put("reset", true)) }
+    // OCR in the chat (v0.3.1): the text of a picture (PP-OCRv5) or a document (its text, scanned pages by OCR) as a chat message.
+    path == "/chat/read" && method == "POST" -> {
+        if (body?.optBoolean("new", false) == true) app.chat.reset()
+        val att = attachmentFrom(app, body) ?: throw ApiServer.ApiError(400, "missing_path", "give {\"path\": a picture or document in shared storage}")
+        val m = app.chat.readIntoChat(att)
+        ApiServer.ApiResponse(200, JSONObject().put("text", m.reply).put("reader", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
+            .put("by_ocr", att.picture).put("lines", m.reply.lines().count { it.isNotBlank() }).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL)
+            .put("kind", m.kind).put("turns", app.chat.messages.size))
+    }
     path == "/translate" && method == "POST" -> {
         val to = Translator.byCode(body?.optString("to")) ?: throw ApiServer.ApiError(400, "bad_to", "give {\"to\": one of " + Translator.languages.joinToString { it.code } + "}")
         val from = body!!.optString("from").takeIf { it.isNotBlank() && it != "auto" }?.let { Translator.byCode(it) ?: throw ApiServer.ApiError(400, "bad_from", "unknown language $it") }

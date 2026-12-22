@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 (not released yet)
+
+OCR in the chat (asked for by the tester on Dec 21): attach a picture or a PDF in the Chat tab and tap Read text. The text is read on the phone, by PP-OCRv5 for pictures and scanned pages and from the document's own text otherwise, and shown as a message marked as text read on the phone, not written by a model, with how many lines and how long it took, and a copy button. A question after it is about that text: the answer model gets the text as the document, cut to fit. REST API: POST /chat/read {"path": ...}.
+
+Type with contrast (the tester asked for "some regular, some smaller to make screen more expressive"): reading text is 16 sp, secondary lines 14 sp, captions and labels 11 to 12.5 sp, titles 16 to 22 sp in SemiBold, close to Material 3's own scale; tab names are 12 sp on every phone.
+
+Fewer details on screen (the tester: "You can hide some details in a drop down menu"): a card's long explanation shows two lines and opens with More; the index's detailed counts open with Details.
+
 ## 0.3.0 (2026-12-21)
 
 A new look, interface only (nothing the app does has changed): a Second Brain mark (two halves of a brain joined by three points) on an indigo-to-violet tile, used for the launcher icon, the title bar and the chat; an indigo and teal palette in light and dark; the Inter typeface; outlined icons in the tab bar. The Chat tab is now a conversation: your messages on the right, the model's replies on the left with light formatting (bold, lists, code), and the message box with the paper clip and send button kept at the bottom. Chat and Translate are a two-part switch, and each reply has a copy button. Before a question, the Ask tab shows what is ready (files indexed, the answer model, offline) and every function as a tile (Chat, Translate, Folders, Compare, Models), so new functions get a tile rather than another tab.

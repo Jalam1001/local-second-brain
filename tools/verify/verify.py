@@ -1261,6 +1261,45 @@ def main():
                "every part present at both sizes and the app still running", "; ".join(f"{k}: " + ", ".join(f"{a}={b}" for a, b in v.items()) for k, v in rows.items()), ok_all, ev)
     check("V47", "Phone and tablet layout", "both sizes", v47)
 
+    # ---------------------------------------------------------------- V48 OCR in the chat (v0.3.1)
+    def v48():
+        rows, bad = [], []
+        for q in qfile["ocr"]:
+            st, r = api("POST", "/chat/read", {"path": f"{DEV_ROOT}/{q['file']}", "new": True}, timeout=600)
+            text = r.get("text", "") if st == 200 else ""
+            missing = [w for w in q["must_contain"] if w.lower() not in text.lower()]
+            picture = q["file"].lower().endswith((".png", ".jpg"))
+            rows.append({"id": q["id"], "file": q["file"], "status": st, "reader": r.get("reader"), "by_ocr": r.get("by_ocr"), "lines": r.get("lines"),
+                         "ms": r.get("ms"), "kind": r.get("kind"), "missing": missing, "text": text[:200]})
+            if st != 200 or r.get("kind") != "text": bad.append(f"{q['id']}: status {st} kind {r.get('kind')}")
+            if missing: bad.append(f"{q['id']}: text lacks {missing}")
+            if picture and not r.get("by_ocr"): bad.append(f"{q['id']}: picture not read by OCR")
+        # A question after reading is about the text read, with no picture or file attached.
+        shot_file = "Pictures/Screenshots/Screenshot_20240409_183015.png"
+        api("POST", "/chat/read", {"path": f"{DEV_ROOT}/{shot_file}", "new": True}, timeout=600)
+        st, f = api("POST", "/chat", {"message": "Does this text mention Riverside? Answer yes or no.", "max_tokens": 40}, timeout=1800)
+        follow_ok = st == 200 and f.get("about_read_text") is True and "yes" in f.get("reply", "").lower() and f.get("turns") == 2
+        # The same conversation in the app: the read text marked as such, and the answer under it.
+        wake(); sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        tap_id(wait_ui("tab_ask", 60), "tab_ask"); time.sleep(1)
+        tap_id(wait_ui("tab_chat", 20), "tab_chat"); time.sleep(1.5)
+        xml = ui_dump()
+        if 'resource-id="mode_chat"' in xml: tap_id(xml, "mode_chat"); time.sleep(1); xml = ui_dump()
+        label_ok = 'resource-id="chat_text_label_0"' in xml or 'resource-id="chat_text_label_0"' in seek("chat_text_label_0", 3)
+        xml = ui_dump()
+        shown = re.search(r'text="([^"]*)"[^>]*resource-id="chat_reply_0"', xml)
+        ui_ok = label_ok and bool(shown) and "riverside" in shown.group(1).lower()
+        ev = [shot("48_chat_read_text")]
+        answer_shown = 'resource-id="chat_reply_1"' in seek("chat_reply_1", 4)
+        ev.append(shot("48_chat_answer_about_text"))
+        metrics["chat_read"] = {"files": rows, "follow_up": f}
+        record("V48", "OCR in the chat: the text of pictures and scanned or mixed PDFs is read into the chat (PP-OCRv5), a question after it is about that text, and the app shows both",
+               f"each of {len(rows)} files gives its exact details; pictures read by OCR; the follow-up answers yes about Riverside from the read text; the app marks the read text and shows the answer",
+               f"{len(rows) - len({b.split(':')[0] for b in bad})}/{len(rows)} files correct" + ("; problems: " + " | ".join(bad) if bad else "") +
+               f"; follow-up about the read text={f.get('about_read_text')} reply {f.get('reply', '')[:60]!r}; app: read text marked={label_ok}, shows the text={ui_ok}, shows the answer={answer_shown}",
+               not bad and follow_ok and ui_ok and answer_shown, ev)
+    check("V48", "OCR in the chat", "reads and answers", v48)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.
