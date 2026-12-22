@@ -2,7 +2,7 @@
 
 Ask your Android phone or tablet about your own files in plain English. It tells you what you have and where it is, and a small language model running on the device writes a short answer that cites the exact files and passages it came from. Documents, photos, screenshots, recordings, videos and APK files are indexed on the device. Nothing is uploaded and your files are never changed.
 
-Version 0.2.1: passed its emulator verification (40 of 40) and was tested on a OnePlus 8 Pro. Android 13 or newer, 64-bit.
+Version 0.3.0: passed its emulator verification (47 of 47, at phone and tablet sizes) and was tested on a OnePlus 8 Pro. Android 13 or newer, 64-bit.
 
 What it does: finds documents by meaning rather than filename ("everything I have about neural networks"); finds photos and screenshots by what is in them ("photos of circuit boards"); searches recordings and videos by their tags, subtitles and transcripts, and videos by what their frames show; finds installed-app packages (APKs) by name, description and permissions; shows the source location, page, section or timestamp for every result; answers "where is this stored?" for the previous results; offers a local REST API on 127.0.0.1 for scripts and Termux.
 

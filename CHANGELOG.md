@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (not released yet)
+## 0.3.0 (2026-12-21)
 
 A new look, interface only (nothing the app does has changed): a Second Brain mark (two halves of a brain joined by three points) on an indigo-to-violet tile, used for the launcher icon, the title bar and the chat; an indigo and teal palette in light and dark; the Inter typeface; outlined icons in the tab bar. The Chat tab is now a conversation: your messages on the right, the model's replies on the left with light formatting (bold, lists, code), and the message box with the paper clip and send button kept at the bottom. Chat and Translate are a two-part switch, and each reply has a copy button. Before a question, the Ask tab shows what is ready (files indexed, the answer model, offline) and every function as a tile (Chat, Translate, Folders, Compare, Models), so new functions get a tile rather than another tab.
 

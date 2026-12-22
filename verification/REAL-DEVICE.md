@@ -6,6 +6,8 @@ Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-21, with th
 
 PASS: the tester's words: "I tested it. Everything checked out. It's all in there." Chat, the translator with Hy-MT2 1.8B, Hugging Face search and the phone recommendation were in the build; which of them were tried one by one is not recorded.
 
+PASS, the new look (interface only, the same build otherwise), tested by the tester on the same OnePlus 8 Pro on 2026-12-21 with the test build of commit 9a7f2b8 (90,576,150 bytes, SHA-256 601273144bdcb796b14d5c6aa00745890661668ffc1d737ee0e612f56abf01e0): the tester's words: "I tested it. It works." Which screens were tried one by one is not recorded. The tablet layout (side rail) was checked only on the emulator at 800 dp (V47).
+
 NOT TESTED on hardware: Galaxy Tab A9, Galaxy S26.
 
 ## v0.2.1
