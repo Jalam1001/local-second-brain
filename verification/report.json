@@ -1,6 +1,6 @@
 {
   "environment": {
-    "host": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+    "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
     "python": "3.12.16",
     "device_cpu_features": "sse4_2 avx f16c",
     "device": {
@@ -10,7 +10,7 @@
       "ro.product.cpu.abi": "x86_64",
       "ro.kernel.qemu": "1"
     },
-    "device_memory": "MemTotal:        8138712 kB",
+    "device_memory": "MemTotal:        8138716 kB",
     "device_cpus": "4",
     "is_emulator": true,
     "app_device_view": {
@@ -32,7 +32,7 @@
   "metrics": {
     "apk_bytes": 90576150,
     "model_bytes": 199721978,
-    "model_install_seconds": 18.8,
+    "model_install_seconds": 21.9,
     "llm_files": [
       {
         "file": "Qwen3.5-4B-Q4_K_M.gguf",
@@ -44,21 +44,21 @@
       }
     ],
     "llm_vision": true,
-    "device_ram_bytes": 8334041088,
+    "device_ram_bytes": 8334045184,
     "llm_recommended_here": "qwen2.5-1.5b-instruct-q4_k_m",
     "describe_status": "on",
     "llm_model": "qwen3.5-4b-q4_k_m",
     "llm_bytes": 3413361504,
-    "llm_install_seconds": 187.3,
+    "llm_install_seconds": 217.7,
     "describe_total": 19,
     "described": 19,
     "describe_failed": 0,
-    "describe_seconds_total": 3263.3,
-    "describe_seconds_per_picture": 171.8,
-    "index_seconds": 31.9,
+    "describe_seconds_total": 2497.5,
+    "describe_seconds_per_picture": 131.4,
+    "index_seconds": 23.4,
     "index_files": 49,
-    "peak_pss_mb": 4430,
-    "files_per_minute": 92.1,
+    "peak_pss_mb": 4443,
+    "files_per_minute": 125.4,
     "database_bytes": 994048,
     "chunks": 142,
     "vectors": {
@@ -577,14 +577,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 400.3,
-        "peak_pss_mb": 4432,
+        "seconds": 261.0,
+        "peak_pss_mb": 4452,
         "prompt_tokens": 1065,
         "output_tokens": 165,
-        "prefill_ms": 321931,
-        "generate_ms": 78257,
-        "prefill_tokens_per_s": 3.3082,
-        "output_tokens_per_s": 2.1084
+        "prefill_ms": 207813,
+        "generate_ms": 53059,
+        "prefill_tokens_per_s": 5.1248,
+        "output_tokens_per_s": 3.1097
       },
       {
         "id": "R02",
@@ -598,14 +598,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 214.7,
-        "peak_pss_mb": 4399,
+        "seconds": 145.0,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 563,
         "output_tokens": 96,
-        "prefill_ms": 170090,
-        "generate_ms": 44472,
-        "prefill_tokens_per_s": 3.31,
-        "output_tokens_per_s": 2.1587
+        "prefill_ms": 114409,
+        "generate_ms": 30407,
+        "prefill_tokens_per_s": 4.9209,
+        "output_tokens_per_s": 3.1572
       },
       {
         "id": "R03",
@@ -620,14 +620,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 224.8,
-        "peak_pss_mb": 4399,
+        "seconds": 148.8,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 644,
         "output_tokens": 65,
-        "prefill_ms": 194329,
-        "generate_ms": 30316,
-        "prefill_tokens_per_s": 3.314,
-        "output_tokens_per_s": 2.1441
+        "prefill_ms": 128886,
+        "generate_ms": 19828,
+        "prefill_tokens_per_s": 4.9967,
+        "output_tokens_per_s": 3.2782
       },
       {
         "id": "R04",
@@ -641,14 +641,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 168.0,
-        "peak_pss_mb": 4399,
+        "seconds": 108.8,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 513,
         "output_tokens": 28,
-        "prefill_ms": 154951,
-        "generate_ms": 12932,
-        "prefill_tokens_per_s": 3.3107,
-        "output_tokens_per_s": 2.1652
+        "prefill_ms": 100061,
+        "generate_ms": 8664,
+        "prefill_tokens_per_s": 5.1269,
+        "output_tokens_per_s": 3.2318
       },
       {
         "id": "R05",
@@ -663,14 +663,14 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 252.2,
-        "peak_pss_mb": 4399,
+        "seconds": 165.1,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 775,
         "output_tokens": 38,
-        "prefill_ms": 234321,
-        "generate_ms": 17815,
-        "prefill_tokens_per_s": 3.3074,
-        "output_tokens_per_s": 2.133
+        "prefill_ms": 153035,
+        "generate_ms": 12035,
+        "prefill_tokens_per_s": 5.0642,
+        "output_tokens_per_s": 3.1575
       },
       {
         "id": "R06",
@@ -685,23 +685,23 @@
         "cited_by_model": true,
         "citations_added_by_app": [],
         "invalid_citations": [],
-        "seconds": 287.6,
-        "peak_pss_mb": 4399,
+        "seconds": 190.1,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 846,
         "output_tokens": 68,
-        "prefill_ms": 255543,
-        "generate_ms": 31881,
-        "prefill_tokens_per_s": 3.3106,
-        "output_tokens_per_s": 2.1329
+        "prefill_ms": 169196,
+        "generate_ms": 20768,
+        "prefill_tokens_per_s": 5.0001,
+        "output_tokens_per_s": 3.2743
       }
     ],
     "rag_cited_by_model": "6/6",
-    "llm_answer_seconds_median": 238.5,
-    "llm_prefill_tokens_per_s_median": 3.3,
-    "llm_output_tokens_per_s_median": 2.1,
+    "llm_answer_seconds_median": 156.9,
+    "llm_prefill_tokens_per_s_median": 5.0,
+    "llm_output_tokens_per_s_median": 3.2,
     "llm_prompt_tokens_median": 709.5,
-    "llm_peak_pss_mb": 4432,
-    "llm_load_ms": 644,
+    "llm_peak_pss_mb": 4452,
+    "llm_load_ms": 451,
     "llm_threads": 4,
     "rag_not_found": [
       {
@@ -994,14 +994,14 @@
           "Documents/Scans/scan_0001.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 216.9,
-        "peak_pss_mb": 4409,
+        "seconds": 140.8,
+        "peak_pss_mb": 4424,
         "prompt_tokens": 625,
         "output_tokens": 60,
-        "prefill_ms": 188834,
-        "generate_ms": 27913,
-        "prefill_tokens_per_s": 3.3098,
-        "output_tokens_per_s": 2.1495
+        "prefill_ms": 122059,
+        "generate_ms": 18680,
+        "prefill_tokens_per_s": 5.1205,
+        "output_tokens_per_s": 3.212
       },
       {
         "id": "M02",
@@ -1013,14 +1013,14 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 172.3,
-        "peak_pss_mb": 4399,
+        "seconds": 111.7,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 521,
         "output_tokens": 32,
-        "prefill_ms": 157379,
-        "generate_ms": 14788,
-        "prefill_tokens_per_s": 3.3105,
-        "output_tokens_per_s": 2.1639
+        "prefill_ms": 101612,
+        "generate_ms": 9965,
+        "prefill_tokens_per_s": 5.1273,
+        "output_tokens_per_s": 3.2112
       },
       {
         "id": "M03",
@@ -1032,14 +1032,14 @@
           "DCIM/Camera/IMG_20240316_084210.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 203.5,
-        "peak_pss_mb": 4399,
+        "seconds": 132.5,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 583,
         "output_tokens": 59,
-        "prefill_ms": 175970,
-        "generate_ms": 27381,
-        "prefill_tokens_per_s": 3.3131,
-        "output_tokens_per_s": 2.1548
+        "prefill_ms": 114841,
+        "generate_ms": 17542,
+        "prefill_tokens_per_s": 5.0766,
+        "output_tokens_per_s": 3.3634
       },
       {
         "id": "M04",
@@ -1051,14 +1051,14 @@
           "DCIM/Camera/IMG_20240307_101500.jpg"
         ],
         "cited_by_model": true,
-        "seconds": 171.6,
-        "peak_pss_mb": 4399,
+        "seconds": 112.3,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 495,
         "output_tokens": 49,
-        "prefill_ms": 149092,
-        "generate_ms": 22385,
-        "prefill_tokens_per_s": 3.3201,
-        "output_tokens_per_s": 2.189
+        "prefill_ms": 97189,
+        "generate_ms": 15030,
+        "prefill_tokens_per_s": 5.0932,
+        "output_tokens_per_s": 3.2601
       },
       {
         "id": "M05",
@@ -1070,14 +1070,14 @@
           "Pictures/Screenshots/Screenshot_20240409_183015.png"
         ],
         "cited_by_model": true,
-        "seconds": 196.2,
-        "peak_pss_mb": 4399,
+        "seconds": 129.4,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 589,
         "output_tokens": 40,
-        "prefill_ms": 177443,
-        "generate_ms": 18615,
-        "prefill_tokens_per_s": 3.3194,
-        "output_tokens_per_s": 2.1488
+        "prefill_ms": 117207,
+        "generate_ms": 12093,
+        "prefill_tokens_per_s": 5.0253,
+        "output_tokens_per_s": 3.3077
       },
       {
         "id": "M06",
@@ -1090,20 +1090,20 @@
           "Documents/doc_0014.pdf"
         ],
         "cited_by_model": true,
-        "seconds": 389.4,
-        "peak_pss_mb": 4399,
+        "seconds": 255.7,
+        "peak_pss_mb": 4413,
         "prompt_tokens": 1183,
         "output_tokens": 66,
-        "prefill_ms": 358148,
-        "generate_ms": 31129,
-        "prefill_tokens_per_s": 3.3031,
-        "output_tokens_per_s": 2.1202
+        "prefill_ms": 235034,
+        "generate_ms": 20583,
+        "prefill_tokens_per_s": 5.0333,
+        "output_tokens_per_s": 3.2065
       }
     ],
     "light_model": {
       "model": "qwen2.5-1.5b-instruct-q4_k_m",
-      "seconds": 123.9,
-      "peak_pss_mb": 2037,
+      "seconds": 79.7,
+      "peak_pss_mb": 2052,
       "answer": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
       "cited": [
         "Documents/doc_0001.pdf",
@@ -1112,22 +1112,22 @@
       "describe_status_with_light_model": "selected model cannot see pictures",
       "prompt_tokens": 1035,
       "output_tokens": 49,
-      "prefill_ms": 114253,
-      "generate_ms": 9214,
-      "prefill_tokens_per_s": 9.0588,
-      "output_tokens_per_s": 5.318
+      "prefill_ms": 72664,
+      "generate_ms": 6616,
+      "prefill_tokens_per_s": 14.2436,
+      "output_tokens_per_s": 7.4063
     },
     "describe_on_demand": {
-      "seconds": 157.6,
+      "seconds": 117.2,
       "description": "This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the background.",
       "result_scores": [
         0.6758,
         0.6758
       ]
     },
-    "query_ms_median": 56,
-    "query_ms_p95": 73,
-    "query_wall_ms_median": 61,
+    "query_ms_median": 58,
+    "query_ms_p95": 85,
+    "query_wall_ms_median": 65,
     "pictures_by_look": {
       "page": [
         "/storage/emulated/0/LSBRoseTest/IMG_20240610_120000.png",
@@ -1309,8 +1309,8 @@
         "reply": "A greenhouse is used to create a controlled environment that protects plants from harsh weather and extends the growing season.",
         "model": "qwen3.5-4b-q4_k_m",
         "attachment": null,
-        "tokens_per_s": 2.3411371237458196,
-        "ms": 31119,
+        "tokens_per_s": 3.566576086956522,
+        "ms": 20174,
         "note": null,
         "turns": 1
       },
@@ -1318,8 +1318,8 @@
         "reply": "The greenhouse stays warm inside primarily due to the **greenhouse effect**, where transparent materials like glass or plastic allow sunlight to enter and heat surfaces, but trap that thermal energy within.\n\n*(Note: The provided chat history does not contain information about why a greenhouse stays warm; this answer is based on general scientific knowledge.)*",
         "model": "qwen3.5-4b-q4_k_m",
         "attachment": null,
-        "tokens_per_s": 2.319192207514183,
-        "ms": 62902,
+        "tokens_per_s": 3.572802726323311,
+        "ms": 40767,
         "note": null,
         "turns": 2
       }
@@ -1328,8 +1328,8 @@
       "reply": "The main topic of this document is an overview of neural networks, including their structure as layered function approximators, training methods like backpropagation and stochastic gradient descent, types such as convolutional and recurrent networks, and techniques for controlling overfitting.",
       "model": "qwen3.5-4b-q4_k_m",
       "attachment": "doc_0001.pdf",
-      "tokens_per_s": 1.9666456891126494,
-      "ms": 130235,
+      "tokens_per_s": 3.051199121254653,
+      "ms": 83091,
       "note": null,
       "turns": 1
     },
@@ -1337,83 +1337,83 @@
       "reply": "Rose",
       "model": "qwen3.5-4b-q4_k_m",
       "attachment": "IMG_20240307_101500.jpg",
-      "tokens_per_s": 1.9077598130395383,
-      "ms": 155957,
+      "tokens_per_s": 3.668647736444347,
+      "ms": 120989,
       "note": null,
       "turns": 1
     },
     "translator": {
       "model": "hy-mt2-1.8b-q4_k_m",
-      "download_seconds": 72,
+      "download_seconds": 82,
       "friday": {
         "es": {
           "ok": true,
           "translation": "La reuni\u00f3n es el viernes a las tres de la tarde.",
-          "tokens_per_s": 4.6,
-          "ms": 8183,
+          "tokens_per_s": 7.4,
+          "ms": 6149,
           "rtl": false
         },
         "zh": {
           "ok": true,
           "translation": "\u4f1a\u8bae\u5728\u5468\u4e94\u4e0b\u5348\u4e09\u70b9\u4e3e\u884c\u3002",
-          "tokens_per_s": 4.6,
-          "ms": 5892,
+          "tokens_per_s": 6.7,
+          "ms": 3802,
           "rtl": false
         },
         "hi": {
           "ok": true,
           "translation": "\u092c\u0948\u0920\u0915 \u0936\u0941\u0915\u094d\u0930\u0935\u093e\u0930 \u0915\u094b \u0926\u094b\u092a\u0939\u0930 \u0924\u0940\u0928 \u092c\u091c\u0947 \u0939\u094b\u0917\u0940\u0964",
-          "tokens_per_s": 4.5,
-          "ms": 11533,
+          "tokens_per_s": 7.1,
+          "ms": 7224,
           "rtl": false
         },
         "ar": {
           "ok": true,
           "translation": "\u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639 \u0633\u064a\u064f\u0639\u0642\u062f \u064a\u0648\u0645 \u0627\u0644\u062c\u0645\u0639\u0629 \u0641\u064a \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u062b\u0627\u0644\u062b\u0629 \u0628\u0639\u062f \u0627\u0644\u0638\u0647\u0631.",
-          "tokens_per_s": 4.6,
-          "ms": 9468,
+          "tokens_per_s": 7.0,
+          "ms": 6084,
           "rtl": true
         },
         "fr": {
           "ok": true,
           "translation": "La r\u00e9union a lieu vendredi \u00e0 trois heures de l'apr\u00e8s-midi.",
-          "tokens_per_s": 4.3,
-          "ms": 9872,
+          "tokens_per_s": 7.0,
+          "ms": 6207,
           "rtl": false
         },
         "pt": {
           "ok": true,
           "translation": "A reuni\u00e3o ser\u00e1 na sexta-feira, \u00e0s tr\u00eas da tarde.",
-          "tokens_per_s": 4.7,
-          "ms": 8486,
+          "tokens_per_s": 7.5,
+          "ms": 5246,
           "rtl": false
         },
         "ru": {
           "ok": true,
           "translation": "\u0412\u0441\u0442\u0440\u0435\u0447\u0430 \u0441\u043e\u0441\u0442\u043e\u0438\u0442\u0441\u044f \u0432 \u043f\u044f\u0442\u043d\u0438\u0446\u0443 \u0432 \u0442\u0440\u0438 \u0447\u0430\u0441\u0430 \u0434\u043d\u044f.",
-          "tokens_per_s": 4.7,
-          "ms": 8771,
+          "tokens_per_s": 7.5,
+          "ms": 5529,
           "rtl": false
         },
         "ja": {
           "ok": true,
           "translation": "\u4f1a\u8b70\u306f\u91d1\u66dc\u65e5\u306e\u5348\u5f8c3\u6642\u3067\u3059\u3002",
-          "tokens_per_s": 4.6,
-          "ms": 7821,
+          "tokens_per_s": 6.9,
+          "ms": 4984,
           "rtl": false
         },
         "de": {
           "ok": true,
           "translation": "Die Besprechung findet am Freitag um drei Uhr nachmittags statt.",
-          "tokens_per_s": 4.4,
-          "ms": 9907,
+          "tokens_per_s": 7.2,
+          "ms": 6052,
           "rtl": false
         },
         "ko": {
           "ok": true,
           "translation": "\ud68c\uc758\ub294 \uae08\uc694\uc77c \uc624\ud6c4 3\uc2dc\uc5d0 \uc5f4\ub9bd\ub2c8\ub2e4.",
-          "tokens_per_s": 4.5,
-          "ms": 8556,
+          "tokens_per_s": 7.3,
+          "ms": 5224,
           "rtl": false
         }
       },
@@ -1426,8 +1426,8 @@
         "model": "hy-mt2-1.8b-q4_k_m",
         "pieces": 1,
         "output_tokens": 11,
-        "tokens_per_s": 4.419445560466051,
-        "ms": 8435
+        "tokens_per_s": 7.427413909520594,
+        "ms": 5013
       },
       "es_detected": {
         "translation": "Where is the nearest train station?",
@@ -1438,8 +1438,8 @@
         "model": "hy-mt2-1.8b-q4_k_m",
         "pieces": 1,
         "output_tokens": 7,
-        "tokens_per_s": 4.5602605863192185,
-        "ms": 7015
+        "tokens_per_s": 6.679389312977099,
+        "ms": 4503
       },
       "ui_arabic": "\u0635\u0628\u0627\u062d \u0627\u0644\u062e\u064a\u0631. \u064a\u0641\u062a\u062d \u0627\u0644\u0645\u062a\u062c\u0631 \u0641\u064a \u0627\u0644\u062a\u0627\u0633\u0639\u0629."
     },
@@ -1471,8 +1471,8 @@
       "storage_note": null,
       "measured": null,
       "phone": {
-        "ram_bytes": 8334041088,
-        "free_storage_bytes": 5858430976,
+        "ram_bytes": 8334045184,
+        "free_storage_bytes": 5858004992,
         "chip": "ranchu",
         "cores": 4
       }
@@ -1565,7 +1565,8 @@
     },
     "layout": {
       "small_phone": {
-        "keyboard_at_launch": true,
+        "keyboard_before_launch": false,
+        "keyboard_at_launch": false,
         "nav": true,
         "names_whole": true,
         "tiles": true,
@@ -1578,6 +1579,7 @@
         "running": true
       },
       "tablet": {
+        "keyboard_before_launch": false,
         "keyboard_at_launch": false,
         "nav": true,
         "names_whole": true,
@@ -1593,23 +1595,23 @@
       }
     },
     "bench": {
-      "report": "bench-20261221-215918",
-      "seconds": 391.0,
-      "download_seconds": 81.9,
+      "report": "bench-20261222-000607",
+      "seconds": 260.7,
+      "download_seconds": 96.8,
       "summary": [
         {
           "model": "lfm3-vl-2b-q4_k_m",
           "loaded": true,
-          "load_ms": 878,
+          "load_ms": 534,
           "answers": 1,
           "answers_asked": 1,
-          "answer_ms_median": 136669,
-          "output_tokens_per_s_median": 5,
+          "answer_ms_median": 89035,
+          "output_tokens_per_s_median": 7.3,
           "cites_first_result": 1,
           "cited_by_model": 1,
           "descriptions": 1,
-          "describe_ms_median": 119331,
-          "peak_memory_mb": 1864,
+          "describe_ms_median": 77610,
+          "peak_memory_mb": 1863,
           "translations": 0,
           "translations_checked": 0,
           "translate_ms_median": null,
@@ -1619,16 +1621,16 @@
         {
           "model": "qwen2.5-1.5b-instruct-q4_k_m",
           "loaded": true,
-          "load_ms": 1704,
+          "load_ms": 1246,
           "answers": 1,
           "answers_asked": 1,
-          "answer_ms_median": 124343,
-          "output_tokens_per_s_median": 5.1,
+          "answer_ms_median": 81699,
+          "output_tokens_per_s_median": 7.6,
           "cites_first_result": 1,
           "cited_by_model": 1,
           "descriptions": 0,
           "describe_ms_median": null,
-          "peak_memory_mb": 1448,
+          "peak_memory_mb": 1447,
           "translations": 0,
           "translations_checked": 0,
           "translate_ms_median": null,
@@ -1640,32 +1642,32 @@
         {
           "model": "lfm3-vl-2b-q4_k_m",
           "text": "You have lecture handout [1], study notes on perceptrons to deep learning [2], and a recording of a lecture about neural networks [3]. Additionally, there is an image related to artificial intelligence and machine learning [4] that includes the title \u201cARTIFICIAL INTELLIGENCE\u201d and mentions neural net",
-          "ms": 136669,
-          "tps": 5
+          "ms": 89035,
+          "tps": 7.3
         },
         {
           "model": "qwen2.5-1.5b-instruct-q4_k_m",
           "text": "You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].",
-          "ms": 124343,
-          "tps": 5.1
+          "ms": 81699,
+          "tps": 7.6
         }
       ],
       "descriptions": [
         {
           "model": "lfm3-vl-2b-q4_k_m",
           "text": "This image shows a white background with three mathematical equations written in black text, including probability notation, an integral equal to square root pi, and an infinite series sum equal to pi squared over six. It appears to be a digital screenshot of math formulas, likely from a textbook or",
-          "ms": 119331
+          "ms": 77610
         }
       ]
     },
-    "models_kept_check_seconds": 21.7
+    "models_kept_check_seconds": 15.4
   },
   "results": [
     {
       "id": "V01",
       "objective": "Release APK builds and is signed",
       "expected": "a signed release APK",
-      "actual": "90.6 MB, sha256 8d2e685515a77120...",
+      "actual": "90.6 MB, sha256 79e206cc4be990a0...",
       "status": "PASS",
       "evidence": []
     },
@@ -1691,7 +1693,7 @@
       "id": "V04",
       "objective": "In-app model download with SHA-256 verification",
       "expected": "text, image and text-reading (OCR) models installed, checksums verified",
-      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 19 s",
+      "actual": "started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 22 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1699,7 +1701,7 @@
       "id": "V22",
       "objective": "In-app download of the local language model with SHA-256 verification",
       "expected": "qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready",
-      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 187 s",
+      "actual": "started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 218 s",
       "status": "PASS",
       "evidence": []
     },
@@ -1723,7 +1725,7 @@
       "id": "V07",
       "objective": "Index the whole dataset (all five categories)",
       "expected": "49 files scanned, hidden file skipped, run completes",
-      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 32 s, peak PSS 4430 MB, hidden indexed=False",
+      "actual": "scanned 49, indexed 46, failed 2, unsupported 1, 23 s, peak PSS 4443 MB, hidden indexed=False",
       "status": "PASS",
       "evidence": [
         "screenshots/02_after_index.png"
@@ -1797,7 +1799,7 @@
       "id": "V24",
       "objective": "The local language model answers from the retrieved files and cites the right ones (RAG)",
       "expected": "for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact",
-      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 238.5 s per answer",
+      "actual": "6/6 grounded; the model wrote its own [n] citations in 6/6; median 156.9 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1831,7 +1833,7 @@
       "id": "V30",
       "objective": "Pictures are described on the device while indexing (Qwen3.5 4B with its image part); descriptions are searchable",
       "expected": "every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first",
-      "actual": "19/19 pictures described, 171.8 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
+      "actual": "19/19 pictures described, 131.4 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg",
       "status": "PASS",
       "evidence": [
         "report.json"
@@ -1841,7 +1843,7 @@
       "id": "V31",
       "objective": "Answers across mixed file types: scanned pages, screenshots, a receipt photo and photo descriptions, cited by the model",
       "expected": "for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact",
-      "actual": "6/6 grounded; median 199.8 s per answer",
+      "actual": "6/6 grounded; median 130.9 s per answer",
       "status": "PASS",
       "evidence": []
     },
@@ -1849,7 +1851,7 @@
       "id": "V32",
       "objective": "The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead",
       "expected": "downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards",
-      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 124 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
+      "actual": "download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 80 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m",
       "status": "PASS",
       "evidence": []
     },
@@ -1857,7 +1859,7 @@
       "id": "V33",
       "objective": "A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown",
       "expected": "the new cat photo has no description before the search and one naming the cat after it; no result after the first scores below 0.25",
-      "actual": "description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (158 s for the search with describing); result scores [0.6758, 0.6758]",
+      "actual": "description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (117 s for the search with describing); result scores [0.6758, 0.6758]",
       "status": "PASS",
       "evidence": []
     },
@@ -1865,7 +1867,7 @@
       "id": "V14",
       "objective": "Search latency over the REST API",
       "expected": "median under 2000 ms on this device",
-      "actual": "engine median 56 ms, p95 73 ms over 69 queries",
+      "actual": "engine median 58 ms, p95 85 ms over 69 queries",
       "status": "PASS",
       "evidence": []
     },
@@ -1887,7 +1889,7 @@
       "id": "V27",
       "objective": "The language model answers with the network off",
       "expected": "answer written by the local model, with citations, while offline",
-      "actual": "kind=llm, 5 citations, 404 s, network down",
+      "actual": "kind=llm, 5 citations, 259 s, network down",
       "status": "PASS",
       "evidence": []
     },
@@ -1921,7 +1923,7 @@
       "id": "V19",
       "objective": "Indexing can be cancelled and resumed",
       "expected": "first run reports cancelled; next run completes",
-      "actual": "cancelled=True after 2 of 49; next run processed 47 of 47, cancelled=False",
+      "actual": "cancelled=True after 3 of 49; next run processed 46 of 46, cancelled=False",
       "status": "PASS",
       "evidence": []
     },
@@ -1973,7 +1975,7 @@
       "id": "V37",
       "objective": "An answer being written can be stopped; the search results stay",
       "expected": "Stop shows while writing; after Stop the app is back within 2 minutes with the results, a note, no written answer, and can be asked again",
-      "actual": "Stop offered=True; back in 41 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True",
+      "actual": "Stop offered=True; back in 28 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True",
       "status": "PASS",
       "evidence": [
         "screenshots/37_writing_with_stop.png",
@@ -1994,7 +1996,7 @@
       "id": "V41",
       "objective": "Chat mode: the answer model answers directly, keeps the conversation, and the Chat tab shows the reply",
       "expected": "a reply about plants; the follow-up sees the earlier turn; the app shows the reply",
-      "actual": "reply 'A greenhouse is used to create a controlled environment that protects plants from harsh weather and extends the growing ' (2.3 tokens/s); follow-up turns=2 'The greenhouse stays warm inside primarily due to the **greenhouse effect**, whe'; app shows reply=True",
+      "actual": "reply 'A greenhouse is used to create a controlled environment that protects plants from harsh weather and extends the growing ' (3.6 tokens/s); follow-up turns=2 'The greenhouse stays warm inside primarily due to the **greenhouse effect**, whe'; app shows reply=True",
       "status": "PASS",
       "evidence": [
         "screenshots/41_chat.png"
@@ -2012,7 +2014,7 @@
       "id": "V43",
       "objective": "Chat with an attached picture: a model that reads pictures answers about it",
       "expected": "reply names the rose",
-      "actual": "status 200; reply 'Rose'; model qwen3.5-4b-q4_k_m; 156 s",
+      "actual": "status 200; reply 'Rose'; model qwen3.5-4b-q4_k_m; 121 s",
       "status": "PASS",
       "evidence": []
     },
@@ -2020,7 +2022,7 @@
       "id": "V44",
       "objective": "Translator: English to the 10 other chosen languages, back to English with the language detected, Arabic right to left, and in the app",
       "expected": "every translation names Friday; Arabic and Spanish detected and translated to English; only Arabic marked right to left; the app shows Arabic",
-      "actual": "model hy-mt2-1.8b-q4_k_m (default Hy-MT2, downloaded in 72 s, answer model unchanged=True); Friday named in es=yes, zh=yes, hi=yes, ar=yes, fr=yes, pt=yes, ru=yes, ja=yes, de=yes, ko=yes; ar->en detected=ar 'The meeting is on Friday at 3 p.m.'; es detected=es 'Where is the nearest train station?'; rtl only Arabic=True; app shows Arabic=True",
+      "actual": "model hy-mt2-1.8b-q4_k_m (default Hy-MT2, downloaded in 82 s, answer model unchanged=True); Friday named in es=yes, zh=yes, hi=yes, ar=yes, fr=yes, pt=yes, ru=yes, ja=yes, de=yes, ko=yes; ar->en detected=ar 'The meeting is on Friday at 3 p.m.'; es detected=es 'Where is the nearest train station?'; rtl only Arabic=True; app shows Arabic=True",
       "status": "PASS",
       "evidence": [
         "screenshots/44_translate_arabic.png"
@@ -2050,8 +2052,8 @@
       "id": "V47",
       "objective": "The new look at a small phone size (360 dp) and a tablet size (800 dp): bottom bar on the phone, side rail on the tablet, function tiles that open, chat message box with attach and send, popular models that fit on the Hugging Face card",
       "expected": "every part present at both sizes and the app still running",
-      "actual": "small_phone: keyboard_at_launch=True, nav=True, names_whole=True, tiles=True, tile_opens_translate=True, chat_composer=True, starters=['qwen2.5-1.5b-instruct-q4_k_m', 'qwen2.5-0.5b-instruct-q4_k_m'], running=True; tablet: keyboard_at_launch=False, nav=True, names_whole=True, tiles=True, tile_opens_translate=True, chat_composer=True, starters=['qwen2.5-1.5b-instruct-q4_k_m', 'qwen2.5-0.5b-instruct-q4_k_m', 'lfm3-vl-2b-q4_k_m'], running=True",
-      "status": "FAIL",
+      "actual": "small_phone: keyboard_before_launch=False, keyboard_at_launch=False, nav=True, names_whole=True, tiles=True, tile_opens_translate=True, chat_composer=True, starters=['qwen2.5-1.5b-instruct-q4_k_m', 'qwen2.5-0.5b-instruct-q4_k_m'], running=True; tablet: keyboard_before_launch=False, keyboard_at_launch=False, nav=True, names_whole=True, tiles=True, tile_opens_translate=True, chat_composer=True, starters=['qwen2.5-1.5b-instruct-q4_k_m', 'qwen2.5-0.5b-instruct-q4_k_m', 'lfm3-vl-2b-q4_k_m'], running=True",
+      "status": "PASS",
       "evidence": [
         "screenshots/47_small_phone_home.png",
         "screenshots/47_small_phone_translate.png",
@@ -2071,7 +2073,7 @@
       "id": "V35",
       "objective": "Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings",
       "expected": "families Qwen, Liquid AI, OpenBMB, Google and Popular on Hugging Face listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored",
-      "actual": "families ['Google', 'Liquid AI', 'OpenBMB', 'Popular on Hugging Face', 'Qwen', 'Translation']; download=202 in 82 s; bench=202, 391 s, report bench-20261221-215918; LFM3-VL answer ok=True (5 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m",
+      "actual": "families ['Google', 'Liquid AI', 'OpenBMB', 'Popular on Hugging Face', 'Qwen', 'Translation']; download=202 in 97 s; bench=202, 261 s, report bench-20261222-000607; LFM3-VL answer ok=True (7.3 tokens/s), description ok=True; rating saved=True; selected back to lfm3-vl-2b-q4_k_m",
       "status": "PASS",
       "evidence": []
     },
@@ -2079,10 +2081,10 @@
       "id": "V34",
       "objective": "Downloaded models survive an uninstall and reinstall",
       "expected": "models kept in LocalSecondBrain/models, found and checked after reinstall without downloading, answer model ready",
-      "actual": "kept in shared folder=True; installed before ['hy-mt2-1.8b-q4_k_m', 'lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['hy-mt2-1.8b-q4_k_m', 'lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 22 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True",
+      "actual": "kept in shared folder=True; installed before ['hy-mt2-1.8b-q4_k_m', 'lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m'], after ['hy-mt2-1.8b-q4_k_m', 'lfm3-vl-2b-q4_k_m', 'qwen2.5-1.5b-instruct-q4_k_m', 'qwen3.5-4b-q4_k_m']; search models=True; sources search=found on phone answer=found on phone; errors None/None; checked in 15 s; selected qwen2.5-1.5b-instruct-q4_k_m, ready=True",
       "status": "PASS",
       "evidence": []
     }
   ],
-  "generated_at": "2026-12-21T22:06:16Z"
+  "generated_at": "2026-12-22T00:10:48Z"
 }
