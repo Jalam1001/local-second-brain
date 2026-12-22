@@ -1,0 +1,262 @@
+{
+ "models": {
+  "supertonic": {
+   "repo": "csukuangfj/sherpa-onnx-supertonic-3-tts-int8-2026-05-11",
+   "files": [
+    {
+     "path": "duration_predictor.int8.onnx"
+    },
+    {
+     "path": "text_encoder.int8.onnx"
+    },
+    {
+     "path": "vector_estimator.int8.onnx"
+    },
+    {
+     "path": "vocoder.int8.onnx"
+    },
+    {
+     "path": "tts.json"
+    },
+    {
+     "path": "unicode_indexer.bin"
+    },
+    {
+     "path": "voice.bin"
+    },
+    {
+     "path": "LICENSE"
+    }
+   ],
+   "problems": [
+    "hub: <HTTPError 401: 'Unauthorized'>",
+    "duration_predictor.int8.onnx not on the Hub",
+    "text_encoder.int8.onnx not on the Hub",
+    "vector_estimator.int8.onnx not on the Hub",
+    "vocoder.int8.onnx not on the Hub",
+    "tts.json not on the Hub",
+    "unicode_indexer.bin not on the Hub",
+    "voice.bin not on the Hub",
+    "LICENSE not on the Hub"
+   ],
+   "total_bytes": 0
+  },
+  "kokoro": {
+   "repo": "csukuangfj/kokoro-int8-multi-lang-v1_1",
+   "files": [
+    {
+     "path": "model.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/model.int8.onnx",
+     "bytes": 114203914,
+     "sha256": "05d793700b0b507f760c183c0e39bdd6a97b43d32fdc7bf7b54a5179f1b11222",
+     "hub_sha256": "05d793700b0b507f760c183c0e39bdd6a97b43d32fdc7bf7b54a5179f1b11222",
+     "hub_size": 114203914,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "voices.bin",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/voices.bin",
+     "bytes": 53790720,
+     "sha256": "e64a5a581d8c2a350d848f51c3121657cd83aa07ed6109172177345874a7244c",
+     "hub_sha256": "e64a5a581d8c2a350d848f51c3121657cd83aa07ed6109172177345874a7244c",
+     "hub_size": 53790720,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/tokens.txt",
+     "bytes": 1111,
+     "sha256": "931ab2df2400cd65d580a22402024c2347ced8ae9ea300e545144b1aacc48e14",
+     "hub_sha256": null,
+     "hub_size": 1111,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "lexicon-us-en.txt",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/lexicon-us-en.txt",
+     "bytes": 5956885,
+     "sha256": "7daaab53a181be9885b853a8582bf1838186317e5dadacbcef9c426d6fa0da14",
+     "hub_sha256": "7daaab53a181be9885b853a8582bf1838186317e5dadacbcef9c426d6fa0da14",
+     "hub_size": 5956885,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "lexicon-zh.txt",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/lexicon-zh.txt",
+     "bytes": 2120131,
+     "sha256": "fea060803db3e59193987f1a3436f56917bda09f3b3595b6588e46ae60cebf93",
+     "hub_sha256": "fea060803db3e59193987f1a3436f56917bda09f3b3595b6588e46ae60cebf93",
+     "hub_size": 2120131,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "date-zh.fst",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/date-zh.fst",
+     "bytes": 59154,
+     "sha256": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+     "hub_sha256": null,
+     "hub_size": 59154,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "number-zh.fst",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/number-zh.fst",
+     "bytes": 64482,
+     "sha256": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+     "hub_sha256": null,
+     "hub_size": 64482,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "phone-zh.fst",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/phone-zh.fst",
+     "bytes": 88630,
+     "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+     "hub_sha256": null,
+     "hub_size": 88630,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "LICENSE",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_1/resolve/1355334be009ccce397060ee639a874137a128fa/LICENSE",
+     "bytes": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "hub_sha256": null,
+     "hub_size": 11358,
+     "same_as_release_archive": true
+    }
+   ],
+   "problems": [],
+   "revision": "1355334be009ccce397060ee639a874137a128fa",
+   "total_bytes": 176296385
+  },
+  "pocket": {
+   "repo": "csukuangfj/sherpa-onnx-pocket-tts-int8-2026-01-26",
+   "files": [
+    {
+     "path": "lm_flow.int8.onnx"
+    },
+    {
+     "path": "lm_main.int8.onnx"
+    },
+    {
+     "path": "encoder.onnx"
+    },
+    {
+     "path": "decoder.int8.onnx"
+    },
+    {
+     "path": "text_conditioner.onnx"
+    },
+    {
+     "path": "vocab.json"
+    },
+    {
+     "path": "token_scores.json"
+    },
+    {
+     "path": "test_wavs/bria.wav"
+    },
+    {
+     "path": "LICENSE"
+    }
+   ],
+   "problems": [
+    "hub: <HTTPError 401: 'Unauthorized'>",
+    "lm_flow.int8.onnx not on the Hub",
+    "lm_main.int8.onnx not on the Hub",
+    "encoder.onnx not on the Hub",
+    "decoder.int8.onnx not on the Hub",
+    "text_conditioner.onnx not on the Hub",
+    "vocab.json not on the Hub",
+    "token_scores.json not on the Hub",
+    "test_wavs/bria.wav not on the Hub",
+    "LICENSE not on the Hub"
+   ],
+   "total_bytes": 0
+  },
+  "whisper": {
+   "repo": "csukuangfj/sherpa-onnx-whisper-small",
+   "files": [
+    {
+     "path": "small-encoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-encoder.int8.onnx",
+     "bytes": 112442483,
+     "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9",
+     "hub_sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9",
+     "hub_size": 112442483,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "small-decoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-decoder.int8.onnx",
+     "bytes": 262226114,
+     "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee",
+     "hub_sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee",
+     "hub_size": 262226114,
+     "same_as_release_archive": true
+    },
+    {
+     "path": "small-tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/8f3c18b358db4d1f2fc1eae49d75cd20989e4309/small-tokens.txt",
+     "bytes": 816730,
+     "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+     "hub_sha256": null,
+     "hub_size": 816730,
+     "same_as_release_archive": true
+    }
+   ],
+   "problems": [],
+   "revision": "8f3c18b358db4d1f2fc1eae49d75cd20989e4309",
+   "total_bytes": 375485327
+  }
+ },
+ "checks": [
+  {
+   "what": "kokoro single files en sid 0",
+   "audio_s": 2.32,
+   "rtf": 1.04,
+   "heard": "The library at 9 tomorrow morning."
+  },
+  {
+   "what": "kokoro single files zh sid 3",
+   "audio_s": 4.58,
+   "rtf": 1.008,
+   "heard": "圖書館明天早上9點開門會議在二樓舉行"
+  },
+  {
+   "what": "kokoro single files zh sid 50",
+   "audio_s": 4.95,
+   "rtf": 1.168,
+   "heard": "圖書管明天早上9點開門會議在二樓舉行"
+  },
+  {
+   "what": "supertonic hi, whisper small",
+   "heard": "पूस्तकाले कल सुबहनाव बजे कुलत"
+  },
+  {
+   "what": "supertonic hi, whisper turbo",
+   "heard": "पुस्तकाले कल सुबह नौ बजे खुल",
+   "s": 3.49,
+   "archive_bytes": 563790207
+  },
+  {
+   "what": "supertonic en, whisper turbo",
+   "heard": "The library opens at 9 tomorrow morning, and the meeting is on the second floor."
+  },
+  {
+   "what": "supertonic ko, whisper turbo",
+   "heard": "도서관은 내일 아침 9시에 열고 회의는 2층에서 열립니다."
+  },
+  {
+   "what": "supertonic ja, whisper turbo",
+   "heard": "図書館は明日の朝9時に開き、会議は2階で行われます。"
+  },
+  {
+   "what": "whisper small, language detected by itself, en clip",
+   "heard": "The library opens at 9 tomorrow morning and the meeting is on the second floor.",
+   "s": 2.94
+  }
+ ],
+ "kokoro_speakers": 103
+}
