@@ -1,0 +1,33 @@
+name: Voice probe
+# The three voices the tester chose (Supertonic 3, Kokoro, Pocket TTS) and Whisper small for listening, run with
+# sherpa-onnx on a GitHub server: speed with 2 threads, and how clearly each voice is heard back by Whisper in each
+# language. Also pins the model archives and the Android library by size and SHA-256. Results: tools/voice-probe/results/.
+on:
+  workflow_dispatch:
+    inputs:
+      sherpa:
+        description: "sherpa-onnx version"
+        required: false
+        default: "2.0.4"
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: sherpa-onnx
+        run: python -m pip install -q "sherpa-onnx==${{ inputs.sherpa }}" soundfile numpy
+      - name: Probe
+        run: python tools/voice-probe/probe.py tools/voice-probe/results
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/voice-probe/results
+          git commit -m "Voice probe results [skip ci]" || echo "no change"
+          git pull --rebase -q origin main && git push
