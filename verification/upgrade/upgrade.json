@@ -10,7 +10,7 @@
       "Screenshot_invoice.png",
       "notes.txt"
     ],
-    "first_version": "0.3.1",
+    "first_version": "0.3.2",
     "first_index_progress": {
       "running": false,
       "phase": "done",
@@ -30,9 +30,9 @@
       "last_describe_ms": null,
       "describe_ms_total": 0,
       "current": null,
-      "started_at": "2026-12-23T02:36:40Z",
-      "finished_at": "2026-12-23T02:36:40Z",
-      "elapsed_ms": 19,
+      "started_at": "2026-12-23T11:50:59Z",
+      "finished_at": "2026-12-23T11:50:59Z",
+      "elapsed_ms": 18,
       "cancelled": false,
       "error": null,
       "recent_errors": []
@@ -42,7 +42,7 @@
     "states_2": [
       {
         "t": 0,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -59,7 +59,7 @@
       },
       {
         "t": 5,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -76,7 +76,7 @@
       },
       {
         "t": 10,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -93,7 +93,7 @@
       },
       {
         "t": 15,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -110,7 +110,7 @@
       },
       {
         "t": 20,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -127,7 +127,7 @@
       },
       {
         "t": 25,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -144,7 +144,7 @@
       },
       {
         "t": 30,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -160,8 +160,8 @@
         ]
       },
       {
-        "t": 36,
-        "pid": "3243",
+        "t": 35,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -177,8 +177,8 @@
         ]
       },
       {
-        "t": 41,
-        "pid": "3243",
+        "t": 40,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -194,8 +194,8 @@
         ]
       },
       {
-        "t": 46,
-        "pid": "3243",
+        "t": 45,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -211,8 +211,8 @@
         ]
       },
       {
-        "t": 51,
-        "pid": "3243",
+        "t": 50,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -229,7 +229,7 @@
       },
       {
         "t": 56,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -246,7 +246,7 @@
       },
       {
         "t": 61,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -263,7 +263,7 @@
       },
       {
         "t": 66,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -280,7 +280,7 @@
       },
       {
         "t": 71,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -297,7 +297,7 @@
       },
       {
         "t": 76,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -314,7 +314,7 @@
       },
       {
         "t": 81,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -331,7 +331,7 @@
       },
       {
         "t": 86,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -348,7 +348,7 @@
       },
       {
         "t": 91,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -365,7 +365,7 @@
       },
       {
         "t": 96,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -382,7 +382,7 @@
       },
       {
         "t": 101,
-        "pid": "3243",
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -398,8 +398,8 @@
         ]
       },
       {
-        "t": 107,
-        "pid": "3243",
+        "t": 106,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -415,8 +415,8 @@
         ]
       },
       {
-        "t": 112,
-        "pid": "3243",
+        "t": 111,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -432,8 +432,8 @@
         ]
       },
       {
-        "t": 117,
-        "pid": "3243",
+        "t": 116,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -449,8 +449,8 @@
         ]
       },
       {
-        "t": 122,
-        "pid": "3243",
+        "t": 121,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -466,8 +466,8 @@
         ]
       },
       {
-        "t": 127,
-        "pid": "3243",
+        "t": 126,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -483,8 +483,8 @@
         ]
       },
       {
-        "t": 132,
-        "pid": "3243",
+        "t": 131,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -500,8 +500,8 @@
         ]
       },
       {
-        "t": 137,
-        "pid": "3243",
+        "t": 136,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -517,8 +517,8 @@
         ]
       },
       {
-        "t": 142,
-        "pid": "3243",
+        "t": 141,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -534,8 +534,8 @@
         ]
       },
       {
-        "t": 147,
-        "pid": "3243",
+        "t": 146,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -551,8 +551,8 @@
         ]
       },
       {
-        "t": 152,
-        "pid": "3243",
+        "t": 151,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -568,8 +568,8 @@
         ]
       },
       {
-        "t": 157,
-        "pid": "3243",
+        "t": 156,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -585,8 +585,8 @@
         ]
       },
       {
-        "t": 162,
-        "pid": "3243",
+        "t": 161,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -602,8 +602,8 @@
         ]
       },
       {
-        "t": 167,
-        "pid": "3243",
+        "t": 166,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -619,8 +619,8 @@
         ]
       },
       {
-        "t": 172,
-        "pid": "3243",
+        "t": 171,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -636,8 +636,8 @@
         ]
       },
       {
-        "t": 178,
-        "pid": "3243",
+        "t": 177,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -653,8 +653,8 @@
         ]
       },
       {
-        "t": 183,
-        "pid": "3243",
+        "t": 182,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -670,8 +670,8 @@
         ]
       },
       {
-        "t": 188,
-        "pid": "3243",
+        "t": 187,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -687,8 +687,8 @@
         ]
       },
       {
-        "t": 193,
-        "pid": "3243",
+        "t": 192,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -704,8 +704,8 @@
         ]
       },
       {
-        "t": 198,
-        "pid": "3243",
+        "t": 197,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -721,8 +721,8 @@
         ]
       },
       {
-        "t": 203,
-        "pid": "3243",
+        "t": 202,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -738,8 +738,8 @@
         ]
       },
       {
-        "t": 208,
-        "pid": "3243",
+        "t": 207,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -755,8 +755,8 @@
         ]
       },
       {
-        "t": 213,
-        "pid": "3243",
+        "t": 212,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -772,8 +772,8 @@
         ]
       },
       {
-        "t": 218,
-        "pid": "3243",
+        "t": 217,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -789,8 +789,8 @@
         ]
       },
       {
-        "t": 223,
-        "pid": "3243",
+        "t": 222,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -806,8 +806,8 @@
         ]
       },
       {
-        "t": 228,
-        "pid": "3243",
+        "t": 227,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -823,8 +823,8 @@
         ]
       },
       {
-        "t": 233,
-        "pid": "3243",
+        "t": 232,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -840,8 +840,8 @@
         ]
       },
       {
-        "t": 238,
-        "pid": "3243",
+        "t": 237,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -857,8 +857,8 @@
         ]
       },
       {
-        "t": 243,
-        "pid": "3243",
+        "t": 242,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -874,8 +874,8 @@
         ]
       },
       {
-        "t": 249,
-        "pid": "3243",
+        "t": 247,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -891,8 +891,8 @@
         ]
       },
       {
-        "t": 254,
-        "pid": "3243",
+        "t": 252,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -908,8 +908,8 @@
         ]
       },
       {
-        "t": 259,
-        "pid": "3243",
+        "t": 257,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -925,8 +925,8 @@
         ]
       },
       {
-        "t": 264,
-        "pid": "3243",
+        "t": 262,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -942,8 +942,8 @@
         ]
       },
       {
-        "t": 269,
-        "pid": "3243",
+        "t": 267,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -959,8 +959,8 @@
         ]
       },
       {
-        "t": 274,
-        "pid": "3243",
+        "t": 272,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -976,8 +976,8 @@
         ]
       },
       {
-        "t": 279,
-        "pid": "3243",
+        "t": 277,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -993,8 +993,8 @@
         ]
       },
       {
-        "t": 284,
-        "pid": "3243",
+        "t": 282,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1010,8 +1010,8 @@
         ]
       },
       {
-        "t": 289,
-        "pid": "3243",
+        "t": 287,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1027,8 +1027,8 @@
         ]
       },
       {
-        "t": 294,
-        "pid": "3243",
+        "t": 292,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1044,8 +1044,8 @@
         ]
       },
       {
-        "t": 299,
-        "pid": "3243",
+        "t": 298,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1061,8 +1061,8 @@
         ]
       },
       {
-        "t": 304,
-        "pid": "3243",
+        "t": 303,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1078,8 +1078,8 @@
         ]
       },
       {
-        "t": 309,
-        "pid": "3243",
+        "t": 308,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1095,8 +1095,8 @@
         ]
       },
       {
-        "t": 314,
-        "pid": "3243",
+        "t": 313,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1112,8 +1112,8 @@
         ]
       },
       {
-        "t": 320,
-        "pid": "3243",
+        "t": 318,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1129,8 +1129,8 @@
         ]
       },
       {
-        "t": 325,
-        "pid": "3243",
+        "t": 323,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1146,8 +1146,8 @@
         ]
       },
       {
-        "t": 330,
-        "pid": "3243",
+        "t": 328,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1163,8 +1163,8 @@
         ]
       },
       {
-        "t": 335,
-        "pid": "3243",
+        "t": 333,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1180,8 +1180,8 @@
         ]
       },
       {
-        "t": 340,
-        "pid": "3243",
+        "t": 338,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1197,8 +1197,8 @@
         ]
       },
       {
-        "t": 345,
-        "pid": "3243",
+        "t": 343,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1214,8 +1214,8 @@
         ]
       },
       {
-        "t": 350,
-        "pid": "3243",
+        "t": 348,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1231,8 +1231,25 @@
         ]
       },
       {
-        "t": 355,
-        "pid": "3243",
+        "t": 353,
+        "pid": "2808",
+        "api": 200,
+        "search": [
+          false,
+          null,
+          null
+        ],
+        "answer": [
+          false,
+          null,
+          null,
+          0,
+          null
+        ]
+      },
+      {
+        "t": 358,
+        "pid": "2808",
         "api": 200,
         "search": [
           false,
@@ -1253,10 +1270,10 @@
   "results": [
     {
       "id": "U01",
-      "check": "First build 0.3.1 installs, downloads models and indexes",
+      "check": "First build 0.3.2 installs, downloads models and indexes",
       "expected": "models installed, the 3 test files indexed",
-      "actual": "API up=True, search models in 21 s, qwen3.5-4b-q4_k_m in 182 s, files on the phone 3, indexed 3, query 200 with 0 results",
-      "status": "PASS"
+      "actual": "API up=True, search models in 81 s, qwen3.5-4b-q4_k_m in 65 s, files on the phone 3, indexed 3, query 200 with 0 results",
+      "status": "FAIL"
     },
     {
       "id": "U02c",
@@ -1269,8 +1286,8 @@
       "id": "U02",
       "check": "Update to 0.3.2 keeps running with its models",
       "expected": "installs as an update, one process for 6 minutes, no crash, models kept and not downloaded",
-      "actual": "install Success; API up=True; processes ['3243']; crash lines 0; ANR files []; answer model kept=True; downloads seen=0; last state {'t': 355, 'pid': '3243', 'api': 200, 'search': [False, None, None], 'answer': [False, None, None, 0, None]}",
-      "status": "PASS"
+      "actual": "install Success; API up=True; processes ['2808']; crash lines 0; ANR files []; answer model kept=False; downloads seen=0; last state {'t': 358, 'pid': '2808', 'api': 200, 'search': [False, None, None], 'answer': [False, None, None, 0, None]}",
+      "status": "FAIL"
     },
     {
       "id": "U80",
@@ -1283,9 +1300,9 @@
       "id": "U90",
       "check": "After the update every tab opens and the answer model still answers",
       "expected": "no crash, every tab opens, answer kind llm, no model reported damaged",
-      "actual": "tabs {'tab_setup': True, 'tab_compare': True, 'tab_folders': True, 'tab_chat': True, 'tab_ask': True}; query 200 kind=llm in 207 s; note None; search model error None; crash lines 0",
-      "status": "PASS"
+      "actual": "tabs {'tab_setup': True, 'tab_compare': True, 'tab_folders': True, 'tab_chat': True, 'tab_ask': True}; query 200 kind=summary in 1 s; note no local language model is installed; the summary is shown instead; search model error None; crash lines 0",
+      "status": "FAIL"
     }
   ],
-  "generated_at": "2026-12-23T02:47:51Z"
+  "generated_at": "2026-12-23T11:58:36Z"
 }
