@@ -258,6 +258,31 @@ internal fun SectionCard(title: String? = null, subtitle: String? = null, modifi
     }
 }
 
+/**
+ * A Setup card folded to one line, its name and where it stands ("Voice · Supertonic 3"), that opens with a tap
+ * (the tester on v0.3.2: "The gui is cluttered. Need clean up"). It starts open only when it needs something done.
+ * The header is tagged fold_<key>; while folded the arrow is tagged folded_<key> and the content is not drawn.
+ */
+@Composable
+internal fun FoldCard(key: String, title: String, summary: String?, startOpen: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+    var open by rememberSaveable(key) { mutableStateOf(startOpen) }
+    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(horizontal = 16.dp, vertical = 14.dp).testTag("fold_$key"),
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                if (summary != null) Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("fold_summary_$key"))
+            }
+            Text(if (open) "\u25B2" else "\u25BC", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.testTag(if (open) "unfolded_$key" else "folded_$key"))
+        }
+        if (open) Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+    }
+}
+
 /** A small rounded label, such as a file's kind or a model's state. */
 @Composable
 internal fun Pill(text: String, color: Color = MaterialTheme.colorScheme.secondaryContainer, onColor: Color = MaterialTheme.colorScheme.onSecondaryContainer, modifier: Modifier = Modifier) {
@@ -356,9 +381,14 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
         }
     }
 
+    // The microphone (v0.3.2, the tester's ask): Whisper writes the question into the box, in whatever language is spoken.
+    var micProblem by remember { mutableStateOf<String?>(null) }
+    val mic = rememberMic(app, onHeard = { heard -> text = (text.trim() + " " + heard).trim() }, onProblem = { micProblem = it })
+
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         OutlinedTextField(
             value = text, onValueChange = { text = it },
+            trailingIcon = { MicButton(mic, "ask", enabled = !busy) },
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("query"),
             placeholder = { Text(if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 400) "Ask about your files"
                 else "Ask about your files, for example: what do I have about Carl Jung", maxLines = 2) },
@@ -371,6 +401,8 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant),
         )
+        if (mic.state != "off") Box(Modifier.padding(top = 8.dp)) { MicBar(app, mic, "ask") { "" } }
+        micProblem?.let { Notice(it, error = true, modifier = Modifier.padding(top = 8.dp)) }
         Row(Modifier.padding(top = 10.dp).fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf<Pair<String?, String>>(null to "All", "document" to "Docs", "image" to "Pictures", "audio" to "Audio", "video" to "Video", "apk" to "APKs").forEach { (key, label) ->
                 FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label, maxLines = 1, softWrap = false) },
@@ -403,6 +435,8 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                         Text(label.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         val shown = if (writing && partial.isNotBlank()) partial else r.answer
                         Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer"))
+                        // Read aloud, Copy and Share, as under a chat answer (v0.3.2).
+                        if (!writing && shown.isNotBlank()) TextActions(app, shown, "answer", shareTitle = "Share the answer")
                         val how = when {
                             writing -> "The local model is writing an answer from the results below."
                             r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${"%.1f".format(r.tookMillis / 1000.0)} s${r.rag?.stats?.takeIf { it.outputTokens > 0 }?.let { ", %.1f tokens per second".format(it.outputTokensPerSecond) } ?: ""})"
@@ -694,7 +728,11 @@ private fun SetupScreen() {
     var token by remember { mutableStateOf(app.settings.apiToken) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        SectionCard("Search models", "They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.") {
+        val searchAll = textOk && visOk && ocrOk
+        FoldCard("search", "Search models", if (st.running) "Installing" else if (searchAll) "Ready: text, pictures and text in pictures" else "Not downloaded yet",
+            startOpen = !searchAll) {
+            Text("They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             StatusRow("Text model (all-MiniLM-L6-v2)", textOk, if (textOk) "installed" else "not installed", Modifier.testTag("model_text"))
             StatusRow("Image model (CLIP ViT-B/32)", visOk, if (visOk) "installed" else "not installed", Modifier.testTag("model_visual"))
             StatusRow("Text reader for pictures and scanned pages (PP-OCRv5)", ocrOk, if (ocrOk) "installed" else "not installed, download the models to add it", Modifier.testTag("model_ocr"))
@@ -715,17 +753,22 @@ private fun SetupScreen() {
                 }
             }
         }
+        val llmSummary = remember(tick) {
+            val ls = app.llm.state
+            when {
+                ls.running -> "Downloading"
+                !app.llm.enabled -> "Off: answers are summaries of the search results"
+                LlmCatalog.byId(app.llm.selectedId)?.takeIf { app.llm.isInstalled(it) } != null -> LlmCatalog.byId(app.llm.selectedId)!!.displayName + " in use"
+                else -> "Optional, none downloaded"
+            }
+        }
+        FoldCard("answer", "Answer model (optional)", llmSummary) { AnswerModelSection(app, tick) }
+        FoldCard("voice", "Voice (optional)", remember(tick) { voiceSummary(app) }) { VoiceSection(app, tick) }
         PhoneAdviceCard(app, tick)
-        SectionCard("Answer model (optional)") { AnswerModelSection(app, tick) }
-        SectionCard("Voice (optional)") { VoiceSection(app, tick) }
         HuggingFaceCard(app, tick)
         // For people who script the app: folded away until opened.
-        var apiOpen by rememberSaveable { mutableStateOf(false) }
-        SectionCard("Local REST API", if (apiOn) "On, at 127.0.0.1:${app.settings.apiPort}, this device only" else "Off") {
-            TextButton(onClick = { apiOpen = !apiOpen }, modifier = Modifier.testTag("api_open"), contentPadding = PaddingValues(horizontal = 4.dp)) {
-                Text(if (apiOpen) "Hide settings" else "Show settings")
-            }
-            if (apiOpen) {
+        FoldCard("api", "Local REST API", if (apiOn) "On, at 127.0.0.1:${app.settings.apiPort}, this device only" else "Off") {
+            run {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                     Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
@@ -737,7 +780,8 @@ private fun SetupScreen() {
             }
             BrainService.apiError?.let { Notice("API problem: $it", error = true) }
         }
-        SectionCard("Privacy", "Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device.") {
+        FoldCard("privacy", "Privacy", "Files are only read; nothing leaves this phone but model downloads") {
+            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

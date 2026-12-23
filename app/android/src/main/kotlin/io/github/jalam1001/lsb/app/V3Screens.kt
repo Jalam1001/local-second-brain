@@ -190,7 +190,7 @@ private fun ModelBubble(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onClick: () -> Unit) {
+internal fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onClick: () -> Unit) {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
     IconButton(onClick = onClick, enabled = on, modifier = Modifier.size(40.dp).testTag(tag)) {
         Icon(painterResource(icon), contentDescription = label, tint = if (on) tint else tint.copy(alpha = 0.38f), modifier = Modifier.size(18.dp))
@@ -494,8 +494,11 @@ private fun TranslatePane() {
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); tick++ } }
     val installed = remember(tick) { app.llm.installed() }
+    // The microphone (v0.3.2): Whisper listens for the "From" language, or works it out when that is Detect.
+    var micProblem by remember { mutableStateOf<String?>(null) }
+    val mic = rememberMic(app, onHeard = { heard -> text = (text.trim() + " " + heard).trim() }, onProblem = { micProblem = it })
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Type or paste text, or attach a picture or PDF and its text is read first. Translated on this phone.",
+        Text("Type, speak or paste text, or attach a picture or PDF and its text is read first. Translated on this phone.",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             LanguageMenu("From", Translator.byCode(fromCode), true, "tr_from", { fromCode = it?.code }, Modifier.weight(1f))
@@ -514,9 +517,12 @@ private fun TranslatePane() {
             }
         }
         OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text("Text to translate") }, modifier = Modifier.fillMaxWidth().testTag("tr_input"), minLines = 4,
+            trailingIcon = { MicButton(mic, "tr", enabled = !busy) },
             shape = MaterialTheme.shapes.large,
             colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow, unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                 unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant))
+        MicBar(app, mic, "tr") { fromCode ?: "" }
+        micProblem?.let { Notice(it, error = true) }
         info?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         // Which model translates: any model on the phone; the answer model unless another is chosen.
         OutlinedCard(onClick = { modelOpen = !modelOpen }, modifier = Modifier.fillMaxWidth().testTag("tr_model"), shape = MaterialTheme.shapes.large,
@@ -584,6 +590,8 @@ private fun TranslatePane() {
                 Text(out, style = MaterialTheme.typography.bodyLarge.copy(textDirection = if (to.rtl) TextDirection.Rtl else TextDirection.Content),
                     textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth().testTag("tr_output"))
             }
+            // Read aloud in the target language, Copy and Share (v0.3.2, the tester's ask).
+            if (!busy) TextActions(app, out, "tr", lang = to.code, shareTitle = "Share the translation")
         }
     }
 }
@@ -594,7 +602,7 @@ fun PhoneAdviceCard(app: LsbApp, tick: Int) {
     val advice = remember(tick / 10) { PhoneAdvisor.advise(phoneOf(app)) }
     val st = app.llm.state
     var more by rememberSaveable { mutableStateOf(false) }
-    SectionCard("Recommended for this phone", modifier = Modifier.testTag("advice")) {
+    FoldCard("advice", "Recommended for this phone", advice.best?.let { "Best pick: " + it.model.displayName } ?: advice.summary) {
         Text(advice.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("advice_summary"))
         @Composable fun pickRow(label: String, p: PhoneAdvisor.Pick?, tag: String) {
             if (p == null) return
@@ -646,8 +654,8 @@ fun HuggingFaceCard(app: LsbApp, tick: Int) {
             busy = false
         }
     }
-    SectionCard("Models from Hugging Face", "Search Hugging Face for models this app can run (GGUF files). Searching sends your search words to Hugging Face; nothing else is sent.",
-        modifier = Modifier.testTag("hf")) {
+    FoldCard("hf", "Models from Hugging Face", "Search for more models this app can run") {
+        Text("Searching sends your search words to Hugging Face; nothing else is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
         fun search() {
             if (q.isBlank() || busy) return

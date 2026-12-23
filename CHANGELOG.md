@@ -10,6 +10,10 @@ Setup has a Voice (optional) card: one drop-down lists the voices and Whisper wi
 
 REST API: GET /voice; POST /voice/download, /voice/remove, /voice/select, /voice/speak and /voice/listen (docs/api.md).
 
+After the tester's first phone test of the voices (Dec 23: "The gui is cluttered. Need clean up, and use if drop down menus", and "Chat has audio option and other options. Is it possible to add same option to other translate and file"): every Setup card folds to one line that says where it stands, such as "Supertonic 3 reads, Whisper listens", and opens with a tap; a card starts open only when it needs something done (the search models before they are downloaded). The Voice card lost its introduction and its inner box. Translate has a microphone in its text box (Whisper listens for the From language, or works it out on Detect) and a speaker, Copy and Share under the translation, which is read in the target language. The Ask tab has a microphone in its search box and the same three icons under the answer. A new check, V52, covers these.
+
+The APK stores its native libraries compressed (75 MB instead of 147 MB with the voice library); Android unpacks them once at install. A rare first-run fault is fixed: when two parts of the app created the shared model folder at the same moment, one model file could be saved in app storage and the text reader (PP-OCRv5) showed as not installed until the next start.
+
 ## 0.3.1 (2026-12-22)
 
 OCR in the chat (asked for by the tester on Dec 21): attach a picture or a PDF in the Chat tab and tap OCR (the button was first called Read text; renamed at the tester's request on Dec 22). The text is read on the phone, by PP-OCRv5 for pictures and scanned pages and from the document's own text otherwise, and shown as a message marked as text read on the phone, not written by a model, with how many lines and how long it took. A question after it is about that text: the answer model gets the text as the document, cut to fit. REST API: POST /chat/read {"path": ...}.

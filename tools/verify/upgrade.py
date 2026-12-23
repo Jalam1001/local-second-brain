@@ -220,6 +220,8 @@ def main():
     anchor_y = None
     for _ in range(12):
         xml = ui()
+        # From 0.3.2 the Answer model card is folded to one line until opened.
+        if 'resource-id="folded_answer"' in xml: tap(xml, "folded_answer"); time.sleep(1.5); xml = ui()
         mm = re.search(r'resource-id="llm_menu"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
         if mm:
             anchor_y = int(mm.group(4)); tap(xml, "llm_menu"); break

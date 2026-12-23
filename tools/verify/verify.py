@@ -127,11 +127,24 @@ def screen_size():
 
 def seek(rid, tries=6):
     """The screen with element rid on it, scrolling down the page until it shows (pages are taller than the screen).
-    The swipe runs over the middle of the screen, from 65% to 35% of its height, whatever its size."""
+    The swipe runs over the middle of the screen, from 65% to 35% of its height, whatever its size.
+    From v0.3.2 Setup's cards are folded to one line: when rid is not found, the page is gone through again from the
+    top and each folded card met on the way is opened (its arrow is tagged folded_<card>)."""
     xml = ui_dump()
     w, h = screen_size()
     for _ in range(tries):
         if f'resource-id="{rid}"' in xml: break
+        sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
+    if f'resource-id="{rid}"' in xml or 'resource-id="folded_' not in xml and 'resource-id="unfolded_' not in xml:
+        return xml
+    for _ in range(8):
+        sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
+    time.sleep(1); xml = ui_dump()
+    for _ in range(tries + 12):
+        if f'resource-id="{rid}"' in xml: break
+        folded = re.findall(r'resource-id="(folded_[^"]+)"', xml)
+        if folded:
+            tap_id(xml, folded[0]); time.sleep(1.2); xml = ui_dump(); continue
         sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
     return xml
 
@@ -1601,6 +1614,103 @@ def main():
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; try: {out.get('try_result')!r}; microphone on the emulator: {mic}; compare rows {out.get('compare_rows')}",
                all(out.get(k) for k in keys), ev)
     check("V51", "Voice in the app", "drop-down, speaker, microphone, compare, remove", v51)
+
+    # ---------------------------------------------------------------- V52 Setup folded, and voice in Translate and Ask (v0.3.2 phone test)
+    def v52():
+        def kb_off():
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""):
+                sh("input keyevent 4", check=False); time.sleep(1)
+        def text_of(xml, rid):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return m.group(1) if m else None
+        def speaks_within(seconds=40):
+            for _ in range(seconds):
+                time.sleep(1); _, vv = api("GET", "/voice")
+                if vv.get("speaking"): return vv["speaking"]
+            return None
+        def quiet(seconds=90):
+            for _ in range(seconds):
+                _, vv = api("GET", "/voice")
+                if not vv.get("speaking"): return
+                time.sleep(1)
+        def try_mic(prefix):
+            xml = ui_dump()
+            if f'resource-id="{prefix}_mic"' not in xml: return "no microphone button"
+            tap_id(xml, f"{prefix}_mic"); time.sleep(2.5); xml = ui_dump()
+            if f'resource-id="{prefix}_mic_row"' not in xml:
+                m = re.search(r'text="([^"]*(microphone|download)[^"]*)"', xml, re.I)
+                return "no recording: " + (m.group(1) if m else "nothing shown")
+            ev.append(shot(f"52_{prefix}_mic_listening"))
+            tap_id(xml, f"{prefix}_mic_stop")
+            for _ in range(60):
+                time.sleep(1); xml = ui_dump()
+                if f'resource-id="{prefix}_mic_row"' not in xml: return "recorded and written down"
+            return "still writing after 60 s"
+        out, ev = {}, []
+        sh(f"pm grant {PKG} android.permission.RECORD_AUDIO", check=False)
+        api("POST", "/voice/select", {"id": "supertonic-3"})
+        # Setup: every card folded to one line with where it stands; a tap opens one.
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2); kb_off()
+        cards = ["search", "answer", "voice", "advice", "hf", "api", "privacy"]
+        seen, w, h = "", *screen_size()
+        for _ in range(6):
+            xml = ui_dump(); seen += xml
+            if all(f'resource-id="fold_{c}"' in seen for c in cards): break
+            sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1)
+        out["cards"] = [c for c in cards if f'resource-id="fold_{c}"' in seen]
+        out["all_folded"] = all(f'resource-id="folded_{c}"' in seen for c in cards) and 'resource-id="voice_menu"' not in seen and 'resource-id="hf_query"' not in seen
+        out["voice_summary"] = text_of(seen, "fold_summary_voice")
+        for _ in range(8): sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
+        time.sleep(1); ev.append(shot("52_setup_folded"))
+        xml = seek("fold_voice", 6); tap_id(xml, "fold_voice"); time.sleep(1.5)
+        xml = seek("voice_menu", 4)
+        out["voice_opens"] = 'resource-id="voice_menu"' in xml and 'resource-id="unfolded_voice"' in xml
+        ev.append(shot("52_setup_voice_open"))
+        # Translate: the translation is read aloud in its language, with Copy and Share; the microphone fills the text box.
+        sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
+        tap_id(wait_ui("mode_translate", 20), "mode_translate"); time.sleep(1)
+        ui_type("tr_input", "Good morning. The shop opens at nine.")
+        tap_id(ui_dump(), "tr_to"); time.sleep(1.5)
+        xml = ui_dump(); m = re.search(r'text="Spanish \(Español\)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+        if not m: raise RuntimeError("Spanish not in the language menu")
+        x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); time.sleep(1)
+        tap_id(seek("tr_go"), "tr_go")
+        end = time.time() + 1500; xml = ui_dump()
+        while 'resource-id="tr_speak"' not in xml and time.time() < end: time.sleep(5); xml = seek("tr_speak", 2)
+        out["tr_output"] = text_of(xml, "tr_output")
+        out["tr_icons"] = all(f'resource-id="tr_{k}"' in xml for k in ("speak", "copy", "share"))
+        if out["tr_icons"]:
+            tap_id(xml, "tr_speak"); out["tr_reads"] = speaks_within(); ev.append(shot("52_translate_reading")); quiet()
+            out["tr_voice_note"] = text_of(ui_dump(), "tr_voice_note")
+        kb_off(); xml = seek("tr_input", 1)
+        for _ in range(4):
+            if 'resource-id="tr_mic"' in xml: break
+            sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.75)} 300", check=False); time.sleep(1); xml = ui_dump()
+        out["tr_mic"] = try_mic("tr")
+        # Ask: the answer from your files is read aloud, with Copy and Share; the microphone fills the search box.
+        sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        tap_id(wait_ui("tab_ask", 30), "tab_ask"); time.sleep(1)
+        ui_type("query", "what did the greenhouse heater repair cost")
+        tap_id(ui_dump(), "ask")
+        end = time.time() + 1800; xml = ui_dump()
+        while 'resource-id="answer_speak"' not in xml and time.time() < end: time.sleep(5); xml = ui_dump()
+        out["ask_icons"] = all(f'resource-id="answer_{k}"' in xml for k in ("speak", "copy", "share"))
+        if out["ask_icons"]:
+            tap_id(xml, "answer_speak"); out["ask_reads"] = speaks_within(); ev.append(shot("52_ask_reading")); quiet()
+        out["ask_mic"] = try_mic("ask")
+        ev.append(shot("52_ask_after_mic"))
+        out["running"] = sh(f"pidof {PKG}", check=False).strip() != ""
+        metrics["voice_more"] = out
+        keys = ["all_folded", "voice_opens", "tr_icons", "tr_reads", "ask_icons", "ask_reads", "running"]
+        mic_ok = all(out.get(k) in ("recorded and written down",) or str(out.get(k, "")).startswith("no recording") for k in ("tr_mic", "ask_mic"))
+        record("V52", "Setup cards folded to one line each, and voice in Translate and Ask (v0.3.2 phone test: \"The gui is cluttered\", \"add same option to other translate and file\"): speaker, Copy and Share under the translation and the answer, a microphone in both text boxes",
+               "all 7 Setup cards folded with a line on where each stands, the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
+               f"cards {out.get('cards')}; " + ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; voice line {out.get('voice_summary')!r}; translation {str(out.get('tr_output'))[:60]!r}; "
+               f"microphone on the emulator: Translate {out.get('tr_mic')}, Ask {out.get('ask_mic')}",
+               all(out.get(k) for k in keys) and len(out.get("cards", [])) == len(cards) and mic_ok, ev)
+    check("V52", "Setup folded, voice in Translate and Ask", "folds, speaker, microphone", v52)
 
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():

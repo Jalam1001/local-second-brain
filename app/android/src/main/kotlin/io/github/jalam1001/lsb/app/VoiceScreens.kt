@@ -1,12 +1,16 @@
 package io.github.jalam1001.lsb.app
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -33,6 +37,13 @@ internal val voiceSamples = mapOf(
     "de" to "Das habe ich in deinen Dateien gefunden, und dort liegt jede davon.",
     "ko" to "파일에서 찾은 내용과 각 파일이 있는 곳입니다.",
 )
+
+/** The Voice card's folded line: who reads, whether Whisper listens, and the space the voices use. */
+internal fun voiceSummary(app: LsbApp): String {
+    val listens = app.voice.listenerReady()
+    val mb = app.voice.usedBytes() / 1_000_000
+    return VoiceCatalog.displayName(app.voice.selectedId) + " reads" + (if (listens) ", Whisper listens" else "") + (if (mb > 0) " \u00B7 $mb MB" else "")
+}
 
 internal fun languageNames(codes: List<String>) = codes.joinToString(", ") { Translator.byCode(it)?.english ?: it }
 
@@ -61,9 +72,6 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
         st.running && st.model == id -> "Downloading"
         else -> "Download, ${VoiceCatalog.byId(id)!!.bytes / 1_000_000} MB"
     }
-    Text("Answers can be read aloud, and the microphone in Chat writes down what you say. Everything runs on this phone. " +
-        "If the chosen voice cannot speak a language or fails, Android's voice reads instead.",
-        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     OutlinedCard(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().testTag("voice_menu")) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -93,15 +101,11 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
         }
     }
     val m = VoiceCatalog.byId(shown)
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(VoiceCatalog.displayName(shown), style = MaterialTheme.typography.titleMedium)
-            if (m == null) Text("Built into Android, nothing to download. It reads any language Android has a voice for, and takes over when another voice cannot.",
-                style = MaterialTheme.typography.bodyMedium)
-            else {
-                Text("${m.bytes / 1_000_000} MB, ${m.license}. ${m.note}", style = MaterialTheme.typography.bodyMedium)
-                Text((if (m.kind == "listen") "Hears: " else "Speaks: ") + languageNames(m.languages), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+    // The one picked: a line on what it is, its state and its buttons, with no box of its own (the tester: "cluttered").
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(if (m == null) "Built in, nothing to download. Reads any language Android has a voice for, and takes over when another voice cannot."
+                else "${m.bytes / 1_000_000} MB. ${m.note} " + (if (m.kind == "listen") "Hears " else "Speaks ") + languageNames(m.languages) + ".",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Pill(standing(shown), if (has(shown)) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                 if (has(shown)) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSecondaryContainer, Modifier.testTag("voice_state_$shown"))
             if (st.running && st.model == shown) {
@@ -128,10 +132,7 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
                 }
             }
             note?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("voice_note")) }
-        }
     }
-    val used = remember(tick) { app.voice.usedBytes() / 1_000_000 }
-    Text("Voice models on this phone use $used MB. Remove one you no longer use to free its space.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("voice_storage"))
     if (!st.running) st.error?.let { Notice("Last download failed: $it", error = true) }
 }
 
@@ -173,4 +174,115 @@ internal fun VoiceCompareCard(app: LsbApp) {
             }
         }
     }
+}
+
+/**
+ * The microphone for Translate and Ask (the tester on v0.3.2: "Chat has audio option and other options. Is it possible
+ * to add same option to other translate and file"): it asks for the permission, records, and gives Whisper's words to
+ * [onHeard]. [lang] is the language to listen for, or "" to let Whisper work it out.
+ */
+internal class MicState(private val app: LsbApp, private val onHeard: (String) -> Unit, private val onProblem: (String?) -> Unit) {
+    var state by mutableStateOf("off")   // off, recording, writing
+    var handle by mutableStateOf<VoiceManager.RecordingHandle?>(null)
+    var tick by mutableIntStateOf(0)
+    internal var askPermission: () -> Unit = {}
+    fun start() {
+        if (!app.voice.listenerReady()) { onProblem("To speak here, download ${VoiceCatalog.listener.displayName} in Setup, Voice."); return }
+        runCatching { handle = app.voice.record(); state = "recording"; onProblem(null) }.onFailure { onProblem(it.message ?: it.toString()) }
+    }
+    fun cancel() { app.voice.stopRecording(); state = "off"; handle = null }
+    suspend fun finish(lang: String) {
+        val h = handle ?: return
+        app.voice.stopRecording(); state = "writing"
+        val r = runCatching { withContext(Dispatchers.IO) { app.voice.listen(h.samples(), h.rate, lang) } }
+        r.onSuccess { heard -> if (heard.text.isBlank()) onProblem("Nothing was heard. Try again a little closer to the phone.") else onHeard(heard.text.trim()) }
+            .onFailure { onProblem(it.message ?: it.toString()) }
+        state = "off"; handle = null
+    }
+}
+
+@Composable
+internal fun rememberMic(app: LsbApp, onHeard: (String) -> Unit, onProblem: (String?) -> Unit): MicState {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val heard by rememberUpdatedState(onHeard)
+    val problem by rememberUpdatedState(onProblem)
+    val mic = remember { MicState(app, { heard(it) }, { problem(it) }) }
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) mic.start() else problem("The microphone needs your permission. You can allow it in Android's settings for this app.")
+    }
+    mic.askPermission = {
+        if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) mic.start()
+        else launcher.launch(android.Manifest.permission.RECORD_AUDIO)
+    }
+    LaunchedEffect(mic.state) { while (mic.state == "recording") { kotlinx.coroutines.delay(200); mic.tick++ } }
+    return mic
+}
+
+/** The microphone button; tags <prefix>_mic. */
+@Composable
+internal fun MicButton(mic: MicState, prefix: String, enabled: Boolean = true) {
+    IconButton(onClick = { mic.askPermission() }, enabled = enabled && mic.state == "off", modifier = Modifier.size(48.dp).testTag("${prefix}_mic")) {
+        Icon(painterResource(R.drawable.ic_mic), contentDescription = "Speak", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** While recording: time, level, Cancel and Done; while Whisper writes: a line saying so. Tags <prefix>_mic_row, _mic_cancel, _mic_stop. */
+@Composable
+internal fun MicBar(app: LsbApp, mic: MicState, prefix: String, lang: () -> String) {
+    if (mic.state == "off") return
+    val scope = rememberCoroutineScope()
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.secondaryContainer)
+        .padding(horizontal = 14.dp, vertical = 6.dp).testTag("${prefix}_mic_row"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (mic.state == "recording") {
+            Box(Modifier.size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.error))
+            val secs = (mic.handle?.seconds ?: 0.0).also { mic.tick }
+            Text(String.format(Locale.US, "Listening %d:%02d", secs.toInt() / 60, secs.toInt() % 60), style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSecondaryContainer)
+            LinearProgressIndicator(progress = { (app.voice.level * 3f).coerceIn(0f, 1f).also { mic.tick } }, modifier = Modifier.weight(1f))
+            TextButton(onClick = { mic.cancel() }, modifier = Modifier.testTag("${prefix}_mic_cancel")) { Text("Cancel") }
+            FilledTonalButton(onClick = { scope.launch { mic.finish(lang()) } }, modifier = Modifier.testTag("${prefix}_mic_stop")) { Text("Done") }
+        } else {
+            CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+            Text("Writing down what you said...", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
+        }
+    }
+}
+
+/**
+ * Speaker, Copy and Share under a translation or an answer, as under a chat answer. Tags <prefix>_speak, _copy, _share,
+ * and <prefix>_voice_note for who read it when a voice handed over. [lang] is the text's language when known.
+ */
+@Composable
+internal fun TextActions(app: LsbApp, text: String, prefix: String, lang: String? = null, shareTitle: String = "Share") {
+    val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    var speaking by remember { mutableStateOf(false) }
+    var copied by remember { mutableStateOf(false) }
+    var note by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(copied) { if (copied) { kotlinx.coroutines.delay(1500); copied = false } }
+    LaunchedEffect(text) { if (speaking) { app.voice.stop(); speaking = false }; note = null }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        ActionIcon(if (speaking) R.drawable.ic_stop else R.drawable.ic_speak, if (speaking) "Stop reading" else "Read aloud", "${prefix}_speak", text.isNotBlank()) {
+            if (speaking) { app.voice.stop(); speaking = false }
+            else {
+                app.voice.stop(); speaking = true; note = null
+                scope.launch {
+                    val r = runCatching { withContext(Dispatchers.IO) { app.voice.speak(io.github.jalam1001.lsb.voice.VoiceText.forSpeech(text), lang = lang) } }
+                    note = r.fold({ v -> if (v.fellBackFrom != null) "Read by ${VoiceCatalog.displayName(v.voice)}: ${v.reason}." else null }, { "Could not read it aloud: ${it.message}" })
+                    speaking = false
+                }
+            }
+        }
+        IconButton(onClick = { clipboard.setText(androidx.compose.ui.text.AnnotatedString(text)); copied = true }, enabled = text.isNotBlank(), modifier = Modifier.size(40.dp).testTag("${prefix}_copy")) {
+            if (copied) Icon(androidx.compose.material.icons.Icons.Filled.Check, contentDescription = "Copied", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+            else Icon(painterResource(R.drawable.ic_copy), contentDescription = "Copy", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+        }
+        ActionIcon(R.drawable.ic_share, "Share", "${prefix}_share", text.isNotBlank()) {
+            val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text)
+            runCatching { context.startActivity(android.content.Intent.createChooser(send, shareTitle).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                .onFailure { note = "Nothing on this phone can take shared text." }
+        }
+    }
+    note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("${prefix}_voice_note")) }
 }
