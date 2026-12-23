@@ -137,6 +137,23 @@ def seek(rid, tries=6):
         sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
     if f'resource-id="{rid}"' in xml or 'resource-id="folded_' not in xml and 'resource-id="unfolded_' not in xml:
         return xml
+    # The card that holds rid is opened by name, so the others stay folded and the page stays short
+    # (opening every card on the way made the page too long to reach the Hugging Face card: run 51323415191).
+    card = next((c for p, c in (("advice", "advice"), ("hf_", "hf"), ("voice_", "voice"), ("llm_", "answer"), ("model_", "search"),
+                                ("download_models", "search"), ("api_", "api")) if rid.startswith(p)), None)
+    if card:
+        for _ in range(8):
+            sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
+        time.sleep(1); xml = ui_dump()
+        for _ in range(tries + 4):
+            if f'resource-id="folded_{card}"' in xml:
+                tap_id(xml, f"folded_{card}"); time.sleep(1.5); xml = ui_dump(); break
+            if f'resource-id="unfolded_{card}"' in xml: break
+            sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
+        for _ in range(tries + 6):
+            if f'resource-id="{rid}"' in xml: return xml
+            sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
+        return xml
     for _ in range(8):
         sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
     time.sleep(1); xml = ui_dump()
@@ -1680,6 +1697,9 @@ def main():
         end = time.time() + 1500; xml = ui_dump()
         while 'resource-id="tr_speak"' not in xml and time.time() < end: time.sleep(5); xml = seek("tr_speak", 2)
         out["tr_output"] = text_of(xml, "tr_output")
+        # The icons sit at the bottom of the page, under the tab bar until scrolled: scroll them into view before the tap.
+        for _ in range(3): sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(0.7)
+        xml = ui_dump()
         out["tr_icons"] = all(f'resource-id="tr_{k}"' in xml for k in ("speak", "copy", "share"))
         if out["tr_icons"]:
             tap_id(xml, "tr_speak"); out["tr_reads"] = speaks_within(); ev.append(shot("52_translate_reading")); quiet()
