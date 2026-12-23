@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -275,7 +277,7 @@ internal fun TextActions(app: LsbApp, text: String, prefix: String, lang: String
             }
         }
         IconButton(onClick = { clipboard.setText(androidx.compose.ui.text.AnnotatedString(text)); copied = true }, enabled = text.isNotBlank(), modifier = Modifier.size(40.dp).testTag("${prefix}_copy")) {
-            if (copied) Icon(androidx.compose.material.icons.Icons.Filled.Check, contentDescription = "Copied", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+            if (copied) Icon(Icons.Filled.Check, contentDescription = "Copied", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
             else Icon(painterResource(R.drawable.ic_copy), contentDescription = "Copy", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
         }
         ActionIcon(R.drawable.ic_share, "Share", "${prefix}_share", text.isNotBlank()) {
