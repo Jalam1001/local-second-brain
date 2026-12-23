@@ -73,7 +73,9 @@ android {
     }
     packaging {
         resources.excludes += listOf("META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*", "META-INF/*.kotlin_module")
-        jniLibs.useLegacyPackaging = false
+        // Native libraries are stored compressed (v0.3.2): the voice library made the APK 147 MB uncompressed, over
+        // GitHub's 100 MB file limit for the test download; Android unpacks them once at install.
+        jniLibs.useLegacyPackaging = true
         // Only arm64-v8a and x86_64 are shipped; the 32-bit folders of the two ONNX Runtime users would clash.
         jniLibs.excludes += listOf("lib/x86/**", "lib/armeabi-v7a/**")
     }
