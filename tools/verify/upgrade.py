@@ -158,7 +158,7 @@ def main():
     # The three test files must be indexed on the older build, or the later checks have nothing to look at.
     ok = up and m.get("text_model", {}).get("installed") and any(x["id"] == MODEL and x["installed"] for x in l.get("models", [])) and (st_old.get("files") or 0) >= 3
     record("U01", f"First build {env['first_version']} installs, downloads models and indexes", "models installed, the 3 test files indexed",
-           f"API up={up}, search models in {s1:.0f} s, {MODEL} in {s2:.0f} s, files on the phone {len(env['test_files_on_device'])}, indexed {st_old.get('files')}, query {st} with {len(before.get('results', []))} results", bool(ok))
+           f"API up={up}, search models in {s1:.0f} s, {MODEL} in {s2:.0f} s (download error {(l.get('install') or {}).get('error')}), files on the phone {len(env['test_files_on_device'])}, indexed {st_old.get('files')}, query {st} with {len(before.get('results', []))} results", bool(ok))
     shot("u01_before_update")
 
     for i, apk in enumerate(CHAIN[1:], start=2):
