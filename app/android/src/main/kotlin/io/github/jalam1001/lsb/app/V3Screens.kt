@@ -570,8 +570,7 @@ private fun TranslatePane() {
         val st = remember(tick) { app.llm.state }
         if (trModel != null && trModel.id !in installed.map { it.id }) {
             if (st.running && st.model == trModel.id) {
-                Text("Downloading ${trModel.displayName.substringBefore(" (")}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", style = MaterialTheme.typography.bodyMedium)
-                LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
+                DownloadBar(st.bytesDone, st.bytesTotal, shortName(trModel), "tr_dl") { app.llm.cancelInstall() }
             } else {
                 Notice("${trModel.displayName.substringBefore(" (")} is not on this phone yet (${gb(trModel.bytes)} download, checked against its SHA-256).")
                 Button(enabled = !st.running, onClick = { app.llm.startDownload(trModel) }, modifier = Modifier.testTag("tr_download")) { Text("Download ${gb(trModel.bytes)}") }
@@ -692,17 +691,26 @@ fun HuggingFaceSection(app: LsbApp, tick: Int) {
                 val fit = PhoneAdvisor.fit(total, ram)
                 Card(Modifier.fillMaxWidth().testTag("hf_file_${c.file.path}"), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(c.file.path, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-                        Text("${gb(total)} download. " + when (fit) {
-                            PhoneAdvisor.Fit.FITS -> "Fits this phone."
-                            PhoneAdvisor.Fit.TIGHT -> "Fits, but uses most of the free memory."
-                            PhoneAdvisor.Fit.TOO_LARGE -> "Too large for this phone's memory."
-                        }, style = MaterialTheme.typography.bodyMedium)
-                        c.quant?.let { Text(it.plain, style = MaterialTheme.typography.bodySmall) }
+                        // The size and the quantization's short name first; the file name on one line and the explanation
+                        // on a tap (the tester's S26, Dec 24: long explanations under every file filled the screen).
+                        Text((c.quant?.name ?: "GGUF") + " · " + gb(total), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                        Text(when (fit) {
+                            PhoneAdvisor.Fit.FITS -> "Fits this phone"
+                            PhoneAdvisor.Fit.TIGHT -> "Fits, but uses most of the free memory"
+                            PhoneAdvisor.Fit.TOO_LARGE -> "Too large for this phone's memory"
+                        }, style = MaterialTheme.typography.bodySmall, color = if (fit == PhoneAdvisor.Fit.TOO_LARGE) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(c.file.path, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        var why by remember(c.file.path) { mutableStateOf(false) }
+                        c.quant?.let { q ->
+                            Text(if (why) q.plain else "What does ${q.name} mean?", style = MaterialTheme.typography.bodySmall,
+                                color = if (why) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.clickable { why = !why }.testTag("hf_quant_${c.file.path}"))
+                        }
                         val added = LlmCatalog.byId(HuggingFace.modelId(r.id, c.file.path))
                         when {
                             added != null && app.llm.isInstalled(added) -> Pill("In the library")
-                            st.running && st.model == HuggingFace.modelId(r.id, c.file.path) -> Text("Downloading ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
+                            st.running && st.model == HuggingFace.modelId(r.id, c.file.path) ->
+                                DownloadBar(st.bytesDone, st.bytesTotal, null, "hf_dl") { app.llm.cancelInstall() }
                             else -> Button(enabled = !st.running && !r.gated && runs != false && fit != PhoneAdvisor.Fit.TOO_LARGE && c.file.sha256 != null,
                                 modifier = Modifier.testTag("hf_add_${c.file.path}"), onClick = {
                                     runCatching { HuggingFace.toModel(r, c) }.onSuccess { m -> if (app.llm.addFromHuggingFace(m)) notice = "Downloading ${m.displayName}. It is checked against Hugging Face's SHA-256 when done." }

@@ -279,7 +279,13 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
                 else if (prefs.getString("selected", null) != m.id) { prefs.edit().putString("selected", m.id).apply(); unload() }
                 state = state.copy(running = false, phase = "done", bytesDone = m.bytes, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
-                state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
+                if (cancel) {
+                    // Stop (v0.3.3, the tester: "There should be a button to interrupt"): the part already downloaded is deleted,
+                    // and a model added from Hugging Face that never finished leaves the library again.
+                    for (f in m.files) runCatching { File(cache.target(pin(f)).path + ".part").delete() }
+                    if (m.fromHuggingFace && !isInstalled(m)) saveAdded(LlmCatalog.added.filter { it.id != m.id })
+                    state = state.copy(running = false, phase = "stopped", error = null, finishedAtMillis = System.currentTimeMillis())
+                } else state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
             }
         }
         return true

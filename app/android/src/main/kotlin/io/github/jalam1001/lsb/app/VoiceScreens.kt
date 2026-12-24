@@ -111,9 +111,7 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
             Pill(standing(shown), if (has(shown)) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                 if (has(shown)) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSecondaryContainer, Modifier.testTag("voice_state_$shown"))
             if (st.running && st.model == shown) {
-                Text("${st.phase ?: ""} ${st.file ?: ""}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", style = MaterialTheme.typography.bodySmall)
-                LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
-                OutlinedButton(onClick = { app.voice.cancelInstall() }) { Text("Cancel") }
+                DownloadBar(st.bytesDone, st.bytesTotal, if (st.phase == "checking") "Checking" else "Downloading", "voice_dl") { app.voice.cancelInstall() }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (!has(shown)) Button(onClick = { app.voice.startDownload(m!!) }, enabled = !st.running, modifier = Modifier.testTag("voice_download_$shown")) { Text("Download") }

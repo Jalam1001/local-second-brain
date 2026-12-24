@@ -138,7 +138,8 @@ fun ModelsSection(app: LsbApp, tick: Int) {
                 Text(does(best.model) + " · " + best.model.family + " · " + gb(best.model.bytes) + " download",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
                 Spacer(Modifier.height(4.dp))
-                ModelAction(app, best.model, st, installed, selected, loadState, onUse = { use(best.model) }, tag = "advice_best", primary = true)
+                if (st.running && st.model == best.model.id) DownloadBar(st.bytesDone, st.bytesTotal, phaseWord(st.phase), "advice_best") { app.llm.cancelInstall() }
+                else ModelAction(app, best.model, st, installed, selected, loadState, onUse = { use(best.model) }, tag = "advice_best", primary = true)
                 loadState[best.model.id]?.takeIf { it != "loading" && it != "ready" }?.let { Notice(it, error = true) }
             }
         }
@@ -250,15 +251,32 @@ private fun ModelRow(app: LsbApp, m: LlmCatalog.LlmModel, st: LlmManager.Install
         Text(m.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (st.running && st.model == m.id) {
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${st.phase ?: "Downloading"} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                TextButton(onClick = { app.llm.cancelInstall() }) { Text("Cancel") }
-            }
+            DownloadBar(st.bytesDone, st.bytesTotal, phaseWord(st.phase), "llm_dl_${m.id}") { app.llm.cancelInstall() }
         }
         loadState[m.id]?.takeIf { it != "loading" && it != "ready" }?.let { Notice(it, error = true, modifier = Modifier.testTag("llm_load_error_${m.id}")) }
     }
 }
+
+/**
+ * A download under way, the same everywhere in the app (v0.3.3; the tester on his S26: "There should be a button to
+ * interrupt", "And probably a progress bar too"): the bar, how far it is in MB and percent, and Stop, which ends it
+ * and deletes the part already downloaded. Tags <tag>_progress and <tag>_stop.
+ */
+@Composable
+internal fun DownloadBar(done: Long, total: Long, what: String?, tag: String, onStop: () -> Unit) {
+    val frac = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
+    Column(Modifier.fillMaxWidth().testTag("${tag}_progress"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text((what?.let { "$it · " } ?: "") + "${done / 1_000_000} of ${total / 1_000_000} MB · ${(frac * 100).toInt()}%",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            OutlinedButton(onClick = onStop, modifier = Modifier.testTag("${tag}_stop"),
+                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Stop") }
+        }
+    }
+}
+
+private fun phaseWord(p: String?) = when (p) { "checking" -> "Checking"; "copying" -> "Copying"; else -> "Downloading" }
 
 /** The one button a model has: Download, Use, In use, or what is happening. */
 @Composable

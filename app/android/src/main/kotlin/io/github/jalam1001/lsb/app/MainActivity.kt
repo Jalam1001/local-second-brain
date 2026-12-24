@@ -800,9 +800,7 @@ private fun SetupScreen() {
             StatusRow("Text reader for pictures and scanned pages (PP-OCRv5)", ocrOk, if (ocrOk) "installed" else "not installed, download the models to add it", Modifier.testTag("model_ocr"))
             if (st.running && st.source == "found on phone") Notice("Checking models kept on this phone from an earlier install")
             if (st.running) {
-                Text("Installing ${st.currentFile ?: ""}: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", style = MaterialTheme.typography.bodyMedium)
-                LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
-                OutlinedButton(onClick = { app.models.cancelInstall() }) { Text("Cancel") }
+                DownloadBar(st.bytesDone, st.bytesTotal, "Installing", "models_dl") { app.models.cancelInstall() }
             } else {
                 st.error?.let { Notice("Last attempt failed: $it", error = true) }
                 val all = textOk && visOk && ocrOk

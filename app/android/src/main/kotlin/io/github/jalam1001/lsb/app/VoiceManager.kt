@@ -114,7 +114,10 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
                 if (m.kind == "speak") prefs.edit().putString("selected", m.id).apply()
                 state = state.copy(running = false, phase = "done", bytesDone = m.bytes, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
-                state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
+                if (cancel) {
+                    for (f in m.files) runCatching { File(cache.target(pin(m, f)).path + ".part").delete() }
+                    state = state.copy(running = false, phase = "stopped", error = null, finishedAtMillis = System.currentTimeMillis())
+                } else state = state.copy(running = false, phase = "failed", error = e.message ?: e.toString(), finishedAtMillis = System.currentTimeMillis())
             }
         }
         return true

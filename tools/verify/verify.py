@@ -1940,6 +1940,46 @@ def main():
                all(out.get(k) for k in keys), ev)
     check("V54", "The tester's Galaxy S26 findings", "all fixed", v54)
 
+    # ---------------------------------------------------------------- V55 Stop and a progress bar on every download (v0.3.3)
+    def v55():
+        """The tester on his S26, Dec 24: "There should be a button to interrupt", "And probably a progress bar too".
+        A large model is started, the bar shows in its row, Stop ends it, and the part downloaded is deleted."""
+        out, ev = {}, []
+        mid = "gemma-4-e2b-q4_k_m"
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        try:
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            st, _ = api("POST", "/llm/download", {"model": mid})
+            out["started"] = st == 202
+            for _ in range(120):
+                _, l = api("GET", "/llm")
+                if l.get("install", {}).get("bytes_done", 0) > 20_000_000: break
+                time.sleep(1)
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            xml = seek("llm_menu", 6); tap_id(xml, "llm_menu"); time.sleep(1.5)
+            xml = seek(f"llm_dl_{mid}_stop", 10)
+            out["bar_shown"] = f'resource-id="llm_dl_{mid}_progress"' in xml
+            m = re.search(r'text="([^"]*MB · \d+%)"', xml); out["bar_text"] = m.group(1) if m else None
+            ev.append(shot("55_download_bar"))
+            tap_id(xml, f"llm_dl_{mid}_stop"); time.sleep(4)
+            _, l = api("GET", "/llm"); ins = l.get("install", {})
+            out["stopped"] = not ins.get("running") and ins.get("phase") == "stopped" and not ins.get("error")
+            parts = sh("ls /sdcard/LocalSecondBrain/models/answer/ 2>/dev/null; ls /data/local/tmp 2>/dev/null | head -0", check=False)
+            out["part_deleted"] = ".part" not in parts
+            out["installed_after"] = next((x for x in l["models"] if x["id"] == mid), {}).get("installed")
+            ev.append(shot("55_after_stop"))
+        finally:
+            api("POST", "/llm/cancel")
+            sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
+        metrics["download_stop"] = out
+        keys = ["started", "bar_shown", "stopped", "part_deleted"]
+        record("V55", "Stop and a progress bar on a download (v0.3.3): the bar shows MB and percent in the model's row, Stop ends the download and deletes the part downloaded",
+               "bar with MB and percent; after Stop nothing runs, no error is shown, no .part file is left and the model is not installed",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; bar {out.get('bar_text')!r}; installed after Stop={out.get('installed_after')}",
+               all(out.get(k) for k in keys) and not out.get("installed_after"), ev)
+    check("V55", "Stop and progress bar on downloads", "stops and cleans up", v55)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.
