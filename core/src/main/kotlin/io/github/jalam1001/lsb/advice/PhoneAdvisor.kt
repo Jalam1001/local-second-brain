@@ -49,7 +49,8 @@ object PhoneAdvisor {
         "minicpm-v-4.6-q4_k_m" to "12.9 tokens per second",
     )
 
-    fun advise(p: Phone, candidates: List<LlmCatalog.LlmModel> = LlmCatalog.models.filter { !it.translationOnly }): Advice {
+    // Only the built-in models, which were checked with this app: a model added from Hugging Face has not been, so it is never the pick.
+    fun advise(p: Phone, candidates: List<LlmCatalog.LlmModel> = LlmCatalog.builtIn.filter { !it.translationOnly }): Advice {
         val b = budget(p.ramBytes)
         val fitting = candidates.filter { fit(it.bytes, p.ramBytes) != Fit.TOO_LARGE }
         val comfortable = fitting.filter { fit(it.bytes, p.ramBytes) == Fit.FITS }

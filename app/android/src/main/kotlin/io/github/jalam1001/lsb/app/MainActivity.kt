@@ -770,21 +770,11 @@ private fun SetupScreen() {
                 }
             }
         }
-        val llmSummary = remember(tick) {
-            val ls = app.llm.state
-            when {
-                ls.running -> "Downloading"
-                !app.llm.enabled -> "Off: answers are summaries of the search results"
-                LlmCatalog.byId(app.llm.selectedId)?.takeIf { app.llm.isInstalled(it) } != null -> LlmCatalog.byId(app.llm.selectedId)!!.displayName + " in use"
-                else -> "Optional, none downloaded"
-            }
-        }
-        FoldCard("answer", "Answer model (optional)", llmSummary) { AnswerModelSection(app, tick) }
+        // Every answer model in one card (v0.3.3): the recommendation, the full list and Hugging Face. It starts open until one is on the phone.
+        FoldCard("answer", "Answer models (optional)", remember(tick) { modelsSummary(app) }, startOpen = app.llm.installed().none { !it.translationOnly }) { ModelsSection(app, tick) }
         // Cloud answer models with the person's own API key (v0.3.3), folded like the other optional parts.
         FoldCard("cloud", "Cloud models (optional)", remember(tick) { cloudSummary(app) }) { CloudSection(app, tick) }
         FoldCard("voice", "Voice (optional)", remember(tick) { voiceSummary(app) }) { VoiceSection(app, tick) }
-        PhoneAdviceCard(app, tick)
-        HuggingFaceCard(app, tick)
         // For people who script the app: folded away until opened.
         FoldCard("api", "Local REST API", if (apiOn) "On, at 127.0.0.1:${app.settings.apiPort}, this device only" else "Off") {
             run {
@@ -807,110 +797,6 @@ private fun SetupScreen() {
             Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun AnswerModelSection(app: LsbApp, tick: Int) {
-    val st = remember(tick) { app.llm.state }
-    val installed = remember(tick) { app.llm.installed().map { it.id }.toSet() }
-    var selected by remember { mutableStateOf(app.llm.selectedId) }
-    LaunchedEffect(tick) { selected = app.llm.selectedId }
-    var enabled by remember { mutableStateOf(app.llm.enabled) }
-    var describe by remember { mutableStateOf(app.llm.describePictures) }
-    var importPath by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download") }
-    Text("A language model that runs on this device and writes the answer from the files that search found, naming each file. Search works without it. " +
-        "Suggested for this device: ${app.llm.recommended.displayName}.",
-        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-        Text("Write answers with the model", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Switch(checked = enabled, onCheckedChange = { enabled = it; app.llm.enabled = it }, modifier = Modifier.testTag("llm_enabled"))
-    }
-    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-        Text("Describe pictures while indexing (models that read pictures; slow, best while charging)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        Switch(checked = describe, onCheckedChange = { describe = it; app.llm.describePictures = it }, modifier = Modifier.testTag("llm_describe"))
-    }
-    Text("Picture descriptions: " + app.llm.describeStatus(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("describe_status"))
-    // One drop-down lists every answer model with where it stands: In use, Available (on this phone) or Download from source.
-    fun standing(m: LlmCatalog.LlmModel) = when {
-        m.id in installed && m.id == selected -> "In use"
-        m.id in installed -> "Available"
-        st.running && st.model == m.id -> "Installing"
-        else -> "Download from source"
-    }
-    var expanded by remember { mutableStateOf(false) }
-    var shown by rememberSaveable { mutableStateOf(selected) }
-    val sm = LlmCatalog.byId(shown) ?: LlmCatalog.models.first()
-    // The model list opens in place, downward, and pushes the rest of the page down, so every
-    // model is visible and the page scrolls through them (a pop-up menu opened upward on phones
-    // and covered models: phone test of v0.1.1).
-    OutlinedCard(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().testTag("llm_menu")) {
-        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("Answer model", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(sm.displayName + " (" + standing(sm) + ")", style = MaterialTheme.typography.bodyLarge)
-            }
-            Text(if (expanded) "\u25B2" else "\u25BC", style = MaterialTheme.typography.titleMedium)
-        }
-    }
-    if (expanded) {
-        Card(Modifier.fillMaxWidth().testTag("llm_list"), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-            Column(Modifier.padding(vertical = 6.dp)) {
-                LlmCatalog.families.forEach { fam ->
-                    Text(fam, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp).testTag("llm_family_$fam"))
-                    LlmCatalog.models.filter { it.family == fam }.forEach { m ->
-                        Column(
-                            Modifier.fillMaxWidth().clickable {
-                                expanded = false; shown = m.id
-                                // Picking a model that is on the phone puts it in use; one to download is shown below with its Download button.
-                                if (m.id in installed && m.id != selected && !m.translationOnly) { selected = m.id; app.llm.selectedId = m.id }
-                            }.padding(horizontal = 16.dp, vertical = 8.dp).testTag("llm_item_${m.id}"),
-                        ) {
-                            Text(m.displayName, style = MaterialTheme.typography.bodyLarge, fontWeight = if (m.id == sm.id) FontWeight.Bold else FontWeight.Normal)
-                            Text(standing(m) + if (m.id !in installed) ", ${m.bytes / 1_000_000} MB" else "", style = MaterialTheme.typography.bodyMedium,
-                                color = if (m.id in installed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
-            }
-        }
-    }
-    LlmCatalog.models.filter { it.id == sm.id }.forEach { m ->
-        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(m.displayName, style = MaterialTheme.typography.titleMedium)
-                Text("${m.bytes / 1_000_000} MB, ${m.license}. ${m.note}", style = MaterialTheme.typography.bodyMedium)
-                Pill(standing(m), if (m.id in installed) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.secondaryContainer,
-                    if (m.id in installed) MaterialTheme.colorScheme.onTertiaryContainer else MaterialTheme.colorScheme.onSecondaryContainer, Modifier.testTag("llm_state_${m.id}"))
-                if (st.running && st.model == m.id) {
-                    Text("${st.phase ?: ""} ${st.file ?: ""} ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
-                    LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f }, modifier = Modifier.fillMaxWidth())
-                    OutlinedButton(onClick = { app.llm.cancelInstall() }) { Text("Cancel") }
-                } else if (m.id in installed) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (m.id != selected && !m.translationOnly) Button(onClick = { selected = m.id; app.llm.selectedId = m.id }, modifier = Modifier.testTag("llm_use_${m.id}")) { Text("Use") }
-                        if (m.translationOnly) Text("Choose it in Chat, Translate.", style = MaterialTheme.typography.bodySmall)
-                        OutlinedButton(onClick = { app.llm.remove(m) }) { Text("Remove from phone") }
-                    }
-                } else {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { app.llm.startDownload(m) }, enabled = !st.running, modifier = Modifier.testTag("llm_download_${m.id}")) { Text("Download") }
-                        OutlinedButton(onClick = { app.llm.startImport(m, File(importPath)) }, enabled = !st.running) { Text("Import") }
-                    }
-                }
-            }
-        }
-    }
-    val usedMb = remember(tick) { (LlmCatalog.models.filter { it.id in installed }.sumOf { it.bytes } +
-        (if (app.models.missingFiles().isEmpty()) io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes else 0L)) / 1_000_000 }
-    Text("Models on this phone use $usedMb MB. Remove a model you no longer test to free its space.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("models_storage"))
-    if (st.running && st.source == "found on phone") Text("Checking models kept on this phone from an earlier install: ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB", modifier = Modifier.testTag("llm_adopting"))
-    Text("Models are kept in " + (app.sharedModels("answer")?.absolutePath ?: "this app's private storage (allow All files access to keep them when the app is uninstalled)") + ".",
-        style = MaterialTheme.typography.bodySmall)
-    if (!st.running) st.error?.let { Notice("Last attempt failed: $it", error = true) }
-    OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Import from (file or folder)") },
-        modifier = Modifier.fillMaxWidth(), singleLine = true)
 }
 
 /** The test bench: the same questions and pictures for every chosen model, with time, speed, memory and the person's ratings. */

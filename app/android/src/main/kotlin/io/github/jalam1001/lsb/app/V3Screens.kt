@@ -604,46 +604,9 @@ private fun TranslatePane() {
     }
 }
 
-/** "Recommended for this phone": what this phone can run, in plain words, with one pick and two alternatives. */
-@Composable
-fun PhoneAdviceCard(app: LsbApp, tick: Int) {
-    val advice = remember(tick / 10) { PhoneAdvisor.advise(phoneOf(app)) }
-    val st = app.llm.state
-    var more by rememberSaveable { mutableStateOf(false) }
-    FoldCard("advice", "Recommended for this phone", advice.best?.let { "Best pick: " + it.model.displayName } ?: advice.summary) {
-        Text(advice.summary, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("advice_summary"))
-        @Composable fun pickRow(label: String, p: PhoneAdvisor.Pick?, tag: String) {
-            if (p == null) return
-            Card(Modifier.fillMaxWidth().testTag(tag), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    Text(p.model.displayName, style = MaterialTheme.typography.titleSmall)
-                    Text(p.why, style = MaterialTheme.typography.bodyMedium)
-                    when {
-                        app.llm.isInstalled(p.model) -> Pill(if (p.model.id == app.llm.selectedId) "In use" else "On this phone")
-                        st.running && st.model == p.model.id -> Text("Downloading ${st.bytesDone / 1_000_000} of ${st.bytesTotal / 1_000_000} MB")
-                        else -> Button(enabled = !st.running, onClick = { app.llm.startDownload(p.model) }, modifier = Modifier.testTag("${tag}_download")) { Text("Download ${gb(p.model.bytes)}") }
-                    }
-                }
-            }
-        }
-        pickRow("Best pick", advice.best, "advice_best")
-        pickRow("Faster", advice.faster, "advice_faster")
-        pickRow("More accurate", advice.moreAccurate, "advice_accurate")
-        if (advice.moreAccurate == null) Text("Nothing larger fits this phone well.", style = MaterialTheme.typography.bodySmall)
-        advice.storageNote?.let { Notice(it) }
-        advice.measured?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        TextButton(onClick = { more = !more }, modifier = Modifier.testTag("advice_more")) { Text(if (more) "Less" else "What do model sizes mean?") }
-        if (more) {
-            Text(advice.sizes, style = MaterialTheme.typography.bodyMedium)
-            Text(advice.quantization, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
 /** Search Hugging Face for GGUF models and add one to the library. Sends the search words to Hugging Face, only when searching. */
 @Composable
-fun HuggingFaceCard(app: LsbApp, tick: Int) {
+fun HuggingFaceSection(app: LsbApp, tick: Int) {
     val scope = rememberCoroutineScope()
     var q by rememberSaveable { mutableStateOf("") }
     var hits by remember { mutableStateOf<List<HuggingFace.RepoHit>>(emptyList()) }
@@ -662,8 +625,10 @@ fun HuggingFaceCard(app: LsbApp, tick: Int) {
             busy = false
         }
     }
-    FoldCard("hf", "Models from Hugging Face", "Search for more models this app can run") {
-        Text("Searching sends your search words to Hugging Face; nothing else is sent.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    // Part of the Answer models card since v0.3.3 (it was a card of its own).
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("Search for any other model this app can run. Searching sends your search words to Hugging Face; nothing else is sent. A model you add is loaded when you tap Use, so you see at once whether it runs here.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
         fun search() {
             if (q.isBlank() || busy) return

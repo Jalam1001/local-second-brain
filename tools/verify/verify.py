@@ -139,7 +139,8 @@ def seek(rid, tries=6):
         return xml
     # The card that holds rid is opened by name, so the others stay folded and the page stays short
     # (opening every card on the way made the page too long to reach the Hugging Face card: run 51323415191).
-    card = next((c for p, c in (("advice", "advice"), ("hf_", "hf"), ("voice_", "voice"), ("llm_", "answer"), ("model_", "search"),
+    # From v0.3.3 the recommendation and Hugging Face are part of the Answer models card.
+    card = next((c for p, c in (("advice", "answer"), ("hf_", "answer"), ("voice_", "voice"), ("llm_", "answer"), ("model_", "search"),
                                 ("download_models", "search"), ("api_", "api"), ("cloud_", "cloud")) if rid.startswith(p)), None)
     if card:
         for _ in range(8):
@@ -1669,7 +1670,7 @@ def main():
         # Setup: every card folded to one line with where it stands; a tap opens one.
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
         tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2); kb_off()
-        cards = ["search", "answer", "cloud", "voice", "advice", "hf", "api", "privacy"]
+        cards = ["search", "answer", "cloud", "voice", "api", "privacy"]
         seen, w, h = "", *screen_size()
         for _ in range(6):
             xml = ui_dump(); seen += xml
@@ -1726,7 +1727,7 @@ def main():
         keys = ["all_folded", "voice_opens", "tr_icons", "tr_reads", "ask_icons", "ask_reads", "running"]
         mic_ok = all(out.get(k) in ("recorded and written down",) or str(out.get(k, "")).startswith("no recording") for k in ("tr_mic", "ask_mic"))
         record("V52", "Setup cards folded to one line each, and voice in Translate and Ask (v0.3.2 phone test: \"The gui is cluttered\", \"add same option to other translate and file\"): speaker, Copy and Share under the translation and the answer, a microphone in both text boxes",
-               "all 8 Setup cards folded with a line on where each stands, the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
+               "all 6 Setup cards folded with a line on where each stands, the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
                f"cards {out.get('cards')}; " + ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; voice line {out.get('voice_summary')!r}; translation {str(out.get('tr_output'))[:60]!r}; "
                f"microphone on the emulator: Translate {out.get('tr_mic')}, Ask {out.get('ask_mic')}",
                all(out.get(k) for k in keys) and len(out.get("cards", [])) == len(cards) and mic_ok, ev)
