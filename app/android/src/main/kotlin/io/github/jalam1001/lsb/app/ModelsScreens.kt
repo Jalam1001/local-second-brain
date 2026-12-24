@@ -102,6 +102,7 @@ fun modelsSummary(app: LsbApp): String {
     }
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun ModelsSection(app: LsbApp, tick: Int) {
     val scope = rememberCoroutineScope()
@@ -211,6 +212,7 @@ fun ModelsSection(app: LsbApp, tick: Int) {
 }
 
 /** One model: name, what it does, size, memory and fit, and its one button; Remove and Import in the menu. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun ModelRow(app: LsbApp, m: LlmCatalog.LlmModel, st: LlmManager.InstallState, installed: Set<String>, selected: String,
                      loadState: Map<String, String>, ram: Long, onUse: () -> Unit, onImport: () -> Unit) {
