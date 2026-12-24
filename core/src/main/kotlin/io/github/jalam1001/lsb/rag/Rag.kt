@@ -16,7 +16,13 @@ data class GenerationStats(
     val outputTokensPerSecond: Double get() = if (generateMillis > 0) outputTokens * 1000.0 / generateMillis else 0.0
 }
 
-data class Generation(val text: String, val stats: GenerationStats, val stoppedByLimit: Boolean)
+data class Generation(
+    val text: String, val stats: GenerationStats, val stoppedByLimit: Boolean,
+    /** The model that wrote the text when it is not the one asked (a phone model writing for a cloud model that could not answer). */
+    val modelId: String? = null,
+    /** Why another model wrote the text, for the person. */
+    val note: String? = null,
+)
 
 /**
  * A local generative language model (PRD section 10). The app's implementation
@@ -55,6 +61,8 @@ data class RagAnswer(
     val addedCitations: List<Int> = emptyList(),
     /** The user message given to the model (sources and question), for inspection through the API. */
     val promptUser: String = "",
+    /** Why the answer was written by another model than the one chosen (the cloud could not answer). */
+    val note: String? = null,
 )
 
 /**
@@ -219,6 +227,6 @@ object Rag {
             val (t, n) = attribute(finalText, p.sources)
             finalText = t; added = n
         }
-        return RagAnswer(finalText, cited + added, invalid, notFound, model.id, g.stats, g.stoppedByLimit, added, p.user)
+        return RagAnswer(finalText, cited + added, invalid, notFound, g.modelId ?: model.id, g.stats, g.stoppedByLimit, added, p.user, g.note)
     }
 }

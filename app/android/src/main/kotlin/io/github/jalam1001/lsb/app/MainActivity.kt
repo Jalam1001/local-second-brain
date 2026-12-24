@@ -290,6 +290,17 @@ internal fun Pill(text: String, color: Color = MaterialTheme.colorScheme.seconda
         modifier = modifier.clip(CircleShape).background(color).padding(horizontal = 10.dp, vertical = 3.dp))
 }
 
+/** Marks text written by a cloud model: a small cloud and where it was written ("Cloud · NVIDIA · minimax-m3.1-flash"). */
+@Composable
+internal fun CloudBadge(label: String, modifier: Modifier = Modifier) {
+    Row(modifier.clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 10.dp, vertical = 3.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_cloud), contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(6.dp))
+        Text("Cloud · $label", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSecondaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
 /** A line with a coloured dot for ready (green) or not ready (grey). */
 @Composable
 internal fun StatusRow(name: String, ok: Boolean, state: String, modifier: Modifier = Modifier) {
@@ -434,11 +445,17 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                         }
                         Text(label.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                         val shown = if (writing && partial.isNotBlank()) partial else r.answer
+                        // A cloud answer is marked as one (v0.3.3), and so is one the phone wrote because the cloud could not answer.
+                        val cloudId = r.rag?.modelId?.takeIf { io.github.jalam1001.lsb.cloud.CloudLanguageModel.isCloud(it) }
+                        if (!writing && r.answerKind == "llm" && cloudId != null) CloudBadge(io.github.jalam1001.lsb.cloud.CloudLanguageModel.label(cloudId), Modifier.testTag("answer_cloud"))
                         Text(shown, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer"))
+                        if (!writing) r.rag?.note?.let { Text(it.replaceFirstChar { c -> c.uppercase() } + ".", style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("answer_fallback")) }
                         // Read aloud, Copy and Share, as under a chat answer (v0.3.2).
                         if (!writing && shown.isNotBlank()) TextActions(app, shown, "answer", shareTitle = "Share the answer")
                         val how = when {
-                            writing -> "The local model is writing an answer from the results below."
+                            writing -> if (app.cloud.active()) "The cloud model is writing an answer from the results below." else "The local model is writing an answer from the results below."
+                            r.answerKind == "llm" && cloudId != null -> "Written by ${io.github.jalam1001.lsb.cloud.CloudLanguageModel.label(cloudId)} on the provider's servers, from the numbered results below, which were sent there with your question. [n] is result n. (${"%.1f".format(r.tookMillis / 1000.0)} s)"
                             r.answerKind == "llm" -> "Written on this device by ${LlmCatalog.byId(r.rag?.modelId)?.displayName?.substringBefore(" (") ?: "the local model"} from the numbered results below. [n] is result n.${if (r.rag?.addedCitations?.isNotEmpty() == true) " The model wrote no result numbers, so the app added them by matching words." else ""} (${"%.1f".format(r.tookMillis / 1000.0)} s${r.rag?.stats?.takeIf { it.outputTokens > 0 }?.let { ", %.1f tokens per second".format(it.outputTokensPerSecond) } ?: ""})"
                             r.answerKind == "folder" -> "Every file of the folder, described from what the index holds: picture descriptions, text read in pictures, document text (${r.tookMillis} ms)." +
                                 (if (r.undescribed.isNotEmpty() && describing == 0 && !busy) " Ask again to describe the pictures that have none yet." else "")
@@ -763,6 +780,8 @@ private fun SetupScreen() {
             }
         }
         FoldCard("answer", "Answer model (optional)", llmSummary) { AnswerModelSection(app, tick) }
+        // Cloud answer models with the person's own API key (v0.3.3), folded like the other optional parts.
+        FoldCard("cloud", "Cloud models (optional)", remember(tick) { cloudSummary(app) }) { CloudSection(app, tick) }
         FoldCard("voice", "Voice (optional)", remember(tick) { voiceSummary(app) }) { VoiceSection(app, tick) }
         PhoneAdviceCard(app, tick)
         HuggingFaceCard(app, tick)
@@ -780,8 +799,11 @@ private fun SetupScreen() {
             }
             BrainService.apiError?.let { Notice("API problem: $it", error = true) }
         }
-        FoldCard("privacy", "Privacy", "Files are only read; nothing leaves this phone but model downloads") {
-            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        val cloudOn = remember(tick) { app.cloud.active() }
+        FoldCard("privacy", "Privacy", if (cloudOn) "Cloud answers are on: questions and found passages go to ${app.cloud.provider.name}" else "Files are only read; nothing leaves this phone but model downloads") {
+            Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device, unless you turn on cloud answers.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Cloud answers (off unless you turn them on in Cloud models): your question, the passages search found for it and chat messages go to NVIDIA or OpenRouter, whichever you chose. Your API key is encrypted with a key held in Android Keystore, kept only on this phone, left out of backups, and never shown again or given out by the REST API.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("privacy_cloud"))
             Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

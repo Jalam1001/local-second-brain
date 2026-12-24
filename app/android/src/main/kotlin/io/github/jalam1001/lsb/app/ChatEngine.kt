@@ -28,7 +28,12 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
     data class Message(val user: String, val reply: String, val attachment: String?, val model: String?,
                        val tokensPerSecond: Double, val millis: Long, val note: String? = null,
                        /** "answer" from the model, or "text" read from the attachment (OCR or its text layer), not written by a model. */
-                       val kind: String = "answer", val attachmentPath: String? = null)
+                       val kind: String = "answer", val attachmentPath: String? = null,
+                       /** Why the phone wrote an answer meant for the cloud model (no internet, the key refused, the free limit). */
+                       val fallbackNote: String? = null) {
+        /** Written by a cloud model on the provider's servers (v0.3.3). */
+        val cloud get() = io.github.jalam1001.lsb.cloud.CloudLanguageModel.isCloud(model)
+    }
 
     /** Text read from a picture (by OCR, line by line) or a document (its text, and OCR for scanned pages). */
     data class ReadText(val name: String, val text: String, val lines: Int, val pages: Int?, val byOcr: Boolean, val millis: Long)
@@ -89,7 +94,10 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         stop = false
         val t0 = System.currentTimeMillis()
         val picture = attachment?.picture == true
-        val (lm, problem) = app.llm.chatModel(picture)
+        // Text questions go to the cloud model when it is turned on (v0.3.3); pictures always stay on the phone.
+        val cloudLm = if (!picture) app.cloud.answerModel { app.llm.chatModel(false).first } else null
+        val (localLm, problem) = if (cloudLm != null) null to null else app.llm.chatModel(picture)
+        val lm: io.github.jalam1001.lsb.rag.LanguageModel? = cloudLm ?: localLm
         if (lm == null || (picture && problem != null)) {
             return Message(question, "", attachment?.name, lm?.id, 0.0, 0, problem ?: "No answer model", attachmentPath = attachment?.file?.absolutePath).also { messages = messages + it }
         }
@@ -98,13 +106,16 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         val history = messages.filter { it.note == null && it !== readBefore }.map { Chat.Turn(it.user, it.reply) }
         val text: String
         var tps = 0.0
+        var writer = lm.id
+        var fallback: String? = null
         if (picture) {
+            val vl = localLm!!
             val img = AndroidImagePlatform.decode(attachment!!.file.absolutePath, 448) ?: throw IllegalArgumentException("${attachment.name} could not be opened as a picture")
             val long = maxOf(img.width, img.height)
             val small = if (long > LlmManager.DESCRIBE_SIDE) ImagePreprocess.resizeBicubic(img, img.width * LlmManager.DESCRIBE_SIDE / long, img.height * LlmManager.DESCRIBE_SIDE / long) else img
-            val p = Chat.prompt(question, history, null, lm::countTokens, lm.contextTokens - 400, maxTokens, picture = true)
-            text = lm.ask(small, p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop } ?: ""
-            val s = lm.lastStats(); if (s[3] > 0) tps = s[1] * 1e6 / s[3]
+            val p = Chat.prompt(question, history, null, vl::countTokens, vl.contextTokens - 400, maxTokens, picture = true)
+            text = vl.ask(small, p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop } ?: ""
+            val s = vl.lastStats(); if (s[3] > 0) tps = s[1] * 1e6 / s[3]
         } else {
             val doc = attachment?.let { read(it) } ?: readBefore?.let { m ->
                 val words = m.reply.split(Regex("\\s+")).filter { it.isNotEmpty() }
@@ -112,12 +123,17 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
             }
             val embed: ((List<String>) -> List<FloatArray>)? = app.models.textEncoder()?.let { enc -> { xs: List<String> -> enc.encode(xs) } }
             val p = Chat.prompt(question, history, doc, lm::countTokens, lm.contextTokens, maxTokens, embed)
-            val g = lm.generate(p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop }
+            val g = try { lm.generate(p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop } }
+                catch (e: io.github.jalam1001.lsb.cloud.CloudException) {
+                    return Message(question, "", attachment?.name, lm.id, 0.0, System.currentTimeMillis() - t0, e.message.replaceFirstChar { it.uppercase() } + ".",
+                        attachmentPath = attachment?.file?.absolutePath).also { messages = messages + it }
+                }
             text = g.text; tps = g.stats.outputTokensPerSecond
+            writer = g.modelId ?: lm.id; fallback = g.note
         }
         val note = if (stop) "Stopped" else null
-        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, lm.id, tps, System.currentTimeMillis() - t0, note?.takeIf { text.isBlank() },
-            attachmentPath = attachment?.file?.absolutePath)
+        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, writer, tps, System.currentTimeMillis() - t0, note?.takeIf { text.isBlank() },
+            attachmentPath = attachment?.file?.absolutePath, fallbackNote = fallback)
             .also { messages = messages + it }
     }
 

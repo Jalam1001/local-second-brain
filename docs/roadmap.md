@@ -22,7 +22,9 @@ Next, v0.4.0, queued by the tester (Dec 19):
 - Rose search on the tester's phone (Dec 20): files that contain the word "rose" still came up on the picture-only build. Find out whether the question used a picture word or the Pictures filter, reproduce it on his files, and fix it.
 - sqlite-vector (sqliteai) for quantized vector search inside SQLite as the index grows. Before adopting it: check its licence (LICENSE.md) and measure search time and index size against the current search on the same files.
 
-v0.5.0, chosen by the tester on Dec 23 ("Yes, after v0.4.0"): a cloud connection beside the local models. One OpenAI-compatible API key (OpenRouter first) adds cloud models to the model drop-down with their price, for "serious work"; local models stay the default, a cloud answer is marked as one, the key is kept with the Android Keystore, and the app falls back to the local model when offline.
+v0.3.3, moved ahead of v0.4.0 by the tester on Dec 24 ("that would be 0.3.3 before we move on to 4"): cloud answer models with the person's own API key, from NVIDIA's API catalog (build.nvidia.com, free models) and OpenRouter, both OpenAI-style APIs. The key is pasted in Setup and kept encrypted with Android Keystore; local models stay the default, a cloud answer is marked as one, and the phone writes the answer when the cloud cannot. This was planned as v0.5.0 on Dec 23.
+
+v0.5.0: open.
 
 v0.6.0: network storage (SMB and other shares), moved from v0.5.0. An agent mode was considered on Dec 23 and dropped for now.
 

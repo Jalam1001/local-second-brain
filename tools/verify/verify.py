@@ -140,7 +140,7 @@ def seek(rid, tries=6):
     # The card that holds rid is opened by name, so the others stay folded and the page stays short
     # (opening every card on the way made the page too long to reach the Hugging Face card: run 51323415191).
     card = next((c for p, c in (("advice", "advice"), ("hf_", "hf"), ("voice_", "voice"), ("llm_", "answer"), ("model_", "search"),
-                                ("download_models", "search"), ("api_", "api")) if rid.startswith(p)), None)
+                                ("download_models", "search"), ("api_", "api"), ("cloud_", "cloud")) if rid.startswith(p)), None)
     if card:
         for _ in range(8):
             sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
@@ -1669,7 +1669,7 @@ def main():
         # Setup: every card folded to one line with where it stands; a tap opens one.
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
         tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2); kb_off()
-        cards = ["search", "answer", "voice", "advice", "hf", "api", "privacy"]
+        cards = ["search", "answer", "cloud", "voice", "advice", "hf", "api", "privacy"]
         seen, w, h = "", *screen_size()
         for _ in range(6):
             xml = ui_dump(); seen += xml
@@ -1726,11 +1726,138 @@ def main():
         keys = ["all_folded", "voice_opens", "tr_icons", "tr_reads", "ask_icons", "ask_reads", "running"]
         mic_ok = all(out.get(k) in ("recorded and written down",) or str(out.get(k, "")).startswith("no recording") for k in ("tr_mic", "ask_mic"))
         record("V52", "Setup cards folded to one line each, and voice in Translate and Ask (v0.3.2 phone test: \"The gui is cluttered\", \"add same option to other translate and file\"): speaker, Copy and Share under the translation and the answer, a microphone in both text boxes",
-               "all 7 Setup cards folded with a line on where each stands, the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
+               "all 8 Setup cards folded with a line on where each stands, the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
                f"cards {out.get('cards')}; " + ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; voice line {out.get('voice_summary')!r}; translation {str(out.get('tr_output'))[:60]!r}; "
                f"microphone on the emulator: Translate {out.get('tr_mic')}, Ask {out.get('ask_mic')}",
                all(out.get(k) for k in keys) and len(out.get("cards", [])) == len(cards) and mic_ok, ev)
     check("V52", "Setup folded, voice in Translate and Ask", "folds, speaker, microphone", v52)
+
+    # ---------------------------------------------------------------- V53 cloud answer models with the person's own key (v0.3.3)
+    def v53():
+        """NVIDIA and OpenRouter are OpenAI-style APIs; here a stand-in server on the runner plays OpenRouter (no real key is
+        used anywhere in the run). The emulator reaches it at its own 127.0.0.1 through adb reverse."""
+        import threading, http.server
+        PORT = 18765
+        KEY = "sk-or-v1-verifyonly" + hashlib.sha256(str(time.time()).encode()).hexdigest()[:24]
+        seen = {"auth": [], "prompts": [], "models_calls": 0}
+        class Mock(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def _json(self, code, obj):
+                b = json.dumps(obj).encode(); self.send_response(code); self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+            def do_GET(self):
+                seen["auth"].append(self.headers.get("Authorization") == "Bearer " + KEY)
+                if self.path.rstrip("/") != "/v1/models": return self._json(404, {"error": {"message": "no route"}})
+                seen["models_calls"] += 1
+                self._json(200, {"data": [
+                    {"id": "mock/free-model:free", "name": "Mock Free", "context_length": 32768, "pricing": {"prompt": "0", "completion": "0"},
+                     "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+                    {"id": "mock/paid-model", "name": "Mock Paid", "context_length": 32768, "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+                     "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}}]})
+            def do_POST(self):
+                body = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode(errors="replace")
+                ok = self.headers.get("Authorization") == "Bearer " + KEY; seen["auth"].append(ok)
+                if not ok: return self._json(401, {"error": {"message": "bad key"}})
+                req = json.loads(body); seen["prompts"].append(req)
+                text = "Mock cloud answer: the greenhouse heater repair is in your files [1]." if "Source" in body or "[1]" in body else "Mock cloud answer: four."
+                self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.end_headers()
+                for piece in text.split(" "):
+                    self.wfile.write(("data: " + json.dumps({"choices": [{"delta": {"content": piece + " "}}]}) + "\n\n").encode()); self.wfile.flush(); time.sleep(0.05)
+                self.wfile.write(b"data: [DONE]\n\n"); self.wfile.flush()
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Mock)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        adb("reverse", f"tcp:{PORT}", f"tcp:{PORT}")
+        out, ev = {}, []
+        def text_of(xml, rid):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return m.group(1) if m else None
+        try:
+            # The app is started first: a test address lives in memory only, so it must not be restarted after this.
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+            _, c0 = api("GET", "/cloud")
+            out["off_by_default"] = c0.get("enabled") is False and c0.get("active") is False
+            out["offline_seen"] = c0.get("online")
+            st, t = api("POST", "/cloud/test-address", {"provider": "openrouter", "base": f"http://127.0.0.1:{PORT}/v1"})
+            out["test_address"] = st == 200 and t.get("test_address") is True
+            st_bad, _ = api("POST", "/cloud/test-address", {"provider": "openrouter", "base": "https://example.com/v1"})
+            out["outside_address_refused"] = st_bad == 400
+            # Setup, Cloud models: OpenRouter, the key pasted in a box that hides it, Save.
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            xml = seek("cloud_provider_openrouter"); tap_id(xml, "cloud_provider_openrouter"); time.sleep(1)
+            xml = seek("cloud_key_field", 4)
+            out["key_place"] = text_of(xml, "cloud_key_place")
+            ui_type("cloud_key_field", KEY); time.sleep(1)
+            xml = ui_dump(); ev.append(shot("53_key_typed"))
+            out["key_hidden_while_typed"] = KEY not in xml and KEY[:12] not in xml
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""): sh("input keyevent 4", check=False); time.sleep(1)
+            tap_id(seek("cloud_key_save", 3), "cloud_key_save"); time.sleep(3)
+            # The list is read once the key is saved; the drop-down shows the free model, the paid one behind All.
+            for _ in range(20):
+                _, c1 = api("GET", "/cloud")
+                if next(p for p in c1["providers"] if p["id"] == "openrouter")["models_listed"] > 0: break
+                time.sleep(1)
+            xml = seek("cloud_model_menu", 4)
+            out["key_saved_shown"] = 'resource-id="cloud_key_state"' in xml and KEY not in xml
+            ev.append(shot("53_key_saved"))
+            tap_id(xml, "cloud_model_menu"); time.sleep(1.5); xml = seek("cloud_item_mock/free-model:free", 3)
+            out["menu_free_only"] = 'resource-id="cloud_item_mock/free-model:free"' in xml and 'resource-id="cloud_item_mock/paid-model"' not in xml
+            ev.append(shot("53_model_menu"))
+            tap_id(xml, "cloud_item_mock/free-model:free"); time.sleep(1)
+            xml = seek("cloud_enabled", 4); tap_id(xml, "cloud_enabled"); time.sleep(1.5)
+            _, c2 = api("GET", "/cloud")
+            out["active"] = c2.get("active") is True and c2.get("provider") == "openrouter" and \
+                next(p for p in c2["providers"] if p["id"] == "openrouter")["model"] == "mock/free-model:free"
+            out["key_not_in_api"] = KEY not in json.dumps(c2) and KEY not in json.dumps(c1)
+            # Chat and Ask now answer from the cloud model, marked as cloud answers; the key went in the request header.
+            st, ch = api("POST", "/chat", {"message": "What is two plus two?", "new": True, "max_tokens": 60}, timeout=300)
+            out["chat_cloud"] = st == 200 and ch.get("cloud") is True and "Mock cloud answer" in ch.get("reply", "")
+            out["chat_model"] = ch.get("model")
+            st, q = api("POST", "/query", {"query": "what did the greenhouse heater repair cost", "conversation": "cloud", "answer": "llm"}, timeout=300)
+            a = q.get("answer", {}) if isinstance(q, dict) else {}
+            out["ask_cloud"] = st == 200 and a.get("cloud") is True and str(a.get("model", "")).startswith("cloud:openrouter:") and "Mock cloud answer" in a.get("text", "")
+            out["ask_sent_passages"] = any("greenhouse" in json.dumps(p).lower() and "[1]" in json.dumps(p) for p in seen["prompts"])
+            out["auth_header_right"] = bool(seen["auth"]) and all(seen["auth"])
+            # The app: the Chat tab names the cloud model at the top and marks the answer with a cloud.
+            api("POST", "/chat/reset")
+            tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
+            tap_id(wait_ui("mode_chat", 20), "mode_chat"); time.sleep(1)
+            ui_type("chat_input", "Say hello in one word.")
+            tap_id(seek("chat_send", 4), "chat_send")
+            xml = wait_ui("chat_reply_0", 120); time.sleep(2); xml = ui_dump()
+            out["chat_ui_badges"] = 'resource-id="chat_model_cloud"' in xml and 'resource-id="chat_cloud_0"' in xml
+            ev.append(shot("53_chat_cloud"))
+            # The cloud stops answering: the phone's answer model writes the answer, and says why.
+            srv.shutdown(); srv.server_close(); adb("reverse", "--remove", f"tcp:{PORT}", check=False)
+            st, fb = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 80}, timeout=1800)
+            out["fallback_local"] = st == 200 and fb.get("cloud") is False and len(fb.get("reply", "")) > 5 and "OpenRouter could not answer" in str(fb.get("fallback_note"))
+            out["fallback_model"] = fb.get("model"); out["fallback_note"] = fb.get("fallback_note")
+            # The key is in no log line.
+            logs = adb("logcat", "-d", check=False)
+            out["key_not_logged"] = KEY not in logs and KEY[:20] not in logs
+            # Remove key in Setup: cloud answers turn off.
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            xml = seek("cloud_key_remove", 6); tap_id(xml, "cloud_key_remove"); time.sleep(1.5)
+            _, c3 = api("GET", "/cloud")
+            orc = next(p for p in c3["providers"] if p["id"] == "openrouter")
+            out["removed"] = orc["key_saved"] is False and c3.get("enabled") is False and c3.get("active") is False
+            ev.append(shot("53_key_removed"))
+        finally:
+            try: srv.shutdown()
+            except Exception: pass
+            api("POST", "/cloud/test-address", {"provider": "openrouter", "base": None})
+            api("POST", "/cloud/settings", {"enabled": False})
+            adb("reverse", "--remove", f"tcp:{PORT}", check=False)
+        metrics["cloud"] = out
+        keys = ["off_by_default", "test_address", "outside_address_refused", "key_hidden_while_typed", "key_saved_shown", "menu_free_only", "active",
+                "key_not_in_api", "chat_cloud", "ask_cloud", "ask_sent_passages", "auth_header_right", "chat_ui_badges", "fallback_local", "key_not_logged", "removed"]
+        record("V53", "Cloud answer models (v0.3.3): the person pastes an API key in Setup, picks a free model from the provider's list, and Ask and Chat answers come from it, marked as cloud; "
+               "when the cloud cannot answer the phone's model writes the answer and says why; the key is never shown, logged or given out by the API",
+               "off by default; the key box hides the key; Saved shows no key; the drop-down lists the free model and hides the paid one; Chat and Ask answers marked cloud; "
+               "the stand-in server got the key only in the Authorization header; with the server gone the phone writes the answer with a note; Remove key turns cloud answers off",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; chat model {out.get('chat_model')}; fallback by {out.get('fallback_model')}: {out.get('fallback_note')!r}; "
+               f"connection seen as online={out.get('offline_seen')} (device offline since V16); stand-in server on the runner, no real provider or key used",
+               all(out.get(k) for k in keys), ev)
+    check("V53", "Cloud answer models with the person's own key", "cloud answers marked, fallback, key kept hidden", v53)
 
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():

@@ -274,6 +274,7 @@ private fun ChatPane() {
     LaunchedEffect(micState) { while (micState == "recording") { kotlinx.coroutines.delay(200); micTick++ } }
     val context = LocalContext.current
     val model = LlmCatalog.byId(app.llm.selectedId)
+    val cloudOn = remember(messages.size, busy) { app.cloud.active() }
     val scroll = rememberScrollState()
     val codeBg = MaterialTheme.colorScheme.surfaceContainerHighest
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
@@ -282,7 +283,10 @@ private fun ChatPane() {
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Pill(model?.displayName?.substringBefore(" (") ?: "No answer model", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer,
+                // Which model answers: the cloud model when it is turned on (v0.3.3), marked with a cloud, or the phone's model.
+                if (cloudOn) CloudBadge(io.github.jalam1001.lsb.cloud.CloudLanguageModel.label("cloud:${app.cloud.providerId}:${app.cloud.modelId(app.cloud.provider)}"),
+                    Modifier.weight(1f, fill = false).testTag("chat_model_cloud"))
+                else Pill(model?.displayName?.substringBefore(" (") ?: "No answer model", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer,
                     Modifier.weight(1f, fill = false))
                 Spacer(Modifier.weight(1f))
                 // Less-used actions wait in the menu.
@@ -301,13 +305,14 @@ private fun ChatPane() {
                     }
                 }
             }
-            if (model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
+            if (!cloudOn && model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
             if (messages.isEmpty() && !busy) {
                 // A first screen with the mark and a few ideas; a tap only fills in the message.
                 Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     BrandTile(64.dp)
-                    Text("Chat on this phone", style = MaterialTheme.typography.titleLarge)
-                    Text("Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap OCR to see the words in it. Everything stays on this phone.",
+                    Text(if (cloudOn) "Chat with a cloud model" else "Chat on this phone", style = MaterialTheme.typography.titleLarge)
+                    Text(if (cloudOn) "Your messages, and the text of a PDF you attach, go to ${app.cloud.provider.name}'s servers to be answered. Pictures are answered on this phone, and OCR reads the words in them here too. Turn cloud answers off in Setup, Cloud models."
+                        else "Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap OCR to see the words in it. Everything stays on this phone.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 6.dp)) {
                         listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note").forEach { idea ->
@@ -324,6 +329,9 @@ private fun ChatPane() {
                     // Text read from the attachment (OCR or the document's own text): marked as such, since no model wrote it.
                     if (m.kind == "text") Text("Text read on this phone by ${m.model ?: "the text reader"}" + (if (m.note == null) ", ${m.reply.lines().count { it.isNotBlank() }} lines" else ""),
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("chat_text_label_$i"))
+                    if (m.cloud && m.reply.isNotBlank()) CloudBadge(io.github.jalam1001.lsb.cloud.CloudLanguageModel.label(m.model!!), Modifier.testTag("chat_cloud_$i"))
+                    m.fallbackNote?.let { Text(it.replaceFirstChar { c -> c.uppercase() } + ".", style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("chat_fallback_$i")) }
                     if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("chat_note_$i"))
                     else if (m.kind == "text") SelectionContainer { Text(m.reply, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }

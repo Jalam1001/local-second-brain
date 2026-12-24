@@ -91,7 +91,8 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         val m = app.chat.send(msg, att, body.optInt("max_tokens", 512))
         ApiServer.ApiResponse(200, JSONObject().put("reply", m.reply).put("model", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
             .put("tokens_per_s", m.tokensPerSecond).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL).put("turns", app.chat.messages.size)
-            .put("kind", m.kind).put("about_read_text", att == null && app.chat.messages.dropLast(1).lastOrNull()?.kind == "text"))
+            .put("kind", m.kind).put("about_read_text", att == null && app.chat.messages.dropLast(1).lastOrNull()?.kind == "text")
+            .put("cloud", m.cloud).put("fallback_note", m.fallbackNote ?: JSONObject.NULL))
     }
     // Retry (v0.3.1): the last answer written again, or the text read again; it takes the old message's place.
     path == "/chat/retry" && method == "POST" -> {
@@ -163,8 +164,46 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         app.llm.translatorId = id
         ApiServer.ApiResponse(200, JSONObject().put("translator", app.llm.translatorId))
     }
+    // Cloud answer models (v0.3.3). Keys are entered in Setup only: no route takes, returns or shows a key.
+    path == "/cloud" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.cloud.describe()) as JSONObject)
+    path == "/cloud/settings" && method == "POST" -> {
+        body?.optString("provider")?.takeIf { it.isNotBlank() }?.let {
+            if (io.github.jalam1001.lsb.cloud.CloudProviders.byId(it) == null) throw ApiServer.ApiError(400, "unknown_provider", "provider is nvidia or openrouter")
+            app.cloud.providerId = it
+        }
+        body?.optString("model")?.takeIf { it.isNotBlank() }?.let { app.cloud.selectModel(app.cloud.provider, it) }
+        if (body?.has("enabled") == true) {
+            val on = body.getBoolean("enabled")
+            if (on && (!app.cloud.hasKey(app.cloud.provider) || app.cloud.modelId(app.cloud.provider) == null))
+                throw ApiServer.ApiError(409, "not_ready", "save a ${app.cloud.provider.name} key in Setup, Cloud models, and choose a model first")
+            app.cloud.enabled = on
+        }
+        ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.cloud.describe()) as JSONObject)
+    }
+    path == "/cloud/models" && method == "POST" -> {
+        val p = cloudProvider(app, body)
+        val ms = try { app.cloud.refreshModels(p) } catch (e: io.github.jalam1001.lsb.cloud.CloudException) { throw ApiServer.ApiError(502, "cloud_" + e.kind, e.message) }
+        ApiServer.ApiResponse(200, JSONObject().put("provider", p.id).put("chosen", app.cloud.modelId(p) ?: JSONObject.NULL).put("models", JSONArray(ms.map { m ->
+            JSONObject().put("id", m.id).put("name", m.name).put("free", m.free).put("price", m.priceText()).put("context_tokens", m.contextTokens ?: JSONObject.NULL).put("pictures", m.pictures)
+        })))
+    }
+    path == "/cloud/check" && method == "POST" -> {
+        val p = cloudProvider(app, body)
+        val (ok, text) = app.cloud.check(p)
+        ApiServer.ApiResponse(200, JSONObject().put("ok", ok).put("message", text))
+    }
+    // For the verification run: points a provider at a stand-in server on this device. Its saved key is removed each time.
+    path == "/cloud/test-address" && method == "POST" -> {
+        val p = cloudProvider(app, body)
+        val base = body?.optString("base")?.takeIf { it.isNotBlank() && it != "null" }
+        try { app.cloud.setTestAddress(p, base) } catch (e: IllegalArgumentException) { throw ApiServer.ApiError(400, "bad_address", e.message ?: "bad address") }
+        ApiServer.ApiResponse(200, JSONObject().put("provider", p.id).put("test_address", base != null).put("key_saved", app.cloud.hasKey(p)))
+    }
     else -> null
 }
+
+private fun cloudProvider(app: LsbApp, body: JSONObject?) = body?.optString("provider")?.takeIf { it.isNotBlank() }
+    ?.let { io.github.jalam1001.lsb.cloud.CloudProviders.byId(it) ?: throw ApiServer.ApiError(400, "unknown_provider", "provider is nvidia or openrouter") } ?: app.cloud.provider
 
 private fun attachmentFrom(app: LsbApp, body: JSONObject?): ChatEngine.Attachment? {
     val p = body?.optString("path")?.takeIf { it.isNotBlank() } ?: return null

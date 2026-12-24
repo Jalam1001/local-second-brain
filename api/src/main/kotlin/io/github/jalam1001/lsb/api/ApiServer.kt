@@ -181,7 +181,10 @@ class ApiServer(
                             .put("prefill_ms", rag.stats.prefillMillis).put("generate_ms", rag.stats.generateMillis)
                             .put("prefill_tokens_per_s", Json.round(rag.stats.prefillTokensPerSecond.toFloat()))
                             .put("output_tokens_per_s", Json.round(rag.stats.outputTokensPerSecond.toFloat())))
-                        .put("note", "Written on this device by the local language model from the numbered results below; [n] refers to result n. File locations come from the index, not from the model.")
+                        .put("cloud", rag.modelId.startsWith("cloud:"))
+                        .put("note", (if (rag.modelId.startsWith("cloud:")) "Written by a cloud model on the provider's servers (the question and the numbered results below were sent there)"
+                            else "Written on this device by the local language model") + " from the numbered results below; [n] refers to result n. File locations come from the index, not from the model.")
+                    rag.note?.let { answer.put("fallback_note", it) }
                 } else if (r.answerKind == "folder") {
                     answer.put("folder", r.folder ?: JSONObject.NULL).put("undescribed_pictures", r.undescribed.size)
                         .put("note", "Every indexed file of the folder, described from what the index holds (picture descriptions, text read in pictures, document text).")

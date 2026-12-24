@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.3 (not released yet)
+
+Cloud answer models with your own API key (asked for by the tester on Dec 24, moved ahead of 0.4.0). Setup has a Cloud models (optional) card, folded to one line like the others. Pick NVIDIA (build.nvidia.com) or OpenRouter, create a key on the provider's site, paste it in the box (which hides what you type) and press Save key. The app then reads the provider's model list into a drop-down: OpenRouter's free models first, with the paid ones and their price behind All; NVIDIA's catalog models, free with a key. The NVIDIA card names a few free models to look for: Kimi K3.1 Pro, MiniMax M3.1 Flash, GLM 5.3 Flash, Qwen4 35B and Nemotron 3 Ultra (from NVIDIA's model list on Dec 24). Check key sends a two-word question to the chosen model.
+
+With cloud answers turned on, the answers in Ask and Chat are written by the chosen cloud model, so the question, the passages search found and the chat messages are sent to that provider. Each such answer has a cloud badge naming the provider and model ("Cloud · NVIDIA · minimax-m3.1-flash"). Pictures, translation, OCR, voice and indexing stay on the phone. When the cloud cannot answer (no internet, the key refused, the free limit reached, a server error), the phone's answer model writes the answer and a line under it says why. Answers on the phone stay the default: cloud answers are off until you turn them on.
+
+The key is encrypted with AES-256-GCM under a key that Android Keystore makes and keeps in the phone's secure hardware (the security chip where the phone has one), as the tester chose. Only the encrypted bytes are stored, in the app's no-backup folder, so the key is in no backup or device transfer. It is never shown again after saving, never written to a log, and no REST route takes it or returns it; Remove key deletes it.
+
+Free use as the providers or their users describe it (Dec 24): NVIDIA's catalog, about 40 requests a minute, meant for trying and development; OpenRouter's free models, 20 requests a minute and 50 a day, or 1,000 a day once 10 credits were bought. The model lists were read by a new workflow (cloud-probe) on a GitHub server.
+
+REST API: GET /cloud; POST /cloud/settings, /cloud/models and /cloud/check (docs/api.md). Answers from /chat and /query say "cloud": true or false, and give "fallback_note" when the phone wrote the answer instead. A new check, V53, runs the whole flow on the emulator against a stand-in server: no real provider or key is used in the tests.
+
 ## 0.3.2 (2026-12-24)
 
 Voice in and out (asked for by the tester on Dec 22). Answers can be read aloud with the speaker icon under each answer in the chat, and the microphone beside the message box writes down what you say into the box, so you can check it before sending. Everything runs on the phone through sherpa-onnx 2.0.4; the voices and Whisper are downloaded only when you choose them.
