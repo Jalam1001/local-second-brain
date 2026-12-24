@@ -1860,6 +1860,86 @@ def main():
                all(out.get(k) for k in keys), ev)
     check("V53", "Cloud answer models with the person's own key", "cloud answers marked, fallback, key kept hidden", v53)
 
+    # ---------------------------------------------------------------- V54 the tester's Galaxy S26 findings (v0.3.3)
+    def v54():
+        """Dec 24, v0.3.2 on a Galaxy S26: the title under the status bar and the tab names under the navigation buttons,
+        large text, a translation model card whose Change offered nothing, the Android folder picker refusing Download,
+        and the model page ("fix the mess on model page"). Each is checked here so it stays fixed."""
+        def bounds(xml, rid):
+            m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+            return tuple(map(int, m.groups())) if m else None
+        out, ev = {}, []
+        w, h = screen_size()
+        try:
+            # 1. Edge to edge, with the bars kept clear.
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            xml = wait_ui("tab_ask", 60)
+            _, d = api("GET", "/device"); ui = d.get("ui", {})
+            out["insets"] = ui
+            t, a = bounds(xml, "app_title"), bounds(xml, "tab_ask")
+            out["title_below_status_bar"] = bool(t) and ui.get("status_bar_top_px", 0) > 0 and t[1] >= ui["status_bar_top_px"]
+            out["tabs_above_nav_bar"] = bool(a) and ui.get("nav_bar_bottom_px", 0) > 0 and a[3] <= h - ui["nav_bar_bottom_px"] + 2
+            ev.append(shot("54_edge_to_edge"))
+            # 2. A large font size setting is followed up to 115 percent.
+            sh("settings put system font_scale 1.3"); time.sleep(2)
+            sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            _, d2 = api("GET", "/device"); u2 = d2.get("ui", {})
+            out["font_scale"] = (u2.get("font_scale_system"), u2.get("font_scale_used"))
+            out["font_capped"] = abs((u2.get("font_scale_system") or 0) - 1.3) < 0.01 and abs((u2.get("font_scale_used") or 0) - 1.15) < 0.01
+            xml = seek("advice_best", 6); ev.append(shot("54_models_font_130"))
+            # 3. The model page: the recommendation in view when the card opens, every model one row in the list.
+            out["recommended_shown"] = 'resource-id="advice_best"' in xml and 'resource-id="advice_summary"' in xml
+            sh("settings put system font_scale 1.0"); time.sleep(2)
+            sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            xml = seek("llm_menu", 6); tap_id(xml, "llm_menu"); time.sleep(1.5)
+            _, l = api("GET", "/llm"); want = {m["id"] for m in l["models"]}
+            seen = set()
+            for _ in range(14):
+                xml = ui_dump(); seen |= set(re.findall(r'resource-id="llm_item_([^"]+)"', xml))
+                if want <= seen: break
+                sh(f"input swipe {w // 2} {int(h * 0.7)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1)
+            out["every_model_listed"] = want <= seen
+            out["missing_models"] = sorted(want - seen)
+            ev.append(shot("54_model_list"))
+            # 4. The translation model is a drop-down that lists the translators, and picking one changes it.
+            tr0 = l.get("translator")
+            tap_id(wait_ui("tab_chat", 30), "tab_chat"); time.sleep(1)
+            tap_id(wait_ui("mode_translate", 20), "mode_translate"); time.sleep(1)
+            xml = seek("tr_model", 4); tap_id(xml, "tr_model"); time.sleep(1.5); xml = ui_dump()
+            listed = re.findall(r'resource-id="tr_model_([^"]+)"', xml)
+            out["translators_listed"] = listed
+            ev.append(shot("54_translator_menu"))
+            pick = "translategemma-4b-q4_k_m"
+            if f'resource-id="tr_model_{pick}"' in xml: tap_id(xml, f"tr_model_{pick}"); time.sleep(1)
+            out["translator_changed"] = api("GET", "/llm")[1].get("translator") == pick
+            api("POST", "/translate/model", {"model": tr0})
+            out["translator_menu_ok"] = all(x in listed for x in ("hy-mt2-1.8b-q4_k_m", "translategemma-4b-q4_k_m", "qwen3.5-4b-q4_k_m"))
+            # 5. Folders: without All files access the app asks for it and keeps Android's picker out of the way; with it, Download is one tap.
+            sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny"); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
+            xml = seek("folders_need_access", 4)
+            out["asks_for_access"] = 'resource-id="folders_need_access"' in xml and 'resource-id="grant_access_add"' in xml and 'resource-id="quick_Download"' not in xml
+            ev.append(shot("54_folders_no_access"))
+        finally:
+            sh("settings put system font_scale 1.0", check=False)
+            sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow", check=False)
+        sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
+        xml = seek("quick_Download", 4)
+        out["download_one_tap"] = 'resource-id="quick_Download"' in xml
+        metrics["s26_findings"] = out
+        keys = ["title_below_status_bar", "tabs_above_nav_bar", "font_capped", "recommended_shown", "every_model_listed", "translator_menu_ok",
+                "translator_changed", "asks_for_access", "download_one_tap"]
+        record("V54", "The tester's Galaxy S26 findings (v0.3.3): bars kept clear edge to edge, font size followed up to 115 percent, the recommendation in view, "
+               "every model in the list, a translator drop-down that lists and switches translators, Folders asking for All files access instead of Android's picker",
+               "title below the status bar and tabs above the navigation bar; font scale 1.3 shown at 1.15; Recommended for this phone and the phone line shown; "
+               "every model a row; Hy-MT2, TranslateGemma and Qwen3.5 4B listed and a pick saved; without access the app asks for it, with access Download is one tap",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; insets {out.get('insets')}; font {out.get('font_scale')}; translators {out.get('translators_listed')}; missing {out.get('missing_models')}",
+               all(out.get(k) for k in keys), ev)
+    check("V54", "The tester's Galaxy S26 findings", "all fixed", v54)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.

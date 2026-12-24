@@ -75,6 +75,8 @@ class BrainService : Service() {
             .put("device", android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL)
             .put("abis", org.json.JSONArray(android.os.Build.SUPPORTED_ABIS.toList()))
             .put("app_version", BuildConfig.VERSION_NAME)
+            .put("ui", JSONObject().put("status_bar_top_px", UiInfo.statusBarTopPx).put("nav_bar_bottom_px", UiInfo.navBarBottomPx)
+                .put("font_scale_system", UiInfo.fontScaleSystem.toDouble()).put("font_scale_used", UiInfo.fontScaleUsed.toDouble()))
             .put("max_heap_mb", Runtime.getRuntime().maxMemory() / 1_048_576)
             .put("heap_used_mb", (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1_048_576))
         path == "/models" && method == "GET" -> ApiServer.ApiResponse(200, (io.github.jalam1001.lsb.api.Json.any(app.models.describe()) as JSONObject)

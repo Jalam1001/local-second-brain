@@ -466,6 +466,37 @@ private fun ChatPane() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
+@Composable
+private fun TranslatorMenu(app: LsbApp, modelId: String, installed: Set<String>, onPick: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val choices = (LlmCatalog.models.filter { it.translationOnly } + listOfNotNull(LlmCatalog.byId("qwen3.5-4b-q4_k_m")) +
+        LlmCatalog.models.filter { it.id in installed && !it.translationOnly }).distinctBy { it.id }
+    val cur = LlmCatalog.byId(modelId)
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+        OutlinedTextField(value = cur?.let { shortName(it) } ?: modelId, onValueChange = {}, readOnly = true, singleLine = true,
+            label = { Text("Translation model") },
+            supportingText = { Text(cur?.let { if (it.id in installed) "On this phone" else "Not on this phone yet: ${gb(it.bytes)} download" } ?: "", maxLines = 1) },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag("tr_model"))
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            choices.forEach { m ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(shortName(m), style = MaterialTheme.typography.bodyLarge, fontWeight = if (m.id == modelId) FontWeight.SemiBold else FontWeight.Normal)
+                            Text((if (m.translationOnly) "Translator" else "Answer model, also translates") + " · " +
+                                (if (m.id in installed) "on this phone" else "${gb(m.bytes)} download"), style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    },
+                    leadingIcon = if (m.id == modelId) { { Icon(Icons.Filled.Check, contentDescription = null) } } else null,
+                    onClick = { onPick(m.id); open = false }, modifier = Modifier.testTag("tr_model_${m.id}"))
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LanguageMenu(label: String, value: Translator.Language?, allowAuto: Boolean, tag: String, onChange: (Translator.Language?) -> Unit, modifier: Modifier = Modifier) {
@@ -497,7 +528,6 @@ private fun TranslatePane() {
     var info by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var modelId by remember { mutableStateOf(app.llm.translatorId) }
-    var modelOpen by remember { mutableStateOf(false) }
     val to = Translator.byCode(toCode)!!
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); tick++ } }
@@ -532,22 +562,10 @@ private fun TranslatePane() {
         MicBar(app, mic, "tr") { fromCode ?: "" }
         micProblem?.let { Notice(it, error = true) }
         info?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-        // Which model translates: any model on the phone; the answer model unless another is chosen.
-        OutlinedCard(onClick = { modelOpen = !modelOpen }, modifier = Modifier.fillMaxWidth().testTag("tr_model"), shape = MaterialTheme.shapes.large,
-            colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.tertiaryContainer), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_translate), contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.size(20.dp))
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("Translation model", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(LlmCatalog.byId(modelId)?.displayName ?: modelId, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                }
-                Text(if (modelOpen) "Close" else "Change", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            }
-        }
+        // Which model translates (v0.3.3): one compact drop-down that opens over the page, so its choices are always in view
+        // (the tester on his S26, Dec 24: "It says change, but nothing offers as a choice"). The translators come first,
+        // then any other model on the phone; one not on the phone says its download size and is downloaded below.
+        TranslatorMenu(app, modelId, installed.map { it.id }.toSet()) { id -> modelId = id; app.llm.translatorId = id }
         val trModel = LlmCatalog.byId(modelId)
         val st = remember(tick) { app.llm.state }
         if (trModel != null && trModel.id !in installed.map { it.id }) {
@@ -557,16 +575,6 @@ private fun TranslatePane() {
             } else {
                 Notice("${trModel.displayName.substringBefore(" (")} is not on this phone yet (${gb(trModel.bytes)} download, checked against its SHA-256).")
                 Button(enabled = !st.running, onClick = { app.llm.startDownload(trModel) }, modifier = Modifier.testTag("tr_download")) { Text("Download ${gb(trModel.bytes)}") }
-            }
-        }
-        if (modelOpen) Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(vertical = 4.dp)) {
-                val choices = (installed + listOfNotNull(LlmCatalog.byId(LlmCatalog.DEFAULT_TRANSLATOR), LlmCatalog.byId("qwen3.5-4b-q4_k_m"))).distinctBy { it.id }
-                choices.forEach { m ->
-                    Text(m.displayName + if (app.llm.isInstalled(m)) "" else " (not on this phone, ${gb(m.bytes)})", style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = if (m.id == modelId) FontWeight.Bold else FontWeight.Normal,
-                        modifier = Modifier.fillMaxWidth().clickable { modelId = m.id; app.llm.translatorId = m.id; modelOpen = false }.padding(12.dp).testTag("tr_model_${m.id}"))
-                }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

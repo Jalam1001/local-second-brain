@@ -11,6 +11,7 @@ import android.webkit.MimeTypeMap
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -63,6 +64,10 @@ import java.io.File
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Drawn edge to edge on every Android version, with the bars' space kept clear below (v0.3.3). Android 15 and
+        // newer force this for apps that target API 35, and on the tester's Galaxy S26 the title ran under the status
+        // bar and the tab names under the navigation buttons (Dec 24); the emulator's Android 14 did not show it.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         BrainService.start(this)
         if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -158,6 +163,31 @@ internal fun BrandTile(size: androidx.compose.ui.unit.Dp, modifier: Modifier = M
 @Composable
 private fun App() {
     val dark = androidx.compose.foundation.isSystemInDarkTheme()
+    // Android's font size setting is followed up to 115 percent (v0.3.3). Above that the screens were laid out for
+    // larger text than they can hold: on the tester's Galaxy S26 a model's name ran to five lines (Dec 24).
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides
+        androidx.compose.ui.unit.Density(d.density, d.fontScale.coerceAtMost(MAX_FONT_SCALE))) { AppContent(dark) }
+}
+
+/** The largest font scale the screens follow. */
+const val MAX_FONT_SCALE = 1.15f
+
+/** What the screen last measured, for the REST API's /device and the verification run. */
+object UiInfo {
+    @Volatile var statusBarTopPx = 0
+    @Volatile var navBarBottomPx = 0
+    @Volatile var fontScaleSystem = 1f
+    @Volatile var fontScaleUsed = 1f
+}
+
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
+@Composable
+private fun AppContent(dark: Boolean) {
+    val dd = androidx.compose.ui.platform.LocalDensity.current
+    val sysScale = androidx.compose.ui.platform.LocalConfiguration.current.fontScale
+    val top = WindowInsets.statusBars.getTop(dd); val bottom = WindowInsets.navigationBars.getBottom(dd)
+    SideEffect { UiInfo.statusBarTopPx = top; UiInfo.navBarBottomPx = bottom; UiInfo.fontScaleSystem = sysScale; UiInfo.fontScaleUsed = dd.fontScale }
     MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = big, shapes = shapes) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var chatMode by rememberSaveable { mutableIntStateOf(0) }
@@ -181,7 +211,7 @@ private fun App() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BrandTile(36.dp)
                             Spacer(Modifier.width(12.dp))
-                            Text("Second Brain", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                            Text("Second Brain", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false, modifier = Modifier.testTag("app_title"))
                         }
                     },
                     actions = {
@@ -198,12 +228,15 @@ private fun App() {
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                    windowInsets = WindowInsets(0, 0, 0, 0),
+                    // Below the status bar and any camera cut-out.
+                    windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                 )
             },
             bottomBar = {
                 // Five destinations with icons and one-line labels at the bottom, where the thumb is.
-                if (!wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp, windowInsets = WindowInsets(0, 0, 0, 0)) {
+                // Above Android's navigation buttons or gesture bar.
+                if (!wide) NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = 0.dp,
+                    windowInsets = WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)) {
                     dests.forEachIndexed { i, d ->
                         NavigationBarItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.testTag("tab_${d.label.lowercase()}"),
                             icon = { Icon(androidx.compose.ui.res.painterResource(d.icon), contentDescription = null) },
@@ -212,9 +245,12 @@ private fun App() {
                     }
                 }
             },
+            // The bars take their own insets; the content keeps clear of the sides and, while typing, of the keyboard.
+            contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
         ) { pad ->
-            Row(Modifier.padding(pad).fillMaxSize()) {
-                if (wide) NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLow, windowInsets = WindowInsets(0, 0, 0, 0)) {
+            Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
+                if (wide) NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Bottom)) {
                     Spacer(Modifier.height(8.dp))
                     dests.forEachIndexed { i, d ->
                         NavigationRailItem(selected = tab == i, onClick = { tab = i }, modifier = Modifier.padding(vertical = 4.dp).testTag("tab_${d.label.lowercase()}"),
@@ -673,12 +709,21 @@ private fun FoldersScreen() {
                     }
                 }
                 FolderBrowser(app.storageRoots(), have, onAdd = { add(it) })
-            }
-            OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Folder path") },
-                placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
-                OutlinedButton(onClick = { picker.launch(null) }) { Text("Android's folder picker") }
+                OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Or type a folder path") },
+                    placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
+                }
+            } else {
+                // Without All files access the only other way is Android's own folder picker, which refuses Download and the top
+                // of internal storage ("Can't use this folder": OnePlus 8 Pro, Dec 19, and the Galaxy S26 on a fresh install,
+                // Dec 24). So the app asks for the access first and keeps the picker out of the way (v0.3.3).
+                Text("Allow all files access first (the button at the top). Then Download, Documents, DCIM and the other folders show here, each added with one tap.",
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("folders_need_access"))
+                Button(onClick = {
+                    context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
+                }, modifier = Modifier.testTag("grant_access_add")) { Text("Allow all files access") }
+                TextButton(onClick = { picker.launch(null) }) { Text("Or use Android's folder picker (it cannot add Download)") }
             }
         }
         val ready = app.models.textReady() && app.models.visualReady()
