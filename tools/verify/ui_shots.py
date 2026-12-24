@@ -68,20 +68,38 @@ def open_card(card):
 
 for c in ("svc power stayon true", "settings put system screen_off_timeout 1800000", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"):
     sh(c)
-# Before: v0.3.2, the answer model, the recommendation and Hugging Face as three cards.
-start(old)
-for card in ("answer", "advice", "hf"): open_card(card)
-top(); shot("before_1")
-for i in range(2, 7): swipe(); shot(f"before_{i}")
-# After: this build, installed over it, the one Answer models card.
-start(new)
-open_card("answer"); time.sleep(1)
-x = ui()
-m = re.search(r'resource-id="fold_answer"[^>]*bounds="\[\d+,(\d+)\]', x)
-if m and int(m.group(1)) > 400: sh(f"input swipe 540 {int(m.group(1))} 540 300 600"); time.sleep(1.2)
-shot("after_1")
-x = ui()
-if not tap(x, "llm_menu"):
-    swipe(); tap(ui(), "llm_menu")
-for i in range(2, 9): shot(f"after_{i}"); swipe()
+
+
+def tab(name):
+    for _ in range(6):
+        if tap(ui(), f"tab_{name}"): return True
+        time.sleep(2)
+    return False
+
+
+def tour(tag, apk, models_card):
+    """A fresh install, as a new person meets it: Folders without and with file access, the models page, Chat, Translate."""
+    adb("uninstall", PKG)
+    print(adb("install", "-g", apk))
+    sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity"); time.sleep(6)
+    tab("folders"); time.sleep(2); top(); shot(f"{tag}_folders_no_access")
+    sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    sh(f"am force-stop {PKG}"); sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity"); time.sleep(6)
+    tab("folders"); time.sleep(2); top(); shot(f"{tag}_folders_access")
+    swipe(); shot(f"{tag}_folders_access_2")
+    tab("setup"); time.sleep(2)
+    for card in models_card: open_card(card)
+    top(); shot(f"{tag}_setup_1")
+    for i in range(2, 6): swipe(); shot(f"{tag}_setup_{i}")
+    x = ui()
+    if tap(x, "llm_menu"): time.sleep(1); shot(f"{tag}_setup_list")
+    tab("chat"); time.sleep(2); shot(f"{tag}_chat_empty")
+    if tap(ui(), "mode_translate"):
+        time.sleep(1.5); shot(f"{tag}_translate")
+        x = ui()
+        if tap(x, "tr_model"): time.sleep(1.5); shot(f"{tag}_translate_menu"); sh("input keyevent 4")
+
+
+tour("before", old, ("answer", "advice", "hf"))
+tour("after", new, ("answer",))
 print("done")

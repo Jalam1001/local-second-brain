@@ -293,6 +293,9 @@ private fun ModelAction(app: LsbApp, m: LlmCatalog.LlmModel, st: LlmManager.Inst
         on -> if (primary) Button(onClick = onUse, modifier = Modifier.testTag("${tag}_use")) { Text("Use this model") }
               else OutlinedButton(onClick = onUse, modifier = Modifier.testTag("llm_use_${m.id}")) { Text("Use") }
         fit == PhoneAdvisor.Fit.TOO_LARGE -> Pill("Too large", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.testTag(t))
+        // One download runs at a time; a button that cannot be pressed now says why (the tester's S26, Dec 24: a Download
+        // that "won't download, nothing happening" while another model was downloading).
+        st.running -> Pill("Wait: another download is running", MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.testTag(t))
         primary -> Button(enabled = !st.running, onClick = { app.llm.startDownload(m) }, modifier = Modifier.testTag("${tag}_download")) { Text("Download ${gb(m.bytes)}") }
         else -> OutlinedButton(enabled = !st.running, onClick = { app.llm.startDownload(m) }, modifier = Modifier.testTag("llm_download_${m.id}")) { Text("Download") }
     }

@@ -264,7 +264,7 @@ private fun AppContent(dark: Boolean) {
                 // Lines of about 70 to 90 characters read best; on a tablet the screen is centred at 760 dp.
                 Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
                     Box(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
-                        when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen() }
+                        when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen { tab = 4 }; 3 -> CompareScreen(); else -> SetupScreen() }
                     }
                 }
             }
@@ -630,7 +630,7 @@ private fun openFile(context: android.content.Context, location: String) {
 }
 
 /** Maps a document-tree URI (primary:Documents/x) to a filesystem path. */
-private fun treeToPath(uri: Uri): String? {
+internal fun treeToPath(uri: Uri): String? {
     val id = uri.lastPathSegment ?: return null
     val colon = id.indexOf(':'); if (colon < 0) return null
     val vol = id.substring(0, colon); val rel = id.substring(colon + 1)
@@ -638,150 +638,6 @@ private fun treeToPath(uri: Uri): String? {
     return if (rel.isEmpty()) base else "$base/$rel"
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun FoldersScreen() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val app = LsbApp.of(context)
-    var tick by remember { mutableIntStateOf(0) }
-    var path by rememberSaveable { mutableStateOf("") }
-    var message by remember { mutableStateOf<String?>(null) }
-    var undo by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { while (true) { delay(700); tick++ } }
-    val granted = remember(tick) { Environment.isExternalStorageManager() }
-    val roots = remember(tick) { app.brain.roots() }
-    val p = remember(tick) { app.brain.progress() }
-    val stats = remember(tick / 3) { runCatching { app.brain.stats() }.getOrNull() }
-
-    fun add(location: String) {
-        val f = File(location.trim().trimEnd('/'))
-        message = when {
-            location.isBlank() -> "Type a folder path or choose a folder."
-            !f.isDirectory -> "That folder does not exist or cannot be read."
-            app.storageRoots().none { f.absolutePath == it || f.absolutePath.startsWith("$it/") } -> "Choose a folder in shared storage."
-            // The next step is said at once (v0.3.3: on the tester's fresh S26 install, Download was added but nothing was indexed,
-            // because the search models were not downloaded yet and Index now waited greyed out).
-            else -> { app.brain.store.addRoot(f.absolutePath, f.name.ifEmpty { f.absolutePath }); path = ""
-                "Added ${f.absolutePath}. " + if (app.models.textReady() && app.models.visualReady()) "Tap Index now below to read its files."
-                    else "Next, download the search models on the Setup tab (about 180 MB, once); then tap Index now below." }
-        }
-        tick++
-    }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let { treeToPath(it) }?.let { add(it) } }
-
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        if (!granted) {
-            SectionCard("Allow access to your files", "Second Brain needs \"All files access\" to read the folders you choose. It only reads them and never changes or uploads your files.") {
-                Button(onClick = {
-                    context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
-                }, modifier = Modifier.testTag("grant_access")) { Text("Allow all files access") }
-            }
-        }
-        SectionCard("Folders to index", if (roots.isEmpty()) "No folders yet. Add one below." else null) {
-            roots.forEachIndexed { i, r ->
-                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(r.location.substringAfterLast('/').ifEmpty { r.location }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-                        Text(r.location, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    TextButton(onClick = {
-                        // Files are dropped off the main thread: a large folder has many passages and vectors.
-                        scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; undo = r.location; tick++ }
-                    }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("remove_root_" + r.location.substringAfterLast('/'))) { Text("Remove") }
-                }
-            }
-            message?.let { Notice(it, modifier = Modifier.testTag("folders_message")) }
-            // A folder removed by mistake comes back with one tap (its files are indexed again on the next run).
-            undo?.let { u -> TextButton(onClick = { add(u); undo = null }, modifier = Modifier.testTag("undo_remove")) { Text("Undo: add ${u.substringAfterLast('/')} again") } }
-        }
-        // Android's own folder picker refuses Download and the top of internal storage ("Can't use this
-        // folder", phone test of v0.1.1). The app has All files access, so it lists folders itself.
-        SectionCard("Add a folder") {
-            if (granted) {
-                Text("Common folders", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val base = Environment.getExternalStorageDirectory()
-                val common = listOf("Download", "Documents", "DCIM", "Pictures", "Movies", "Music").map { File(base, it) }.filter { it.isDirectory }
-                val have = roots.map { it.location }.toSet()
-                // Chips wrap to the next line as needed, each name on one line (phone test of v0.2.0: in rows of
-                // three the third button was cut off and "Music" broke in two).
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    common.forEach { d ->
-                        val added = d.absolutePath in have
-                        FilterChip(selected = added, onClick = { if (!added) add(d.absolutePath) }, enabled = !added,
-                            label = { Text(if (added) "${d.name} added" else d.name, maxLines = 1, softWrap = false) },
-                            leadingIcon = if (added) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
-                            modifier = Modifier.testTag("quick_${d.name}"))
-                    }
-                }
-                FolderBrowser(app.storageRoots(), have, onAdd = { add(it) })
-                OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Or type a folder path") },
-                    placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
-                }
-            } else {
-                // Without All files access the only other way is Android's own folder picker, which refuses Download and the top
-                // of internal storage ("Can't use this folder": OnePlus 8 Pro, Dec 19, and the Galaxy S26 on a fresh install,
-                // Dec 24). So the app asks for the access first and keeps the picker out of the way (v0.3.3).
-                Text("Allow all files access first (the button at the top). Then Download, Documents, DCIM and the other folders show here, each added with one tap.",
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("folders_need_access"))
-                Button(onClick = {
-                    context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
-                }, modifier = Modifier.testTag("grant_access_add")) { Text("Allow all files access") }
-                TextButton(onClick = { picker.launch(null) }) { Text("Or use Android's folder picker (it cannot add Download)") }
-            }
-        }
-        val ready = app.models.textReady() && app.models.visualReady()
-        SectionCard("Indexing") {
-            if (!ready) Notice("Indexing needs the search models first: on the Setup tab, open Search models and tap Download models (about 180 MB, once).", error = true,
-                modifier = Modifier.testTag("index_needs_models"))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { BrainService.start(context, BrainService.ACTION_INDEX); tick++ }, enabled = ready && granted && roots.isNotEmpty() && !p.running,
-                    modifier = Modifier.testTag("index")) { Text("Index now") }
-                OutlinedButton(onClick = { app.brain.cancelIndexing() }, enabled = p.running) { Text("Cancel") }
-            }
-            val progressText = if (p.running && p.phase == "describing") "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}." +
-                (p.lastDescribeMillis?.let { " The last one took ${it / 1000} s." } ?: "") + (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
-            else if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
-                (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
-            else if (p.finishedAtMillis != null) "Last run: scanned ${p.scanned}, new ${p.added}, changed ${p.modified}, unchanged ${p.unchanged}, removed ${p.removed}, " +
-                "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.toDescribe > 0) ", pictures described ${p.described} of ${p.toDescribe}" else "") +
-                (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
-            else "Not indexed yet."
-            if (p.running && p.phase == "describing" && p.toDescribe > 0) LinearProgressIndicator(progress = { (p.described + p.describeFailed).toFloat() / p.toDescribe }, modifier = Modifier.fillMaxWidth())
-            else if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
-            Text(progressText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("progress"))
-            p.recentErrors.takeIf { it.isNotEmpty() }?.let { Text("Recent problems:\n" + it.takeLast(5).joinToString("\n"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-        }
-        if (stats != null) {
-            SectionCard("Index") {
-                // The counts that matter first, large; the details under them.
-                // Tiles as wide as their words and wrapping to a new row as needed (phone test of v0.2.0:
-                // in three equal tiles "documents" broke in the middle of the word).
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    listOf("files" to stats.files, "documents" to (stats.byCategory[Category.DOCUMENT] ?: 0), "pictures" to (stats.byCategory[Category.IMAGE] ?: 0)).forEach { (label, n) ->
-                        Column(Modifier.widthIn(min = 88.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 14.dp, vertical = 10.dp)) {
-                            Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
-                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
-                        }
-                    }
-                }
-                var details by remember { mutableStateOf(false) }
-                Text(if (details) "Hide details" else "Details", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.clip(MaterialTheme.shapes.small).clickable { details = !details }.padding(vertical = 2.dp).testTag("stats_details"))
-                if (details) Text(
-                    "${stats.files} files: " + Category.entries.joinToString(", ") { "${stats.byCategory[it] ?: 0} ${it.label}" } +
-                        ".\nChunks ${stats.chunks}, text vectors ${stats.vectors["text"] ?: 0}, visual vectors ${stats.vectors["visual"] ?: 0}." +
-                        "\nDatabase ${"%.1f".format(stats.databaseBytes / 1e6)} MB.",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.testTag("stats"),
-                )
-            }
-        }
-    }
-}
 
 @Composable
 private fun SetupScreen() {
@@ -950,7 +806,7 @@ private fun CompareScreen() {
 
 /** Browses shared storage with the app's All files access, so any folder, Download included, can be added. */
 @Composable
-private fun FolderBrowser(volumes: List<String>, added: Set<String>, onAdd: (String) -> Unit) {
+internal fun FolderBrowser(volumes: List<String>, added: Set<String>, onAdd: (String) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     var dir by rememberSaveable { mutableStateOf(volumes.firstOrNull() ?: "/storage/emulated/0") }
     OutlinedButton(onClick = { open = !open }, modifier = Modifier.testTag("browse_folders")) { Text(if (open) "Close folder list" else "Browse all folders") }

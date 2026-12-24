@@ -1919,8 +1919,11 @@ def main():
             # 5. Folders: without All files access the app asks for it and keeps Android's picker out of the way; with it, Download is one tap.
             sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny"); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
             tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
-            xml = seek("folders_need_access", 4)
-            out["asks_for_access"] = 'resource-id="folders_need_access"' in xml and 'resource-id="grant_access_add"' in xml and 'resource-id="quick_Download"' not in xml
+            xml = ui_dump()
+            # Step 1 at the very top, its button the only way on; nothing that needs the access is shown.
+            g = re.search(r'resource-id="grant_access"[^>]*bounds="\[\d+,(\d+)\]', xml)
+            out["access_first"] = bool(g) and int(g.group(1)) < h // 2
+            out["asks_for_access"] = 'resource-id="step_1_open"' in xml and bool(g) and 'resource-id="quick_Download"' not in xml and "folder picker" not in xml
             ev.append(shot("54_folders_no_access"))
         finally:
             sh("settings put system font_scale 1.0", check=False)
@@ -1936,7 +1939,8 @@ def main():
         xml = seek("folders_message", 4)
         msg = re.search(r'text="([^"]*)"[^>]*resource-id="folders_message"', xml)
         out["added_says_next"] = bool(msg) and ("Index now" in msg.group(1))
-        xml = seek("remove_root_Music", 4); tap_id(xml, "remove_root_Music"); time.sleep(2)
+        xml = seek("folder_more_Music", 4); tap_id(xml, "folder_more_Music"); time.sleep(1.2)
+        tap_id(ui_dump(), "remove_root_Music"); time.sleep(2)
         xml = seek("undo_remove", 4); ev.append(shot("54_folder_undo"))
         out["undo_offered"] = 'resource-id="undo_remove"' in xml
         if out["undo_offered"]: tap_id(xml, "undo_remove"); time.sleep(1.5)
@@ -1947,7 +1951,7 @@ def main():
             if r["location"] not in roots0 and r["location"].endswith("/Music"): api("DELETE", f"/roots/{r['id']}")
         metrics["s26_findings"] = out
         keys = ["title_below_status_bar", "tabs_above_nav_bar", "font_capped", "recommended_shown", "every_model_listed", "translator_menu_ok",
-                "translator_changed", "asks_for_access", "download_one_tap", "added_says_next", "undo_offered", "undo_restored"]
+                "translator_changed", "asks_for_access", "access_first", "download_one_tap", "added_says_next", "undo_offered", "undo_restored"]
         record("V54", "The tester's Galaxy S26 findings (v0.3.3): bars kept clear edge to edge, font size followed up to 115 percent, the recommendation in view, "
                "every model in the list, a translator drop-down that lists and switches translators, Folders asking for All files access instead of Android's picker",
                "title below the status bar and tabs above the navigation bar; font scale 1.3 shown at 1.15; Recommended for this phone and the phone line shown; "
