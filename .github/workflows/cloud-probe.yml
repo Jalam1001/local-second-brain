@@ -1,0 +1,29 @@
+name: Cloud model list probe
+# Records the public model lists of NVIDIA's API catalog (build.nvidia.com) and OpenRouter, so the
+# cloud models in v0.3.3 are built on lists seen, not assumed. Public endpoints only: no key is used.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query
+        run: |
+          mkdir -p tools/cloud-probe
+          H="User-Agent: local-second-brain-ci"
+          curl -sS -m 60 -H "$H" -w '\n%{http_code}\n' https://integrate.api.nvidia.com/v1/models > tools/cloud-probe/nvidia-models.raw || true
+          curl -sS -m 60 -H "$H" -w '\n%{http_code}\n' https://openrouter.ai/api/v1/models > tools/cloud-probe/openrouter-models.raw || true
+          # A chat call with no key shows the error shape the app has to read (no key is sent).
+          curl -sS -m 60 -H "$H" -H "Content-Type: application/json" -w '\n%{http_code}\n' -d '{"model":"meta/llama-3.1-8b-instruct","messages":[{"role":"user","content":"hi"}],"max_tokens":5}' https://integrate.api.nvidia.com/v1/chat/completions > tools/cloud-probe/nvidia-nokey.raw || true
+          curl -sS -m 60 -H "$H" -H "Content-Type: application/json" -w '\n%{http_code}\n' -d '{"model":"z-ai/glm-5.3:free","messages":[{"role":"user","content":"hi"}],"max_tokens":5}' https://openrouter.ai/api/v1/chat/completions > tools/cloud-probe/openrouter-nokey.raw || true
+          ls -la tools/cloud-probe; tail -c 300 tools/cloud-probe/*.raw
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/cloud-probe
+          git commit -m "Cloud model list probe results [skip ci]" || exit 0
+          git pull --rebase -q origin main && git push
