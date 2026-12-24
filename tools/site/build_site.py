@@ -42,4 +42,8 @@ if os.path.isdir(ver):
             shutil.copytree(s, d, dirs_exist_ok=True)
         elif not item.endswith(".md"):
             shutil.copy2(s, d)
+# The landing page (docs/site/index.html, with its pictures) takes the place of the rendered index.md.
+landing = os.path.join(docs, "site")
+if os.path.isdir(landing):
+    shutil.copytree(landing, out, dirs_exist_ok=True)
 print("site:", sorted(os.listdir(out)))
