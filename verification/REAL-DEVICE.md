@@ -1,5 +1,19 @@
 # Real-device results
 
+## v0.3.2
+
+Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-23 and 2026-12-24. Hardware results, not emulator results.
+
+With the first voice test build (75,086,557 bytes, SHA-256 a045eb3fa2e7dbc446a3b7f366ef6d74c3bf70c2208063579c1d9d2e773588ba), installed over v0.3.1:
+PASS, the Voice (optional) card is in Setup after the update. The tester's words: "Yes, it's there".
+PASS, Supertonic 3 downloads and Try speaks. The tester's words: "It worked".
+PASS, Android's own voice and Whisper small. The tester's words: "I did the basic sound test with Google voice and whispr".
+
+With the cleaned-up test build of commit 39b5d7e (75,131,665 bytes, SHA-256 7f73cd2f71551899779558f7028700fe71b1309f70c4fcd5f4011f8e6cbf53d9), installed over the first one:
+PASS, every Setup card shows as one line, and a tap opens the Voice card. The tester's words: "Yes, both work".
+
+NOT TESTED on hardware: the microphone and the speaker in Translate and Ask, the speaker under a chat answer, Kokoro, Pocket TTS, the Compare voices card and Remove (all checked on the emulator, V50 to V52); Galaxy Tab A9, Galaxy S26.
+
 ## v0.3.1
 
 Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-22. Hardware results, not emulator results.

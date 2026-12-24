@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.2 (not released yet)
+## 0.3.2 (2026-12-24)
 
 Voice in and out (asked for by the tester on Dec 22). Answers can be read aloud with the speaker icon under each answer in the chat, and the microphone beside the message box writes down what you say into the box, so you can check it before sending. Everything runs on the phone through sherpa-onnx 2.0.4; the voices and Whisper are downloaded only when you choose them.
 

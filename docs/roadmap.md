@@ -13,10 +13,18 @@ v0.3.0, asked for by the tester on Dec 20, released Dec 21 with a new look for p
 - Translator, beside the chat: translate typed text, or the text in an attached picture or PDF (read by OCR first), with the answer model on the phone. A from/to picker, with the source language detected. Languages, chosen by the tester on Dec 20: English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean; each is tested and reported, Arabic shown right to left.
 - Searching Hugging Face sends the search words to Hugging Face; it happens only when you search.
 
-v0.3.1, released Dec 22: OCR as a function in the chat (asked for by the tester on Dec 21), icons under each answer (Copy, Retry, Share) and type with more contrast. Next, queued by the tester (Dec 19):
+v0.3.1, released Dec 22: OCR as a function in the chat (asked for by the tester on Dec 21), icons under each answer (Copy, Retry, Share) and type with more contrast.
+
+v0.3.2, released Dec 24: voice in and out (asked for by the tester on Dec 22). Three voices side by side (Supertonic 3, Kokoro, Pocket TTS) with Android's voice as the fallback, Whisper small to listen, all in one drop-down with Download, Try and Remove; the microphone and the speaker in Chat, Translate and Ask; Setup cards folded to one line (the tester on Dec 23: "The gui is cluttered").
+
+Next, v0.4.0, queued by the tester (Dec 19):
 - Tencent WeMM-Embedding-Omni (0.9B, GGUF published) as one search model for text, pictures and documents, later audio and video, in place of CLIP plus MiniLM. Before adopting it: check the model files' licence, the download size and the speed on a phone, and compare it in the Compare tab against the current models on the tester's own questions.
 - Rose search on the tester's phone (Dec 20): files that contain the word "rose" still came up on the picture-only build. Find out whether the question used a picture word or the Pictures filter, reproduce it on his files, and fix it.
 - sqlite-vector (sqliteai) for quantized vector search inside SQLite as the index grows. Before adopting it: check its licence (LICENSE.md) and measure search time and index size against the current search on the same files.
+
+v0.5.0, chosen by the tester on Dec 23 ("Yes, after v0.4.0"): a cloud connection beside the local models. One OpenAI-compatible API key (OpenRouter first) adds cloud models to the model drop-down with their price, for "serious work"; local models stay the default, a cloud answer is marked as one, the key is kept with the Android Keystore, and the app falls back to the local model when offline.
+
+v0.6.0: network storage (SMB and other shares), moved from v0.5.0. An agent mode was considered on Dec 23 and dropped for now.
 
 v0.1.1 brought forward two v0.3 items after the first phone test: on-device OCR for screenshots, photos of text and scanned PDFs, and a larger answer model (Qwen3.5 4B) that also describes pictures.
 
