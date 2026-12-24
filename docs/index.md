@@ -1,13 +1,43 @@
 # Local Second Brain
 
-Ask your Android phone or tablet about your own files in plain English. It tells you what you have and where it is, and a small language model running on the device writes a short answer that cites the exact files and passages it came from. Documents, photos, screenshots, recordings, videos and APK files are indexed on the device. Nothing is uploaded and your files are never changed.
+Ask your Android phone or tablet about your own files in plain words. It tells you what you have and where it is, and a language model running on the phone writes a short answer that names the files it came from. It also chats, reads the text in pictures, translates and speaks. Your files are only read, never changed or uploaded, and everything runs on the phone.
 
-Version 0.3.2: passed its emulator verification (52 of 52, at phone and tablet sizes) and was tested on a OnePlus 8 Pro. Android 13 or newer, 64-bit.
+<p class="install"><a class="btn" href="https://github.com/Jalam1001/local-second-brain/releases/download/v0.3.2/local-second-brain-v0.3.2.apk">Install the Android app (v0.3.2, 75 MB)</a></p>
 
-What it does: finds documents by meaning rather than filename ("everything I have about neural networks"); finds photos and screenshots by what is in them ("photos of circuit boards"); searches recordings and videos by their tags, subtitles and transcripts, and videos by what their frames show; finds installed-app packages (APKs) by name, description and permissions; shows the source location, page, section or timestamp for every result; answers "where is this stored?" for the previous results; offers a local REST API on 127.0.0.1 for scripts and Termux.
+Open the button's link in your phone's browser, then open the downloaded file and allow installing from that browser if Android asks. Android 13 or newer, 64-bit. Its SHA-256 checksum, the verification report and the test files are on the [release page](https://github.com/Jalam1001/local-second-brain/releases/tag/v0.3.2), and every version is on the [releases list](https://github.com/Jalam1001/local-second-brain/releases). A newer version installs over the old one and keeps your index and models.
 
-How it works: two small open models run on the device (all-MiniLM-L6-v2 for text, CLIP ViT-B/32 for pictures, about 178 MB downloaded once), with a SQLite index that combines keyword and meaning search. From 0.1.1, PP-OCRv5 mobile reads text in screenshots, photos of papers and scanned PDF pages. Written answers come from an optional local model in llama.cpp, downloaded once, picked from a library of eight: Qwen (Qwen3.5 4B, 3.4 GB, for 12 GB phones, plus Qwen2.5 1.5B and 0.5B), Liquid AI (LFM3-VL 2B, LFM3 1.7B), OpenBMB (MiniCPM-V 4.6, MiniCPM5 2B) and Google (Gemma 4 E2B). The models that read pictures also describe every picture so it can be found and answered about by words. The model reads only the retrieved passages and works offline. See [architecture](architecture.md) and [models](model-selection.md).
+After installing: on the Folders tab allow All files access and add your folders; on the Setup tab tap Download models (about 180 MB, once). The [installation guide](installation.md) has the details.
 
-Testing: every build is checked by unit tests and by comparing the on-device model code with the reference Python implementation. Each release is installed and tested on an Android emulator against a controlled test collection; the results are in the [verification report](verification.md).
+## What it does
 
-Get started: [installation](installation.md), [user guide](user-guide.md), [REST API](api.md). Known gaps are in [limitations](limitations.md) and plans in the [roadmap](roadmap.md). The full requirements are in the [PRD](PRD.md).
+**Ask your files.** Find documents by meaning, not file name ("everything I have about neural networks"), and photos and screenshots by what is in them ("photos of circuit boards"). Text inside pictures and scanned PDF pages is read too. Every result shows where the file is, with the page or passage. Ask "where is it stored?" about the last results, or list a whole folder. An optional answer model writes the answer from the files found, numbering each source, and the microphone, speaker, Copy and Share sit beside it.
+
+**Chat.** Talk to the answer model directly, without searching your files. Attach a picture or a PDF to ask about it. Under each answer: Copy, Retry, Share, read aloud, and More with Edit and Delete.
+
+**OCR.** Attach a picture or a PDF in the chat and tap OCR to see its text, read on the phone by PP-OCRv5. A question after it is about that text.
+
+**Translate.** Typed text, or the text of a picture or PDF, between 11 languages: English, Spanish, Chinese, Hindi, Arabic, French, Portuguese, Russian, Japanese, German and Korean (Arabic shown right to left). Hy-MT2 1.8B by Tencent is the default translator; TranslateGemma 4B and Qwen3.5 4B are there too.
+
+**Voice.** Answers, chat replies and translations can be read aloud by Supertonic 3, Kokoro or Pocket TTS, with Android's own voice as the fallback. The microphone in Chat, Translate and Ask writes down what you say with Whisper small, so you can check it before sending. Each voice is an optional download, with Try and Remove.
+
+**Models.** One drop-down in Setup lists every answer model with its size and whether it is on the phone: Qwen3.5 4B (for 12 GB phones), Qwen2.5 1.5B and 0.5B, LFM3-VL 2B and LFM3 1.7B (Liquid AI), MiniCPM-V 4.6 and MiniCPM5 2B (OpenBMB), Gemma 4 E2B (Google), and popular models from Meta, Microsoft, Hugging Face, IBM and Mistral AI. No listed model is over 4 GB. Recommended for this phone reads the phone's memory and storage and suggests one. Search Hugging Face from the app for more models that run on the phone. The Compare tab runs the same questions and pictures on several models and shows time, speed and memory, so you can pick for yourself. Models are kept in a LocalSecondBrain folder, so they survive an uninstall.
+
+**Folders.** Add Download, DCIM, Documents and other folders with a tap, including SD cards and USB drives. Indexing runs in the background with a notification.
+
+**For scripts.** A local REST API on 127.0.0.1 (this phone only), for Termux and your own tools, with an optional access token. See [REST API](api.md).
+
+The Setup screen keeps each part folded to one line that says where it stands, and opens with a tap.
+
+## Privacy
+
+Files are only read. The index stays in the app's private storage and is left out of backups. The only network use is the one-time model downloads you start, and your search words when you search Hugging Face. Answers, translations, text reading and voice all run on the phone.
+
+## How it is tested
+
+Every release passes unit tests and a full run on an Android emulator against a fixed set of test files, at a phone size and a tablet size, plus update checks from the previous release, and is then tested by hand on a OnePlus 8 Pro. v0.3.2 passed 52 of 52 emulator checks; see the [verification report](verification.md) and [benchmarks](benchmarks.md).
+
+## What is next
+
+v0.3.3, now being tested: optional cloud answer models with your own API key from NVIDIA (build.nvidia.com, free models) or OpenRouter, kept encrypted on the phone with Android Keystore. Answers on the phone stay the default. After that, v0.4.0 brings one search model for text and pictures, and v0.6.0 network storage. See the [roadmap](roadmap.md).
+
+More: [user guide](user-guide.md), [architecture](architecture.md), [models](model-selection.md), [limitations](limitations.md), [requirements (PRD)](PRD.md), [source code](https://github.com/Jalam1001/local-second-brain).

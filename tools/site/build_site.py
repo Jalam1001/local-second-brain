@@ -13,7 +13,9 @@ CSS = """body{font:19px/1.6 system-ui,sans-serif;max-width:52rem;margin:0 auto;p
 nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.6rem 0 1rem;border-bottom:1px solid #ddd;margin-bottom:1rem}
 nav a{text-decoration:none}a{color:#0b57d0}code,pre{font-size:16px;background:#f3f3f3;border-radius:4px}
 pre{padding:.7rem;overflow-x:auto}h1{font-size:1.8rem}img{max-width:100%}
-@media(prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}code,pre{background:#222}a{color:#8ab4f8}nav{border-color:#333}}"""
+.install{margin:1.4rem 0}.btn{display:inline-block;background:#3f51b5;color:#fff;padding:.8rem 1.3rem;border-radius:12px;font-weight:600;text-decoration:none}
+.btn:hover{background:#303f9f}
+@media(prefers-color-scheme:dark){body{background:#121212;color:#e6e6e6}code,pre{background:#222}a{color:#8ab4f8}.btn{background:#7986cb;color:#0d0d1a}nav{border-color:#333}}"""
 
 def src(name):
     if name == "verification":
