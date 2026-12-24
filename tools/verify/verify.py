@@ -1929,9 +1929,25 @@ def main():
         tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
         xml = seek("quick_Download", 4)
         out["download_one_tap"] = 'resource-id="quick_Download"' in xml
+        # 6. A folder removed by mistake comes back with Undo, and adding one says the next step.
+        roots0 = {r["location"] for r in api("GET", "/roots")[1].get("roots", [])}
+        xml = seek("quick_Music", 4)
+        if 'resource-id="quick_Music"' in xml: tap_id(xml, "quick_Music"); time.sleep(1.5)
+        xml = seek("folders_message", 4)
+        msg = re.search(r'text="([^"]*)"[^>]*resource-id="folders_message"', xml)
+        out["added_says_next"] = bool(msg) and ("Index now" in msg.group(1))
+        xml = seek("remove_root_Music", 4); tap_id(xml, "remove_root_Music"); time.sleep(2)
+        xml = seek("undo_remove", 4); ev.append(shot("54_folder_undo"))
+        out["undo_offered"] = 'resource-id="undo_remove"' in xml
+        if out["undo_offered"]: tap_id(xml, "undo_remove"); time.sleep(1.5)
+        roots1 = {r["location"] for r in api("GET", "/roots")[1].get("roots", [])}
+        out["undo_restored"] = any(x.endswith("/Music") for x in roots1)
+        # Leave the folders as they were.
+        for r in api("GET", "/roots")[1].get("roots", []):
+            if r["location"] not in roots0 and r["location"].endswith("/Music"): api("DELETE", f"/roots/{r['id']}")
         metrics["s26_findings"] = out
         keys = ["title_below_status_bar", "tabs_above_nav_bar", "font_capped", "recommended_shown", "every_model_listed", "translator_menu_ok",
-                "translator_changed", "asks_for_access", "download_one_tap"]
+                "translator_changed", "asks_for_access", "download_one_tap", "added_says_next", "undo_offered", "undo_restored"]
         record("V54", "The tester's Galaxy S26 findings (v0.3.3): bars kept clear edge to edge, font size followed up to 115 percent, the recommendation in view, "
                "every model in the list, a translator drop-down that lists and switches translators, Folders asking for All files access instead of Android's picker",
                "title below the status bar and tabs above the navigation bar; font scale 1.3 shown at 1.15; Recommended for this phone and the phone line shown; "

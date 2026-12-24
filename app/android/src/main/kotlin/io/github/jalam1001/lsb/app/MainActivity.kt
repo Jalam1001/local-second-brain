@@ -647,6 +647,7 @@ private fun FoldersScreen() {
     var tick by remember { mutableIntStateOf(0) }
     var path by rememberSaveable { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
+    var undo by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { while (true) { delay(700); tick++ } }
     val granted = remember(tick) { Environment.isExternalStorageManager() }
     val roots = remember(tick) { app.brain.roots() }
@@ -659,7 +660,11 @@ private fun FoldersScreen() {
             location.isBlank() -> "Type a folder path or choose a folder."
             !f.isDirectory -> "That folder does not exist or cannot be read."
             app.storageRoots().none { f.absolutePath == it || f.absolutePath.startsWith("$it/") } -> "Choose a folder in shared storage."
-            else -> { app.brain.store.addRoot(f.absolutePath, f.name.ifEmpty { f.absolutePath }); path = ""; "Added ${f.absolutePath}" }
+            // The next step is said at once (v0.3.3: on the tester's fresh S26 install, Download was added but nothing was indexed,
+            // because the search models were not downloaded yet and Index now waited greyed out).
+            else -> { app.brain.store.addRoot(f.absolutePath, f.name.ifEmpty { f.absolutePath }); path = ""
+                "Added ${f.absolutePath}. " + if (app.models.textReady() && app.models.visualReady()) "Tap Index now below to read its files."
+                    else "Next, download the search models on the Setup tab (about 180 MB, once); then tap Index now below." }
         }
         tick++
     }
@@ -683,11 +688,13 @@ private fun FoldersScreen() {
                     }
                     TextButton(onClick = {
                         // Files are dropped off the main thread: a large folder has many passages and vectors.
-                        scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; tick++ }
-                    }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("remove_root")) { Text("Remove") }
+                        scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; undo = r.location; tick++ }
+                    }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("remove_root_" + r.location.substringAfterLast('/'))) { Text("Remove") }
                 }
             }
-            message?.let { Notice(it) }
+            message?.let { Notice(it, modifier = Modifier.testTag("folders_message")) }
+            // A folder removed by mistake comes back with one tap (its files are indexed again on the next run).
+            undo?.let { u -> TextButton(onClick = { add(u); undo = null }, modifier = Modifier.testTag("undo_remove")) { Text("Undo: add ${u.substringAfterLast('/')} again") } }
         }
         // Android's own folder picker refuses Download and the top of internal storage ("Can't use this
         // folder", phone test of v0.1.1). The app has All files access, so it lists folders itself.
@@ -728,7 +735,8 @@ private fun FoldersScreen() {
         }
         val ready = app.models.textReady() && app.models.visualReady()
         SectionCard("Indexing") {
-            if (!ready) Notice("Install the models on the Setup tab before indexing.", error = true)
+            if (!ready) Notice("Indexing needs the search models first: on the Setup tab, open Search models and tap Download models (about 180 MB, once).", error = true,
+                modifier = Modifier.testTag("index_needs_models"))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { BrainService.start(context, BrainService.ACTION_INDEX); tick++ }, enabled = ready && granted && roots.isNotEmpty() && !p.running,
                     modifier = Modifier.testTag("index")) { Text("Index now") }
