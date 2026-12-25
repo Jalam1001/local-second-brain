@@ -717,7 +717,7 @@ private fun HfFileRow(app: LsbApp, r: HuggingFace.RepoInfo, c: HuggingFace.Choic
     val hfId = HuggingFace.modelId(r.id, c.file.path)
     val asModel: LlmCatalog.LlmModel? = app.llm.builtInWithSha(c.file.sha256) ?: LlmCatalog.byId(hfId)
     val total = c.file.bytes + (c.projector?.bytes ?: 0)
-    val name = r.id.substringAfter('/').removeSuffix("-GGUF").removeSuffix("-gguf").removeSuffix("_GGUF") + (c.quant?.name?.let { " $it" } ?: "")
+    val name = hfName(r, c)
     val sub = gb(total) + " · " + if (c.projector != null) "Reads pictures" else "Text only"
     val tag = "hf_file_${c.file.path}"
     if (asModel != null && (app.llm.isInstalled(asModel) || (st.running && st.model == asModel.id))) {
@@ -753,6 +753,13 @@ private fun HfFileRow(app: LsbApp, r: HuggingFace.RepoInfo, c: HuggingFace.Choic
         action = {
             OutlinedButton(onClick = { startHf(app, r, c) }, enabled = can, modifier = Modifier.testTag("hf_add_${c.file.path}")) { Text("Download") }
         })
+}
+
+/** A Hugging Face file's name: the model and its quantization, or the file's own last part when the quantization is not one the app names (NVFP4). */
+private fun hfName(r: HuggingFace.RepoInfo, c: HuggingFace.Choice): String {
+    val base = r.id.substringAfter('/').removeSuffix("-GGUF").removeSuffix("-gguf").removeSuffix("_GGUF")
+    val q = c.quant?.name ?: c.file.path.substringAfterLast('/').removeSuffix(".gguf").substringAfterLast('-').takeIf { !base.endsWith(it) }
+    return if (q.isNullOrBlank()) base else "$base $q"
 }
 
 private fun startHf(app: LsbApp, r: HuggingFace.RepoInfo, c: HuggingFace.Choice): Boolean =
@@ -821,7 +828,7 @@ private fun DetailsSheet(app: LsbApp, tick: Int, d: Detail, loadState: Map<Strin
                     val r = d.repo; val c = d.choice
                     val total = c.file.bytes + (c.projector?.bytes ?: 0)
                     val builtIn = app.llm.builtInWithSha(c.file.sha256)
-                    Text(r.id.substringAfter('/').removeSuffix("-GGUF").removeSuffix("-gguf") + (c.quant?.name?.let { " $it" } ?: ""), style = MaterialTheme.typography.headlineSmall)
+                    Text(hfName(r, c), style = MaterialTheme.typography.headlineSmall)
                     Text(r.id + " · Hugging Face", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(12.dp))
                     kv("Download", gb(total))
