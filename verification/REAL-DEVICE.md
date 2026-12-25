@@ -1,5 +1,20 @@
 # Real-device results
 
+## v0.3.3
+
+Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-25. Hardware results, not emulator results.
+
+With the first v0.3.3 test build of commit bfbf5e4 (75,604,873 bytes, SHA-256 71d83b9f…), installed over v0.3.2:
+PASS, Setup opens the new Models page, and its drop-down shows the model in use. The tester's words: "Yes, it shows".
+PASS, switching the model in use from the drop-down, and Remove. The tester removed two Hugging Face models himself. His words: "Yes, it did." and "I removed them", and on downloads "it seems like finally the download is working too".
+FAIL, then fixed: the second line of a model row was cut off at his font size ("Reads pictures · Hu…"). Fixed in the next build and checked on the emulator only.
+
+With the test build of commit d5f3a6a (75,669,073 bytes, SHA-256 d6b9df1c188628855efca62d033fb0389c7db93913c180fcc452b7cc54ea1ec2), installed over the first one:
+PASS, Chat and the model settings. The tester's words: "Tested the chatbot, tested the settings on model, and they work." Which Chat parts were tried one by one (Translate under an answer, the ideas under the message bar) is not recorded.
+PASS, the REST API from Termux with the first build: curl to /status, /stats and /search answered. In a browser it failed only because the address had no http://; this build shows the whole address with Copy and Open in browser, checked on the emulator only (V58).
+
+NOT TESTED on hardware in v0.3.3: Folders (the tester: "I didn't test the folder checkup, but I think that was all right before"; unchanged since v0.3.2); cloud answer models (put on hold by the tester: "hang on to the cloud model for now"; checked on the emulator against a stand-in server, V53); the REST API page in a browser on this build; OnePlus 8 Pro, Galaxy Tab A9.
+
 ## v0.3.2
 
 Tested by the tester on a OnePlus 8 Pro (12 GB), by hand, on 2026-12-23 and 2026-12-24. Hardware results, not emulator results.

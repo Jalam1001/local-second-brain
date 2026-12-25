@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3 (not released yet)
+## 0.3.3 (2026-12-25)
 
 Cloud answer models with your own API key (asked for by the tester on Dec 24, moved ahead of 0.4.0). Setup has a Cloud models (optional) card, folded to one line like the others. Pick NVIDIA (build.nvidia.com) or OpenRouter, create a key on the provider's site, paste it in the box (which hides what you type) and press Save key. The app then reads the provider's model list into a drop-down: OpenRouter's free models first, with the paid ones and their price behind All; NVIDIA's catalog models, free with a key. The NVIDIA card names a few free models to look for: Kimi K3.1 Pro, MiniMax M3.1 Flash, GLM 5.3 Flash, Qwen4 35B and Nemotron 3 Ultra (from NVIDIA's model list on Dec 24). Check key sends a two-word question to the chosen model.
 
@@ -24,7 +24,7 @@ The REST API in a browser (the tester, Dec 25: his browser, given 127.0.0.1:8080
 
 A row on the Models pages shows its whole second line (size, pictures, Hugging Face): on the tester's S26 at a larger font it was cut to "Reads pictures · Hu…".
 
-Changed: a newly downloaded answer model no longer becomes the model in use by itself (the tester, Dec 25: "No, I'll pick myself"); it does only when no answer model was in use. This replaces the 0.1.1 behaviour. Folders and the Chat empty screen are as in 0.3.2; they come next, once the Models pages are agreed. New check V56 covers every part of the drawings on the emulator; V52, V54, V55 and the update check U80 now go through the new pages.
+Changed: a newly downloaded answer model no longer becomes the model in use by itself (the tester, Dec 25: "No, I'll pick myself"); it does only when no answer model was in use. This replaces the 0.1.1 behaviour. Folders is as in 0.3.2; it comes next. New check V56 covers every part of the drawings on the emulator; V52, V54, V55 and the update check U80 now go through the new pages.
 
 ## 0.3.2 (2026-12-24)
 

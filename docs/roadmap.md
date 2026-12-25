@@ -22,7 +22,7 @@ Next, v0.4.0, queued by the tester (Dec 19):
 - Rose search on the tester's phone (Dec 20): files that contain the word "rose" still came up on the picture-only build. Find out whether the question used a picture word or the Pictures filter, reproduce it on his files, and fix it.
 - sqlite-vector (sqliteai) for quantized vector search inside SQLite as the index grows. Before adopting it: check its licence (LICENSE.md) and measure search time and index size against the current search on the same files.
 
-v0.3.3, moved ahead of v0.4.0 by the tester on Dec 24 ("that would be 0.3.3 before we move on to 4"): cloud answer models with the person's own API key, from NVIDIA's API catalog (build.nvidia.com, free models) and OpenRouter, both OpenAI-style APIs. The key is pasted in Setup and kept encrypted with Android Keystore; local models stay the default, a cloud answer is marked as one, and the phone writes the answer when the cloud cannot. This was planned as v0.5.0 on Dec 23.
+v0.3.3, released Dec 25, moved ahead of v0.4.0 by the tester on Dec 24 ("that would be 0.3.3 before we move on to 4"): cloud answer models with the person's own API key, from NVIDIA's API catalog (build.nvidia.com, free models) and OpenRouter, both OpenAI-style APIs. The key is pasted in Setup and kept encrypted with Android Keystore; local models stay the default, a cloud answer is marked as one, and the phone writes the answer when the cloud cannot. This was planned as v0.5.0 on Dec 23. The release also has the rebuilt Models pages, Translate under a chat answer, the chat ideas under the message bar and a readable REST API page in a browser.
 
 v0.5.0: open.
 
