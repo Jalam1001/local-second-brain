@@ -17,6 +17,7 @@ jobs:
             case "$n" in
               *_desktop) size=1280,9000; scale=1 ;;
               *_phone) size=412,16000; scale=2 ;;
+              *_zoom) size=640,20000; scale=2 ;;
               *) size=412,8920; scale=2.625 ;;
             esac
             google-chrome --headless=new --no-sandbox --hide-scrollbars --virtual-time-budget=8000 \
