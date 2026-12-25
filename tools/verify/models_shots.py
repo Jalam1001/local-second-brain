@@ -124,8 +124,11 @@ tap(ui(), "leftover_more"); time.sleep(1); tap(ui(), "leftover_remove"); time.sl
 
 # 4. Add a model with models on the phone; the Hugging Face repository's files.
 tap(ui(), "add_model"); time.sleep(1.5); shot("13_add_suggested_with_models")
-tap(ui(), "tab_hf"); time.sleep(1.2); tap(ui(), "hf_query"); time.sleep(0.6)
-sh("input text 'LiquidAI/LFM3-VL-2B-GGUF'"); sh("input keyevent 66")
+tap(ui(), "tab_hf"); time.sleep(2)
+for _ in range(4):
+    x = ui(); tap(x, "hf_query"); time.sleep(1.2)
+    if re.search(r'resource-id="hf_query"[^>]*focused="true"', ui()) or re.search(r'focused="true"[^>]*resource-id="hf_query"', ui()): break
+sh("input text LiquidAI/LFM3-VL-2B-GGUF"); time.sleep(1); sh("input keyevent 66")
 end = time.time() + 90
 while time.time() < end and 'resource-id="hf_file_' not in ui(): time.sleep(3)
 time.sleep(1); shot("14_hf_files")

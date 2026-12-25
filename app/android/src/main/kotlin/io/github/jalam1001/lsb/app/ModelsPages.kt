@@ -649,7 +649,7 @@ private fun HuggingFaceTab(app: LsbApp, onRepo: (String?) -> Unit) {
     if (starters.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 10.dp).horizontalScroll(rememberScrollState()).testTag("hf_starters"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         starters.forEach { m ->
             androidx.compose.material3.SuggestionChip(onClick = { onRepo(m.main.repo) }, modifier = Modifier.testTag("hf_starter_${m.id}"),
-                label = { Text(shortName(m), maxLines = 1) })
+                label = { Text(shortName(m).replace(" Instruct", ""), maxLines = 1) })
         }
     }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp))
