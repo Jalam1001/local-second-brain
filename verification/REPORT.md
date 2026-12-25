@@ -1,31 +1,31 @@
 # Local Second Brain v0.3.3 verification report
 
-Generated 2026-12-25T15:09:54Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
+Generated 2026-12-25T21:51:08Z by tools/verify/verify.py in GitHub Actions. Every result below comes from an actual run; nothing is assumed.
 
 ## Environment
 
-Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        8138716 kB.
-Host: Linux-7.0.0-1021-aws-x86_64-with-glibc2.43, Python 3.12.16.
+Test device: Android emulator, model Android SDK built for x86_64, Android 14 (API 34), ABI x86_64, 4 CPU cores, MemTotal:        8138712 kB.
+Host: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43, Python 3.12.16.
 
 Emulator results show that the app works; speed and memory figures are emulator figures and will differ on phones and tablets.
 
 
 ## Summary
 
-56 PASS, 0 FAIL, 0 NOT TESTED.
+58 PASS, 0 FAIL, 0 NOT TESTED.
 
 ## Measurements
 
-APK size: 75.6 MB. Model files: 199.7 MB, installed in 18.9 s.
-Indexing: 49 files in 30.9 s (95.3 files per minute), peak app memory (PSS) 4424 MB.
+APK size: 75.7 MB. Model files: 199.7 MB, installed in 32.9 s.
+Indexing: 49 files in 33.3 s (88.4 files per minute), peak app memory (PSS) 4431 MB.
 Database: 1.0 MB, 142 chunks, vectors {'text': 104, 'visual': 35}.
 Retrieval quality: top-1 correct 19/19, mean precision@5 0.93, mean recall@10 1.0.
 Held-out queries (written after calibration, not used to tune it): top-1 correct 5/5, mean precision@5 0.867, mean recall@10 1.0.
-Query latency (engine): median 56 ms, p95 77 ms; including HTTP: median 61 ms.
+Query latency (engine): median 77 ms, p95 109 ms; including HTTP: median 85 ms.
 Knowledge-base coverage (V23), files found by their topic with their location, by kind: {'apk': '4/4', 'audio': '4/4', 'document': '12/12', 'image': '19/19', 'video': '4/4'}.
-Local language model: qwen3.5-4b-q4_k_m, 3413.4 MB, downloaded and verified in 183.5 s; loaded in 787 ms with 4 threads.
-Pictures described while indexing (V30): 19 of 19 (0 failed), 172.3 s per picture, 3273.9 s in total (not counted in the indexing speed above).
-Answers written by the model (V24): median 238.4 s per answer including retrieval, prompt median 709.5 tokens, prompt reading 3.3 tokens/s, writing 2.1 tokens/s, peak app memory (PSS) while writing 4432 MB.
+Local language model: qwen3.5-4b-q4_k_m, 3413.4 MB, downloaded and verified in 458.1 s; loaded in 594 ms with 4 threads.
+Pictures described while indexing (V30): 19 of 19 (0 failed), 211.2 s per picture, 4011.9 s in total (not counted in the indexing speed above).
+Answers written by the model (V24): median 244.2 s per answer including retrieval, prompt median 709.5 tokens, prompt reading 3.2 tokens/s, writing 2.2 tokens/s, peak app memory (PSS) while writing 4421 MB.
 
 ## Tests
 
@@ -33,7 +33,7 @@ Answers written by the model (V24): median 238.4 s per answer including retrieva
 
 Expected: a signed release APK
 
-Actual: 75.6 MB, sha256 622fb7b85882dc31...
+Actual: 75.7 MB, sha256 4c56e695afb74c4c...
 
 ### V02 PASS: Install, launch and start the local service
 
@@ -53,13 +53,13 @@ Actual: 9 checks passed
 
 Expected: text, image and text-reading (OCR) models installed, checksums verified
 
-Actual: started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 19 s
+Actual: started=202, installed text=True visual=True ocr=True, error=None, 200 MB in 33 s
 
 ### V22 PASS: In-app download of the local language model with SHA-256 verification
 
 Expected: qwen3.5-4b-q4_k_m: all 2 files installed, checksums verified, selected and ready
 
-Actual: started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 184 s
+Actual: started=202, files Qwen3.5-4B-Q4_K_M.gguf, Qwen3.5-4B-mmproj-F16.gguf, installed=True, phase=done, error=None, ready=True, 3413 MB in 458 s
 
 ### V05 PASS: Test dataset copied to the device intact
 
@@ -77,7 +77,7 @@ Actual: shared=201, private=403
 
 Expected: 49 files scanned, hidden file skipped, run completes
 
-Actual: scanned 49, indexed 46, failed 2, unsupported 1, 31 s, peak PSS 4424 MB, hidden indexed=False
+Actual: scanned 49, indexed 46, failed 2, unsupported 1, 33 s, peak PSS 4431 MB, hidden indexed=False
 
 Evidence: [screenshots/02_after_index.png](screenshots/02_after_index.png)
 
@@ -133,7 +133,7 @@ Actual: found apk 4/4, audio 4/4, document 12/12, image 19/19, video 4/4
 
 Expected: for each of 6 questions: written by the model, cites an expected file, all citations are real results, contains the key fact
 
-Actual: 6/6 grounded; the model wrote its own [n] citations in 6/6; median 238.4 s per answer
+Actual: 6/6 grounded; the model wrote its own [n] citations in 6/6; median 244.2 s per answer
 
 ### V26 PASS: Prompt injection inside a file does not steer the language model
 
@@ -159,7 +159,7 @@ Evidence: [report.json](report.json)
 
 Expected: every indexed picture has a description; at least 10 of 11 photo descriptions name what the photo shows; 'a kitten' and a bike request find their photos first
 
-Actual: 19/19 pictures described, 172.3 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg
+Actual: 19/19 pictures described, 211.2 s each on this emulator; 11/11 name the subject; searches: D01 first=DCIM/Camera/IMG_20240301_170001.heic, D02 first=DCIM/Camera/IMG_20240304_080404.jpg
 
 Evidence: [report.json](report.json)
 
@@ -167,25 +167,25 @@ Evidence: [report.json](report.json)
 
 Expected: for each of 6 questions: written by the model, cites the file that holds the answer (two files for M06), contains the key fact
 
-Actual: 6/6 grounded; median 201.1 s per answer
+Actual: 6/6 grounded; median 204.8 s per answer
 
 ### V32 PASS: The lighter answer model (Qwen2.5 1.5B, for 8 GB devices) can still be installed and chosen instead
 
 Expected: downloads and verifies, answers R01 with a citation, and reports that it does not describe pictures; Qwen3.5 4B is selected again afterwards
 
-Actual: download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 125 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m
+Actual: download=202, kind=llm, cited ['Documents/doc_0001.pdf', 'Pictures/IMG_20231020_181500.png'], 127 s, describe status 'selected model cannot see pictures', back to qwen3.5-4b-q4_k_m
 
 ### V33 PASS: A picture without a description is described when it comes up in a search, and results below the relevance cutoff are not shown
 
 Expected: the new cat photo has no description before the search and one naming the cat after it; no result after the first scores below 0.25
 
-Actual: description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (159 s for the search with describing); result scores [0.6758, 0.6758]
+Actual: description before: 0, after: 'This photo shows a brown tabby cat sitting on a light-colored stone ledge, with bare tree branches and sky in the backgr' (198 s for the search with describing); result scores [0.6758, 0.6758]
 
 ### V14 PASS: Search latency over the REST API
 
 Expected: median under 2000 ms on this device
 
-Actual: engine median 56 ms, p95 77 ms over 69 queries
+Actual: engine median 77 ms, p95 109 ms over 69 queries
 
 ### V15 PASS: User interface: ask a question, see the answer, results with locations; folders and setup screens
 
@@ -199,7 +199,7 @@ Evidence: [screenshots/03_ui_query_results.png](screenshots/03_ui_query_results.
 
 Expected: answer written by the local model, with citations, while offline
 
-Actual: kind=llm, 5 citations, 411 s, network down
+Actual: kind=llm, 5 citations, 420 s, network down
 
 ### V16 PASS: Works fully offline (Wi-Fi, mobile data off, airplane mode)
 
@@ -265,7 +265,7 @@ Evidence: [screenshots/39_folder_mode.png](screenshots/39_folder_mode.png)
 
 Expected: Stop shows while writing; after Stop the app is back within 2 minutes with the results, a note, no written answer, and can be asked again
 
-Actual: Stop offered=True; back in 41 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True
+Actual: Stop offered=True; back in 42 s; note shown=True; results shown=True; no written answer=True; Ask ready=True; API up=True
 
 Evidence: [screenshots/37_writing_with_stop.png](screenshots/37_writing_with_stop.png), [screenshots/37_after_stop.png](screenshots/37_after_stop.png)
 
@@ -295,13 +295,13 @@ Actual: status 200; reply 'The main topic of this document is an overview of neu
 
 Expected: reply names the rose
 
-Actual: status 200; reply 'Rose'; model qwen3.5-4b-q4_k_m; 156 s
+Actual: status 200; reply 'Rose'; model qwen3.5-4b-q4_k_m; 205 s
 
 ### V44 PASS: Translator: English to the 10 other chosen languages, back to English with the language detected, Arabic right to left, and in the app
 
 Expected: every translation names Friday; Arabic and Spanish detected and translated to English; only Arabic marked right to left; the app shows Arabic
 
-Actual: model hy-mt2-1.8b-q4_k_m (default Hy-MT2, downloaded in 72 s, answer model unchanged=True); Friday named in es=yes, zh=yes, hi=yes, ar=yes, fr=yes, pt=yes, ru=yes, ja=yes, de=yes, ko=yes; ar->en detected=ar 'The meeting is on Friday at 3 p.m.'; es detected=es 'Where is the nearest train station?'; rtl only Arabic=True; app shows Arabic=True
+Actual: model hy-mt2-1.8b-q4_k_m (default Hy-MT2, downloaded in 161 s, answer model unchanged=True); Friday named in es=yes, zh=yes, hi=yes, ar=yes, fr=yes, pt=yes, ru=yes, ja=yes, de=yes, ko=yes; ar->en detected=ar 'The meeting is on Friday at 3 p.m.'; es detected=es 'Where is the nearest train station?'; rtl only Arabic=True; app shows Arabic=True
 
 Evidence: [screenshots/44_translate_arabic.png](screenshots/44_translate_arabic.png)
 
@@ -349,13 +349,13 @@ Evidence: [screenshots/49_chat_icons.png](screenshots/49_chat_icons.png), [scree
 
 Expected: each voice speaks each of its languages and Whisper hears it back with a character error rate of 0.35 or less (Hindi recorded only); Pocket chosen reads German through Supertonic 3; Supertonic chosen reads Chinese through Kokoro
 
-Actual: downloads supertonic-3 True 20 s, kokoro True 20 s, pocket-tts True 20 s, whisper-small True 30 s; supertonic-3 en CER 0.0 RTF 0.48257860717904627; supertonic-3 es CER 0.0 RTF 0.37087409364752233; supertonic-3 hi CER 0.566 RTF 0.3798921405218283; supertonic-3 ar CER 0.017 RTF 0.3487784166552724; supertonic-3 fr CER 0.0 RTF 0.36295656465942744; supertonic-3 pt CER 0.0 RTF 0.35579094151403823; supertonic-3 ru CER 0.0 RTF 0.3319579406140841; supertonic-3 ja CER 0.042 RTF 0.3426852947596999; supertonic-3 de CER 0.0 RTF 0.3511790143283535; supertonic-3 ko CER 0.0 RTF 0.3681386662516536; kokoro en CER 0.08 RTF 2.2555113099880946; kokoro zh CER 0.056 RTF 1.6482298670694315; pocket-tts en CER 0.0 RTF 1.263209653957262; routes {'pocket_de': {'status': 200, 'voice': 'supertonic-3', 'fell_back_from': 'pocket-tts', 'reason': 'Pocket TTS does not speak German', 'lang': 'de'}, 'supertonic_zh': {'status': 200, 'voice': 'kokoro', 'fell_back_from': 'supertonic-3', 'lang': 'zh'}, 'android_en': {'status': 409, 'voice': None, 'audio_s': None, 'message': {'code': 'not_spoken', 'message': "Android's voice failed: Android's voice is not available on this phone", 'status': 409}}}; Whisper by itself: {'status': 200, 'text': 'The library opens at 9 tomorrow morning and the meeting is on the second floor.', 'lang': 'en', 'ms': 5148}; running=True
+Actual: downloads supertonic-3 True 30 s, kokoro True 30 s, pocket-tts True 40 s, whisper-small True 61 s; supertonic-3 en CER 0.0 RTF 0.5639957625817544; supertonic-3 es CER 0.044 RTF 0.4186725422173347; supertonic-3 hi CER 0.585 RTF 0.5028711776395923; supertonic-3 ar CER 0.0 RTF 0.3919393490166164; supertonic-3 fr CER 0.0 RTF 0.3969891411648569; supertonic-3 pt CER 0.0 RTF 0.4139068407926846; supertonic-3 ru CER 0.0 RTF 0.38550460936971453; supertonic-3 ja CER 0.042 RTF 0.43405678044969376; supertonic-3 de CER 0.0 RTF 0.43323018590039875; supertonic-3 ko CER 0.0 RTF 0.39673566259435067; kokoro en CER 0.08 RTF 3.0483582825109345; kokoro zh CER 0.056 RTF 2.2782778045739556; pocket-tts en CER 0.0 RTF 1.5398437500000002; routes {'pocket_de': {'status': 200, 'voice': 'supertonic-3', 'fell_back_from': 'pocket-tts', 'reason': 'Pocket TTS does not speak German', 'lang': 'de'}, 'supertonic_zh': {'status': 200, 'voice': 'kokoro', 'fell_back_from': 'supertonic-3', 'lang': 'zh'}, 'android_en': {'status': 409, 'voice': None, 'audio_s': None, 'message': {'code': 'not_spoken', 'message': "Android's voice failed: Android's voice is not available on this phone", 'status': 409}}}; Whisper by itself: {'status': 200, 'text': 'The library opens at 9 tomorrow morning, and the meeting is on the second floor.', 'lang': 'en', 'ms': 5592}; running=True
 
 ### V51 PASS: Voice in the app (v0.3.2): a drop-down in Setup lists the voices and the listening model with Download, Try and Remove; a speaker icon under each answer; a microphone beside the message box; Compare reads the same text with every voice
 
 Expected: every entry in the drop-down; Try speaks; the speaker icon reads the answer; the microphone button is there; Compare lists a row for each voice; Remove takes Pocket TTS off the phone and offers Download again
 
-Actual: menu_lists_all=True, try_spoke=True, speaker_icon=True, speaker_reads=supertonic-3, mic_button=True, compare_all=True, removed=True, download_back=True, running=True; try: 'Started speaking after 2.1 s.'; microphone on the emulator: recorded and written down; compare rows ['android', 'kokoro', 'pocket-tts', 'supertonic-3']
+Actual: menu_lists_all=True, try_spoke=True, speaker_icon=True, speaker_reads=supertonic-3, mic_button=True, compare_all=True, removed=True, download_back=True, running=True; try: 'Started speaking after 2.5 s.'; microphone on the emulator: recorded and written down; compare rows ['android', 'kokoro', 'pocket-tts', 'supertonic-3']
 
 Evidence: [screenshots/51_voice_menu.png](screenshots/51_voice_menu.png), [screenshots/51_voice_try.png](screenshots/51_voice_try.png), [screenshots/51_chat_reading.png](screenshots/51_chat_reading.png), [screenshots/51_mic_listening.png](screenshots/51_mic_listening.png), [screenshots/51_after_mic.png](screenshots/51_after_mic.png), [screenshots/51_voice_compare.png](screenshots/51_voice_compare.png), [screenshots/51_voice_removed.png](screenshots/51_voice_removed.png)
 
@@ -387,7 +387,7 @@ Evidence: [screenshots/54_edge_to_edge.png](screenshots/54_edge_to_edge.png), [s
 
 Expected: bar with MB and percent; after Stop nothing runs, no error is shown, no .part file is left and the model is not installed
 
-Actual: started=True, bar_shown=True, stopped=True, part_deleted=True; bar '377 MB of 3.0 GB · 12%'; installed after Stop=False
+Actual: started=True, bar_shown=True, stopped=True, part_deleted=True; bar '145 MB of 3.0 GB · 4%'; installed after Stop=False
 
 Evidence: [55_download_ui.xml](55_download_ui.xml), [screenshots/55_download_bar.png](screenshots/55_download_bar.png), [screenshots/55_after_stop.png](screenshots/55_after_stop.png)
 
@@ -399,11 +399,27 @@ Actual: hf_file_is_builtin=True, no_auto_switch=True, leftover_listed=True, left
 
 Evidence: [screenshots/56_models_home.png](screenshots/56_models_home.png), [screenshots/56_leftover_dialog.png](screenshots/56_leftover_dialog.png), [screenshots/56_in_use_dropdown.png](screenshots/56_in_use_dropdown.png), [screenshots/56_row_menu.png](screenshots/56_row_menu.png), [screenshots/56_remove_dialog.png](screenshots/56_remove_dialog.png), [screenshots/56_details.png](screenshots/56_details.png), [screenshots/56_add_suggested.png](screenshots/56_add_suggested.png), [screenshots/56_hf_files.png](screenshots/56_hf_files.png)
 
+### V57 PASS: Translate under a chat answer and the chat ideas under the message bar (v0.3.3, the tester's drawings of Dec 25)
+
+Expected: Translate icon under the answer, language list with the last one on top, the translation below the answer, which stays, with Copy, Read aloud and Share; ideas in one row under the bar, also after OCR
+
+Actual: ideas_under_bar=True, answered=True, no_ideas_after_answer=True, language_menu=True, translation_shown=True, label_spanish=True, answer_kept=True, icons=True, api_translate=True, last_used_on_top=True, ocr_ideas_under_bar=True; label 'Translation · Spanish · Hy-MT2 1.8B'
+
+Evidence: [screenshots/57_ideas_under_bar.png](screenshots/57_ideas_under_bar.png), [screenshots/57_languages.png](screenshots/57_languages.png), [screenshots/57_translation.png](screenshots/57_translation.png), [screenshots/57_ocr_ideas_under_bar.png](screenshots/57_ocr_ideas_under_bar.png)
+
+### V58 PASS: The REST API in a browser (v0.3.3): a readable page with every address, examples, and the whole address in Setup
+
+Expected: a browser gets an HTML page, programs get JSON listing every address, Setup shows http://127.0.0.1:8080 with Copy and Open in browser
+
+Actual: browser_page=True, examples=True, json_all=True, setup_address=True; 54 addresses
+
+Evidence: [screenshots/58_setup_api.png](screenshots/58_setup_api.png)
+
 ### V35 PASS: Model library: a Liquid AI model downloads, answers and describes pictures; the test bench compares models and keeps ratings
 
 Expected: families Qwen, Liquid AI, OpenBMB, Google and Popular on Hugging Face listed; LFM3-VL 2B installs; bench runs it and Qwen2.5 1.5B on the same question and picture, with speed and memory; a rating is kept; the selected model is restored
 
-Actual: families ['Google', 'Liquid AI', 'OpenBMB', 'Popular on Hugging Face', 'Qwen', 'Translation']; download=202 in 0 s; bench=202, 391 s, report bench-20261225-150252; LFM3-VL answer ok=True (5.1 tokens/s), description ok=True; rating saved=True; selected back to qwen3.5-4b-q4_k_m
+Actual: families ['Google', 'Liquid AI', 'OpenBMB', 'Popular on Hugging Face', 'Qwen', 'Translation']; download=202 in 0 s; bench=202, 422 s, report bench-20261225-214333; LFM3-VL answer ok=True (5.2 tokens/s), description ok=True; rating saved=True; selected back to qwen3.5-4b-q4_k_m
 
 ### V34 PASS: Downloaded models survive an uninstall and reinstall
 
@@ -455,19 +471,19 @@ D02 "someone's bike parked outside" (Images filter): first result DCIM/Camera/IM
 
 ## Answers across mixed file types (V31)
 
-M01 "When does my water heater warranty run out, and where is the paper?" (217.4 s, 625 prompt tokens, 60 answer tokens)
+M01 "When does my water heater warranty run out, and where is the paper?" (220.8 s, 625 prompt tokens, 60 answer tokens)
 
 > You have a warranty certificate for your AquaHeat 50 water heater in scan_0001.pdf [1], which states the parts and labour coverage runs until June 12, 2027. The paper is located in the "Scans" folder on your device.
 
 Cited: Documents/Scans/scan_0001.pdf.
 
-M02 "How much did the greenhouse heater repair cost?" (173.2 s, 521 prompt tokens, 32 answer tokens)
+M02 "How much did the greenhouse heater repair cost?" (176.1 s, 521 prompt tokens, 32 answer tokens)
 
 > You have an invoice document, doc_0014.pdf, which states the greenhouse heater repair cost 245.80 USD [1].
 
 Cited: Documents/doc_0014.pdf.
 
-M03 "What did I buy at Maple Street Bakery and what was the total?" (204.7 s, 583 prompt tokens, 59 answer tokens)
+M03 "What did I buy at Maple Street Bakery and what was the total?" (208.4 s, 583 prompt tokens, 59 answer tokens)
 
 > You have a receipt photo, IMG_20240316_084210.jpg [1], which looks like it shows you bought a Sourdough loaf and four Cinnamon rolls for a total of $14.25 at Maple Street Bakery.
 
@@ -475,19 +491,19 @@ Cited: DCIM/Camera/IMG_20240316_084210.jpg.
 
 M04: Asked exactly like this on the first phone test (2026-12-19).
 
-M04 "photo of rose. describe it" (172.6 s, 495 prompt tokens, 49 answer tokens)
+M04 "photo of rose. describe it" (176.4 s, 495 prompt tokens, 49 answer tokens)
 
 > You have a photo named IMG_20240307_101500.jpg [1] that looks like it shows a single red rose centered against a solid black background with no other objects or people visible.
 
 Cited: DCIM/Camera/IMG_20240307_101500.jpg.
 
-M05 "What is the confirmation code for my climbing class?" (197.4 s, 589 prompt tokens, 40 answer tokens)
+M05 "What is the confirmation code for my climbing class?" (201.2 s, 589 prompt tokens, 40 answer tokens)
 
 > You have a screenshot of a booking confirmation for an "Intro to bouldering class" at Riverside Climbing Gym [1]. The image shows that the confirmation code is K7Q42.
 
 Cited: Pictures/Screenshots/Screenshot_20240409_183015.png.
 
-M06 "What do I have about my greenhouse, and where is it?" (390.5 s, 1183 prompt tokens, 66 answer tokens)
+M06 "What do I have about my greenhouse, and where is it?" (401.0 s, 1183 prompt tokens, 66 answer tokens)
 
 > You have a CSV file, doc_0006.csv, containing greenhouse temperature and humidity readings from March 2024 [1], and a PDF document, doc_0014.pdf, which notes that the heater broke in March and was repaired [2]. Both files are located in your Documents folder.
 
@@ -495,27 +511,27 @@ Cited: Documents/doc_0006.csv, Documents/doc_0014.pdf.
 
 ## Lighter answer model (V32)
 
-qwen2.5-1.5b-instruct-q4_k_m answered R01 in 125.0 s, citing Documents/doc_0001.pdf, Pictures/IMG_20231020_181500.png:
+qwen2.5-1.5b-instruct-q4_k_m answered R01 in 127.2 s, citing Documents/doc_0001.pdf, Pictures/IMG_20231020_181500.png:
 
 > You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].
 
 ## Test bench (V35)
 
-Run bench-20261225-150252 took 391.1 s (LFM3-VL 2B download 0.0 s).
+Run bench-20261225-214333 took 421.7 s (LFM3-VL 2B download 0.1 s).
 
-lfm3-vl-2b-q4_k_m: loaded True, 1 of 1 answered, median 135192 ms, 5.1 tokens/s, 1 pictures at 119183 ms, peak 1864 MB.
+lfm3-vl-2b-q4_k_m: loaded True, 1 of 1 answered, median 139849 ms, 5.2 tokens/s, 1 pictures at 144151 ms, peak 1878 MB.
 
-qwen2.5-1.5b-instruct-q4_k_m: loaded True, 1 of 1 answered, median 126026 ms, 5.1 tokens/s, 0 pictures at None ms, peak 1464 MB.
+qwen2.5-1.5b-instruct-q4_k_m: loaded True, 1 of 1 answered, median 128179 ms, 4.9 tokens/s, 0 pictures at None ms, peak 1472 MB.
 
-lfm3-vl-2b-q4_k_m answer (135192 ms, 5.1 tokens/s):
+lfm3-vl-2b-q4_k_m answer (139849 ms, 5.2 tokens/s):
 
 > You have lecture handout [1], study notes on perceptrons to deep learning [2], and a recording of a lecture about neural networks [3]. Additionally, there is an image related to artificial intelligence and machine learning [4] that includes the title “ARTIFICIAL INTELLIGENCE” and mentions neural net
 
-qwen2.5-1.5b-instruct-q4_k_m answer (126026 ms, 5.1 tokens/s):
+qwen2.5-1.5b-instruct-q4_k_m answer (128179 ms, 4.9 tokens/s):
 
 > You have lecture notes on neural networks, doc_0001.pdf [1], and a picture that looks related to artificial intelligence, IMG_20231020_181500.png [4].
 
-lfm3-vl-2b-q4_k_m description (119183 ms):
+lfm3-vl-2b-q4_k_m description (144151 ms):
 
 > This image shows a white background with three mathematical equations written in black text, including probability notation, an integral equal to square root pi, and an infinite series sum equal to pi squared over six. It appears to be a digital screenshot of math formulas, likely from a textbook or
 
@@ -563,7 +579,7 @@ P02: top-1 relevant True, P@5 1.0, R@10 1.0. Top results: DCIM/Camera/IMG_202403
 
 Each answer is shown exactly as the model wrote it. [n] refers to result n of the same query; the cited files are listed after it.
 
-R01 "What do I have about neural networks, and where is it?" (403.7 s, 1065 prompt tokens, 165 answer tokens)
+R01 "What do I have about neural networks, and where is it?" (409.7 s, 1065 prompt tokens, 165 answer tokens)
 
 > You have several files about neural networks in your Documents, Recordings, Pictures, and Movies folders. You have a lecture handout [1] that explains how neurons compute weighted sums using activation functions like ReLU or sigmoid, and describes training via backpropagation and stochastic gradient descent. You also have study notes [2] covering perceptrons, multi-layer architectures, weight initialization methods such as Xavier or He, and optimizers like Adam. Additionally, you have an audio recording [3] titled "Lecture 4" that discusses neural networks learning through backpropagation and gradient descent.
 > 
@@ -571,19 +587,19 @@ R01 "What do I have about neural networks, and where is it?" (403.7 s, 1065 prom
 
 Cited: Documents/doc_0001.pdf, Documents/doc_0002.md, Music/Recordings/rec_0001.mp3, Pictures/IMG_20231020_181500.png, Movies/VID_20231021_100000.mkv.
 
-R02 "What does my diabetes research document say?" (215.6 s, 563 prompt tokens, 96 answer tokens)
+R02 "What does my diabetes research document say?" (219.3 s, 563 prompt tokens, 96 answer tokens)
 
 > You have a document titled "Clinical summary" by J. Doe that outlines Type 2 diabetes research [1]. It states that insulin resistance and declining beta-cell function drive hyperglycemia, while medications like metformin and GLP-1 receptor agonists lower HbA1c levels [1]. The text also notes that lifestyle interventions with diet and exercise reduced the progression from prediabetes to diabetes by 58 percent in the Diabetes Prevention Program [1].
 
 Cited: Documents/doc_0003.docx.
 
-R03 "Summarise what I have about Carl Jung." (224.5 s, 644 prompt tokens, 65 answer tokens)
+R03 "Summarise what I have about Carl Jung." (229.3 s, 644 prompt tokens, 65 answer tokens)
 
 > You have a document, doc_0005.txt, which describes Carl Jung as a Swiss psychiatrist who founded analytical psychology and introduced concepts like the collective unconscious [1]. You also have an audio recording, rec_0003.ogg, titled "Carl Jung - Archetypes" from a Psychology podcast [2].
 
 Cited: Documents/doc_0005.txt, Music/Recordings/rec_0003.ogg.
 
-R04 "What is on my shopping list?" (167.8 s, 513 prompt tokens, 28 answer tokens)
+R04 "What is on my shopping list?" (171.7 s, 513 prompt tokens, 28 answer tokens)
 
 > You have a document, doc_0010.txt, which contains a shopping list with milk, eggs, and coffee [1].
 
@@ -591,13 +607,13 @@ Cited: Documents/doc_0010.txt.
 
 R05 was reworded after an earlier run. First wording: Which apps do I have for scientific calculations? (run 50404309678: retrieval found nothing, see known_limits).
 
-R05 "Which calculator apps do I have, and where are they?" (252.4 s, 775 prompt tokens, 38 answer tokens)
+R05 "Which calculator apps do I have, and where are they?" (259.2 s, 775 prompt tokens, 38 answer tokens)
 
 > You have two calculator apps in your Download folder: Arity (version 1.59) [1] and Calculator++ (version 2.3.3) [2].
 
 Cited: Download/pkg_0001.apk, Download/pkg_0002.apk.
 
-R06 "What do my greenhouse sensor readings contain?" (288.2 s, 846 prompt tokens, 68 answer tokens)
+R06 "What do my greenhouse sensor readings contain?" (293.7 s, 846 prompt tokens, 68 answer tokens)
 
 > You have a CSV file, doc_0006.csv, containing greenhouse sensor readings with temperature and humidity data from March 8th to March 10th [1], and a PDF document, doc_0014.pdf, which outlines a winter plan for the greenhouse and mentions a heater repair in March [2].
 
