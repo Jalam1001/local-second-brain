@@ -717,7 +717,7 @@ fun HuggingFaceSection(app: LsbApp, tick: Int) {
                                         .onFailure { error = it.message }
                                 }) { Text("Add and download") }
                         }
-                        val why = when {
+                        val whyNot = when {
                             added != null && app.llm.isInstalled(added) -> null
                             st.running && st.model != HuggingFace.modelId(r.id, c.file.path) -> "Wait: another download is running. Stop it, or wait until it ends."
                             r.gated -> "Needs a Hugging Face sign-in, which the app does not do."
@@ -726,7 +726,7 @@ fun HuggingFaceSection(app: LsbApp, tick: Int) {
                             c.file.sha256 == null -> "Hugging Face gives no checksum for this file, so it cannot be checked after download."
                             else -> null
                         }
-                        why?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("hf_why_${c.file.path}")) }
+                        whyNot?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("hf_why_${c.file.path}")) }
                     }
                 }
             }

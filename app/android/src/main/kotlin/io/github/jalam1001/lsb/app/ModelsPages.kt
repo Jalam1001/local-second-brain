@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package io.github.jalam1001.lsb.app
 
 import android.os.Environment
@@ -49,7 +51,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -98,7 +99,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.jalam1001.lsb.advice.PhoneAdvisor
-import io.github.jalam1001.lsb.hf.HfClient
 import io.github.jalam1001.lsb.hf.HuggingFace
 import io.github.jalam1001.lsb.hf.LlamaArchitectures
 import io.github.jalam1001.lsb.hf.Quant

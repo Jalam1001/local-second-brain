@@ -81,7 +81,9 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         val m = try { HuggingFace.toModel(info, c, body!!.optBoolean("pictures", true)) } catch (e: IllegalArgumentException) { throw ApiServer.ApiError(400, "not_addable", e.message ?: "cannot add") }
         if (info.architecture != null && !io.github.jalam1001.lsb.hf.LlamaArchitectures.supports(info.architecture!!))
             throw ApiServer.ApiError(400, "not_runnable", "${info.architecture} models do not run with this app's llama.cpp")
-        if (app.llm.addFromHuggingFace(m)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("model", m.id).put("bytes", m.bytes))
+        // A file that is a built-in model's own file downloads as that model (v0.3.3), so the answer names the model downloaded.
+        val target = app.llm.builtInFor(m) ?: m
+        if (app.llm.addFromHuggingFace(m)) ApiServer.ApiResponse(202, JSONObject().put("started", true).put("model", target.id).put("bytes", target.bytes))
         else throw ApiServer.ApiError(409, "already_running", "a language model installation is already running")
     }
     path == "/chat" && method == "POST" -> {

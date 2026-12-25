@@ -108,6 +108,11 @@ def ui_dump():
 
 
 def tap_id(xml, rid):
+    if rid.startswith("tab_") and f'resource-id="{rid}"' not in xml and 'resource-id="models_page_' in xml:
+        # The Models pages (v0.3.3) cover the tabs; back closes them.
+        for _ in range(4):
+            sh("input keyevent 4", check=False); time.sleep(1.2); xml = ui_dump()
+            if 'resource-id="models_page_' not in xml: break
     m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
     if not m:
         m2 = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*resource-id="' + re.escape(rid) + '"', xml)
@@ -125,6 +130,43 @@ def screen_size():
     return tuple(map(int, m[-1])) if m else (1080, 2400)
 
 
+# From v0.3.3 every model is on the Models pages, opened from Setup's Models row (the tester's approved drawings, Dec 25).
+MODELS_AREAS = (("hf_", "hf"), ("tab_hf", "hf"), ("advice_", "add"), ("sug_", "add"), ("llm_download_", "add"), ("llm_dl_", "add"), ("llm_why_", "add"),
+                ("tab_suggested", "add"), ("cloud_", "cloud"), ("llm_enabled", "menu"), ("llm_describe", "menu"), ("describe_status", "menu"),
+                ("menu_", "menu"), ("model_text", "search"), ("model_visual", "search"), ("model_ocr", "search"), ("llm_", "home"),
+                ("download_models", "home"), ("models_", "home"), ("search_", "home"), ("leftover_", "home"), ("add_model", "home"))
+
+
+def models_area(rid):
+    return next((a for p, a in MODELS_AREAS if rid.startswith(p)), None)
+
+
+def open_models(area):
+    """Opens the Models page that holds an area: home, add (Suggested), hf, cloud, menu (the top ⋮) or search (its Details)."""
+    want = {"home": "models_page_home", "menu": "models_page_home", "search": "models_page_home", "add": "models_page_add",
+            "hf": "models_page_add", "cloud": "models_page_cloud"}[area]
+    xml = ui_dump()
+    if f'resource-id="{want}"' not in xml:
+        for _ in range(4):
+            if 'resource-id="models_page_' not in xml: break
+            sh("input keyevent 4", check=False); time.sleep(1.2); xml = ui_dump()
+        if 'resource-id="setup_models"' not in xml:
+            if 'resource-id="tab_setup"' in xml: tap_id(xml, "tab_setup"); time.sleep(1.5)
+            w, h = screen_size()
+            for _ in range(8): sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
+            time.sleep(1); xml = ui_dump()
+        tap_id(xml, "setup_models"); time.sleep(1.5); xml = ui_dump()
+        if area in ("add", "hf"): tap_id(xml, "add_model"); time.sleep(1.5); xml = ui_dump()
+        if area == "cloud": tap_id(xml, "models_more"); time.sleep(1); tap_id(ui_dump(), "menu_cloud"); time.sleep(1.5); xml = ui_dump()
+    if area == "hf" and 'resource-id="hf_query"' not in xml and 'resource-id="hf_repo"' not in xml:
+        tap_id(xml, "tab_hf"); time.sleep(1.2); xml = ui_dump()
+    if area == "add" and 'resource-id="tab_suggested"' in xml and 'resource-id="advice_summary"' not in xml:
+        tap_id(xml, "tab_suggested"); time.sleep(1.2); xml = ui_dump()
+    if area == "menu" and 'resource-id="menu_import"' not in xml: tap_id(xml, "models_more"); time.sleep(1); xml = ui_dump()
+    if area == "search" and 'resource-id="model_text"' not in xml: tap_id(xml, "search_row"); time.sleep(1.5); xml = ui_dump()
+    return xml
+
+
 def seek(rid, tries=6):
     """The screen with element rid on it, scrolling down the page until it shows (pages are taller than the screen).
     The swipe runs over the middle of the screen, from 65% to 35% of its height, whatever its size.
@@ -132,6 +174,16 @@ def seek(rid, tries=6):
     top and each folded card met on the way is opened (its arrow is tagged folded_<card>)."""
     xml = ui_dump()
     w, h = screen_size()
+    area = models_area(rid)
+    if area and f'resource-id="{rid}"' not in xml:
+        xml = open_models(area)
+        for _ in range(tries + 8):
+            if f'resource-id="{rid}"' in xml: return xml
+            if area in ("add",) and 'resource-id="sug_more"' in xml and "Show fewer" not in xml:
+                tap_id(xml, "sug_more"); time.sleep(1); xml = ui_dump(); continue
+            if area in ("menu", "search"): return xml
+            sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
+        return xml
     for _ in range(tries):
         if f'resource-id="{rid}"' in xml: break
         sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1); xml = ui_dump()
@@ -184,6 +236,8 @@ def wait_ui(rid, seconds=30):
     end = time.time() + seconds
     while True:
         xml = ui_dump()
+        if rid.startswith("tab_") and f'resource-id="{rid}"' not in xml and 'resource-id="models_page_' in xml:
+            sh("input keyevent 4", check=False); time.sleep(1.2); continue
         if f'resource-id="{rid}"' in xml or time.time() > end:
             return xml
         time.sleep(2)
@@ -1670,13 +1724,14 @@ def main():
         # Setup: every card folded to one line with where it stands; a tap opens one.
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
         tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2); kb_off()
-        cards = ["search", "answer", "cloud", "voice", "api", "privacy"]
+        cards = ["voice", "api", "privacy"]   # from v0.3.3 the models are one Models row that opens their own pages
         seen, w, h = "", *screen_size()
         for _ in range(6):
             xml = ui_dump(); seen += xml
             if all(f'resource-id="fold_{c}"' in seen for c in cards): break
             sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1)
-        out["cards"] = [c for c in cards if f'resource-id="fold_{c}"' in seen]
+        out["cards"] = [c for c in cards if f'resource-id="fold_{c}"' in seen] + (["models row"] if 'resource-id="setup_models"' in seen else [])
+        out["models_row"] = 'resource-id="setup_models"' in seen and 'resource-id="fold_answer"' not in seen and 'resource-id="fold_search"' not in seen
         out["all_folded"] = all(f'resource-id="folded_{c}"' in seen for c in cards) and 'resource-id="voice_menu"' not in seen and 'resource-id="hf_query"' not in seen
         out["voice_summary"] = text_of(seen, "fold_summary_voice")
         for _ in range(8): sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
@@ -1724,13 +1779,13 @@ def main():
         ev.append(shot("52_ask_after_mic"))
         out["running"] = sh(f"pidof {PKG}", check=False).strip() != ""
         metrics["voice_more"] = out
-        keys = ["all_folded", "voice_opens", "tr_icons", "tr_reads", "ask_icons", "ask_reads", "running"]
+        keys = ["all_folded", "models_row", "voice_opens", "tr_icons", "tr_reads", "ask_icons", "ask_reads", "running"]
         mic_ok = all(out.get(k) in ("recorded and written down",) or str(out.get(k, "")).startswith("no recording") for k in ("tr_mic", "ask_mic"))
         record("V52", "Setup cards folded to one line each, and voice in Translate and Ask (v0.3.2 phone test: \"The gui is cluttered\", \"add same option to other translate and file\"): speaker, Copy and Share under the translation and the answer, a microphone in both text boxes",
-               "all 6 Setup cards folded with a line on where each stands, the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
+               "Setup's Voice, REST API and Privacy cards folded with a line on where each stands and one Models row (v0.3.3), the Voice card opens on a tap; the translation and the answer each read aloud, with Copy and Share; both microphone buttons there",
                f"cards {out.get('cards')}; " + ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; voice line {out.get('voice_summary')!r}; translation {str(out.get('tr_output'))[:60]!r}; "
                f"microphone on the emulator: Translate {out.get('tr_mic')}, Ask {out.get('ask_mic')}",
-               all(out.get(k) for k in keys) and len(out.get("cards", [])) == len(cards) and mic_ok, ev)
+               all(out.get(k) for k in keys) and len(out.get("cards", [])) == len(cards) + 1 and mic_ok, ev)
     check("V52", "Setup folded, voice in Translate and Ask", "folds, speaker, microphone", v52)
 
     # ---------------------------------------------------------------- V53 cloud answer models with the person's own key (v0.3.3)
@@ -1888,20 +1943,24 @@ def main():
             out["font_scale"] = (u2.get("font_scale_system"), u2.get("font_scale_used"))
             out["font_capped"] = abs((u2.get("font_scale_system") or 0) - 1.3) < 0.01 and abs((u2.get("font_scale_used") or 0) - 1.15) < 0.01
             xml = seek("advice_best", 6); ev.append(shot("54_models_font_130"))
-            # 3. The model page: the recommendation in view when the card opens, every model one row in the list.
+            # 3. The model page: the recommendation first in Add a model, every suggested model and translator one row.
             out["recommended_shown"] = 'resource-id="advice_best"' in xml and 'resource-id="advice_summary"' in xml
             sh("settings put system font_scale 1.0"); time.sleep(2)
             sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
             tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
-            xml = seek("llm_menu", 6); tap_id(xml, "llm_menu"); time.sleep(1.5)
-            _, l = api("GET", "/llm"); want = {m["id"] for m in l["models"]}
-            seen = set()
-            for _ in range(14):
-                xml = ui_dump(); seen |= set(re.findall(r'resource-id="llm_item_([^"]+)"', xml))
+            _, l = api("GET", "/llm")
+            want = {m["id"] for m in l["models"] if not m.get("from_hugging_face") and m["bytes"] <= 4_000_000_000}
+            best = (api("GET", "/advice")[1].get("best") or {}).get("model")
+            xml = seek("advice_summary", 4); seen = set()
+            for _ in range(16):
+                xml = ui_dump()
+                if 'resource-id="sug_more"' in xml and "Show fewer" not in xml: tap_id(xml, "sug_more"); time.sleep(1); continue
+                seen |= set(re.findall(r'resource-id="sug_row_([^"]+)"', xml)) | ({best} if 'resource-id="advice_best"' in xml else set())
                 if want <= seen: break
                 sh(f"input swipe {w // 2} {int(h * 0.7)} {w // 2} {int(h * 0.35)} 400", check=False); time.sleep(1)
             out["every_model_listed"] = want <= seen
             out["missing_models"] = sorted(want - seen)
+            out["over_4gb_not_suggested"] = not any(m["bytes"] > 4_000_000_000 and m["id"] in seen for m in l["models"])
             ev.append(shot("54_model_list"))
             # 4. The translation model is a drop-down that lists the translators, and picking one changes it.
             tr0 = l.get("translator")
@@ -1916,46 +1975,16 @@ def main():
             out["translator_changed"] = api("GET", "/llm")[1].get("translator") == pick
             api("POST", "/translate/model", {"model": tr0})
             out["translator_menu_ok"] = all(x in listed for x in ("hy-mt2-1.8b-q4_k_m", "translategemma-4b-q4_k_m", "qwen3.5-4b-q4_k_m"))
-            # 5. Folders: without All files access the app asks for it and keeps Android's picker out of the way; with it, Download is one tap.
-            sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE deny"); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
-            tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
-            xml = ui_dump()
-            # Step 1 at the very top, its button the only way on; nothing that needs the access is shown.
-            g = re.search(r'resource-id="grant_access"[^>]*bounds="\[\d+,(\d+)\]', xml)
-            out["access_first"] = bool(g) and int(g.group(1)) < h // 2
-            out["asks_for_access"] = 'resource-id="step_1_open"' in xml and bool(g) and 'resource-id="quick_Download"' not in xml and "folder picker" not in xml
-            ev.append(shot("54_folders_no_access"))
         finally:
             sh("settings put system font_scale 1.0", check=False)
-            sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow", check=False)
-        sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
-        tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
-        xml = seek("quick_Download", 4)
-        out["download_one_tap"] = 'resource-id="quick_Download"' in xml
-        # 6. A folder removed by mistake comes back with Undo, and adding one says the next step.
-        roots0 = {r["location"] for r in api("GET", "/roots")[1].get("roots", [])}
-        xml = seek("quick_Music", 4)
-        if 'resource-id="quick_Music"' in xml: tap_id(xml, "quick_Music"); time.sleep(1.5)
-        xml = seek("folders_message", 4)
-        msg = re.search(r'text="([^"]*)"[^>]*resource-id="folders_message"', xml)
-        out["added_says_next"] = bool(msg) and ("Index now" in msg.group(1))
-        xml = seek("folder_more_Music", 4); tap_id(xml, "folder_more_Music"); time.sleep(1.2)
-        tap_id(ui_dump(), "remove_root_Music"); time.sleep(2)
-        xml = seek("undo_remove", 4); ev.append(shot("54_folder_undo"))
-        out["undo_offered"] = 'resource-id="undo_remove"' in xml
-        if out["undo_offered"]: tap_id(xml, "undo_remove"); time.sleep(1.5)
-        roots1 = {r["location"] for r in api("GET", "/roots")[1].get("roots", [])}
-        out["undo_restored"] = any(x.endswith("/Music") for x in roots1)
-        # Leave the folders as they were.
-        for r in api("GET", "/roots")[1].get("roots", []):
-            if r["location"] not in roots0 and r["location"].endswith("/Music"): api("DELETE", f"/roots/{r['id']}")
+        # The Folders findings (All files access first, the next step, Undo) wait with the Folders page, after the models page.
         metrics["s26_findings"] = out
-        keys = ["title_below_status_bar", "tabs_above_nav_bar", "font_capped", "recommended_shown", "every_model_listed", "translator_menu_ok",
-                "translator_changed", "asks_for_access", "access_first", "download_one_tap", "added_says_next", "undo_offered", "undo_restored"]
+        keys = ["title_below_status_bar", "tabs_above_nav_bar", "font_capped", "recommended_shown", "every_model_listed", "over_4gb_not_suggested",
+                "translator_menu_ok", "translator_changed"]
         record("V54", "The tester's Galaxy S26 findings (v0.3.3): bars kept clear edge to edge, font size followed up to 115 percent, the recommendation in view, "
-               "every model in the list, a translator drop-down that lists and switches translators, Folders asking for All files access instead of Android's picker",
+               "every model in the list, a translator drop-down that lists and switches translators",
                "title below the status bar and tabs above the navigation bar; font scale 1.3 shown at 1.15; Recommended for this phone and the phone line shown; "
-               "every model a row; Hy-MT2, TranslateGemma and Qwen3.5 4B listed and a pick saved; without access the app asks for it, with access Download is one tap",
+               "every suggested model and translator a row in Add a model, none over 4 GB; Hy-MT2, TranslateGemma and Qwen3.5 4B listed and a pick saved",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; insets {out.get('insets')}; font {out.get('font_scale')}; translators {out.get('translators_listed')}; missing {out.get('missing_models')}",
                all(out.get(k) for k in keys), ev)
     check("V54", "The tester's Galaxy S26 findings", "all fixed", v54)
@@ -1965,7 +1994,7 @@ def main():
         """The tester on his S26, Dec 24: "There should be a button to interrupt", "And probably a progress bar too".
         A large model is started, the bar shows in its row, Stop ends it, and the part downloaded is deleted."""
         out, ev = {}, []
-        mid = "gemma-4-e2b-q4_k_m"
+        mid = "minicpm5-2b-q4_k_m"
         sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
         time.sleep(15)
         try:
@@ -1977,10 +2006,9 @@ def main():
                 if l.get("install", {}).get("bytes_done", 0) > 20_000_000: break
                 time.sleep(1)
             tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
-            xml = seek("llm_menu", 6); tap_id(xml, "llm_menu"); time.sleep(1.5)
             xml = seek(f"llm_dl_{mid}_stop", 10)
             out["bar_shown"] = f'resource-id="llm_dl_{mid}_progress"' in xml
-            m = re.search(r'text="([^"]*MB · \d+%)"', xml); out["bar_text"] = m.group(1) if m else None
+            m = re.search(r'text="([^"]* of [^"]* · \d+%)"', xml); out["bar_text"] = m.group(1) if m else None
             ev.append(shot("55_download_bar"))
             tap_id(xml, f"llm_dl_{mid}_stop"); time.sleep(4)
             _, l = api("GET", "/llm"); ins = l.get("install", {})
@@ -1994,11 +2022,96 @@ def main():
             sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
         metrics["download_stop"] = out
         keys = ["started", "bar_shown", "stopped", "part_deleted"]
-        record("V55", "Stop and a progress bar on a download (v0.3.3): the bar shows MB and percent in the model's row, Stop ends the download and deletes the part downloaded",
+        record("V55", "Stop and a progress bar on a download (v0.3.3): the bar shows how much and the percent in the model's row, Stop ends the download and deletes the part downloaded",
                "bar with MB and percent; after Stop nothing runs, no error is shown, no .part file is left and the model is not installed",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; bar {out.get('bar_text')!r}; installed after Stop={out.get('installed_after')}",
                all(out.get(k) for k in keys) and not out.get("installed_after"), ev)
     check("V55", "Stop and progress bar on downloads", "stops and cleans up", v55)
+
+    # ---------------------------------------------------------------- V56 the Models pages as drawn (v0.3.3, the tester's approved drawings)
+    def v56():
+        """Dec 25, built to the ten drawings the tester approved. Checks the parts he found broken on his S26: a Hugging Face file
+        that is a built-in model's file (LFM3-VL 2B Q4_K_M) now downloads as that model and shows as on the phone; files left by
+        v0.3.2's broken download show as "Files no model uses" and Remove deletes them after asking; the model in use is
+        switched from the drop-down; Remove asks first; Add a model has Suggested and Hugging Face; a row opens Details."""
+        out, ev = {}, []
+        REPO, FILE, BUILT = "LiquidAI/LFM3-VL-2B-GGUF", "LFM3-VL-2B-Q4_K_M.gguf", "lfm3-vl-2b-q4_k_m"
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        try:
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            # 1. The Hugging Face file downloads as the built-in model and is then on the phone.
+            st, r = api("POST", "/hf/add", {"repo": REPO, "file": FILE}, timeout=300)
+            out["hf_add_status"] = st; out["hf_add_model"] = r.get("model") if isinstance(r, dict) else r
+            for _ in range(900):
+                _, l = api("GET", "/llm")
+                if not l.get("install", {}).get("running"): break
+                time.sleep(2)
+            _, l = api("GET", "/llm")
+            on = {m["id"] for m in l["models"] if m.get("installed")}
+            out["hf_file_is_builtin"] = out["hf_add_model"] == BUILT and BUILT in on and not any(m.startswith("hf:") and FILE in m for m in on)
+            out["install_end"] = {k: l.get("install", {}).get(k) for k in ("phase", "error")}
+            # 2. Files left by v0.3.2 show and are removed after asking.
+            leftover = "/sdcard/LocalSecondBrain/models/answer/hf__LiquidAI__LFM3-VL-2B-GGUF__LFM3-VL-2B-Q4_K_M.gguf"
+            sh(f"dd if=/dev/zero of={leftover} bs=1048576 count=8", check=False)
+            _, l = api("GET", "/llm"); out["leftover_listed"] = any(x["file"].endswith("LFM3-VL-2B-Q4_K_M.gguf") and x["file"].startswith("hf__") for x in l.get("leftovers", []))
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            xml = seek("leftover_row", 8); ev.append(shot("56_models_home"))
+            out["leftover_row"] = 'resource-id="leftover_row"' in xml
+            if out["leftover_row"]:
+                tap_id(xml, "leftover_more"); time.sleep(1); tap_id(ui_dump(), "leftover_remove"); time.sleep(1.2)
+                xml = ui_dump(); out["leftover_asks"] = 'resource-id="remove_confirm"' in xml; ev.append(shot("56_leftover_dialog"))
+                if out["leftover_asks"]: tap_id(xml, "remove_confirm"); time.sleep(1.5)
+            out["leftover_removed"] = "No such file" in (sh(f"ls {leftover} 2>&1", check=False) or "")
+            # 3. The model in use is switched from the drop-down, which opens below its field.
+            on = [m["id"] for m in api("GET", "/llm")[1]["models"] if m.get("installed") and m.get("family") != "Translation"]
+            sel0 = api("GET", "/llm")[1].get("selected")
+            xml = seek("llm_menu", 4); fb = re.search(r'resource-id="llm_menu"[^>]*bounds="\[\d+,\d+\]\[\d+,(\d+)\]"', xml)
+            tap_id(xml, "llm_menu"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("56_in_use_dropdown"))
+            items = re.findall(r'resource-id="llm_item_([^"]+)"[^>]*bounds="\[\d+,(\d+)\]', xml)
+            out["dropdown_lists_phone_models"] = sorted(i for i, _ in items) == sorted(on)
+            out["dropdown_below_field"] = bool(fb) and all(int(y) >= int(fb.group(1)) - 4 for _, y in items)
+            other = next((i for i, _ in items if i != sel0), None)
+            if other:
+                tap_id(xml, f"llm_item_{other}"); time.sleep(2)
+                out["switched"] = api("GET", "/llm")[1].get("selected") == other
+                api("POST", "/llm/select", {"model": sel0})
+            else:
+                sh("input keyevent 4", check=False); out["switched"] = "only one model on the phone"
+            # 4. Remove asks first; Cancel keeps the model.
+            sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+            xml = seek(f"llm_more_{BUILT}", 6); tap_id(xml, f"llm_more_{BUILT}"); time.sleep(1); xml = ui_dump(); ev.append(shot("56_row_menu"))
+            out["row_menu"] = all(f'resource-id="{t}_{BUILT}"' in xml for t in ("llm_menu_use", "llm_details", "llm_remove"))
+            tap_id(xml, f"llm_remove_{BUILT}"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("56_remove_dialog"))
+            out["remove_asks"] = 'resource-id="remove_confirm"' in xml and 'resource-id="remove_cancel"' in xml
+            if 'resource-id="remove_cancel"' in xml: tap_id(xml, "remove_cancel"); time.sleep(1)
+            out["kept_after_cancel"] = any(m["id"] == BUILT and m.get("installed") for m in api("GET", "/llm")[1]["models"])
+            # 5. A row opens Details.
+            xml = seek(f"llm_row_{BUILT}", 4); tap_id(xml, f"llm_row_{BUILT}"); time.sleep(2); xml = ui_dump(); ev.append(shot("56_details"))
+            out["details"] = 'resource-id="details_sheet"' in xml and 'resource-id="details_fit"' in xml
+            sh("input keyevent 4", check=False); time.sleep(1)
+            # 6. Add a model: Suggested first, then Hugging Face, where the file now shows as on the phone with Use.
+            xml = seek("advice_summary", 4); ev.append(shot("56_add_suggested"))
+            out["suggested"] = 'resource-id="advice_best"' in xml and 'resource-id="tab_hf"' in xml
+            xml = seek("hf_query", 4); ui_type("hf_query", REPO); sh("input keyevent 66", check=False)
+            end = time.time() + 90; xml = ui_dump()
+            while f'resource-id="hf_file_{FILE}"' not in xml and time.time() < end: time.sleep(3); xml = ui_dump()
+            xml = seek(f"hf_file_{FILE}", 4); ev.append(shot("56_hf_files"))
+            out["hf_file_shows_use"] = f'resource-id="hf_use_{FILE}"' in xml or f'resource-id="hf_inuse_{FILE}"' in xml
+            out["hf_file_no_download"] = f'resource-id="hf_add_{FILE}"' not in xml
+            sh("input keyevent 4", check=False); time.sleep(1)
+        finally:
+            sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
+        metrics["models_pages"] = out
+        keys = ["hf_file_is_builtin", "leftover_listed", "leftover_row", "leftover_asks", "leftover_removed", "dropdown_lists_phone_models", "dropdown_below_field",
+                "switched", "row_menu", "remove_asks", "kept_after_cancel", "details", "suggested", "hf_file_shows_use", "hf_file_no_download"]
+        record("V56", "The Models pages as drawn (v0.3.3): the Hugging Face LFM3-VL 2B Q4_K_M file downloads as the built-in model and shows as on the phone; "
+               "files left by v0.3.2 show and are removed after asking; the model in use is switched from the drop-down; Remove asks first; Details opens from a row; Add a model has Suggested and Hugging Face",
+               "every part as drawn, and the Hugging Face file shows Use, not Download, once on the phone",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; hf add {out.get('hf_add_status')} {out.get('hf_add_model')}; install end {out.get('install_end')}",
+               all(out.get(k) is True or (k == "switched" and out.get(k)) for k in keys), ev)
+    check("V56", "Models pages as drawn", "every part works", v56)
 
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():

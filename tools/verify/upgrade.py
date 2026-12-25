@@ -213,38 +213,45 @@ def main():
         xml = ui()
         tabs[t] = tapped and PKG in xml and "isn't responding" not in xml and "keeps stopping" not in xml
         shot("tab_" + t)
-    # The model list in Setup opens downward, below its field, and every model can be seen by scrolling.
+    # The model list opens downward, below its field, and every model can be seen (v0.1.1 phone test). From v0.3.3 the
+    # models are on their own pages: Setup's Models row opens them; the drop-down lists the models on the phone and
+    # Add a model lists every suggested model and translator.
     _, lm = api("GET", "/llm")
-    want = [m["id"] for m in lm.get("models", [])]
+    on = sorted(m["id"] for m in lm.get("models", []) if m.get("installed") and m.get("family") != "Translation")
+    want = [m["id"] for m in lm.get("models", []) if not m.get("from_hugging_face") and m.get("bytes", 0) <= 4_000_000_000]
     xml = ui(); tap(xml, "tab_setup"); time.sleep(3)
-    anchor_y = None
-    for _ in range(12):
+    for _ in range(8):
         xml = ui()
-        # From 0.3.2 the Answer model card is folded to one line until opened.
-        if 'resource-id="folded_answer"' in xml: tap(xml, "folded_answer"); time.sleep(1.5); xml = ui()
-        mm = re.search(r'resource-id="llm_menu"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
-        if mm:
-            anchor_y = int(mm.group(4)); tap(xml, "llm_menu"); break
-        sh("input swipe 500 1500 500 700 400"); time.sleep(1)
-    time.sleep(2)
-    seen, above, shots = {}, [], 0
-    for k in range(12):
+        if tap(xml, "setup_models"): break
+        sh("input swipe 500 700 500 1500 300"); time.sleep(1)
+    time.sleep(2); xml = ui()
+    mm = re.search(r'resource-id="llm_menu"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+    anchor_y = int(mm.group(4)) if mm else None
+    if mm: tap(xml, "llm_menu"); time.sleep(2)
+    xml = ui(); shot("model_list_open"); shots = 1
+    items = re.findall(r'resource-id="llm_item_([^"]+)"[^>]*bounds="\[\d+,(\d+)\]', xml)
+    above = [i for i, y in items if anchor_y is not None and int(y) < anchor_y - 4]
+    dropdown_ok = sorted(i for i, _ in items) == on
+    sh("input keyevent KEYCODE_BACK"); time.sleep(1)
+    tap(ui(), "add_model"); time.sleep(2)
+    seen = {}
+    for k in range(16):
         xml = ui()
-        if k == 0:
-            shot("model_list_open"); shots += 1
-            menu = re.search(r'resource-id="llm_menu"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
-            menu_bottom = int(menu.group(4)) if menu else None
-            for mid, y1 in re.findall(r'resource-id="llm_item_([^"]+)"[^>]*bounds="\[\d+,(\d+)\]', xml):
-                if menu_bottom is not None and int(y1) < menu_bottom: above.append(mid)
-        for mid in re.findall(r'resource-id="llm_item_([^"]+)"', xml):
-            seen[mid] = True
+        if 'resource-id="sug_more"' in xml and "Show fewer" not in xml: tap(xml, "sug_more"); time.sleep(1.5); continue
+        for mid in re.findall(r'resource-id="sug_row_([^"]+)"', xml): seen[mid] = True
+        if 'resource-id="advice_best"' in xml:
+            _, adv = api("GET", "/advice"); b = (adv.get("best") or {}).get("model")
+            if b: seen[b] = True
         if all(w in seen for w in want): break
         sh("input swipe 500 1500 500 900 500"); time.sleep(1.5)
         if k in (2, 5): shot(f"model_list_scrolled_{k}"); shots += 1
     missing = [w for w in want if w not in seen]
-    menu_ok = anchor_y is not None and not missing and not above
-    record("U80", "The model list opens downward and every model in it can be seen", f"all {len(want)} models listed below the field, none above it",
-           f"field found={anchor_y is not None}; seen {len(seen)} of {len(want)}; missing {missing}; drawn above the field {above}; screenshots {shots}", menu_ok)
+    menu_ok = anchor_y is not None and dropdown_ok and not above and not missing
+    record("U80", "The model list opens downward and every model in it can be seen",
+           f"the drop-down lists the {len(on)} models on the phone below its field; Add a model lists all {len(want)} suggested models and translators",
+           f"field found={anchor_y is not None}; drop-down {sorted(i for i, _ in items)} (phone {on}); drawn above the field {above}; "
+           f"Add a model seen {len(seen)} of {len(want)}; missing {missing}; screenshots {shots}", menu_ok)
+    sh("input keyevent KEYCODE_BACK"); time.sleep(1)
     sh("input keyevent KEYCODE_BACK")
     t0 = time.time()
     # A question a text file answers, so a text-only answer model (0.1.0 had only those) is asked too;
