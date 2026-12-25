@@ -95,6 +95,43 @@ def open_hf_file():
     return seek(f"hf_add_{FILE}", 20)
 
 
+def controls(xml):
+    """Every control on the screen: its tag, its words and whether it can be pressed."""
+    out = []
+    for n in re.finditer(r'<node [^>]*>', xml):
+        a = n.group(0)
+        g = lambda k: (re.search(k + r'="([^"]*)"', a) or [None, ""])[1]
+        if g("clickable") == "true" or g("checkable") == "true":
+            words = g("text") or g("content-desc")
+            out.append(f'{g("resource-id") or "-"} | "{words}" | enabled={g("enabled")} | {g("bounds")}')
+    return out
+
+
+def walk(tag):
+    """Goes down the Setup page from the top, opening every folded card it meets, a picture and a list of controls per screen."""
+    sh(f"am force-stop {PKG}"); sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity"); time.sleep(5)
+    adb("forward", "tcp:8080", "tcp:8080")
+    for _ in range(10):
+        if tap(ui(), "tab_setup"): break
+        time.sleep(2)
+    time.sleep(2)
+    for _ in range(8): sh("input swipe 540 700 540 1900 300")
+    seen, last = [], ""
+    for i in range(40):
+        x = ui()
+        folded = re.findall(r'resource-id="(folded_[a-z_]+)"', x)
+        if folded:
+            tap(x, folded[0]); log(f"[{tag}] opened {folded[0]}"); time.sleep(1.5); x = ui()
+        shot(f"{tag}_screen_{i:02d}")
+        for c in controls(x):
+            key = c.split(" | ")[0] + c.split(" | ")[1]
+            if key not in seen: seen.append(key); log(f"[{tag}] control: {c}")
+        texts = "".join(re.findall(r'text="([^"]*)"', x))
+        if texts == last: break
+        last = texts
+        sh("input swipe 540 1700 540 900 500"); time.sleep(1.2)
+
+
 def tap_add(tag):
     x = open_hf_file()
     b = bounds(x, f"hf_add_{FILE}")
@@ -139,6 +176,8 @@ f = next((c for c in files.get("files", []) if c.get("file") == FILE), None)
 log("Hugging Face file entry:", json.dumps(f)[:800])
 log("start state:", json.dumps(llm_state()))
 
+walk("0_walk_fresh")
+
 # 1: a phone without the model, as the tester's after he removed it.
 seen = tap_add("A_fresh")
 # Let whatever started finish, then see what is installed.
@@ -163,4 +202,18 @@ while time.time() < end:
 log("[B] after the download:", json.dumps(llm_state()))
 x = open_hf_file(); shot("B_4_card_after_download")
 log("[B] card shows 'In the library':", "In the library" in x, "| add button still shown:", f'hf_add_{FILE}' in x)
+
+# 3: the tester's own state on his S26: LFM3-VL 2B Q4_0 from Hugging Face in the library, Q4_K_M removed.
+for mid in llm_state().get("installed", []):
+    log("[C] remove", mid, api("POST", "/llm/remove", {"model": mid}))
+log("[C] add Q4_0", api("POST", "/hf/add", {"repo": REPO, "file": "LFM3-VL-2B-Q4_0.gguf"}, timeout=300))
+end = time.time() + 1500
+while time.time() < end:
+    st = llm_state()
+    if not (st.get("install") or {}).get("running"): break
+    time.sleep(10)
+log("[C] state with Q4_0:", json.dumps(llm_state()))
+seen = tap_add("C_with_q4_0")
+time.sleep(5); log("[C] state 30 s after the tap:", json.dumps(llm_state()))
+walk("C_walk")
 open(os.path.join(out, "report.txt"), "w").write("\n".join(report))
