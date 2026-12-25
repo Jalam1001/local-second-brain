@@ -104,6 +104,16 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
             .put("question", m.user).put("same_question", before?.user == m.user).put("attachment", m.attachment ?: JSONObject.NULL)
             .put("ms", m.millis).put("turns", app.chat.messages.size))
     }
+    // Translate a chat answer in place (v0.3.3): the answer stays, the translation is kept under it.
+    path == "/chat/translate" && method == "POST" -> {
+        val to = io.github.jalam1001.lsb.translate.Translator.byCode(body?.optString("to")) ?: throw ApiServer.ApiError(400, "unknown_language",
+            "give {\"to\": one of " + io.github.jalam1001.lsb.translate.Translator.languages.joinToString { it.code } + "}")
+        val i = body?.optInt("index", app.chat.messages.lastIndex) ?: app.chat.messages.lastIndex
+        val (t, err) = app.chat.translateReply(i, to)
+        if (t == null) throw ApiServer.ApiError(409, "not_translated", err ?: "not translated")
+        ApiServer.ApiResponse(200, JSONObject().put("index", i).put("to", t.to.code).put("text", t.text).put("model", t.model).put("ms", t.millis)
+            .put("answer_kept", app.chat.messages.getOrNull(i)?.reply?.isNotBlank() == true).put("turns", app.chat.messages.size))
+    }
     path == "/chat/reset" && method == "POST" -> { app.chat.reset(); ApiServer.ApiResponse(200, JSONObject().put("reset", true)) }
     // OCR in the chat (v0.3.1): the text of a picture (PP-OCRv5) or a document (its text, scanned pages by OCR) as a chat message.
     path == "/chat/read" && method == "POST" -> {

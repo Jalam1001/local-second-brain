@@ -189,6 +189,33 @@ private fun ModelBubble(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
+/** A translation under the answer it translates: marked as such, with the language and the translator that wrote it. */
+@Composable
+private fun TranslationBubble(i: Int, to: io.github.jalam1001.lsb.translate.Translator.Language?, model: String, text: String, running: Boolean, error: String?, onStop: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(end = 24.dp).testTag("chat_tr_$i"), verticalAlignment = Alignment.Top) {
+        Box(Modifier.size(30.dp).clip(RoundedCornerShape(9.dp)).background(MaterialTheme.colorScheme.tertiaryContainer), contentAlignment = Alignment.Center) {
+            Icon(painterResource(R.drawable.ic_translate), contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.size(16.dp))
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.clip(modelBubble).background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, modelBubble).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Pill("Translation · ${to?.english ?: ""} · $model", MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer,
+                Modifier.testTag("chat_tr_label_$i"))
+            when {
+                error != null -> Text(error, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("chat_tr_error_$i"))
+                running && text.isBlank() -> Text("Loading the translator…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else -> SelectionContainer { Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_tr_text_$i")) }
+            }
+            if (running) {
+                LinearProgressIndicator(Modifier.fillMaxWidth().testTag("chat_tr_progress_$i"))
+                TextButton(onClick = onStop, modifier = Modifier.testTag("chat_tr_stop_$i"), contentPadding = PaddingValues(0.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Stop") }
+            }
+        }
+    }
+}
+
 @Composable
 internal fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onClick: () -> Unit) {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -204,7 +231,9 @@ internal fun ActionIcon(icon: Int, label: String, tag: String, on: Boolean, onCl
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled: Boolean, speaking: Boolean, onSpeak: () -> Unit, onCopy: () -> Unit, onCopyQuestion: () -> Unit,
-                          onShare: () -> Unit, onRetry: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
+                          onShare: () -> Unit, onRetry: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit,
+                          lastLanguage: io.github.jalam1001.lsb.translate.Translator.Language? = null,
+                          onTranslate: ((io.github.jalam1001.lsb.translate.Translator.Language) -> Unit)? = null) {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
     val hasText = m.reply.isNotBlank()
     var copied by remember { mutableStateOf(false) }
@@ -220,6 +249,27 @@ private fun AnswerActions(m: ChatEngine.Message, i: Int, last: Boolean, enabled:
         if (last) ActionIcon(R.drawable.ic_retry, if (m.kind == "text") "Read the text again" else "Write the answer again", "chat_retry_$i", enabled, onRetry)
         if (hasText) ActionIcon(if (speaking) R.drawable.ic_stop else R.drawable.ic_speak, if (speaking) "Stop reading" else "Read aloud", "chat_speak_$i", true, onSpeak)
         if (hasText) ActionIcon(R.drawable.ic_share, "Share", "chat_share_$i", true, onShare)
+        // Translate (v0.3.3, the tester's drawing of Dec 25): pick a language, the translation shows under the answer.
+        if (hasText && onTranslate != null) Box {
+            var langs by remember { mutableStateOf(false) }
+            var all by remember { mutableStateOf(false) }
+            ActionIcon(R.drawable.ic_translate, "Translate", "chat_translate_$i", enabled) { langs = true; all = false }
+            DropdownMenu(expanded = langs, onDismissRequest = { langs = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                Text("Translate into", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                val every = io.github.jalam1001.lsb.translate.Translator.languages
+                lastLanguage?.let { l ->
+                    DropdownMenuItem(text = { Text(buildAnnotatedString { append(l.english); withStyle(SpanStyle(color = tint)) { append("  · last used") } }) },
+                        modifier = Modifier.testTag("chat_tr_lang_${l.code}"), onClick = { langs = false; onTranslate(l) })
+                    HorizontalDivider()
+                }
+                val rest = every.filter { it != lastLanguage }
+                (if (all) rest else rest.take(5)).forEach { l ->
+                    DropdownMenuItem(text = { Text(l.english) }, modifier = Modifier.testTag("chat_tr_lang_${l.code}"), onClick = { langs = false; onTranslate(l) })
+                }
+                if (!all && rest.size > 5) DropdownMenuItem(text = { Text("More languages…") }, modifier = Modifier.testTag("chat_tr_more_langs"), onClick = { all = true })
+            }
+        }
         Box {
             IconButton(onClick = { menu = true }, modifier = Modifier.size(40.dp).testTag("chat_more_$i")) {
                 Icon(Icons.Filled.MoreVert, contentDescription = "More actions", tint = tint, modifier = Modifier.size(18.dp))
@@ -261,6 +311,15 @@ private fun ChatPane() {
     // Voice (v0.3.2): which answer is being read aloud, the microphone, and a line on who read it.
     var speakingIdx by remember { mutableStateOf<Int?>(null) }
     var voiceNote by remember { mutableStateOf<String?>(null) }
+    // Translate under an answer (v0.3.3): which answer is being translated, the text so far, and the kept translations.
+    var trIdx by remember { mutableStateOf<Int?>(null) }
+    var trTo by remember { mutableStateOf<io.github.jalam1001.lsb.translate.Translator.Language?>(null) }
+    var trPartial by remember { mutableStateOf("") }
+    var trError by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    var translations by remember { mutableStateOf(app.chat.translations) }
+    var trSpeaking by remember { mutableStateOf<Int?>(null) }
+    val chatPrefs = remember { app.getSharedPreferences("chat", android.content.Context.MODE_PRIVATE) }
+    var lastLanguage by remember { mutableStateOf(io.github.jalam1001.lsb.translate.Translator.byCode(chatPrefs.getString("translate_to", null))) }
     var micState by remember { mutableStateOf("off") }   // off, recording, writing
     var micHandle by remember { mutableStateOf<VoiceManager.RecordingHandle?>(null) }
     var micTick by remember { mutableIntStateOf(0) }
@@ -279,7 +338,7 @@ private fun ChatPane() {
     val codeBg = MaterialTheme.colorScheme.surfaceContainerHighest
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     // The newest message stays in view while the reply is written.
-    LaunchedEffect(messages.size, partial.length, busy) { scroll.animateScrollTo(scroll.maxValue) }
+    LaunchedEffect(messages.size, partial.length, busy, trPartial.length, translations.size, trIdx) { scroll.animateScrollTo(scroll.maxValue) }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -337,7 +396,7 @@ private fun ChatPane() {
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                 }
                 val last = i == messages.lastIndex
-                AnswerActions(m, i, last, enabled = !busy, speaking = speakingIdx == i,
+                AnswerActions(m, i, last, enabled = !busy && trIdx == null, speaking = speakingIdx == i,
                     onSpeak = {
                         if (speakingIdx == i) { app.voice.stop(); speakingIdx = null }
                         else {
@@ -361,14 +420,60 @@ private fun ChatPane() {
                         busy = true; retrying = true; reading = m.kind == "text"; partial = ""; pendingQuestion = m.user; pendingAttachment = m.attachment; error = null
                         scope.launch {
                             runCatching { withContext(Dispatchers.IO) { app.chat.retryLast { so -> partial = so } } }.onFailure { error = it.message ?: it.toString() }
-                            messages = app.chat.messages; busy = false; retrying = false; reading = false
+                            messages = app.chat.messages; translations = app.chat.translations; busy = false; retrying = false; reading = false
                         }
                     },
                     onEdit = {
                         // The question goes back into the message box, with its attachment, and this turn leaves the chat.
-                        text = m.user; att = app.chat.attachmentOf(m); app.chat.removeFrom(i); messages = app.chat.messages
+                        text = m.user; att = app.chat.attachmentOf(m); app.chat.removeFrom(i); messages = app.chat.messages; translations = app.chat.translations
                     },
-                    onDelete = { app.chat.removeFrom(i); messages = app.chat.messages })
+                    onDelete = { app.chat.removeFrom(i); messages = app.chat.messages; translations = app.chat.translations },
+                    lastLanguage = lastLanguage,
+                    onTranslate = { to ->
+                        lastLanguage = to; chatPrefs.edit().putString("translate_to", to.code).apply()
+                        trIdx = i; trTo = to; trPartial = ""; trError = null
+                        scope.launch {
+                            val (t, err) = runCatching { withContext(Dispatchers.IO) { app.chat.translateReply(i, to) { so -> trPartial = so } } }
+                                .getOrElse { null to (it.message ?: it.toString()) }
+                            if (t == null) trError = i to (err ?: "It could not be translated.")
+                            translations = app.chat.translations; trIdx = null
+                        }
+                    }.takeIf { m.reply.isNotBlank() && m.note == null })
+                // The translation, under the answer it translates, with its own Copy, Read aloud and Share.
+                val tr = translations[i]
+                if (trIdx == i || tr != null || trError?.first == i) {
+                    val to = if (trIdx == i) trTo else tr?.to
+                    TranslationBubble(i, to, tr?.model ?: LlmCatalog.byId(app.llm.translatorId)?.displayName?.substringBefore(" (")?.replace(" translator", "") ?: "the translator",
+                        text = if (trIdx == i) trPartial else tr?.text ?: "", running = trIdx == i, error = trError?.takeIf { it.first == i }?.second,
+                        onStop = { app.chat.stop() })
+                    if (tr != null && trIdx != i) {
+                        Row(Modifier.fillMaxWidth().padding(start = 36.dp).offset(y = (-8).dp), verticalAlignment = Alignment.CenterVertically) {
+                            var copied by remember(i) { mutableStateOf(false) }
+                            LaunchedEffect(copied) { if (copied) { kotlinx.coroutines.delay(1500); copied = false } }
+                            IconButton(onClick = { clipboard.setText(AnnotatedString(tr.text)); copied = true }, modifier = Modifier.size(40.dp).testTag("chat_tr_copy_$i")) {
+                                if (copied) Icon(Icons.Filled.Check, contentDescription = "Copied", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                                else Icon(painterResource(R.drawable.ic_copy), contentDescription = "Copy the translation", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                            }
+                            ActionIcon(if (trSpeaking == i) R.drawable.ic_stop else R.drawable.ic_speak, if (trSpeaking == i) "Stop reading" else "Read aloud in ${tr.to.english}", "chat_tr_speak_$i", true) {
+                                if (trSpeaking == i) { app.voice.stop(); trSpeaking = null }
+                                else {
+                                    app.voice.stop(); speakingIdx = null; trSpeaking = i; voiceNote = null
+                                    scope.launch {
+                                        val r = runCatching { withContext(Dispatchers.IO) { app.voice.speak(io.github.jalam1001.lsb.voice.VoiceText.forSpeech(tr.text), lang = tr.to.code) } }
+                                        voiceNote = r.fold({ v -> if (v.fellBackFrom != null) "Read by ${io.github.jalam1001.lsb.voice.VoiceCatalog.displayName(v.voice)}: ${v.reason}." else null },
+                                            { "Could not read it aloud: ${it.message}" })
+                                        if (trSpeaking == i) trSpeaking = null
+                                    }
+                                }
+                            }
+                            ActionIcon(R.drawable.ic_share, "Share the translation", "chat_tr_share_$i", true) {
+                                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, tr.text)
+                                runCatching { context.startActivity(Intent.createChooser(send, "Share the translation").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                                    .onFailure { error = "Nothing on this phone can take shared text." }
+                            }
+                        }
+                    }
+                }
             }
             if (!busy && messages.lastOrNull()?.let { it.kind == "text" && it.note == null } == true) {
                 // The next question is about the text just read; a tap only fills in the message.
@@ -449,7 +554,7 @@ private fun ChatPane() {
                     }, modifier = Modifier.padding(vertical = 4.dp).size(48.dp).testTag("chat_mic")) {
                         Icon(painterResource(R.drawable.ic_mic), contentDescription = "Speak your message", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (!busy) FilledIconButton(enabled = text.isNotBlank() && micState == "off", modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_send"), onClick = {
+                    if (!busy) FilledIconButton(enabled = text.isNotBlank() && micState == "off" && trIdx == null, modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_send"), onClick = {
                         val q = text.trim(); val a = att
                         busy = true; partial = ""; pendingQuestion = q; pendingAttachment = a?.name; error = null; text = ""
                         scope.launch {

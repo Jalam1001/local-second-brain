@@ -39,10 +39,15 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
     data class ReadText(val name: String, val text: String, val lines: Int, val pages: Int?, val byOcr: Boolean, val millis: Long)
 
     @Volatile var messages: List<Message> = emptyList(); private set
+
+    /** A chat answer translated in place (v0.3.3, the tester's idea of Dec 25): shown under the answer, which stays. */
+    data class Translation(val to: Translator.Language, val text: String, val model: String, val millis: Long, val stopped: Boolean = false)
+    /** Translations by the index of the message they translate; they leave with their message. */
+    @Volatile var translations: Map<Int, Translation> = emptyMap(); private set
     @Volatile private var stop = false
     private val docCache = HashMap<String, Chat.Document>()
 
-    fun reset() { messages = emptyList(); synchronized(docCache) { docCache.clear() } }
+    fun reset() { messages = emptyList(); translations = emptyMap(); synchronized(docCache) { docCache.clear() } }
     fun stop() { stop = true }
 
     fun attachment(file: File, name: String = file.name): Attachment {
@@ -138,7 +143,7 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
     }
 
     /** Takes the message at [index] and every one after it out of the chat (Delete, and Edit question on the last turn). */
-    fun removeFrom(index: Int) { if (index in messages.indices) messages = messages.take(index) }
+    fun removeFrom(index: Int) { if (index in messages.indices) { messages = messages.take(index); translations = translations.filterKeys { it < index } } }
 
     /** The attachment of message [m] again, if its file is still there (for Retry and Edit question). */
     fun attachmentOf(m: Message): Attachment? = m.attachmentPath?.let { File(it) }?.takeIf { it.isFile }?.let { attachment(it, m.attachment ?: it.name) }
@@ -152,11 +157,30 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         val a = attachmentOf(last)
         if (last.attachmentPath != null && a == null) throw IllegalStateException("${last.attachment ?: "The attached file"} is no longer on this phone; attach it again.")
         val before = messages
+        translations = translations.filterKeys { it < messages.lastIndex }   // a new answer needs a new translation
         messages = messages.dropLast(1)
         return try {
             if (last.kind == "text") readIntoChat(a!!) else send(last.user, a, maxTokens, onText)
         } catch (e: Throwable) { messages = before; throw e }
     }
+
+    /**
+     * Translates the reply of message [index] into [to] with the chosen translator (Hy-MT2 by default); the language it is in
+     * is worked out from the text. The answer stays; the translation is kept under it. The phone holds one model at a time,
+     * so the translator takes the answer model's place, and the answer model is loaded again for the next question.
+     */
+    fun translateReply(index: Int, to: Translator.Language, onText: ((String) -> Unit)? = null): Pair<Translation?, String?> {
+        val m = messages.getOrNull(index) ?: return null to "There is no message $index in this chat."
+        if (m.reply.isBlank()) return null to "This message has no text to translate."
+        val model = LlmCatalog.byId(app.llm.translatorId)
+        val (r, err) = translate(m.reply, null, null, to, null, onText)
+        if (r == null) return null to err
+        val t = Translation(to, r.text, model?.let { shortLabel(it) } ?: "the translator", r.millis, r.stopped)
+        if (messages.getOrNull(index)?.reply == m.reply) translations = translations + (index to t)
+        return t to null
+    }
+
+    private fun shortLabel(m: LlmCatalog.LlmModel) = m.displayName.substringBefore(" (").replace(" translator", "").trim()
 
     /** Translates [text] (or, when blank, the text of [attachment]) with the chosen translation model. */
     fun translate(text: String, attachment: Attachment?, from: Translator.Language?, to: Translator.Language, modelId: String? = null,
