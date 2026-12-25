@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=block" rel="stylesheet">
+<style>
+:root{--p:#4F46E5;--pc:#E0E7FF;--bg:#F6F7FB;--on:#161827;--var:#4A4E66;--muted:#6B7088;--line:#DCDFEA;--card:#FFFFFF;--sc:#EEF0F7;--ter:#0D9488;--terc:#CCFBF1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:Roboto,sans-serif;color:var(--on);-webkit-font-smoothing:antialiased;width:412px}
+.screen{width:412px;height:892px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:500}
+.urlbar{height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 16px}
+.url{flex:1;background:var(--sc);border-radius:20px;height:38px;display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--var)}
+.page{flex:1;overflow:hidden;padding:16px}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#6D28D9,#4F46E5);flex:none}
+.hero h1{font-size:20px;font-weight:500}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#065F46;background:#D1FAE5;border-radius:12px;padding:3px 10px;margin-top:3px}
+.facts{background:var(--card);border-radius:14px;padding:4px 14px;margin-bottom:14px}
+.fact{display:flex;justify-content:space-between;padding:9px 0;font-size:14px}
+.fact+.fact{border-top:1px solid var(--line)}
+.fact span:first-child{color:var(--muted)}
+.note{font-size:13px;color:var(--var);line-height:19px;margin:0 2px 14px}
+.grp{font-size:14px;font-weight:500;color:var(--p);margin:14px 2px 8px}
+.ep{background:var(--card);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+.ep .h{display:flex;gap:8px;align-items:center}
+.m{font-family:'Roboto Mono',monospace;font-size:11px;font-weight:500;border-radius:6px;padding:2px 6px;flex:none}
+.get{background:#DBEAFE;color:#1E40AF}.post{background:#DCFCE7;color:#166534}.del{background:#FEE2E2;color:#991B1B}
+.path{font-family:'Roboto Mono',monospace;font-size:14px}
+.d{font-size:13px;color:var(--var);margin-top:4px;line-height:18px}
+.ex{margin-top:8px;background:#1E1B4B;color:#E0E7FF;border-radius:8px;padding:8px 10px;font-family:'Roboto Mono',monospace;font-size:11px;line-height:16px;position:relative;padding-right:56px;word-break:break-all}
+.copy{position:absolute;right:6px;top:6px;font-family:Roboto;font-size:11px;background:#312E81;color:#fff;border-radius:6px;padding:3px 7px}
+.cap{position:absolute;left:0;right:0;bottom:0;height:30px;background:#1E1B4B;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.toc span{font-size:12px;border:1px solid #79747E;border-radius:8px;padding:4px 9px;color:var(--var)}
+/* Setup */
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6D28D9,#4F46E5)}
+.top h1{font-size:22px;font-weight:500;flex:1}
+.card{margin:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.card h2{font-size:18px;font-weight:500}
+.card .s{font-size:14px;color:var(--var);margin-top:2px}
+.sw{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px;font-size:15px}
+.tog{width:52px;height:32px;border-radius:16px;background:var(--p);position:relative}.tog:after{content:"";position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#fff}
+.addr{display:flex;align-items:center;gap:8px;background:var(--sc);border-radius:12px;padding:10px 12px;font-family:'Roboto Mono',monospace;font-size:15px}
+.addr b{flex:1;font-weight:400}
+.btn{border:1px solid #79747E;border-radius:20px;height:40px;display:inline-flex;align-items:center;padding:0 16px;font-size:14px;font-weight:500;color:var(--p)}
+.fbtn{background:var(--p);color:#fff;border:none}
+.row{display:flex;gap:8px;margin-top:10px}
+.field{border:1px solid #79747E;border-radius:6px;height:52px;margin-top:14px;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:15px}
+.hint{font-size:12px;color:var(--muted);margin:6px 4px 0}
+.tabs{position:absolute;bottom:30px;left:0;right:0;height:64px;background:#EEF0F7;display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--var)}
+.tabs .on{color:var(--p);font-weight:500}
+.hl{outline:2px solid var(--p);outline-offset:3px;border-radius:12px}
+</style></head><body>
+<script>
+const ep=(m,p,d,ex)=>`<div class="ep"><div class="h"><span class="m ${m=='GET'?'get':m=='POST'?'post':'del'}">${m}</span><span class="path">${p}</span></div><div class="d">${d}</div>${ex?`<div class="ex">${ex}<span class="copy">Copy</span></div>`:''}</div>`;
+const head=`<div class="status"><span>12:40</span><span>▾ ▮ 63</span></div><div class="urlbar"><span>✕</span><div class="url">http://127.0.0.1:8080</div><span>⋮</span></div>`;
+const s1=head+`<div class="page">
+<div class="hero"><div class="logo"></div><div><h1>Local Second Brain is running</h1><span class="ok">● On this phone only</span></div></div>
+<div class="facts"><div class="fact"><span>Version</span><span>0.3.3</span></div><div class="fact"><span>Address</span><span>http://127.0.0.1:8080</span></div>
+<div class="fact"><span>Access token</span><span>Not needed</span></div><div class="fact"><span>Files indexed</span><span>1,284</span></div><div class="fact"><span>Answer model</span><span>LFM3-VL 2B Q4_K_M</span></div></div>
+<p class="note">Programs on this phone (Termux, Tasker, scripts) can use these addresses. Answers come back as JSON. When you set an access token in Setup, send it as <b>Authorization: Bearer &lt;token&gt;</b>.</p>
+<div class="toc"><span>Status</span><span>Ask your files</span><span>Chat</span><span>Translate</span><span>Folders</span><span>Models</span><span>Voice</span><span>Cloud</span><span>Compare</span></div>
+<div class="grp">Ask your files</div>
+${ep('POST','/query','Ask a question; the answer names the files it came from.',`curl -s -X POST http://127.0.0.1:8080/query -d '{"query":"when is the lease due"}'`)}
+</div><div class="cap">1 · The top: running, version, token, a short guide, the groups</div>`;
+const s2=head+`<div class="page">
+${ep('POST','/search','Find files by meaning, without an answer.',`curl -s -X POST http://127.0.0.1:8080/search -d '{"query":"rose photos"}'`)}
+<div class="grp">Chat</div>
+${ep('POST','/chat','Send a message; add "path" to ask about a picture or PDF.',`curl -s -X POST http://127.0.0.1:8080/chat -d '{"message":"hello"}'`)}
+${ep('POST','/chat/translate','Translate the last answer, which stays.',`curl -s -X POST http://127.0.0.1:8080/chat/translate -d '{"to":"es"}'`)}
+${ep('POST','/chat/read','Read the text in a picture or PDF (OCR).','')}
+${ep('POST','/chat/retry','Write the last answer again.','')}
+${ep('POST','/chat/reset','Start a new chat.','')}
+</div><div class="cap">2 · Every address, grouped, each with one plain line; the main ones with a curl to copy</div>`;
+const s3=`<div class="status"><span>12:40</span><span>▾ ▮ 63</span></div><div class="top"><div class="brand"></div><h1>Second Brain</h1></div>
+<div class="card"><h2>Local REST API</h2><div class="s">On, at http://127.0.0.1:8080, this device only</div>
+<div class="sw"><span>Serve on this phone only</span><span class="tog"></span></div>
+<div class="addr hl"><b>http://127.0.0.1:8080</b><span style="font-family:Roboto;font-size:13px;color:var(--p)">Copy</span></div>
+<div class="row"><span class="btn fbtn hl">Open in browser</span></div>
+<div class="field">Access token (optional)</div><div class="hint">When set, programs must send: Authorization: Bearer &lt;token&gt;</div>
+<div class="row"><span class="btn">Save token</span></div></div>
+<div class="tabs"><span>Ask</span><span>Chat</span><span>Folders</span><span>Compare</span><span class="on">Setup</span></div>
+<div class="cap">3 · Setup: the whole address with http://, Copy, and Open in browser</div>`;
+document.write([s1,s2,s3].map(s=>`<div class="screen">${s}</div>`).join(''));
+</script></body></html>
