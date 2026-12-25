@@ -1,0 +1,26 @@
+name: mockup
+# Renders a design mock-up (tools/mockup/*.html) at phone size and keeps the pictures on the ui-shots branch.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render at 412 x 892 dp, 2.625 pixels per dp (a 1080 x 2340 phone)
+        run: |
+          mkdir -p /tmp/pub/mockup
+          for f in tools/mockup/*.html; do
+            n=$(basename "$f" .html)
+            google-chrome --headless=new --no-sandbox --hide-scrollbars --virtual-time-budget=8000 \
+              --force-device-scale-factor=2.625 --window-size=412,2676 \
+              --screenshot="/tmp/pub/mockup/$n.png" "file://$PWD/$f"
+          done
+          ls -l /tmp/pub/mockup
+      - name: Keep the pictures on the ui-shots branch
+        run: |
+          cd /tmp/pub && git init -q -b ui-shots && git add . && \
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Mock-up from run ${{ github.run_id }}" && \
+            git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-shots
