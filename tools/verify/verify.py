@@ -2153,8 +2153,10 @@ def main():
             m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml) or \
                 re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*resource-id="' + re.escape(rid) + '"', xml)
             return tuple(map(int, m.groups())) if m else None
-        def open_chat():
-            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        def open_chat(restart=True):
+            # The chat lives in the app's memory: after an answer the tabs are switched instead of restarting the app.
+            if restart: wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+            else: hide_keyboard(); tap_id(wait_ui("tab_ask", 30), "tab_ask"); time.sleep(1.5)
             tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
             x = ui_dump()
             if 'resource-id="mode_chat"' in x: tap_id(x, "mode_chat"); time.sleep(1)
@@ -2165,7 +2167,7 @@ def main():
         out["ideas_under_bar"] = bool(bi and bc and bi[1] >= bc[3] - 4)
         st, a = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 80}, timeout=1800)
         out["answered"] = st == 200 and bool(a.get("reply"))
-        xml = open_chat()
+        xml = open_chat(False)
         out["no_ideas_after_answer"] = 'resource-id="chat_ideas"' not in xml
         xml = seek("chat_translate_0", 4); tap_id(xml, "chat_translate_0"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("57_languages"))
         out["language_menu"] = 'resource-id="chat_tr_lang_es"' in xml
@@ -2183,12 +2185,12 @@ def main():
         out["icons"] = all(f'resource-id="chat_tr_{k}_0"' in xml for k in ("copy", "speak", "share"))
         st, t = api("POST", "/chat/translate", {"to": "fr"}, timeout=1800)
         out["api_translate"] = st == 200 and bool(t.get("text")) and t.get("answer_kept") is True
-        xml = open_chat(); xml = seek("chat_translate_0", 4); tap_id(xml, "chat_translate_0"); time.sleep(1.5); xml = ui_dump()
+        xml = open_chat(False); xml = seek("chat_translate_0", 4); tap_id(xml, "chat_translate_0"); time.sleep(1.5); xml = ui_dump()
         out["last_used_on_top"] = "last used" in xml and 'resource-id="chat_tr_lang_fr"' in xml
         sh("input keyevent 4", check=False); time.sleep(1)
         shot_file = "Pictures/Screenshots/Screenshot_20240409_183015.png"
         api("POST", "/chat/read", {"path": f"{DEV_ROOT}/{shot_file}", "new": True}, timeout=600)
-        xml = open_chat(); ev.append(shot("57_ocr_ideas_under_bar"))
+        xml = open_chat(False); ev.append(shot("57_ocr_ideas_under_bar"))
         bi, bc = bounds(xml, "chat_ideas"), bounds(xml, "chat_input")
         out["ocr_ideas_under_bar"] = bool(bi and bc and bi[1] >= bc[3] - 4 and "Summarise this text" in xml)
         api("POST", "/chat/reset")
