@@ -373,11 +373,6 @@ private fun ChatPane() {
                     Text(if (cloudOn) "Your messages, and the text of a PDF you attach, go to ${app.cloud.provider.name}'s servers to be answered. Pictures are answered on this phone, and OCR reads the words in them here too. Turn cloud answers off in Setup, Cloud models."
                         else "Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap OCR to see the words in it. Everything stays on this phone.",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 6.dp)) {
-                        listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note").forEach { idea ->
-                            SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1) })
-                        }
-                    }
                 }
             }
             // While an answer is written again, the old one leaves the screen; it comes back if the retry fails.
@@ -429,7 +424,7 @@ private fun ChatPane() {
                     },
                     onDelete = { app.chat.removeFrom(i); messages = app.chat.messages; translations = app.chat.translations },
                     lastLanguage = lastLanguage,
-                    onTranslate = { to ->
+                    onTranslate = if (m.reply.isNotBlank() && m.note == null) { to: io.github.jalam1001.lsb.translate.Translator.Language ->
                         lastLanguage = to; chatPrefs.edit().putString("translate_to", to.code).apply()
                         trIdx = i; trTo = to; trPartial = ""; trError = null
                         scope.launch {
@@ -438,7 +433,7 @@ private fun ChatPane() {
                             if (t == null) trError = i to (err ?: "It could not be translated.")
                             translations = app.chat.translations; trIdx = null
                         }
-                    }.takeIf { m.reply.isNotBlank() && m.note == null })
+                    } else null)
                 // The translation, under the answer it translates, with its own Copy, Read aloud and Share.
                 val tr = translations[i]
                 if (trIdx == i || tr != null || trError?.first == i) {
@@ -472,14 +467,6 @@ private fun ChatPane() {
                                     .onFailure { error = "Nothing on this phone can take shared text." }
                             }
                         }
-                    }
-                }
-            }
-            if (!busy && messages.lastOrNull()?.let { it.kind == "text" && it.note == null } == true) {
-                // The next question is about the text just read; a tap only fills in the message.
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("Summarise this text", "List the key points", "Explain it in simple words").forEach { idea ->
-                        SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1) })
                     }
                 }
             }
@@ -564,6 +551,19 @@ private fun ChatPane() {
                     }) { Icon(painterResource(R.drawable.ic_send), contentDescription = "Send") }
                     else FilledTonalIconButton(enabled = !reading, onClick = { app.chat.stop() }, modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_stop")) {
                         Icon(painterResource(R.drawable.ic_stop), contentDescription = "Stop")
+                    }
+                }
+                // Ideas under the message bar, in one row that swipes (the tester's drawing, Dec 25); a tap only fills in the message.
+                // On an empty chat they are first ideas; after OCR they are about the text just read.
+                val ideas = when {
+                    busy -> emptyList()
+                    messages.isEmpty() -> listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note")
+                    messages.last().let { it.kind == "text" && it.note == null } -> listOf("Summarise this text", "List the key points", "Explain it in simple words")
+                    else -> emptyList()
+                }
+                if (ideas.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).testTag("chat_ideas"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ideas.forEachIndexed { k, idea ->
+                        SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1) }, modifier = Modifier.testTag("chat_idea_$k"))
                     }
                 }
             }
