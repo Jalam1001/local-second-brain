@@ -18,6 +18,10 @@ Fixed: the Hugging Face LFM3-VL 2B Q4_K_M file never showed as installed (the te
 
 Fixed before release: the app lacked the permission to see whether the phone is online, so the cloud check of the connection failed (GET /cloud answered with an error, and a cloud answer without the test server would have failed); the permission is added (it needs no prompt). A model that is downloading stays in view on Suggested with its bar and Stop, also when it was started from the longer list.
 
+Translate under a chat answer (the tester, Dec 25: "just one interface and translate just becomes an option"; his OK on the drawing: "Perfect. That's exactly what I want"). A Translate icon in the row under each answer opens the translator's 11 languages, the last one used on top. The translation shows below the answer, which stays, marked with its language and translator ("Translation · Spanish · Hy-MT2 1.8B"), with a bar and Stop while it is written, then its own Copy, Read aloud in that language, and Share. The phone holds one model at a time, so the translator takes the answer model's place for a few seconds and the answer model is loaded again for the next question. REST: POST /chat/translate. The chat ideas now sit in one row under the message bar (his drawing OK: "Yes, build it"), on an empty chat and after OCR. New check V57.
+
+A row on the Models pages shows its whole second line (size, pictures, Hugging Face): on the tester's S26 at a larger font it was cut to "Reads pictures · Hu…".
+
 Changed: a newly downloaded answer model no longer becomes the model in use by itself (the tester, Dec 25: "No, I'll pick myself"); it does only when no answer model was in use. This replaces the 0.1.1 behaviour. Folders and the Chat empty screen are as in 0.3.2; they come next, once the Models pages are agreed. New check V56 covers every part of the drawings on the emulator; V52, V54, V55 and the update check U80 now go through the new pages.
 
 ## 0.3.2 (2026-12-24)
