@@ -273,7 +273,7 @@ private fun ModelRowUi(name: String, sub: String, icon: Int?, vector: ImageVecto
                     modifier = Modifier.let { m -> progressTag?.let { m.testTag(it) } ?: m })
                 Spacer(Modifier.height(6.dp))
                 LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape))
-            } else Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            } else Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)   // never cut: the S26 at a larger font showed "Reads pictures · Hu…" (Dec 25)
             why?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp).let { m -> whyTag?.let { m.testTag(it) } ?: m }) }
         }
