@@ -145,9 +145,13 @@ class CloudManager(private val context: Context, private val local: () -> Langua
 
     fun online(): Boolean {
         if (testAddress(provider) != null) return true
-        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return true
-        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        // Needs ACCESS_NETWORK_STATE (added Dec 25: without it this threw and GET /cloud failed, run 51752878373).
+        // If the phone still refuses, the request is simply tried and the phone's model answers when it fails.
+        return try {
+            val cm = context.getSystemService(ConnectivityManager::class.java) ?: return true
+            val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        } catch (e: SecurityException) { true }
     }
 
     @Volatile var lastError: String? = null; private set

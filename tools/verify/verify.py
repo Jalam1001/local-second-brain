@@ -1844,7 +1844,8 @@ def main():
             # The app is started first: a test address lives in memory only, so it must not be restarted after this.
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
             _, c0 = api("GET", "/cloud")
-            out["off_by_default"] = c0.get("enabled") is False and c0.get("active") is False
+            out["cloud_status_read"] = isinstance(c0, dict) and "enabled" in c0   # GET /cloud answered (it failed before Dec 25)
+            out["off_by_default"] = out["cloud_status_read"] and c0.get("enabled") is False and c0.get("active") is False
             out["offline_seen"] = c0.get("online")
             st, t = api("POST", "/cloud/test-address", {"provider": "openrouter", "base": f"http://127.0.0.1:{PORT}/v1"})
             out["test_address"] = st == 200 and t.get("test_address") is True
@@ -2020,6 +2021,14 @@ def main():
                 time.sleep(1)
             tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
             xml = seek(f"llm_dl_{mid}_stop", 10)
+            w, h = screen_size()
+            for _ in range(6):   # the row must be on the screen, not only in the page's tree, before Stop is pressed
+                r = re.escape(f"llm_dl_{mid}_stop")
+                m = re.search(r'resource-id="' + r + r'"[^>]*bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"', xml) or \
+                    re.search(r'bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"[^>]*resource-id="' + r + '"', xml)
+                if m and int(m.group(2)) - int(m.group(1)) > 30 and int(m.group(2)) < h - 160: break
+                sh(f"input swipe {w // 2} {int(h * 0.65)} {w // 2} {int(h * 0.40)} 400", check=False); time.sleep(1); xml = ui_dump()
+            open(os.path.join(OUT, "55_download_ui.xml"), "w").write(xml); ev.append("55_download_ui.xml")
             out["bar_shown"] = f'resource-id="llm_dl_{mid}_progress"' in xml
             m = re.search(r'text="([^"]* of [^"]* · \d+%)"', xml); out["bar_text"] = m.group(1) if m else None
             ev.append(shot("55_download_bar"))
@@ -2110,7 +2119,13 @@ def main():
             # 6. Add a model: Suggested first, then Hugging Face, where the file now shows as on the phone with Use.
             xml = seek("advice_summary", 4); ev.append(shot("56_add_suggested"))
             out["suggested"] = 'resource-id="advice_best"' in xml and 'resource-id="tab_hf"' in xml
-            xml = seek("hf_query", 4); ui_type("hf_query", REPO); sh("input keyevent 66", check=False)
+            xml = seek("hf_query", 4)
+            for _ in range(3):   # the words must be in the box before Search (run 51752878373 left it empty)
+                ui_type("hf_query", REPO); time.sleep(1); xml = ui_dump()
+                if REPO.split("/")[-1] in xml: break
+                time.sleep(1.5)
+            if 'resource-id="hf_search"' in xml: tap_id(xml, "hf_search")
+            else: sh("input keyevent 66", check=False)
             end = time.time() + 90; xml = ui_dump()
             while f'resource-id="hf_file_{FILE}"' not in xml and time.time() < end: time.sleep(3); xml = ui_dump()
             xml = seek(f"hf_file_{FILE}", 4); ev.append(shot("56_hf_files"))

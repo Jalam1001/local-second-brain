@@ -16,6 +16,8 @@ The Models pages, rebuilt from the tester's menu map and ten drawings (Dec 24 an
 
 Fixed: the Hugging Face LFM3-VL 2B Q4_K_M file never showed as installed (the tester, Dec 24: "why that Q4 KM, it says download, and when you try download, nothing shows up"). It is the same file as the built-in LFM3-VL 2B with a different picture part, so the app saved it under no model; later taps said done in two seconds and about 1.5 GB was left in the models folder. A Hugging Face file that matches a built-in model now downloads as that model and shows as on the phone, with Use or a tick in the file list. Files that no model uses, such as those 1.5 GB, show as their own row, "Files no model uses", with Remove after asking (REST: POST /llm/leftovers/remove).
 
+Fixed before release: the app lacked the permission to see whether the phone is online, so the cloud check of the connection failed (GET /cloud answered with an error, and a cloud answer without the test server would have failed); the permission is added (it needs no prompt). A model that is downloading stays in view on Suggested with its bar and Stop, also when it was started from the longer list.
+
 Changed: a newly downloaded answer model no longer becomes the model in use by itself (the tester, Dec 25: "No, I'll pick myself"); it does only when no answer model was in use. This replaces the 0.1.1 behaviour. Folders and the Chat empty screen are as in 0.3.2; they come next, once the Models pages are agreed. New check V56 covers every part of the drawings on the emulator; V52, V54, V55 and the update check U80 now go through the new pages.
 
 ## 0.3.2 (2026-12-24)
