@@ -135,6 +135,10 @@ def walk(tag):
 def tap_add(tag):
     x = open_hf_file()
     b = bounds(x, f"hf_add_{FILE}")
+    node = re.search(r'<node [^>]*resource-id="hf_add_' + re.escape(FILE) + r'"[^>]*>', x)
+    log(f"[{tag}] add button node before the tap:", node.group(0) if node else None)
+    card = re.search(r'resource-id="hf_file_' + re.escape(FILE) + r'".*?(?=resource-id="hf_file_|$)', x, re.S)
+    log(f"[{tag}] words on the Q4_K_M card:", re.findall(r'text="([^"]+)"', card.group(0)) if card else None)
     log(f"[{tag}] add button on screen: {b is not None}; card text:",
         re.findall(r'text="([^"]+)"[^>]*resource-id="[^"]*"', x)[:0] or "")
     shot(f"{tag}_1_before_tap")
@@ -146,13 +150,19 @@ def tap_add(tag):
         log(f"[{tag}] t+{time.time()-t0:4.1f}s", json.dumps(st)[:600])
         if i == 1: shot(f"{tag}_2_after_tap")
     x = ui()
-    log(f"[{tag}] add button still there and enabled:", bool(re.search(r'resource-id="hf_add_' + re.escape(FILE) + r'"', x)),
+    node = re.search(r'<node [^>]*resource-id="hf_add_' + re.escape(FILE) + r'"[^>]*>', x)
+    log(f"[{tag}] add button node after the tap:", node.group(0) if node else None)
+    log(f"[{tag}] add button still there:", bool(node),
         "| 'Downloading' text on this screen:", "Downloading" in x)
     for _ in range(8): sh("input swipe 540 700 540 1900 300")
     time.sleep(1); shot(f"{tag}_3_page_top")
     x = ui(); notes = re.findall(r'text="(Downloading[^"]*|[^"]*SHA-256[^"]*)"', x)
     log(f"[{tag}] notice text at the top of the page:", notes)
+    pid = sh(f"pidof {PKG}").strip()
     open(os.path.join(out, f"{tag}_logcat.txt"), "w").write(adb("logcat", "-d", "-v", "time"))
+    app_log = adb("logcat", "-d", "-v", "time", f"--pid={pid}") if pid else ""
+    open(os.path.join(out, f"{tag}_logcat_app.txt"), "w").write(app_log)
+    log(f"[{tag}] app log lines after the tap: {len(app_log.splitlines())}; errors:", [l for l in app_log.splitlines() if " E/" in l or "Exception" in l][:20])
     return seen
 
 
@@ -206,7 +216,7 @@ log("[B] card shows 'In the library':", "In the library" in x, "| add button sti
 # 3: the tester's own state on his S26: LFM3-VL 2B Q4_0 from Hugging Face in the library, Q4_K_M removed.
 for mid in llm_state().get("installed", []):
     log("[C] remove", mid, api("POST", "/llm/remove", {"model": mid}))
-log("[C] add Q4_0", api("POST", "/hf/add", {"repo": REPO, "file": "LFM3-VL-2B-Q4_0.gguf"}, timeout=300))
+log("[C] add Q4_0", api("POST", "/hf/add", {"repo": REPO, "file": "LFM3-VL-2B-QAD-Q4_0.gguf"}, timeout=300))
 end = time.time() + 1500
 while time.time() < end:
     st = llm_state()
