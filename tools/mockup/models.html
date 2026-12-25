@@ -76,6 +76,16 @@ body{background:#fff;font-family:Roboto,sans-serif;color:var(--on);-webkit-font-
 .kv{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
 .kv span:first-child{color:var(--var)}
 .selrow{background:#F3F4FF}
+.rowtag{font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--ter);text-transform:uppercase}
+.why{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{height:32px;border:1px solid #7A7F96;border-radius:8px;padding:0 12px;display:flex;align-items:center;font-size:14px;color:var(--var)}
+.dialog{position:absolute;left:40px;right:40px;top:300px;background:#fff;border-radius:28px;padding:24px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dialog h2{font-size:24px;font-weight:400;margin-bottom:16px}
+.dialog p{font-size:14px;color:var(--var);line-height:20px}
+.dlgb{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.bottombar{position:absolute;left:0;right:0;bottom:24px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.bigbtn{height:48px;border-radius:24px;background:var(--p);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
 </style></head><body>
 
 <!-- SVG icons -->
@@ -107,173 +117,270 @@ body{background:#fff;font-family:Roboto,sans-serif;color:var(--on);-webkit-font-
 <symbol id="gear" viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7.03 7.03 0 0 0-1.62-.94L14.88 3.6h-3.84l-.36 2.58c-.58.24-1.12.56-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.58h3.84l.36-2.58c.58-.24 1.12-.56 1.62-.94l2.39.96 1.92-3.32-2.03-1.58zM12.96 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
 </defs></svg>
 
-<!-- SCREEN 1: main page -->
-<div class="screen" id="s1">
+<div class="screen">
   <div class="status"><span>9:41</span><span>5G ▮▮▮ 82%</span></div>
-  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Answer models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
   <div class="content">
     <div class="field"><label>Model in use</label><div class="v">MiniCPM-V 4.6 Q4_K_M</div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
-    
-    <div class="sec" style="margin-top:22px">In your library <small>4 models · 5.6 GB</small></div>
+    <div class="sec" style="margin-top:22px">On this phone <small>5 models · 6.8 GB</small></div>
     <div class="group">
-      <div class="row selrow"><div class="tile t4"><svg width="22" height="22" fill="#6D28D9"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="22" height="22" fill="#0D9488"><use href="#check"/></svg></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row selrow"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div style="width:8px"></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
     </div>
   </div>
-  <div class="fab"><svg width="24" height="24" fill="#1E1B4B"><use href="#add"/></svg>Add a model</div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
   <div class="navbar"><i></i></div>
 </div>
-<!-- SCREEN 2: drop-down open -->
-<div class="screen" id="s2">
+<div class="screen">
   <div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div>
-  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Answer models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
   <div class="content">
     <div class="field focus"><label>Model in use</label><div class="v">MiniCPM-V 4.6 Q4_K_M</div><svg width="24" height="24" fill="#4A4E66"><use href="#dropup"/></svg></div>
-    
-    <div class="sec" style="margin-top:22px">In your library <small>4 models · 5.6 GB</small></div>
+    <div class="sec" style="margin-top:22px">On this phone <small>5 models · 6.8 GB</small></div>
     <div class="group">
-      <div class="row selrow"><div class="tile t4"><svg width="22" height="22" fill="#6D28D9"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="22" height="22" fill="#0D9488"><use href="#check"/></svg></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row selrow"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div style="width:8px"></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
     </div>
   </div>
-  <div class="fab"><svg width="24" height="24" fill="#1E1B4B"><use href="#add"/></svg>Add a model</div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
   <div class="dd" style="top:168px"><div class="it sel"><div style="flex:1"><div class="n">MiniCPM-V 4.6 Q4_K_M</div><div class="d">1.6 GB · Reads pictures</div></div><svg width="20" height="20" fill="#4F46E5"><use href="#check"/></svg></div><div class="it"><div style="flex:1"><div class="n">LFM3-VL 2B Q4_K_M</div><div class="d">1.5 GB · Reads pictures</div></div></div><div class="it"><div style="flex:1"><div class="n">LFM3-VL 2B Q4_0</div><div class="d">1.4 GB · Reads pictures · Hugging Face</div></div></div><div class="it"><div style="flex:1"><div class="n">Qwen2.5 1.5B Q4_K_M</div><div class="d">1.1 GB · Text only</div></div></div></div>
   <div class="navbar"><i></i></div>
 </div>
-<!-- SCREEN 3: row menu -->
-<div class="screen" id="s3">
+<div class="screen">
   <div class="status"><span>9:43</span><span>5G ▮▮▮ 82%</span></div>
-  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Answer models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
   <div class="content">
     <div class="field"><label>Model in use</label><div class="v">MiniCPM-V 4.6 Q4_K_M</div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
-    
-    <div class="sec" style="margin-top:22px">In your library <small>4 models · 5.6 GB</small></div>
+    <div class="sec" style="margin-top:22px">On this phone <small>5 models · 6.8 GB</small></div>
     <div class="group">
-      <div class="row selrow"><div class="tile t4"><svg width="22" height="22" fill="#6D28D9"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="22" height="22" fill="#0D9488"><use href="#check"/></svg></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row selrow"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div>
-        <div class="more" style="background:#E8EAF3"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div><div class="btn tonal">Use</div><div class="more" style="background:#E8EAF3"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
       <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div style="width:8px"></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
     </div>
   </div>
-  <div class="fab"><svg width="24" height="24" fill="#1E1B4B"><use href="#add"/></svg>Add a model</div>
-  <div class="menu" style="top:318px;right:22px;width:200px">
-    <div><svg width="22" height="22" fill="#4A4E66"><use href="#check"/></svg>Use this model</div>
-    <div><svg width="22" height="22" fill="#4A4E66"><use href="#info"/></svg>Details</div>
-    <div style="color:#B3261E"><svg width="22" height="22" fill="#B3261E"><use href="#del"/></svg>Remove</div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="menu" style="top:396px;right:22px;width:200px">
+    <div><svg width="22" height="22" fill="#4A4E66"><use href="#check"/></svg>Use</div><div><svg width="22" height="22" fill="#4A4E66"><use href="#info"/></svg>Details</div><div style="color:#B3261E"><svg width="22" height="22" fill="#B3261E"><use href="#del"/></svg>Remove</div>
   </div>
   <div class="navbar"><i></i></div>
 </div>
-<!-- SCREEN 4: Add a model, Suggested -->
-<div class="screen" id="s4">
+<div class="screen">
+  <div class="status"><span>9:43</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn" style=""><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="field"><label>Model in use</label><div class="v">MiniCPM-V 4.6 Q4_K_M</div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="sec" style="margin-top:22px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group">
+      <div class="row selrow"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div style="width:8px"></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="scrim"></div>
+  <div class="dialog"><h2>Remove LFM3-VL 2B Q4_K_M?</h2><p>Its 1.5 GB of files are deleted from this phone. You can download it again from Add a model.</p>
+    <div class="dlgb"><div class="btn text">Cancel</div><div class="btn text" style="color:#B3261E">Remove</div></div></div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:44</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn" style="background:#E8EAF3"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="field"><label>Model in use</label><div class="v">MiniCPM-V 4.6 Q4_K_M</div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="sec" style="margin-top:22px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group">
+      <div class="row selrow"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div><div class="btn tonal">Use</div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div style="width:8px"></div><div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="menu" style="top:88px;right:8px;width:290px">
+    <div style="justify-content:space-between">Write answers <span style="width:18px;height:18px;border-radius:3px;background:#4F46E5;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" fill="#fff"><use href="#check"/></svg></span></div>
+    <div style="justify-content:space-between;height:60px"><span>Describe pictures<br><span style="font-size:12px;color:#6B7088">On, with MiniCPM-V 4.6</span></span><span style="width:18px;height:18px;border-radius:3px;background:#4F46E5;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" fill="#fff"><use href="#check"/></svg></span></div>
+    <div>Import a file or folder</div>
+    <div>Where models are kept</div>
+    <div>Cloud models</div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:45</span><span>5G ▮▮▮ 81%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#close"/></svg></div><h1>Add a model</h1></div>
+  <div class="content">
+    <div class="seg"><div class="on"><svg width="18" height="18" fill="#1E1B4B"><use href="#check"/></svg>Suggested</div><div class="">Hugging Face</div></div>
+    <div class="phone" style="margin:8px 4px 10px">This phone: 12 GB memory · 91 GB free</div>
+    <div class="group">
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="rowtag">Best pick</div><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div><div class="why">On this phone</div></div><div class="btn tonal">Use</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="rowtag">More accurate</div><div class="name">Qwen3.5 4B Q4_K_M</div><div class="sub">3.4 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">MiniCPM5 2B Q4_K_M</div><div class="sub">1.6 GB · Text only</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">LFM3 1.7B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Llama 3.2 3B Q4_K_M</div><div class="sub">2.0 GB · Text only</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
+        <div class="txt"><div class="name">Qwen2.5 0.5B Q4_K_M</div><div class="sub">0.5 GB · Text only</div></div><div class="btn outl">Download</div></div>
+      <div class="showmore">Show 4 more</div>
+    </div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
   <div class="status"><span>9:46</span><span>5G ▮▮▮ 81%</span></div>
   <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#close"/></svg></div><h1>Add a model</h1></div>
   <div class="content">
-    <div class="seg"><div class="on"><svg width="18" height="18" fill="#1E1B4B"><use href="#check"/></svg>Suggested</div><div>Hugging Face</div></div>
-    <div class="phone" style="margin:8px 4px 10px">Fits this phone: 12 GB memory · 91 GB free</div>
+    <div class="seg"><div class="on"><svg width="18" height="18" fill="#1E1B4B"><use href="#check"/></svg>Suggested</div><div class="">Hugging Face</div></div>
+    <div class="phone" style="margin:8px 4px 10px">This phone: 12 GB memory · 91 GB free</div>
     <div class="group">
-      <div class="row" style="align-items:flex-start;padding-top:14px"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">Qwen3.5 4B Q4_K_M</div><div class="sub">1.3 of 3.4 GB · 38%</div><div class="bar"><i style="width:38%"></i></div></div>
-        <div class="ibtn" style="background:#FCE4E2"><svg width="20" height="20" fill="#B3261E"><use href="#stopi"/></svg></div></div>
+      <div class="row" style="align-items:flex-start;padding-top:14px"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="rowtag">More accurate</div><div class="name">Qwen3.5 4B Q4_K_M</div><div class="sub">1.3 of 3.4 GB · 38%</div><div class="bar"><i style="width:38%"></i></div></div><div class="btn" style="color:#B3261E;padding:0 10px">Stop</div></div>
       <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">MiniCPM5 2B Q4_K_M</div><div class="sub">1.6 GB · Text only</div><div class="sub2">After the current download</div></div><div class="ibtn" style="border:1px solid #DCDFEA"><svg width="22" height="22" fill="#B9BCCB"><use href="#dl"/></svg></div></div>
-      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">Ministral 3 3B Q4_K_M</div><div class="sub">2.9 GB · Reads pictures</div><div class="sub2">After the current download</div></div><div class="ibtn" style="border:1px solid #DCDFEA"><svg width="22" height="22" fill="#B9BCCB"><use href="#dl"/></svg></div></div>
+        <div class="txt"><div class="name">MiniCPM5 2B Q4_K_M</div><div class="sub">1.6 GB · Text only</div><div class="why">Starts when the download above ends</div></div><div class="btn dis">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">Ministral 3 3B Q4_K_M</div><div class="sub">3.0 GB · Reads pictures</div><div class="why">Starts when the download above ends</div></div><div class="btn dis">Download</div></div>
       <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">Phi-4-mini Q4_K_M</div><div class="sub">2.5 GB · Text only</div></div><div class="ibtn" style="border:1px solid #DCDFEA"><svg width="22" height="22" fill="#B9BCCB"><use href="#dl"/></svg></div></div>
+        <div class="txt"><div class="name">Phi-4-mini Q4_K_M</div><div class="sub">2.5 GB · Text only</div><div class="why">Starts when the download above ends</div></div><div class="btn dis">Download</div></div>
       <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">Llama 3.2 3B Q4_K_M</div><div class="sub">2.0 GB · Text only</div></div><div class="ibtn" style="border:1px solid #DCDFEA"><svg width="22" height="22" fill="#B9BCCB"><use href="#dl"/></svg></div></div>
-      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">SmolLM3 3B Q4_K_M</div><div class="sub">1.9 GB · Text only</div></div><div class="ibtn" style="border:1px solid #DCDFEA"><svg width="22" height="22" fill="#B9BCCB"><use href="#dl"/></svg></div></div>
+        <div class="txt"><div class="name">Granite 4.2 3B Q4_K_M</div><div class="sub">2.2 GB · Text only</div><div class="why">Starts when the download above ends</div></div><div class="btn dis">Download</div></div>
     </div>
   </div>
   <div class="navbar"><i></i></div>
 </div>
-<!-- SCREEN 5: Hugging Face tab with a details sheet -->
-<div class="screen" id="s5">
-  <div class="status"><span>9:52</span><span>5G ▮▮▮ 79%</span></div>
+<div class="screen">
+  <div class="status"><span>9:50</span><span>5G ▮▮▮ 80%</span></div>
   <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#close"/></svg></div><h1>Add a model</h1></div>
   <div class="content">
-    <div class="seg"><div>Suggested</div><div class="on"><svg width="18" height="18" fill="#1E1B4B"><use href="#check"/></svg>Hugging Face</div></div>
-    <div style="border-radius:28px;display:flex;align-items:center;gap:12px;padding:0 16px;height:52px;background:#E8EAF3;margin:10px 0 12px"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg><span style="font-size:16px">LFM3-VL</span></div>
+    <div class="seg"><div class="">Suggested</div><div class="on"><svg width="18" height="18" fill="#1E1B4B"><use href="#check"/></svg>Hugging Face</div></div>
+    <div style="border-radius:28px;display:flex;align-items:center;gap:12px;padding:0 16px;height:52px;background:#E8EAF3;margin:10px 0 6px"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg><span style="font-size:16px">LFM3-VL</span></div>
+    <div class="chips"><div class="chip">Qwen3.5 4B</div><div class="chip">MiniCPM-V 4.6</div><div class="chip">SmolLM3</div></div>
+    <div class="sec">Results <small>Only what this app can run</small></div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">LiquidAI / LFM3-VL-2B-GGUF</div><div class="sub">Reads pictures · 283k downloads</div></div><svg class="chev" width="24" height="24" fill="#6B7088"><use href="#right"/></svg></div>
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">LiquidAI / LFM3-VL-1.2B-GGUF</div><div class="sub">Reads pictures · 96k downloads</div></div><svg class="chev" width="24" height="24" fill="#6B7088"><use href="#right"/></svg></div>
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">unsloth / LFM3-VL-2B-GGUF</div><div class="sub">Reads pictures · 41k downloads</div></div><svg class="chev" width="24" height="24" fill="#6B7088"><use href="#right"/></svg></div>
+    </div>
+    <div class="why" style="margin:10px 4px">Searching sends only your search words to Hugging Face.</div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:51</span><span>5G ▮▮▮ 80%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>LFM3-VL-2B</h1></div>
+  <div class="content">
+    <div class="sec" style="margin-top:4px">LiquidAI / LFM3-VL-2B-GGUF <small>Licence: other</small></div>
     <div class="group">
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · In your library</div></div><div class="btn tonal">Use</div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures</div><div class="why">On this phone</div></div><div class="btn tonal">Use</div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · In your library</div></div><div class="btn tonal">Use</div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div><div class="why">On this phone</div></div><div class="btn tonal">Use</div></div>
       <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q5_K_M</div><div class="sub">1.6 GB</div></div><div class="ibtn" style="border:1px solid #7A7F96"><svg width="22" height="22" fill="#4F46E5"><use href="#dl"/></svg></div></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q5_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q6_K</div><div class="sub">1.8 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q8_0</div><div class="sub">2.2 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B F16</div><div class="sub">3.8 GB · Reads pictures</div><div class="why">Fits, but uses most of the free memory</div></div><div class="btn outl">Download</div></div>
+    </div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:52</span><span>5G ▮▮▮ 79%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>LFM3-VL-2B</h1></div>
+  <div class="content">
+    <div class="sec" style="margin-top:4px">LiquidAI / LFM3-VL-2B-GGUF <small>Licence: other</small></div>
+    <div class="group">
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures</div><div class="why">On this phone</div></div><div class="btn tonal">Use</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div><div class="why">On this phone</div></div><div class="btn tonal">Use</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q5_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q6_K</div><div class="sub">1.8 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B Q8_0</div><div class="sub">2.2 GB · Reads pictures</div></div><div class="btn outl">Download</div></div>
+      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">LFM3-VL 2B F16</div><div class="sub">3.8 GB · Reads pictures</div><div class="why">Fits, but uses most of the free memory</div></div><div class="btn outl">Download</div></div>
     </div>
   </div>
   <div class="scrim"></div>
   <div class="sheet"><div class="handle"></div>
     <div style="font-size:22px;margin-bottom:4px">LFM3-VL 2B Q5_K_M</div>
-    <div class="sub" style="margin-bottom:14px">LiquidAI / LFM3-VL-2B-GGUF</div>
+    <div class="sub" style="margin-bottom:14px">LiquidAI / LFM3-VL-2B-GGUF · Hugging Face</div>
     <div class="kv"><span>Download</span><span>1.6 GB</span></div>
-    <div class="kv"><span>Fits this phone</span><span>Yes, about 2.6 GB memory</span></div>
-    <div class="kv"><span>Reads pictures</span><span>Yes</span></div>
-    <div class="kv" style="display:block"><span>Q5_K_M</span><div style="color:#161827;margin-top:4px;line-height:20px">About 5.5 bits per weight. A little more accurate than Q4, a little larger and slower.</div></div>
-    <div class="btn filled" style="justify-content:center;height:44px;border-radius:22px;margin-top:14px">Download</div>
-  </div>
-  <div class="navbar"><i></i></div>
-</div>
-<!-- SCREEN 6: page menu -->
-<div class="screen" id="s6">
-  <div class="status"><span>9:44</span><span>5G ▮▮▮ 82%</span></div>
-  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Answer models</h1><div class="icbtn" style="background:#E8EAF3"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
-  <div class="content">
-    <div class="field"><label>Model in use</label><div class="v">MiniCPM-V 4.6 Q4_K_M</div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
-    
-    <div class="sec" style="margin-top:22px">In your library <small>4 models · 5.6 GB</small></div>
-    <div class="group">
-      <div class="row selrow"><div class="tile t4"><svg width="22" height="22" fill="#6D28D9"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">MiniCPM-V 4.6 Q4_K_M</div><div class="sub">1.6 GB · Reads pictures</div></div><div class="ibtn"><svg width="22" height="22" fill="#0D9488"><use href="#check"/></svg></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
-      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_K_M</div><div class="sub">1.5 GB · Reads pictures</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
-      <div class="row"><div class="tile t2"><svg width="22" height="22" fill="#0F766E"><use href="#pic"/></svg></div>
-        <div class="txt"><div class="name">LFM3-VL 2B Q4_0</div><div class="sub">1.4 GB · Reads pictures · Hugging Face</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
-      <div class="row"><div class="tile t3"><svg width="22" height="22" fill="#B45309"><use href="#txt"/></svg></div>
-        <div class="txt"><div class="name">Qwen2.5 1.5B Q4_K_M</div><div class="sub">1.1 GB · Text only</div></div>
-        <div class="more" style=""><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
-    </div>
-  </div>
-  <div class="fab"><svg width="24" height="24" fill="#1E1B4B"><use href="#add"/></svg>Add a model</div>
-  <div class="menu" style="top:88px;right:8px;width:270px">
-    <div style="justify-content:space-between">Answers on <span style="width:18px;height:18px;border-radius:3px;background:#4F46E5;display:inline-flex;align-items:center;justify-content:center"><svg width="16" height="16" fill="#fff"><use href="#check"/></svg></span></div>
-    <div style="justify-content:space-between">Describe pictures when indexing <span style="width:18px;height:18px;border-radius:3px;border:2px solid #4A4E66;display:inline-block"></span></div>
-    <div>Add a .gguf file from this phone</div>
-    <div>Where models are kept</div>
-    <div>Cloud models</div>
+    <div class="kv"><span>Memory it needs</span><span>About 2.6 GB · Fits this phone</span></div>
+    <div class="kv"><span>Reads pictures</span><span>Yes, with mmproj F16 (0.4 GB)</span></div>
+    <div class="kv"><span>Licence</span><span>Other (see the model page)</span></div>
+    <div class="kv" style="display:block"><span>What Q5_K_M means</span><div style="color:#161827;margin-top:4px;line-height:20px">About 5.5 bits per weight. A little more accurate than Q4_K_M, a little larger and slower.</div></div>
+    <div class="btn filled" style="justify-content:center;height:48px;border-radius:24px;margin-top:16px">Download</div>
+    <div style="text-align:center;font-size:14px;font-weight:500;color:#4F46E5;margin-top:14px">What do model sizes mean?</div>
   </div>
   <div class="navbar"><i></i></div>
 </div>

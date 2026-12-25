@@ -15,7 +15,7 @@ jobs:
           for f in tools/mockup/*.html; do
             n=$(basename "$f" .html)
             google-chrome --headless=new --no-sandbox --hide-scrollbars --virtual-time-budget=8000 \
-              --force-device-scale-factor=2.625 --window-size=412,5352 \
+              --force-device-scale-factor=2.625 --window-size=412,8920 \
               --screenshot="/tmp/pub/mockup/$n.png" "file://$PWD/$f"
           done
           ls -l /tmp/pub/mockup
