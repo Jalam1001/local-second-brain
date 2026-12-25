@@ -46,7 +46,7 @@ import java.io.File
  */
 @OptIn(ExperimentalLayoutApi::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-fun FoldersScreen(onGoSetup: () -> Unit) {
+fun FoldersStepsScreen(onGoSetup: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val app = LsbApp.of(context)

@@ -113,6 +113,10 @@ class BrainService : Service() {
             if (app.llm.state.running) throw ApiServer.ApiError(409, "already_running", "a language model installation is running")
             ApiServer.ApiResponse(200, JSONObject().put("removed", app.llm.remove(m)).put("model", m.id))
         }
+        path == "/llm/leftovers/remove" && method == "POST" -> {
+            if (app.llm.state.running) throw ApiServer.ApiError(409, "already_running", "a language model installation is running")
+            ApiServer.ApiResponse(200, JSONObject().put("freed_bytes", app.llm.removeLeftovers()).put("left", app.llm.leftovers().size))
+        }
         path == "/llm/cancel" && method == "POST" -> { app.llm.cancelInstall(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.llm.state.running)) }
         path == "/bench" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.bench.describe()))
         path.startsWith("/bench/report/") && method == "GET" ->

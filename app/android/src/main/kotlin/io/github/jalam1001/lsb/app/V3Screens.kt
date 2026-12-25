@@ -307,15 +307,18 @@ private fun ChatPane() {
             }
             if (!cloudOn && model != null && !app.llm.isInstalled(model)) Notice("${model.displayName} is not installed yet. Download it in Setup.", error = true)
             if (messages.isEmpty() && !busy) {
-                // A first screen with the mark, a title and one line (v0.3.3, the tester's S26: the long centred paragraph was too much).
-                // The ideas sit under the message bar, as the tester asked ("the chat bar stays above").
-                Column(Modifier.fillMaxWidth().padding(top = 40.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BrandTile(48.dp)
-                    Text(if (cloudOn) "Chat with a cloud model" else "Chat on this phone", style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("chat_title"))
-                    Text(if (cloudOn) "Messages go to ${app.cloud.provider.name} to be answered; pictures stay on this phone."
-                        else "With ${model?.let { shortName(it) } ?: "the answer model"}. Attach a picture or a PDF to ask about it.",
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 24.dp))
+                // A first screen with the mark and a few ideas; a tap only fills in the message.
+                Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    BrandTile(64.dp)
+                    Text(if (cloudOn) "Chat with a cloud model" else "Chat on this phone", style = MaterialTheme.typography.titleLarge)
+                    Text(if (cloudOn) "Your messages, and the text of a PDF you attach, go to ${app.cloud.provider.name}'s servers to be answered. Pictures are answered on this phone, and OCR reads the words in them here too. Turn cloud answers off in Setup, Cloud models."
+                        else "Talk to ${model?.displayName?.substringBefore(" (") ?: "the answer model"} directly. Your folders are not searched; attach a picture or a PDF to ask about it, or tap OCR to see the words in it. Everything stays on this phone.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 6.dp)) {
+                        listOf("What is in this picture?", "Summarise this PDF in five points", "Explain this in simple words", "Help me write a short note").forEach { idea ->
+                            SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1) })
+                        }
+                    }
                 }
             }
             // While an answer is written again, the old one leaves the screen; it comes back if the retry fails.
@@ -456,13 +459,6 @@ private fun ChatPane() {
                     }) { Icon(painterResource(R.drawable.ic_send), contentDescription = "Send") }
                     else FilledTonalIconButton(enabled = !reading, onClick = { app.chat.stop() }, modifier = Modifier.padding(4.dp).size(48.dp).testTag("chat_stop")) {
                         Icon(painterResource(R.drawable.ic_stop), contentDescription = "Stop")
-                    }
-                }
-                // Ideas for a first message, in one row under the message bar; a tap only fills in the message.
-                if (messages.isEmpty() && !busy && text.isBlank()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 6.dp).testTag("chat_ideas"),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("What is in this picture?", "Summarise this PDF", "Explain in simple words", "Write a short note").forEach { idea ->
-                        SuggestionChip(onClick = { text = idea }, label = { Text(idea, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium) })
                     }
                 }
             }

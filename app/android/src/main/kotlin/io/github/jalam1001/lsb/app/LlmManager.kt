@@ -86,9 +86,39 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
     @Synchronized fun addFromHuggingFace(m: LlmCatalog.LlmModel): Boolean {
         require(m.fromHuggingFace)
         if (state.running) return false
-        if (LlmCatalog.builtIn.none { it.sha256 == m.sha256 } && LlmCatalog.added.none { it.id == m.id }) saveAdded(LlmCatalog.added + m)
-        val target = LlmCatalog.builtIn.firstOrNull { it.sha256 == m.sha256 && it.projector?.sha256 == m.projector?.sha256 } ?: m
-        return startDownload(target)
+        // A Hugging Face file that is a built-in model's own file is that built-in model (same SHA-256): the built-in one is
+        // downloaded, with its own picture part, and shows as such everywhere. Before v0.3.3 such a file was downloaded under
+        // its Hugging Face name and listed under no model, so it never showed as on the phone and every later tap "finished"
+        // at once (the tester's S26, LFM3-VL 2B Q4_K_M, Dec 24; reproduced on Android 16, run 51694323184).
+        builtInFor(m)?.let { return startDownload(it) }
+        if (LlmCatalog.added.none { it.id == m.id }) saveAdded(LlmCatalog.added + m)
+        return startDownload(m)
+    }
+
+    /** The built-in model whose main file is [m]'s main file, if any. */
+    fun builtInFor(m: LlmCatalog.LlmModel): LlmCatalog.LlmModel? = LlmCatalog.builtIn.firstOrNull { it.sha256 == m.sha256 }
+
+    /** The built-in model whose main file has this SHA-256, if any (a Hugging Face file that is a built-in model). */
+    fun builtInWithSha(sha: String?): LlmCatalog.LlmModel? = sha?.let { h -> LlmCatalog.builtIn.firstOrNull { it.sha256 == h } }
+
+    /**
+     * Model files in the models folder that no model uses: what v0.3.2 left when it downloaded a Hugging Face file that is a
+     * built-in model's file (about 1.5 GB for LFM3-VL 2B Q4_K_M), and anything else left there. Shown so they can be removed.
+     */
+    fun leftovers(): List<File> {
+        val used = LlmCatalog.models.flatMap { m -> m.files.map { it.localName } }.toSet()
+        return listOfNotNull(cache.sharedDir(), File(context.filesDir, "llm"), cache.targetDir()).distinct()
+            .flatMap { d -> d.listFiles()?.toList().orEmpty() }
+            .filter { it.isFile && it.name.endsWith(".gguf") && it.name !in used }
+            .distinctBy { it.absolutePath }
+    }
+
+    /** Deletes [leftovers] (and any part file beside them); the number of bytes freed. */
+    @Synchronized fun removeLeftovers(): Long {
+        if (state.running) return 0
+        var freed = 0L
+        for (f in leftovers()) { val n = f.length(); if (f.delete()) freed += n; File(f.path + ".part").delete() }
+        return freed
     }
 
     /**
@@ -355,6 +385,7 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
         "runtime" to "llama.cpp b13468 (CPU)",
         "translator" to translatorId,
         "kept_in" to cache.targetDir().absolutePath,
+        "leftovers" to leftovers().map { mapOf("file" to it.name, "bytes" to it.length(), "location" to it.absolutePath) },
         "models" to LlmCatalog.models.map { m ->
             mapOf("id" to m.id, "name" to m.displayName, "file" to m.file, "bytes" to m.bytes, "sha256" to m.sha256,
                 "license" to m.license, "source" to m.url, "installed" to isInstalled(m), "note" to m.note, "vision" to m.vision, "family" to m.family, "no_think" to m.noThink,

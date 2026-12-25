@@ -20,6 +20,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
@@ -191,6 +192,9 @@ private fun AppContent(dark: Boolean) {
     MaterialTheme(colorScheme = if (dark) darkColors else lightColors, typography = big, shapes = shapes) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var chatMode by rememberSaveable { mutableIntStateOf(0) }
+        // The models pages (v0.3.3) open over the tabs, as their own screens with a back arrow.
+        var modelsPage by rememberSaveable { mutableStateOf<String?>(null) }
+        modelsPage?.let { p -> ModelsPages(p) { modelsPage = it }; return@MaterialTheme }
         // Phones (under 600 dp wide) get the tab bar at the bottom; tablets and unfolded phones a rail at the side
         // (Android's window size classes), and the content is kept to a readable width in the middle.
         val widthDp = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
@@ -264,7 +268,7 @@ private fun AppContent(dark: Boolean) {
                 // Lines of about 70 to 90 characters read best; on a tablet the screen is centred at 760 dp.
                 Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
                     Box(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
-                        when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen { tab = 4 }; 3 -> CompareScreen(); else -> SetupScreen() }
+                        when (tab) { 0 -> AskScreen { t, m -> chatMode = m; tab = t }; 1 -> ChatScreen(chatMode) { chatMode = it }; 2 -> FoldersScreen(); 3 -> CompareScreen(); else -> SetupScreen { modelsPage = ModelsNav.HOME } }
                     }
                 }
             }
@@ -640,7 +644,7 @@ internal fun treeToPath(uri: Uri): String? {
 
 
 @Composable
-private fun SetupScreen() {
+private fun SetupScreen(openModels: () -> Unit = {}) {
     val context = LocalContext.current
     val app = LsbApp.of(context)
     var tick by remember { mutableIntStateOf(0) }
@@ -654,33 +658,24 @@ private fun SetupScreen() {
     var token by remember { mutableStateOf(app.settings.apiToken) }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        val searchAll = textOk && visOk && ocrOk
-        FoldCard("search", "Search models", if (st.running) "Installing" else if (searchAll) "Ready: text, pictures and text in pictures" else "Not downloaded yet",
-            startOpen = !searchAll) {
-            Text("They run on this device. They are downloaded once (about ${io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes / 1_000_000} MB, checked against pinned SHA-256 checksums); after that the app works fully offline.",
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            StatusRow("Text model (all-MiniLM-L6-v2)", textOk, if (textOk) "installed" else "not installed", Modifier.testTag("model_text"))
-            StatusRow("Image model (CLIP ViT-B/32)", visOk, if (visOk) "installed" else "not installed", Modifier.testTag("model_visual"))
-            StatusRow("Text reader for pictures and scanned pages (PP-OCRv5)", ocrOk, if (ocrOk) "installed" else "not installed, download the models to add it", Modifier.testTag("model_ocr"))
-            if (st.running && st.source == "found on phone") Notice("Checking models kept on this phone from an earlier install")
-            if (st.running) {
-                DownloadBar(st.bytesDone, st.bytesTotal, "Installing", "models_dl") { app.models.cancelInstall() }
-            } else {
-                st.error?.let { Notice("Last attempt failed: $it", error = true) }
-                val all = textOk && visOk && ocrOk
-                if (!all) Button(onClick = { app.models.startDownload() }, modifier = Modifier.testTag("download_models")) { Text("Download models") }
-                else OutlinedButton(onClick = { }, enabled = false, modifier = Modifier.testTag("download_models")) { Text("All search models installed") }
-                if (!all) {
-                    OutlinedTextField(value = importPath, onValueChange = { importPath = it }, label = { Text("Or import from folder") },
-                        modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedButton(onClick = { app.models.startImport(File(importPath)) }) { Text("Import models") }
+        // Every model (answer models, translators, search models, Hugging Face and cloud) is on the Models pages (v0.3.3,
+        // built to the tester's approved drawings, Dec 25); Setup has one row that opens them.
+        androidx.compose.material3.Card(onClick = openModels, modifier = Modifier.fillMaxWidth().testTag("setup_models"),
+            colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                    Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_image), contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(22.dp))
                 }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("Models", style = MaterialTheme.typography.titleMedium)
+                    val searchAll = textOk && visOk && ocrOk
+                    Text(remember(tick) { modelsRowSummary(app) } + if (!searchAll && !st.running) " · search models not downloaded" else "",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("setup_models_summary"))
+                }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        // Every answer model in one card (v0.3.3): the recommendation, the full list and Hugging Face. It starts open until one is on the phone.
-        FoldCard("answer", "Answer models (optional)", remember(tick) { modelsSummary(app) }, startOpen = app.llm.installed().none { !it.translationOnly }) { ModelsSection(app, tick) }
-        // Cloud answer models with the person's own API key (v0.3.3), folded like the other optional parts.
-        FoldCard("cloud", "Cloud models (optional)", remember(tick) { cloudSummary(app) }) { CloudSection(app, tick) }
         FoldCard("voice", "Voice (optional)", remember(tick) { voiceSummary(app) }) { VoiceSection(app, tick) }
         // For people who script the app: folded away until opened.
         FoldCard("api", "Local REST API", if (apiOn) "On, at 127.0.0.1:${app.settings.apiPort}, this device only" else "Off") {
@@ -699,12 +694,145 @@ private fun SetupScreen() {
         val cloudOn = remember(tick) { app.cloud.active() }
         FoldCard("privacy", "Privacy", if (cloudOn) "Cloud answers are on: questions and found passages go to ${app.cloud.provider.name}" else "Files are only read; nothing leaves this phone but model downloads") {
             Text("Your files are only read, never modified, moved or uploaded. The index stays in this app's private storage and is excluded from backups. With All files access the models are kept in the LocalSecondBrain folder so they survive an uninstall; that folder is not indexed. The only network use is the one-time model downloads and, when you search Hugging Face, your search words; answers and translations are written on this device, unless you turn on cloud answers.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("Cloud answers (off unless you turn them on in Cloud models): your question, the passages search found for it and chat messages go to NVIDIA or OpenRouter, whichever you chose. Your API key is encrypted with a key held in Android Keystore, kept only on this phone, left out of backups, and never shown again or given out by the REST API.",
+            Text("Cloud answers (off unless you turn them on in Models, ⋮, Cloud models): your question, the passages search found for it and chat messages go to NVIDIA or OpenRouter, whichever you chose. Your API key is encrypted with a key held in Android Keystore, kept only on this phone, left out of backups, and never shown again or given out by the REST API.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("privacy_cloud"))
             Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
+
+/*
+ * Folders as in v0.3.2. The tester's order (Dec 24): the models page first, one page at a time; the rebuilt Folders
+ * (FoldersStepsScreen, file access as step 1) waits for his OK of the models page.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FoldersScreen() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val app = LsbApp.of(context)
+    var tick by remember { mutableIntStateOf(0) }
+    var path by rememberSaveable { mutableStateOf("") }
+    var message by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) { while (true) { delay(700); tick++ } }
+    val granted = remember(tick) { Environment.isExternalStorageManager() }
+    val roots = remember(tick) { app.brain.roots() }
+    val p = remember(tick) { app.brain.progress() }
+    val stats = remember(tick / 3) { runCatching { app.brain.stats() }.getOrNull() }
+
+    fun add(location: String) {
+        val f = File(location.trim().trimEnd('/'))
+        message = when {
+            location.isBlank() -> "Type a folder path or choose a folder."
+            !f.isDirectory -> "That folder does not exist or cannot be read."
+            app.storageRoots().none { f.absolutePath == it || f.absolutePath.startsWith("$it/") } -> "Choose a folder in shared storage."
+            else -> { app.brain.store.addRoot(f.absolutePath, f.name.ifEmpty { f.absolutePath }); path = ""; "Added ${f.absolutePath}" }
+        }
+        tick++
+    }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri -> uri?.let { treeToPath(it) }?.let { add(it) } }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        if (!granted) {
+            SectionCard("Allow access to your files", "Second Brain needs \"All files access\" to read the folders you choose. It only reads them and never changes or uploads your files.") {
+                Button(onClick = {
+                    context.startActivity(Intent(AndroidSettings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + context.packageName)))
+                }, modifier = Modifier.testTag("grant_access")) { Text("Allow all files access") }
+            }
+        }
+        SectionCard("Folders to index", if (roots.isEmpty()) "No folders yet. Add one below." else null) {
+            roots.forEachIndexed { i, r ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(r.location.substringAfterLast('/').ifEmpty { r.location }, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                        Text(r.location, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = {
+                        // Files are dropped off the main thread: a large folder has many passages and vectors.
+                        scope.launch { val n = withContext(Dispatchers.Default) { app.brain.removeRoot(r.id) }; message = "Removed ${r.location} and its $n indexed files."; tick++ }
+                    }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("remove_root")) { Text("Remove") }
+                }
+            }
+            message?.let { Notice(it) }
+        }
+        // Android's own folder picker refuses Download and the top of internal storage ("Can't use this
+        // folder", phone test of v0.1.1). The app has All files access, so it lists folders itself.
+        SectionCard("Add a folder") {
+            if (granted) {
+                Text("Common folders", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val base = Environment.getExternalStorageDirectory()
+                val common = listOf("Download", "Documents", "DCIM", "Pictures", "Movies", "Music").map { File(base, it) }.filter { it.isDirectory }
+                val have = roots.map { it.location }.toSet()
+                // Chips wrap to the next line as needed, each name on one line (phone test of v0.2.0: in rows of
+                // three the third button was cut off and "Music" broke in two).
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    common.forEach { d ->
+                        val added = d.absolutePath in have
+                        FilterChip(selected = added, onClick = { if (!added) add(d.absolutePath) }, enabled = !added,
+                            label = { Text(if (added) "${d.name} added" else d.name, maxLines = 1, softWrap = false) },
+                            leadingIcon = if (added) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
+                            modifier = Modifier.testTag("quick_${d.name}"))
+                    }
+                }
+                FolderBrowser(app.storageRoots(), have, onAdd = { add(it) })
+            }
+            OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("Folder path") },
+                placeholder = { Text("/storage/emulated/0/Documents") }, modifier = Modifier.fillMaxWidth().testTag("folder_path"), singleLine = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { add(path) }, modifier = Modifier.testTag("add_folder")) { Text("Add") }
+                OutlinedButton(onClick = { picker.launch(null) }) { Text("Android's folder picker") }
+            }
+        }
+        val ready = app.models.textReady() && app.models.visualReady()
+        SectionCard("Indexing") {
+            if (!ready) Notice("Install the models on the Setup tab before indexing.", error = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { BrainService.start(context, BrainService.ACTION_INDEX); tick++ }, enabled = ready && granted && roots.isNotEmpty() && !p.running,
+                    modifier = Modifier.testTag("index")) { Text("Index now") }
+                OutlinedButton(onClick = { app.brain.cancelIndexing() }, enabled = p.running) { Text("Cancel") }
+            }
+            val progressText = if (p.running && p.phase == "describing") "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}." +
+                (p.lastDescribeMillis?.let { " The last one took ${it / 1000} s." } ?: "") + (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
+            else if (p.running) "Indexing (${p.phase}): ${p.processed} of ${p.toProcess} files. Indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}." +
+                (p.current?.let { "\nNow: ${it.substringAfterLast('/')}" } ?: "")
+            else if (p.finishedAtMillis != null) "Last run: scanned ${p.scanned}, new ${p.added}, changed ${p.modified}, unchanged ${p.unchanged}, removed ${p.removed}, " +
+                "indexed ${p.indexed}, failed ${p.failed}, unsupported ${p.unsupported}" + (if (p.toDescribe > 0) ", pictures described ${p.described} of ${p.toDescribe}" else "") +
+                (if (p.cancelled) " (cancelled)" else "") + ". Took ${(p.elapsedMillis ?: 0) / 1000} s."
+            else "Not indexed yet."
+            if (p.running && p.phase == "describing" && p.toDescribe > 0) LinearProgressIndicator(progress = { (p.described + p.describeFailed).toFloat() / p.toDescribe }, modifier = Modifier.fillMaxWidth())
+            else if (p.running && p.toProcess > 0) LinearProgressIndicator(progress = { p.processed.toFloat() / p.toProcess }, modifier = Modifier.fillMaxWidth())
+            Text(progressText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("progress"))
+            p.recentErrors.takeIf { it.isNotEmpty() }?.let { Text("Recent problems:\n" + it.takeLast(5).joinToString("\n"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        }
+        if (stats != null) {
+            SectionCard("Index") {
+                // The counts that matter first, large; the details under them.
+                // Tiles as wide as their words and wrapping to a new row as needed (phone test of v0.2.0:
+                // in three equal tiles "documents" broke in the middle of the word).
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    listOf("files" to stats.files, "documents" to (stats.byCategory[Category.DOCUMENT] ?: 0), "pictures" to (stats.byCategory[Category.IMAGE] ?: 0)).forEach { (label, n) ->
+                        Column(Modifier.widthIn(min = 88.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 14.dp, vertical = 10.dp)) {
+                            Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                            Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+                        }
+                    }
+                }
+                var details by remember { mutableStateOf(false) }
+                Text(if (details) "Hide details" else "Details", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clip(MaterialTheme.shapes.small).clickable { details = !details }.padding(vertical = 2.dp).testTag("stats_details"))
+                if (details) Text(
+                    "${stats.files} files: " + Category.entries.joinToString(", ") { "${stats.byCategory[it] ?: 0} ${it.label}" } +
+                        ".\nChunks ${stats.chunks}, text vectors ${stats.vectors["text"] ?: 0}, visual vectors ${stats.vectors["visual"] ?: 0}." +
+                        "\nDatabase ${"%.1f".format(stats.databaseBytes / 1e6)} MB.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("stats"),
+                )
+            }
+        }
+    }
+}
+
 
 /** The test bench: the same questions and pictures for every chosen model, with time, speed, memory and the person's ratings. */
 @Composable

@@ -1,0 +1,873 @@
+package io.github.jalam1001.lsb.app
+
+import android.os.Environment
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.jalam1001.lsb.advice.PhoneAdvisor
+import io.github.jalam1001.lsb.hf.HfClient
+import io.github.jalam1001.lsb.hf.HuggingFace
+import io.github.jalam1001.lsb.hf.LlamaArchitectures
+import io.github.jalam1001.lsb.hf.Quant
+import io.github.jalam1001.lsb.rag.LlmCatalog
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.util.Locale
+
+/*
+ * The models pages (v0.3.3), built to the menu map and the ten drawings the tester approved on Dec 25 ("Yes, build it").
+ * He had found the old page "filled with text", with Add and Remove scattered and switching models hidden. The rules:
+ *  - every model is one kind of row everywhere: its full name with quantization, then its size and whether it reads
+ *    pictures, and one action on the right that matches where it stands: Download, Stop while downloading, Use once on the
+ *    phone, a tick when in use;
+ *  - Remove is only in a row's ⋮ menu, and asks first;
+ *  - a tap on any row opens the same Details panel;
+ *  - a button that cannot be pressed says why, right under it.
+ * Screens: Models (the model in use, what is on the phone, the search models, Add a model), Add a model (Suggested and
+ * Hugging Face tabs), a Hugging Face repository's files, Cloud models.
+ */
+
+private const val LIMIT_BYTES = 4_000_000_000L   // the tester's limit: no model over 4 GB is suggested
+private fun gb(b: Long) = if (b < 1_000_000_000L) String.format(Locale.US, "%.0f MB", b / 1e6) else String.format(Locale.US, "%.1f GB", b / 1e9)
+
+/** A model's full name with its quantization, as the tester asked ("you need to know what level of quantization"). */
+internal fun fullName(m: LlmCatalog.LlmModel): String {
+    val base = shortName(m)
+    val q = Quant.of(m.main.file)?.name
+    return if (q == null || base.uppercase().contains(q.uppercase())) base else "$base $q"
+}
+
+private fun kindLine(m: LlmCatalog.LlmModel, app: LsbApp) = gb(m.bytes) + " · " + when {
+    m.translationOnly -> if (m.id == app.llm.translatorId) "Translator, used in Translate" else "Translator"
+    m.vision -> "Reads pictures"
+    else -> "Text only"
+} + if (m.fromHuggingFace) " · Hugging Face" else ""
+
+/** Pages of the models area; null is Setup itself. */
+object ModelsNav { const val HOME = "home"; const val ADD = "add"; const val CLOUD = "cloud" }
+
+/** The one line on Setup's Models row. */
+fun modelsRowSummary(app: LsbApp): String {
+    val ls = app.llm.state
+    val on = app.llm.installed().filter { !it.translationOnly }
+    val used = LlmCatalog.byId(app.llm.selectedId)?.takeIf { app.llm.isInstalled(it) && !it.translationOnly }
+    return when {
+        ls.running && ls.source != "found on phone" -> "Downloading " + (LlmCatalog.byId(ls.model)?.let { fullName(it) } ?: "a model")
+        used != null -> fullName(used) + " in use · " + on.size + " on this phone"
+        else -> "No answer model yet"
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@Composable
+fun ModelsPages(page: String, onNav: (String?) -> Unit) {
+    val app = LsbApp.of(androidx.compose.ui.platform.LocalContext.current)
+    var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) { while (true) { delay(700); tick++ } }
+    // A Hugging Face repository opened from the Add a model page, and the Details panel.
+    var repoId by rememberSaveable { mutableStateOf<String?>(null) }
+    var details by remember { mutableStateOf<Detail?>(null) }
+    val back: () -> Unit = {
+        when {
+            page == ModelsNav.ADD && repoId != null -> repoId = null
+            page == ModelsNav.ADD || page == ModelsNav.CLOUD -> onNav(ModelsNav.HOME)
+            else -> onNav(null)
+        }
+    }
+    BackHandler { back() }
+    val loadState = remember { mutableStateMapOf<String, String>() }
+    val scope = rememberCoroutineScope()
+    val use: (LlmCatalog.LlmModel) -> Unit = { m ->
+        app.llm.selectedId = m.id
+        loadState[m.id] = "loading"
+        scope.launch {
+            val ok = withContext(Dispatchers.IO) { app.llm.loadModel(m) != null }
+            loadState[m.id] = if (ok) "ready" else "Did not load on this phone: " + (app.llm.lastLoadError ?: "unknown error")
+        }
+    }
+    var topMenu by remember { mutableStateOf(false) }
+    var dialog by remember { mutableStateOf<String?>(null) }
+    val title = when {
+        page == ModelsNav.ADD && repoId != null -> repoId!!.substringAfter('/').removeSuffix("-GGUF").removeSuffix("-gguf")
+        page == ModelsNav.ADD -> "Add a model"
+        page == ModelsNav.CLOUD -> "Cloud models"
+        else -> "Models"
+    }
+    Scaffold(
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("models_page_$page"),
+        containerColor = MaterialTheme.colorScheme.background,
+        topBar = {
+            TopAppBar(
+                title = { Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                navigationIcon = {
+                    IconButton(onClick = back, modifier = Modifier.testTag("models_back")) {
+                        Icon(if (page == ModelsNav.ADD && repoId == null) Icons.Filled.Close else Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    if (page == ModelsNav.HOME) Box {
+                        IconButton(onClick = { topMenu = true }, modifier = Modifier.testTag("models_more")) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
+                        TopMenu(app, topMenu, onDismiss = { topMenu = false }, onPick = { topMenu = false; if (it == "cloud") onNav(ModelsNav.CLOUD) else dialog = it })
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+                windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
+        },
+        bottomBar = {
+            if (page == ModelsNav.HOME) Surface(color = MaterialTheme.colorScheme.background) {
+                Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 16.dp, vertical = 10.dp)) {
+                    Button(onClick = { onNav(ModelsNav.ADD) }, modifier = Modifier.fillMaxWidth().height(48.dp).testTag("add_model")) {
+                        Icon(Icons.Filled.Add, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("Add a model")
+                    }
+                }
+            }
+        },
+        contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+    ) { pad ->
+        Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.widthIn(max = 760.dp).fillMaxSize()) {
+                when (page) {
+                    ModelsNav.ADD -> AddModelPage(app, tick, repoId, onRepo = { repoId = it }, onDetails = { details = it }, use = use)
+                    ModelsNav.CLOUD -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) { CloudSection(app, tick) }
+                    else -> ModelsHome(app, tick, loadState, use, onDetails = { details = it })
+                }
+            }
+        }
+    }
+    details?.let { d -> DetailsSheet(app, tick, d, loadState, use, onDismiss = { details = null }) }
+    when (dialog) {
+        "import" -> ImportDialog(app) { dialog = null }
+        "where" -> WhereDialog(app) { dialog = null }
+    }
+}
+
+/** What the Details panel shows: a model, the search models, or a Hugging Face file. */
+sealed class Detail {
+    data class Model(val m: LlmCatalog.LlmModel, val sameAs: LlmCatalog.LlmModel? = null) : Detail()
+    data class HfFile(val repo: HuggingFace.RepoInfo, val choice: HuggingFace.Choice) : Detail()
+    object Search : Detail()
+}
+
+// ---------------------------------------------------------------- the one model row
+
+/** One row: icon, name, a line under it, an optional reason or progress, the action, and an optional ⋮. */
+@Composable
+private fun ModelRowUi(name: String, sub: String, icon: Int?, vector: ImageVector? = null, tag: String, onClick: (() -> Unit)?,
+                       label: String? = null, why: String? = null, whyTag: String? = null, selected: Boolean = false,
+                       progress: Pair<Long, Long>? = null, progressTag: String? = null,
+                       action: @Composable () -> Unit = {}, menu: (@Composable () -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth().background(if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f) else Color.Transparent)
+        .let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp).testTag(tag),
+        verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
+            if (icon != null) Icon(painterResource(icon), contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(22.dp))
+            else if (vector != null) Icon(vector, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(22.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            label?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.tertiary) }
+            Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (progress != null) {
+                val (done, total) = progress
+                val frac = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
+                Text("${gb(done)} of ${gb(total)} · ${(frac * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.let { m -> progressTag?.let { m.testTag(it) } ?: m })
+                Spacer(Modifier.height(6.dp))
+                LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape))
+            } else Text(sub, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            why?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 2.dp).let { m -> whyTag?.let { m.testTag(it) } ?: m }) }
+        }
+        Spacer(Modifier.width(8.dp))
+        action()
+        if (menu != null) menu() else Spacer(Modifier.width(8.dp))
+    }
+}
+
+@Composable
+private fun Tick(tag: String) = Box(Modifier.size(44.dp).testTag(tag), contentAlignment = Alignment.Center) {
+    Icon(Icons.Filled.Check, contentDescription = "In use", tint = MaterialTheme.colorScheme.tertiary)
+}
+
+@Composable
+private fun StopButton(tag: String, onStop: () -> Unit) =
+    TextButton(onClick = onStop, modifier = Modifier.testTag(tag), colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Stop") }
+
+@Composable
+private fun Group(content: @Composable ColumnScope.() -> Unit) =
+    Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp, modifier = Modifier.fillMaxWidth()) {
+        Column { content() }
+    }
+
+@Composable
+private fun Heading(text: String, right: String? = null, tag: String? = null) {
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 18.dp, bottom = 8.dp), verticalAlignment = Alignment.Bottom) {
+        Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+        right?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.let { m -> tag?.let { m.testTag(it) } ?: m }) }
+    }
+}
+
+private fun iconOf(m: LlmCatalog.LlmModel) = when {
+    m.translationOnly -> R.drawable.ic_translate
+    m.vision -> R.drawable.ic_image
+    else -> R.drawable.ic_text_lines
+}
+
+/**
+ * The action a model has where it stands, and why it cannot be pressed when it cannot. Shared by every list, so a model
+ * looks and behaves the same in each.
+ */
+private data class Standing(val kind: String, val why: String?)
+
+private fun standing(app: LsbApp, m: LlmCatalog.LlmModel, st: LlmManager.InstallState, ram: Long, free: Long): Standing {
+    val on = app.llm.isInstalled(m)
+    return when {
+        st.running && st.model == m.id -> Standing("downloading", null)
+        on && m.translationOnly -> Standing("translator", null)
+        on && m.id == app.llm.selectedId -> Standing("inuse", null)
+        on -> Standing("use", null)
+        PhoneAdvisor.fit(m.bytes, ram) == PhoneAdvisor.Fit.TOO_LARGE ->
+            Standing("blocked", "Needs about ${gb(PhoneAdvisor.memoryNeed(m.bytes))} of memory; this phone can give about ${gb(PhoneAdvisor.budget(ram))}")
+        free > 0 && m.bytes + 300_000_000L > free -> Standing("blocked", "Needs ${gb(m.bytes)} free storage; this phone has ${gb(free)}")
+        st.running -> Standing("blocked", "Available when the current download ends")
+        PhoneAdvisor.fit(m.bytes, ram) == PhoneAdvisor.Fit.TIGHT -> Standing("download", "Fits, but uses most of the free memory")
+        else -> Standing("download", null)
+    }
+}
+
+@Composable
+private fun ActionFor(app: LsbApp, m: LlmCatalog.LlmModel, s: Standing, use: (LlmCatalog.LlmModel) -> Unit) {
+    when (s.kind) {
+        "downloading" -> StopButton("llm_dl_${m.id}_stop") { app.llm.cancelInstall() }
+        "inuse" -> Tick("llm_inuse_${m.id}")
+        "use" -> FilledTonalButton(onClick = { use(m) }, modifier = Modifier.testTag("llm_use_${m.id}")) { Text("Use") }
+        "translator" -> {}
+        "blocked" -> OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.testTag("llm_download_${m.id}")) { Text("Download") }
+        else -> OutlinedButton(onClick = { app.llm.startDownload(m) }, modifier = Modifier.testTag("llm_download_${m.id}")) { Text("Download") }
+    }
+}
+
+// ---------------------------------------------------------------- screen 1: Models
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, String>, use: (LlmCatalog.LlmModel) -> Unit, onDetails: (Detail) -> Unit) {
+    val st = remember(tick) { app.llm.state }
+    val phone = remember(tick / 10) { phoneOf(app) }
+    val onPhone = remember(tick) { app.llm.installed() }
+    val answer = onPhone.filter { !it.translationOnly }
+    val selected = app.llm.selectedId
+    val leftovers = remember(tick / 10) { app.llm.leftovers() }
+    var removing by remember { mutableStateOf<LlmCatalog.LlmModel?>(null) }
+    var removingLeftovers by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp)) {
+        // The model in use: a drop-down of every answer model on the phone.
+        var open by remember { mutableStateOf(false) }
+        val current = LlmCatalog.byId(selected)?.takeIf { app.llm.isInstalled(it) && !it.translationOnly }
+        ExposedDropdownMenuBox(expanded = open, onExpandedChange = { if (answer.isNotEmpty()) open = it }) {
+            OutlinedTextField(value = current?.let { fullName(it) } ?: "None yet: add a model below", onValueChange = {}, readOnly = true,
+                label = { Text("Model in use") }, singleLine = true,
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+                modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag("llm_menu"))
+            ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                answer.forEach { m ->
+                    DropdownMenuItem(text = {
+                        Column { Text(fullName(m), style = MaterialTheme.typography.bodyLarge); Text(kindLine(m, app), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }, trailingIcon = { if (m.id == selected) Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                        onClick = { open = false; if (m.id != selected) use(m) }, modifier = Modifier.testTag("llm_item_${m.id}"))
+                }
+            }
+        }
+        loadState[selected]?.takeIf { it != "loading" && it != "ready" }?.let { Notice(it, error = true, modifier = Modifier.padding(top = 6.dp).testTag("llm_load_error_$selected")) }
+
+        // On this phone: every downloaded model, Hugging Face ones and the translators too.
+        val total = onPhone.sumOf { it.bytes } + leftovers.sumOf { it.length() }
+        Heading("On this phone", if (onPhone.isEmpty()) null else "${onPhone.size} models · ${gb(total)}", "models_storage")
+        Group {
+            if (onPhone.isEmpty() && leftovers.isEmpty()) Text("No model yet. Tap Add a model.", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp).testTag("llm_none"))
+            (answer.sortedByDescending { it.id == selected } + onPhone.filter { it.translationOnly }).forEachIndexed { i, m ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                val s = standing(app, m, st, phone.ramBytes, phone.freeStorageBytes)
+                ModelRowUi(fullName(m), kindLine(m, app), iconOf(m), tag = "llm_row_${m.id}", onClick = { onDetails(Detail.Model(m)) },
+                    selected = s.kind == "inuse", why = when {
+                        loadState[m.id] == "loading" -> "Loading…"
+                        !st.running && st.model == m.id && st.error != null -> "Last attempt failed: ${st.error}"
+                        else -> null
+                    },
+                    action = { ActionFor(app, m, s, use) },
+                    menu = { RowMenu(app, m, s, st.running, use, onDetails = { onDetails(Detail.Model(m)) }, onRemove = { removing = m }) })
+            }
+            if (leftovers.isNotEmpty()) {
+                if (onPhone.isNotEmpty()) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                ModelRowUi("Files no model uses", "${gb(leftovers.sumOf { it.length() })} · ${leftovers.size} files left by an earlier download", null, Icons.Filled.Delete,
+                    tag = "leftover_row", onClick = null, menu = {
+                        var menu by remember { mutableStateOf(false) }
+                        Box {
+                            IconButton(onClick = { menu = true }, modifier = Modifier.testTag("leftover_more")) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
+                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                                DropdownMenuItem(text = { Text("Remove", color = MaterialTheme.colorScheme.error) }, leadingIcon = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                                    enabled = !st.running, onClick = { menu = false; removingLeftovers = true }, modifier = Modifier.testTag("leftover_remove"))
+                            }
+                        }
+                    })
+            }
+        }
+
+        // The search models: one row, the same rules.
+        Heading("Search models")
+        Group {
+            val ms = app.models.state
+            val ok = app.models.textReady() && app.models.visualReady() && app.models.ocrReady()
+            val parts = listOf(app.models.textReady(), app.models.visualReady(), app.models.ocrReady()).count { it }
+            ModelRowUi("Text, picture and OCR search", "${gb(io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes)} · $parts of 3 on this phone",
+                null, Icons.Filled.Search, tag = "search_row", onClick = { onDetails(Detail.Search) },
+                progress = if (ms.running) ms.bytesDone to ms.bytesTotal else null, progressTag = "models_dl_progress",
+                why = if (!ms.running) ms.error?.let { "Last attempt failed: $it" } else null,
+                action = {
+                    when {
+                        ms.running -> StopButton("models_dl_stop") { app.models.cancelInstall() }
+                        ok -> Tick("search_ready")
+                        else -> OutlinedButton(onClick = { app.models.startDownload() }, modifier = Modifier.testTag("download_models")) { Text("Download") }
+                    }
+                })
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+    removing?.let { m ->
+        AlertDialog(onDismissRequest = { removing = null },
+            title = { Text("Remove ${fullName(m)}?") },
+            text = { Text("Its ${gb(m.bytes)} of files are deleted from this phone. You can download it again from Add a model.") },
+            confirmButton = { TextButton(onClick = { app.llm.remove(m); removing = null }, modifier = Modifier.testTag("remove_confirm"),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
+            dismissButton = { TextButton(onClick = { removing = null }, modifier = Modifier.testTag("remove_cancel")) { Text("Cancel") } },
+            modifier = Modifier.semantics { testTagsAsResourceId = true })
+    }
+    if (removingLeftovers) {
+        val files = app.llm.leftovers()
+        AlertDialog(onDismissRequest = { removingLeftovers = false },
+            title = { Text("Remove files no model uses?") },
+            text = { Text("${files.size} files, ${gb(files.sumOf { it.length() })}, are deleted from this phone: " + files.joinToString(", ") { it.name }) },
+            confirmButton = { TextButton(onClick = { app.llm.removeLeftovers(); removingLeftovers = false }, modifier = Modifier.testTag("remove_confirm"),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
+            dismissButton = { TextButton(onClick = { removingLeftovers = false }, modifier = Modifier.testTag("remove_cancel")) { Text("Cancel") } },
+            modifier = Modifier.semantics { testTagsAsResourceId = true })
+    }
+}
+
+@Composable
+private fun RowMenu(app: LsbApp, m: LlmCatalog.LlmModel, s: Standing, busy: Boolean, use: (LlmCatalog.LlmModel) -> Unit, onDetails: () -> Unit, onRemove: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { menu = true }, modifier = Modifier.testTag("llm_more_${m.id}")) {
+            Icon(Icons.Filled.MoreVert, contentDescription = "More for ${fullName(m)}", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            if (!m.translationOnly) DropdownMenuItem(text = { Text("Use") }, leadingIcon = { Icon(Icons.Filled.Check, null) }, enabled = s.kind == "use",
+                onClick = { menu = false; use(m) }, modifier = Modifier.testTag("llm_menu_use_${m.id}"))
+            DropdownMenuItem(text = { Text("Details") }, leadingIcon = { Icon(Icons.Filled.Info, null) }, onClick = { menu = false; onDetails() }, modifier = Modifier.testTag("llm_details_${m.id}"))
+            DropdownMenuItem(text = { Text("Remove", color = MaterialTheme.colorScheme.error) }, leadingIcon = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                enabled = !busy, onClick = { menu = false; onRemove() }, modifier = Modifier.testTag("llm_remove_${m.id}"))
+        }
+    }
+}
+
+/** The ⋮ at the top of Models: the switches and the places that were spread over the old cards. */
+@Composable
+private fun TopMenu(app: LsbApp, open: Boolean, onDismiss: () -> Unit, onPick: (String) -> Unit) {
+    var enabled by remember { mutableStateOf(app.llm.enabled) }
+    var describe by remember { mutableStateOf(app.llm.describePictures) }
+    DropdownMenu(expanded = open, onDismissRequest = onDismiss, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        DropdownMenuItem(text = { Text("Write answers") }, trailingIcon = { Checkbox(checked = enabled, onCheckedChange = null) },
+            onClick = { enabled = !enabled; app.llm.enabled = enabled }, modifier = Modifier.testTag("llm_enabled"))
+        DropdownMenuItem(text = {
+            Column {
+                Text("Describe pictures")
+                Text(describeLine(app), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("describe_status"))
+            }
+        }, trailingIcon = { Checkbox(checked = describe, onCheckedChange = null) },
+            onClick = { describe = !describe; app.llm.describePictures = describe }, modifier = Modifier.testTag("llm_describe"))
+        HorizontalDivider()
+        DropdownMenuItem(text = { Text("Import a file or folder") }, onClick = { onPick("import") }, modifier = Modifier.testTag("menu_import"))
+        DropdownMenuItem(text = { Text("Where models are kept") }, onClick = { onPick("where") }, modifier = Modifier.testTag("menu_where"))
+        DropdownMenuItem(text = { Text("Cloud models") }, onClick = { onPick("cloud") }, modifier = Modifier.testTag("menu_cloud"))
+    }
+}
+
+private fun describeLine(app: LsbApp): String {
+    val m = LlmCatalog.byId(app.llm.selectedId)
+    return when (app.llm.describeStatus()) {
+        "on" -> "On, with ${m?.let { fullName(it) } ?: "the model in use"}"
+        "off" -> "Off"
+        "selected model cannot see pictures" -> "The model in use cannot read pictures"
+        "model not installed" -> "No model in use yet"
+        "answer model switched off" -> "Off while Write answers is off"
+        else -> app.llm.describeStatus()
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ImportDialog(app: LsbApp, onDone: () -> Unit) {
+    var path by rememberSaveable { mutableStateOf(Environment.getExternalStorageDirectory().absolutePath + "/Download") }
+    val choices = remember { listOf<LlmCatalog.LlmModel?>(null) + LlmCatalog.models.filter { !app.llm.isInstalled(it) } }
+    var pick by remember { mutableStateOf(choices.getOrNull(1)) }
+    var open by remember { mutableStateOf(false) }
+    var problem by remember { mutableStateOf<String?>(null) }
+    AlertDialog(onDismissRequest = onDone, title = { Text("Import a file or folder") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+                    OutlinedTextField(value = pick?.let { fullName(it) } ?: "Search models", onValueChange = {}, readOnly = true, label = { Text("Model") }, singleLine = true,
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+                        modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable).fillMaxWidth().testTag("import_model"))
+                    ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                        choices.forEach { m -> DropdownMenuItem(text = { Text(m?.let { fullName(it) } ?: "Search models") }, onClick = { pick = m; open = false },
+                            modifier = Modifier.testTag("import_pick_${m?.id ?: "search"}")) }
+                    }
+                }
+                OutlinedTextField(value = path, onValueChange = { path = it }, label = { Text("File or folder") }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth().testTag("import_path"))
+                problem?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+            }
+        },
+        confirmButton = { TextButton(onClick = {
+            val ok = pick?.let { app.llm.startImport(it, File(path)) } ?: app.models.startImport(File(path))
+            if (ok) onDone() else problem = "Another download or import is running. Try again when it ends."
+        }, modifier = Modifier.testTag("import_go")) { Text("Import") } },
+        dismissButton = { TextButton(onClick = onDone) { Text("Cancel") } },
+        modifier = Modifier.semantics { testTagsAsResourceId = true })
+}
+
+@Composable
+private fun WhereDialog(app: LsbApp, onDone: () -> Unit) {
+    AlertDialog(onDismissRequest = onDone, title = { Text("Where models are kept") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Answer models and translators", style = MaterialTheme.typography.labelLarge)
+                Text(app.sharedModels("answer")?.absolutePath ?: "This app's private storage", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("where_answer"))
+                Text("Search models", style = MaterialTheme.typography.labelLarge)
+                Text(app.sharedModels("search")?.absolutePath ?: "This app's private storage", style = MaterialTheme.typography.bodyMedium)
+                if (app.sharedModels("answer") == null) Text("Allow All files access to keep them when the app is uninstalled.", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        },
+        confirmButton = { TextButton(onClick = onDone) { Text("Done") } }, modifier = Modifier.semantics { testTagsAsResourceId = true })
+}
+
+// ---------------------------------------------------------------- screen 2: Add a model
+
+@Composable
+private fun AddModelPage(app: LsbApp, tick: Int, repoId: String?, onRepo: (String?) -> Unit, onDetails: (Detail) -> Unit, use: (LlmCatalog.LlmModel) -> Unit) {
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    if (repoId != null) { RepoFiles(app, tick, repoId, onDetails, use); return }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp)) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            SegmentedButton(selected = tab == 0, onClick = { tab = 0 }, shape = SegmentedButtonDefaults.itemShape(0, 2), modifier = Modifier.testTag("tab_suggested")) { Text("Suggested") }
+            SegmentedButton(selected = tab == 1, onClick = { tab = 1 }, shape = SegmentedButtonDefaults.itemShape(1, 2), modifier = Modifier.testTag("tab_hf")) { Text("Hugging Face") }
+        }
+        Spacer(Modifier.height(10.dp))
+        if (tab == 0) Suggested(app, tick, onDetails, use) else HuggingFaceTab(app, onRepo)
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun Suggested(app: LsbApp, tick: Int, onDetails: (Detail) -> Unit, use: (LlmCatalog.LlmModel) -> Unit) {
+    val st = remember(tick) { app.llm.state }
+    val phone = remember(tick / 10) { phoneOf(app) }
+    val candidates = LlmCatalog.builtIn.filter { !it.translationOnly && it.bytes <= LIMIT_BYTES }
+    val advice = remember(tick / 10) { PhoneAdvisor.advise(phone, candidates) }
+    Text("This phone: ${String.format(Locale.US, "%.0f", phone.ramBytes / 1.073741824e9)} GB memory · ${gb(phone.freeStorageBytes)} free",
+        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 4.dp).testTag("advice_summary"))
+    Spacer(Modifier.height(8.dp))
+    val tags = listOfNotNull(advice.best?.let { it.model.id to "Best pick" }, advice.moreAccurate?.let { it.model.id to "More accurate" },
+        advice.faster?.let { it.model.id to "Faster" }).toMap()
+    val fits = { m: LlmCatalog.LlmModel -> PhoneAdvisor.fit(m.bytes, phone.ramBytes) != PhoneAdvisor.Fit.TOO_LARGE }
+    val ordered = tags.keys.mapNotNull { LlmCatalog.byId(it) } +
+        candidates.filter { it.id !in tags && fits(it) }.sortedBy { it.bytes } + candidates.filter { it.id !in tags && !fits(it) }.sortedBy { it.bytes }
+    var all by rememberSaveable { mutableStateOf(false) }
+    val shown = if (all) ordered else ordered.take(6)
+    Group {
+        shown.forEachIndexed { i, m ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+            val s = standing(app, m, st, phone.ramBytes, phone.freeStorageBytes)
+            ModelRowUi(fullName(m), kindLine(m, app), iconOf(m), tag = if (m.id == advice.best?.model?.id) "advice_best" else "sug_row_${m.id}",
+                onClick = { onDetails(Detail.Model(m)) }, label = tags[m.id],
+                why = s.why ?: if (s.kind == "use" || s.kind == "inuse") "On this phone" else null, whyTag = "llm_why_${m.id}",
+                progress = if (s.kind == "downloading") st.bytesDone to st.bytesTotal else null, progressTag = "llm_dl_${m.id}_progress",
+                action = { ActionFor(app, m, s, use) })
+        }
+        if (ordered.size > 6) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+            TextButton(onClick = { all = !all }, modifier = Modifier.fillMaxWidth().testTag("sug_more")) { Text(if (all) "Show fewer" else "Show ${ordered.size - 6} more") }
+        }
+    }
+    // The translators are models too; Translate uses the one chosen there.
+    Heading("Translators", "Used in Translate")
+    Group {
+        LlmCatalog.builtIn.filter { it.translationOnly }.forEachIndexed { i, m ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+            val s = standing(app, m, st, phone.ramBytes, phone.freeStorageBytes)
+            ModelRowUi(fullName(m), kindLine(m, app), iconOf(m), tag = "sug_row_${m.id}", onClick = { onDetails(Detail.Model(m)) },
+                why = s.why ?: if (s.kind == "translator") "On this phone" else null, whyTag = "llm_why_${m.id}",
+                progress = if (s.kind == "downloading") st.bytesDone to st.bytesTotal else null, progressTag = "llm_dl_${m.id}_progress",
+                action = { ActionFor(app, m, s, use) })
+        }
+    }
+}
+
+@Composable
+private fun HuggingFaceTab(app: LsbApp, onRepo: (String?) -> Unit) {
+    val scope = rememberCoroutineScope()
+    var q by rememberSaveable { mutableStateOf("") }
+    var hits by remember { mutableStateOf<List<HuggingFace.RepoHit>>(HfMemo.hits) }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val keyboard = LocalSoftwareKeyboardController.current
+    fun search() {
+        if (q.isBlank() || busy) return
+        keyboard?.hide()
+        HuggingFace.repoFrom(q)?.let { onRepo(it); return }
+        busy = true; error = null
+        scope.launch {
+            runCatching { withContext(Dispatchers.IO) { HfClient.search(q) } }
+                .onSuccess { hits = it; HfMemo.hits = it; if (it.isEmpty()) error = "No GGUF models found for \"$q\"." }
+                .onFailure { error = "Could not reach Hugging Face: " + (it.message ?: it.toString()) }
+            busy = false
+        }
+    }
+    OutlinedTextField(value = q, onValueChange = { q = it }, placeholder = { Text("Search, or owner/name") }, singleLine = true,
+        leadingIcon = { Icon(Icons.Filled.Search, null) },
+        trailingIcon = { if (q.isNotBlank()) IconButton(onClick = { search() }, enabled = !busy, modifier = Modifier.testTag("hf_search")) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, "Search") } },
+        shape = RoundedCornerShape(28.dp),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { search() }),
+        modifier = Modifier.fillMaxWidth().testTag("hf_query"))
+    val ram = app.llm.deviceRamBytes
+    val starters = remember(ram) {
+        LlmCatalog.builtIn.filter { !it.translationOnly && it.bytes <= LIMIT_BYTES && PhoneAdvisor.fit(it.bytes, ram) == PhoneAdvisor.Fit.FITS }.distinctBy { it.main.repo }.take(8)
+    }
+    if (starters.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 10.dp).horizontalScroll(rememberScrollState()).testTag("hf_starters"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        starters.forEach { m ->
+            androidx.compose.material3.SuggestionChip(onClick = { onRepo(m.main.repo) }, modifier = Modifier.testTag("hf_starter_${m.id}"),
+                label = { Text(shortName(m), maxLines = 1) })
+        }
+    }
+    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp))
+    error?.let { Notice(it, error = true, modifier = Modifier.padding(top = 10.dp)) }
+    if (hits.isNotEmpty()) {
+        Heading("Results", "Only what this app can run")
+        Group {
+            hits.forEachIndexed { i, h ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                val cannot = h.runnable == false || h.gated
+                ModelRowUi(h.id.replace("/", " / "), listOfNotNull("${h.downloads} downloads", h.params?.let { String.format(Locale.US, "%.1fB", it / 1e9) }).joinToString(" · "),
+                    null, Icons.Filled.Search, tag = "hf_hit_${h.id}", onClick = { onRepo(h.id) },
+                    why = when { h.gated -> "Needs a Hugging Face sign-in, which the app does not do"; h.runnable == false -> "${h.architecture} models do not run in this app yet"; else -> null },
+                    action = { if (!cannot) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) })
+            }
+        }
+    }
+    Text("Searching sends only your search words to Hugging Face.", style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 4.dp, top = 12.dp))
+}
+
+/** The last search's results, kept while the person looks at a repository and comes back. */
+private object HfMemo { var hits: List<HuggingFace.RepoHit> = emptyList() }
+
+@Composable
+private fun RepoFiles(app: LsbApp, tick: Int, repoId: String, onDetails: (Detail) -> Unit, use: (LlmCatalog.LlmModel) -> Unit) {
+    var repo by remember(repoId) { mutableStateOf<HuggingFace.RepoInfo?>(null) }
+    var files by remember(repoId) { mutableStateOf<HuggingFace.Files?>(null) }
+    var error by remember(repoId) { mutableStateOf<String?>(null) }
+    LaunchedEffect(repoId) {
+        runCatching { withContext(Dispatchers.IO) { HfClient.info(repoId).let { it to HfClient.files(it) } } }
+            .onSuccess { (i, f) -> repo = i; files = f }.onFailure { error = "Could not reach Hugging Face: " + (it.message ?: it.toString()) }
+    }
+    val st = remember(tick) { app.llm.state }
+    val phone = remember(tick / 10) { phoneOf(app) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp).testTag("hf_repo")) {
+        val r = repo; val f = files
+        if (r == null || f == null) {
+            error?.let { Notice(it, error = true) } ?: LinearProgressIndicator(Modifier.fillMaxWidth())
+            return@Column
+        }
+        val runs = r.architecture?.let { LlamaArchitectures.supports(it) }
+        Heading(r.id.replace("/", " / "), r.license?.let { "Licence: $it" })
+        val problem = when {
+            r.gated -> "This repository needs a Hugging Face sign-in to download, which the app does not do."
+            runs == false -> "${r.architecture} models do not run in this app yet."
+            f.choices.isEmpty() -> "No single-file GGUF model here." + if (f.split.isNotEmpty()) " Its files are split into parts, which the app does not download yet." else ""
+            else -> null
+        }
+        problem?.let { Notice(it, error = true, modifier = Modifier.padding(bottom = 8.dp)) }
+        if (f.choices.isNotEmpty()) Group {
+            f.choices.forEachIndexed { i, c ->
+                if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                HfFileRow(app, r, c, st, phone, runs, onDetails, use)
+            }
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+/** A Hugging Face file as a model row. A file that is a built-in model's file acts as that model. */
+@Composable
+private fun HfFileRow(app: LsbApp, r: HuggingFace.RepoInfo, c: HuggingFace.Choice, st: LlmManager.InstallState, phone: PhoneAdvisor.Phone,
+                      runs: Boolean?, onDetails: (Detail) -> Unit, use: (LlmCatalog.LlmModel) -> Unit) {
+    val hfId = HuggingFace.modelId(r.id, c.file.path)
+    val asModel: LlmCatalog.LlmModel? = app.llm.builtInWithSha(c.file.sha256) ?: LlmCatalog.byId(hfId)
+    val total = c.file.bytes + (c.projector?.bytes ?: 0)
+    val name = r.id.substringAfter('/').removeSuffix("-GGUF").removeSuffix("-gguf").removeSuffix("_GGUF") + (c.quant?.name?.let { " $it" } ?: "")
+    val sub = gb(total) + " · " + if (c.projector != null) "Reads pictures" else "Text only"
+    val tag = "hf_file_${c.file.path}"
+    if (asModel != null && (app.llm.isInstalled(asModel) || (st.running && st.model == asModel.id))) {
+        val s = standing(app, asModel, st, phone.ramBytes, phone.freeStorageBytes)
+        ModelRowUi(name, sub, if (c.projector != null) R.drawable.ic_image else R.drawable.ic_text_lines, tag = tag,
+            onClick = { onDetails(Detail.HfFile(r, c)) },
+            why = if (s.kind == "downloading") null else "On this phone",
+            progress = if (s.kind == "downloading") st.bytesDone to st.bytesTotal else null, progressTag = "hf_dl_progress",
+            action = {
+                when (s.kind) {
+                    "downloading" -> StopButton("hf_dl_stop") { app.llm.cancelInstall() }
+                    "inuse" -> Tick("hf_inuse_${c.file.path}")
+                    "translator" -> {}
+                    else -> FilledTonalButton(onClick = { use(asModel) }, modifier = Modifier.testTag("hf_use_${c.file.path}")) { Text("Use") }
+                }
+            })
+        return
+    }
+    val fit = PhoneAdvisor.fit(total, phone.ramBytes)
+    val why = when {
+        r.gated -> "Needs a Hugging Face sign-in, which the app does not do"
+        runs == false -> "This kind of model does not run in this app yet"
+        c.file.sha256 == null -> "Hugging Face gives no checksum for this file, so it cannot be checked"
+        total > LIMIT_BYTES -> "Over 4 GB"
+        fit == PhoneAdvisor.Fit.TOO_LARGE -> "Needs about ${gb(PhoneAdvisor.memoryNeed(total))} of memory; this phone can give about ${gb(PhoneAdvisor.budget(phone.ramBytes))}"
+        st.running -> "Available when the current download ends"
+        fit == PhoneAdvisor.Fit.TIGHT -> "Fits, but uses most of the free memory"
+        else -> null
+    }
+    val can = !r.gated && runs != false && c.file.sha256 != null && total <= LIMIT_BYTES && fit != PhoneAdvisor.Fit.TOO_LARGE && !st.running
+    ModelRowUi(name, sub, if (c.projector != null) R.drawable.ic_image else R.drawable.ic_text_lines, tag = tag,
+        onClick = { onDetails(Detail.HfFile(r, c)) }, why = why, whyTag = "hf_why_${c.file.path}",
+        action = {
+            OutlinedButton(onClick = { startHf(app, r, c) }, enabled = can, modifier = Modifier.testTag("hf_add_${c.file.path}")) { Text("Download") }
+        })
+}
+
+private fun startHf(app: LsbApp, r: HuggingFace.RepoInfo, c: HuggingFace.Choice): Boolean =
+    runCatching { HuggingFace.toModel(r, c) }.getOrNull()?.let { app.llm.addFromHuggingFace(it) } ?: false
+
+// ---------------------------------------------------------------- the Details panel
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DetailsSheet(app: LsbApp, tick: Int, d: Detail, loadState: Map<String, String>, use: (LlmCatalog.LlmModel) -> Unit, onDismiss: () -> Unit) {
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val st = remember(tick) { app.llm.state }
+    val phone = remember(tick / 10) { phoneOf(app) }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp).testTag("details_sheet")) {
+            @Composable fun kv(k: String, v: String, tag: String? = null) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).let { m -> tag?.let { m.testTag(it) } ?: m }) {
+                    Text(k, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.42f))
+                    Text(v, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(0.58f))
+                }
+            }
+            @Composable fun para(k: String, v: String) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+                Column(Modifier.padding(vertical = 12.dp)) {
+                    Text(k, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(4.dp)); Text(v, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            val advice = remember { PhoneAdvisor.advise(phone) }
+            var sizes by remember { mutableStateOf(false) }
+            when (d) {
+                is Detail.Search -> {
+                    Text("Search models", style = MaterialTheme.typography.headlineSmall)
+                    Text("Needed for search; they run on this phone", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    kv("Text (all-MiniLM-L6-v2)", if (app.models.textReady()) "On this phone" else "Not downloaded", "model_text")
+                    kv("Pictures (CLIP ViT-B/32)", if (app.models.visualReady()) "On this phone" else "Not downloaded", "model_visual")
+                    kv("Text in pictures (PP-OCRv5)", if (app.models.ocrReady()) "On this phone" else "Not downloaded", "model_ocr")
+                    kv("Download", gb(io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes) + ", checked against pinned SHA-256 checksums")
+                    val ok = app.models.textReady() && app.models.visualReady() && app.models.ocrReady()
+                    if (!ok) {
+                        Spacer(Modifier.height(12.dp))
+                        if (app.models.state.running) OutlinedButton(onClick = { app.models.cancelInstall() }, modifier = Modifier.fillMaxWidth().testTag("details_action")) { Text("Stop") }
+                        else Button(onClick = { app.models.startDownload() }, modifier = Modifier.fillMaxWidth().height(48.dp).testTag("details_action")) { Text("Download") }
+                    }
+                }
+                is Detail.Model -> {
+                    val m = d.m
+                    Text(fullName(m), style = MaterialTheme.typography.headlineSmall)
+                    Text(if (m.fromHuggingFace) m.main.repo + " · Hugging Face" else m.family + " · " + m.main.repo, style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    kv("Download", gb(m.bytes))
+                    kv("Memory it needs", "About ${gb(PhoneAdvisor.memoryNeed(m.bytes))} · " + fitWord(PhoneAdvisor.fit(m.bytes, phone.ramBytes)), "details_fit")
+                    kv("Reads pictures", m.projector?.let { "Yes, with ${it.file} (${gb(it.bytes)})" } ?: if (m.translationOnly) "No; translates" else "No")
+                    kv("Licence", m.license)
+                    Quant.of(m.main.file)?.let { para("What ${it.name} means", it.plain.substringAfter(": ")) }
+                    if (m.note.isNotBlank()) para("About it", m.note)
+                    val s = standing(app, m, st, phone.ramBytes, phone.freeStorageBytes)
+                    Spacer(Modifier.height(16.dp))
+                    DetailsButton(app, m, s, use, onDismiss)
+                    s.why?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp)) }
+                }
+                is Detail.HfFile -> {
+                    val r = d.repo; val c = d.choice
+                    val total = c.file.bytes + (c.projector?.bytes ?: 0)
+                    val builtIn = app.llm.builtInWithSha(c.file.sha256)
+                    Text(r.id.substringAfter('/').removeSuffix("-GGUF").removeSuffix("-gguf") + (c.quant?.name?.let { " $it" } ?: ""), style = MaterialTheme.typography.headlineSmall)
+                    Text(r.id + " · Hugging Face", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    kv("Download", gb(total))
+                    kv("Memory it needs", "About ${gb(PhoneAdvisor.memoryNeed(total))} · " + fitWord(PhoneAdvisor.fit(total, phone.ramBytes)), "details_fit")
+                    kv("Reads pictures", c.projector?.let { "Yes, with ${it.path} (${gb(it.bytes)})" } ?: "No")
+                    kv("Licence", r.license ?: "See the model page")
+                    kv("Downloads", r.downloads.toString())
+                    c.quant?.let { para("What ${it.name} means", it.plain.substringAfter(": ")) }
+                    builtIn?.let { para("Same file as", "${fullName(it)}, a suggested model. Downloading it here gets that model, with its own picture-reading file.") }
+                    Spacer(Modifier.height(16.dp))
+                    val asModel = builtIn ?: LlmCatalog.byId(HuggingFace.modelId(r.id, c.file.path))
+                    if (asModel != null && (app.llm.isInstalled(asModel) || (st.running && st.model == asModel.id))) {
+                        DetailsButton(app, asModel, standing(app, asModel, st, phone.ramBytes, phone.freeStorageBytes), use, onDismiss)
+                    } else {
+                        val can = !r.gated && c.file.sha256 != null && total <= LIMIT_BYTES && PhoneAdvisor.fit(total, phone.ramBytes) != PhoneAdvisor.Fit.TOO_LARGE && !st.running
+                        Button(onClick = { startHf(app, r, c); onDismiss() }, enabled = can, modifier = Modifier.fillMaxWidth().height(48.dp).testTag("details_action")) { Text("Download") }
+                    }
+                }
+            }
+            TextButton(onClick = { sizes = !sizes }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("details_sizes")) { Text(if (sizes) "Hide" else "What do model sizes mean?") }
+            if (sizes) {
+                Text(advice.sizes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(6.dp))
+                Text(advice.quantization, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                advice.measured?.let { Spacer(Modifier.height(6.dp)); Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+            if (d !is Detail.Search) Text("Searching Hugging Face sends only your search words; a download fetches the file from Hugging Face and checks its SHA-256.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+        }
+    }
+}
+
+private fun fitWord(f: PhoneAdvisor.Fit) = when (f) {
+    PhoneAdvisor.Fit.FITS -> "Fits this phone"
+    PhoneAdvisor.Fit.TIGHT -> "Fits, uses most free memory"
+    PhoneAdvisor.Fit.TOO_LARGE -> "Too large for this phone"
+}
+
+@Composable
+private fun DetailsButton(app: LsbApp, m: LlmCatalog.LlmModel, s: Standing, use: (LlmCatalog.LlmModel) -> Unit, onDismiss: () -> Unit) {
+    val mod = Modifier.fillMaxWidth().height(48.dp).testTag("details_action")
+    when (s.kind) {
+        "downloading" -> OutlinedButton(onClick = { app.llm.cancelInstall() }, modifier = mod, colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Stop") }
+        "inuse" -> OutlinedButton(onClick = {}, enabled = false, modifier = mod) { Text("In use") }
+        "translator" -> OutlinedButton(onClick = {}, enabled = false, modifier = mod) { Text(if (m.id == app.llm.translatorId) "Used in Translate" else "Choose it in Translate") }
+        "use" -> Button(onClick = { use(m); onDismiss() }, modifier = mod) { Text("Use") }
+        "blocked" -> Button(onClick = {}, enabled = false, modifier = mod) { Text("Download") }
+        else -> Button(onClick = { app.llm.startDownload(m); onDismiss() }, modifier = mod) { Text("Download") }
+    }
+}
