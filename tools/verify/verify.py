@@ -2040,7 +2040,9 @@ def main():
         time.sleep(15)
         try:
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
-            # 1. The Hugging Face file downloads as the built-in model and is then on the phone.
+            # 1. The Hugging Face file downloads as the built-in model and is then on the phone; the model in use stays
+            #    as it was (the tester, Dec 25: "No, I'll pick myself").
+            sel_before = api("GET", "/llm")[1].get("selected")
             st, r = api("POST", "/hf/add", {"repo": REPO, "file": FILE}, timeout=300)
             out["hf_add_status"] = st; out["hf_add_model"] = r.get("model") if isinstance(r, dict) else r
             for _ in range(900):
@@ -2051,6 +2053,7 @@ def main():
             on = {m["id"] for m in l["models"] if m.get("installed")}
             out["hf_file_is_builtin"] = out["hf_add_model"] == BUILT and BUILT in on and not any(m.startswith("hf:") and FILE in m for m in on)
             out["install_end"] = {k: l.get("install", {}).get(k) for k in ("phase", "error")}
+            out["no_auto_switch"] = l.get("selected") == sel_before or sel_before == BUILT
             # 2. Files left by v0.3.2 show and are removed after asking.
             leftover = "/sdcard/LocalSecondBrain/models/answer/hf__LiquidAI__LFM3-VL-2B-GGUF__LFM3-VL-2B-Q4_K_M.gguf"
             sh(f"dd if=/dev/zero of={leftover} bs=1048576 count=8", check=False)
@@ -2104,9 +2107,9 @@ def main():
         finally:
             sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
         metrics["models_pages"] = out
-        keys = ["hf_file_is_builtin", "leftover_listed", "leftover_row", "leftover_asks", "leftover_removed", "dropdown_lists_phone_models", "dropdown_below_field",
+        keys = ["hf_file_is_builtin", "no_auto_switch", "leftover_listed", "leftover_row", "leftover_asks", "leftover_removed", "dropdown_lists_phone_models", "dropdown_below_field",
                 "switched", "row_menu", "remove_asks", "kept_after_cancel", "details", "suggested", "hf_file_shows_use", "hf_file_no_download"]
-        record("V56", "The Models pages as drawn (v0.3.3): the Hugging Face LFM3-VL 2B Q4_K_M file downloads as the built-in model and shows as on the phone; "
+        record("V56", "The Models pages as drawn (v0.3.3): the Hugging Face LFM3-VL 2B Q4_K_M file downloads as the built-in model and shows as on the phone, and the model in use stays as it was; "
                "files left by v0.3.2 show and are removed after asking; the model in use is switched from the drop-down; Remove asks first; Details opens from a row; Add a model has Suggested and Hugging Face",
                "every part as drawn, and the Hugging Face file shows Use, not Download, once on the phone",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; hf add {out.get('hf_add_status')} {out.get('hf_add_model')}; install end {out.get('install_end')}",

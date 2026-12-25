@@ -303,10 +303,14 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
                     base += f.bytes
                     state = state.copy(bytesDone = base)
                 }
-                // The model just installed is the one to use (first phone test of v0.1.1: Qwen3.5 4B was installed but the old model stayed selected).
-                // A translation model becomes the translator instead.
+                // The person picks the model in use (v0.3.3, the tester, Dec 25: "No, I'll pick myself", replacing his v0.1.1 ask that
+                // a new download be used at once). A download changes it only when no answer model was in use, so the first one works.
+                // A translation model becomes the translator, as before.
                 if (m.translationOnly) prefs.edit().putString("translator", m.id).apply()
-                else if (prefs.getString("selected", null) != m.id) { prefs.edit().putString("selected", m.id).apply(); unload() }
+                else {
+                    val cur = prefs.getString("selected", null)?.let { LlmCatalog.byId(it) }
+                    if (cur == null || cur.translationOnly || !isInstalled(cur)) { prefs.edit().putString("selected", m.id).apply(); unload() }
+                }
                 state = state.copy(running = false, phase = "done", bytesDone = m.bytes, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
                 if (cancel) {
