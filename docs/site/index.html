@@ -137,7 +137,7 @@ code{font:600 .95em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgro
 .final h2{margin-top:0}.final .sub{margin:0 auto 1.6rem;max-width:32em}
 footer{padding:40px 0 56px;color:var(--dim);font-size:1rem;border-top:1px solid var(--line);margin-top:30px}
 footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-bottom:12px}footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:.6rem 0}footer a:hover{color:var(--ink)}
-.reals{display:grid;gap:18px}@media(min-width:760px){.reals{grid-template-columns:1fr 1fr}}
+.reals{display:grid;gap:18px}@media(min-width:760px){.reals{grid-template-columns:1fr 1fr}.reals .real:nth-child(3){grid-column:1/-1}}@media(min-width:1040px){.reals{grid-template-columns:repeat(3,1fr)}.reals .real:nth-child(3){grid-column:auto}}
 .real{margin:0;padding:26px 22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
 .real img{height:auto}.real figcaption{margin-top:20px}.real figcaption h3{font-size:1.4rem;margin-top:.5em}.real figcaption p{color:var(--muted);font-size:1.125rem;line-height:1.6;max-width:26em;margin:0 auto}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.js .reveal.in{opacity:1;transform:none}
@@ -215,10 +215,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-bottom:12px}foote
 </div></section>
 
 <section id="real"><div class="wrap">
-  <div class="head"><span class="kicker">Real phone screenshots</span><h2>See the app before you install it.</h2><p class="sub">Two screens taken on a Samsung Galaxy S26 running version 0.3.3. Only the phone's own status and navigation bars are cropped off.</p></div>
+  <div class="head"><span class="kicker">Real phone screenshots</span><h2>See the app before you install it.</h2><p class="sub">Three screens taken on a Samsung Galaxy S26 running version 0.3.3. Only the phone's own status and navigation bars are cropped off.</p></div>
   <div class="reals">
     <figure class="real reveal"><div class="phone small"><img src="img/s26-setup.jpg" width="720" height="1400" loading="lazy" alt="Setup screen on a Samsung Galaxy S26: Models shows Qwen3.5 4B Q4_K_M in use with 2 models on the phone, then Voice (optional), Local REST API on at http://127.0.0.1:8080, and Privacy, which says files are only read and nothing leaves the phone. Tabs at the bottom: Ask, Chat, Folders, Compare, Setup."></div><figcaption><span class="tag">Samsung Galaxy S26 · v0.3.3</span><h3>Setup</h3><p>The model in use and how many are on the phone. Below it, voice, the local REST API and privacy, each folding open when you tap it.</p></figcaption></figure>
     <figure class="real reveal"><div class="phone small"><img src="img/s26-chat.jpg" width="720" height="1400" loading="lazy" alt="Chat screen on a Samsung Galaxy S26: Chat and Translate tabs at the top, an answer from the model, and a message bar with a paper clip to attach a picture or document and a microphone for voice input."></div><figcaption><span class="tag">Samsung Galaxy S26 · v0.3.3</span><h3>Chat</h3><p>Chat with the model on your phone. Attach a picture or a document with the paper clip, speak with the microphone, or switch to Translate at the top.</p></figcaption></figure>
+    <figure class="real reveal"><div class="phone small"><img src="img/s26-cloud-models.jpg" width="720" height="1397" loading="lazy" alt="Cloud models screen on a Samsung Galaxy S26: it explains that a model on NVIDIA's or OpenRouter's servers can write the answers in Ask and Chat, while pictures, translation, OCR, voice and indexing stay on the phone. Below are a switch to write answers with a cloud model, NVIDIA and OpenRouter buttons, a box for your own API key and a Save key button."></div><figcaption><span class="tag">Samsung Galaxy S26 · v0.3.3</span><h3>Cloud models (optional)</h3><p>Pick NVIDIA or OpenRouter, paste your own key, and turn cloud answers on. Pictures, OCR, translation, voice and indexing stay on the phone. Tested on this Galaxy S26.</p></figcaption></figure>
   </div>
 </div></section>
 
