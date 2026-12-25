@@ -102,11 +102,13 @@ tap(ui(), "tab_hf"); time.sleep(1.5); shot("04_add_hugging_face")
 
 # 2. Two models: Qwen2.5 0.5B (built in), then the Hugging Face LFM3-VL 2B Q4_K_M file, shown while it downloads.
 say("download qwen2.5-0.5b", api("POST", "/llm/download", {"model": "qwen2.5-0.5b-instruct-q4_k_m"}))
-wait_install()
+say("after qwen:", (wait_install() or {}).get("install"))
 say("hf add", api("POST", "/hf/add", {"repo": "LiquidAI/LFM3-VL-2B-GGUF", "file": "LFM3-VL-2B-Q4_K_M.gguf"}))
 time.sleep(8)
-open_models(); tap(ui(), "add_model"); time.sleep(2); shot("05_add_suggested_downloading")
+# The app stays open (stopping it would stop the download): back to Suggested on the page already open.
+tap(ui(), "tab_suggested"); time.sleep(2); shot("05_add_suggested_downloading")
 l = wait_install()
+say("install end:", (l or {}).get("install"))
 say("installed:", [m["id"] for m in (l or {}).get("models", []) if m.get("installed")])
 # A file left by v0.3.2's broken download, as on the tester's phone.
 sh("dd if=/dev/zero of=/sdcard/LocalSecondBrain/models/answer/hf__LiquidAI__LFM3-VL-2B-GGUF__LFM3-VL-2B-Q4_K_M.gguf bs=1048576 count=8")

@@ -128,7 +128,7 @@ private fun gb(b: Long) = if (b < 1_000_000_000L) String.format(Locale.US, "%.0f
 
 /** A model's full name with its quantization, as the tester asked ("you need to know what level of quantization"). */
 internal fun fullName(m: LlmCatalog.LlmModel): String {
-    val base = shortName(m)
+    val base = shortName(m).replace(" Instruct", "")
     val q = Quant.of(m.main.file)?.name
     return if (q == null || base.uppercase().contains(q.uppercase())) base else "$base $q"
 }
@@ -264,7 +264,8 @@ private fun ModelRowUi(name: String, sub: String, icon: Int?, vector: ImageVecto
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             label?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.tertiary) }
-            Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // Two lines at most, so the quantization at the end of a name is never cut off.
+            Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (progress != null) {
                 val (done, total) = progress
                 val frac = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
@@ -380,7 +381,7 @@ private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, Str
 
         // On this phone: every downloaded model, Hugging Face ones and the translators too.
         val total = onPhone.sumOf { it.bytes } + leftovers.sumOf { it.length() }
-        Heading("On this phone", if (onPhone.isEmpty()) null else "${onPhone.size} models · ${gb(total)}", "models_storage")
+        Heading("On this phone", if (onPhone.isEmpty()) null else "${onPhone.size} " + (if (onPhone.size == 1) "model" else "models") + " · ${gb(total)}", "models_storage")
         Group {
             if (onPhone.isEmpty() && leftovers.isEmpty()) Text("No model yet. Tap Add a model.", style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp).testTag("llm_none"))
@@ -398,7 +399,7 @@ private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, Str
             }
             if (leftovers.isNotEmpty()) {
                 if (onPhone.isNotEmpty()) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-                ModelRowUi("Files no model uses", "${gb(leftovers.sumOf { it.length() })} · ${leftovers.size} files left by an earlier download", null, Icons.Filled.Delete,
+                ModelRowUi("Files no model uses", "${gb(leftovers.sumOf { it.length() })} · " + (if (leftovers.size == 1) "1 file" else "${leftovers.size} files") + " left by an earlier download", null, Icons.Filled.Delete,
                     tag = "leftover_row", onClick = null, menu = {
                         var menu by remember { mutableStateOf(false) }
                         Box {
@@ -418,7 +419,7 @@ private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, Str
             val ms = app.models.state
             val ok = app.models.textReady() && app.models.visualReady() && app.models.ocrReady()
             val parts = listOf(app.models.textReady(), app.models.visualReady(), app.models.ocrReady()).count { it }
-            ModelRowUi("Text, picture and OCR search", "${gb(io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes)} · $parts of 3 on this phone",
+            ModelRowUi("Text, picture and OCR", "${gb(io.github.jalam1001.lsb.inference.ModelCatalog.totalBytes)} · $parts of 3 on this phone",
                 null, Icons.Filled.Search, tag = "search_row", onClick = { onDetails(Detail.Search) },
                 progress = if (ms.running) ms.bytesDone to ms.bytesTotal else null, progressTag = "models_dl_progress",
                 why = if (!ms.running) ms.error?.let { "Last attempt failed: $it" } else null,
@@ -445,7 +446,7 @@ private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, Str
         val files = app.llm.leftovers()
         AlertDialog(onDismissRequest = { removingLeftovers = false },
             title = { Text("Remove files no model uses?") },
-            text = { Text("${files.size} files, ${gb(files.sumOf { it.length() })}, are deleted from this phone: " + files.joinToString(", ") { it.name }) },
+            text = { Text((if (files.size == 1) "1 file, ${gb(files.sumOf { it.length() })}, is" else "${files.size} files, ${gb(files.sumOf { it.length() })}, are") + " deleted from this phone: " + files.joinToString(", ") { it.name }) },
             confirmButton = { TextButton(onClick = { app.llm.removeLeftovers(); removingLeftovers = false }, modifier = Modifier.testTag("remove_confirm"),
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
             dismissButton = { TextButton(onClick = { removingLeftovers = false }, modifier = Modifier.testTag("remove_cancel")) { Text("Cancel") } },
