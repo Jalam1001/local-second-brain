@@ -586,7 +586,8 @@ private fun Suggested(app: LsbApp, tick: Int, onDetails: (Detail) -> Unit, use: 
     val ordered = tags.keys.mapNotNull { LlmCatalog.byId(it) } +
         candidates.filter { it.id !in tags && fits(it) }.sortedBy { it.bytes } + candidates.filter { it.id !in tags && !fits(it) }.sortedBy { it.bytes }
     var all by rememberSaveable { mutableStateOf(false) }
-    val shown = if (all) ordered else ordered.take(6)
+    // A model that is downloading stays in view with its bar and Stop, also when it was started from the longer list.
+    val shown = if (all) ordered else ordered.take(6) + ordered.drop(6).filter { st.running && st.model == it.id }
     Group {
         shown.forEachIndexed { i, m ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
@@ -597,9 +598,9 @@ private fun Suggested(app: LsbApp, tick: Int, onDetails: (Detail) -> Unit, use: 
                 progress = if (s.kind == "downloading") st.bytesDone to st.bytesTotal else null, progressTag = "llm_dl_${m.id}_progress",
                 action = { ActionFor(app, m, s, use) })
         }
-        if (ordered.size > 6) {
+        if (ordered.size > 6 && (all || ordered.size > shown.size)) {
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-            TextButton(onClick = { all = !all }, modifier = Modifier.fillMaxWidth().testTag("sug_more")) { Text(if (all) "Show fewer" else "Show ${ordered.size - 6} more") }
+            TextButton(onClick = { all = !all }, modifier = Modifier.fillMaxWidth().testTag("sug_more")) { Text(if (all) "Show fewer" else "Show ${ordered.size - shown.size} more") }
         }
     }
     // The translators are models too; Translate uses the one chosen there.

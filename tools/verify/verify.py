@@ -107,7 +107,17 @@ def ui_dump():
     return xml
 
 
+def hide_keyboard():
+    """Closes the on-screen keyboard with Back when it is up (Escape left Gboard open, run 51732112853). True when it was up."""
+    d = sh("dumpsys input_method", check=False) or ""
+    if "mInputShown=true" in d or "isInputViewShown=true" in d:
+        sh("input keyevent 4", check=False); time.sleep(1)
+        return True
+    return False
+
+
 def tap_id(xml, rid):
+    if rid.startswith("tab_") and hide_keyboard(): xml = ui_dump()   # the keyboard covers the tab bar
     if rid.startswith("tab_") and f'resource-id="{rid}"' not in xml and 'resource-id="models_page_' in xml:
         # The Models pages (v0.3.3) cover the tabs; back closes them.
         for _ in range(4):
@@ -154,8 +164,7 @@ def open_models(area):
         for _ in range(4):
             if 'resource-id="setup_models"' in xml: break
             # The keyboard can cover the tab bar (V53 left Chat with its keyboard up, run 51707808896): close it first.
-            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""):
-                sh("input keyevent 111", check=False); time.sleep(1); xml = ui_dump()
+            if hide_keyboard(): xml = ui_dump()
             if 'resource-id="tab_setup"' in xml: tap_id(xml, "tab_setup"); time.sleep(1.5)
             for _ in range(8): sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
             time.sleep(1); xml = ui_dump()
