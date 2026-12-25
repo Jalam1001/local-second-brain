@@ -14,8 +14,13 @@ jobs:
           mkdir -p /tmp/pub/mockup
           for f in tools/mockup/*.html; do
             n=$(basename "$f" .html)
+            case "$n" in
+              *_desktop) size=1280,9000; scale=1 ;;
+              *_phone) size=412,16000; scale=2 ;;
+              *) size=412,8920; scale=2.625 ;;
+            esac
             google-chrome --headless=new --no-sandbox --hide-scrollbars --virtual-time-budget=8000 \
-              --force-device-scale-factor=2.625 --window-size=412,8920 \
+              --force-device-scale-factor=$scale --window-size=$size \
               --screenshot="/tmp/pub/mockup/$n.png" "file://$PWD/$f"
           done
           ls -l /tmp/pub/mockup
