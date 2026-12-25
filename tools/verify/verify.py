@@ -2144,6 +2144,61 @@ def main():
                all(out.get(k) is True or (k == "switched" and out.get(k)) for k in keys), ev)
     check("V56", "Models pages as drawn", "every part works", v56)
 
+    # ---------------------------------------------------------------- V57 Translate under a chat answer, ideas under the bar (v0.3.3)
+    def v57():
+        """The tester's drawings of Dec 25: a Translate icon under each answer, the translation below the answer with its own icons,
+        and the chat ideas under the message bar."""
+        out, ev = {}, []
+        def bounds(xml, rid):
+            m = re.search(r'resource-id="' + re.escape(rid) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml) or \
+                re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return tuple(map(int, m.groups())) if m else None
+        def open_chat():
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+            tap_id(wait_ui("tab_chat", 60), "tab_chat"); time.sleep(1)
+            x = ui_dump()
+            if 'resource-id="mode_chat"' in x: tap_id(x, "mode_chat"); time.sleep(1)
+            hide_keyboard(); time.sleep(1); return ui_dump()
+        api("POST", "/chat/reset")
+        xml = open_chat(); ev.append(shot("57_ideas_under_bar"))
+        bi, bc = bounds(xml, "chat_ideas"), bounds(xml, "chat_input")
+        out["ideas_under_bar"] = bool(bi and bc and bi[1] >= bc[3] - 4)
+        st, a = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 80}, timeout=1800)
+        out["answered"] = st == 200 and bool(a.get("reply"))
+        xml = open_chat()
+        out["no_ideas_after_answer"] = 'resource-id="chat_ideas"' not in xml
+        xml = seek("chat_translate_0", 4); tap_id(xml, "chat_translate_0"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("57_languages"))
+        out["language_menu"] = 'resource-id="chat_tr_lang_es"' in xml
+        tap_id(xml, "chat_tr_lang_es")
+        end = time.time() + 900
+        while time.time() < end:
+            xml = ui_dump()
+            if 'resource-id="chat_tr_text_0"' in xml and 'resource-id="chat_tr_progress_0"' not in xml: break
+            time.sleep(4)
+        xml = seek("chat_tr_share_0", 4); ev.append(shot("57_translation"))
+        out["translation_shown"] = 'resource-id="chat_tr_text_0"' in xml
+        m = re.search(r'text="(Translation[^"]*)"', xml); out["label"] = m.group(1) if m else None
+        out["label_spanish"] = bool(out["label"] and "Spanish" in out["label"])
+        out["answer_kept"] = 'resource-id="chat_reply_0"' in xml or 'resource-id="chat_reply_0"' in seek("chat_reply_0", 3)
+        out["icons"] = all(f'resource-id="chat_tr_{k}_0"' in xml for k in ("copy", "speak", "share"))
+        st, t = api("POST", "/chat/translate", {"to": "fr"}, timeout=1800)
+        out["api_translate"] = st == 200 and bool(t.get("text")) and t.get("answer_kept") is True
+        xml = open_chat(); xml = seek("chat_translate_0", 4); tap_id(xml, "chat_translate_0"); time.sleep(1.5); xml = ui_dump()
+        out["last_used_on_top"] = "last used" in xml and 'resource-id="chat_tr_lang_fr"' in xml
+        sh("input keyevent 4", check=False); time.sleep(1)
+        shot_file = "Pictures/Screenshots/Screenshot_20240409_183015.png"
+        api("POST", "/chat/read", {"path": f"{DEV_ROOT}/{shot_file}", "new": True}, timeout=600)
+        xml = open_chat(); ev.append(shot("57_ocr_ideas_under_bar"))
+        bi, bc = bounds(xml, "chat_ideas"), bounds(xml, "chat_input")
+        out["ocr_ideas_under_bar"] = bool(bi and bc and bi[1] >= bc[3] - 4 and "Summarise this text" in xml)
+        api("POST", "/chat/reset")
+        keys = ["ideas_under_bar", "answered", "no_ideas_after_answer", "language_menu", "translation_shown", "label_spanish", "answer_kept", "icons",
+                "api_translate", "last_used_on_top", "ocr_ideas_under_bar"]
+        record("V57", "Translate under a chat answer and the chat ideas under the message bar (v0.3.3, the tester's drawings of Dec 25)",
+               "Translate icon under the answer, language list with the last one on top, the translation below the answer, which stays, with Copy, Read aloud and Share; ideas in one row under the bar, also after OCR",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; label {out.get('label')!r}", all(out.get(k) for k in keys), ev)
+    check("V57", "Translate under a chat answer, ideas under the bar", "works as drawn", v57)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.
