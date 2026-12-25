@@ -6,6 +6,28 @@ A personal, offline search and question-answering app for Android: a knowledge b
 
 Status: v0.3.3 (2026-12-25): optional cloud answer models with your own NVIDIA or OpenRouter key, kept encrypted with Android Keystore (answers on the phone stay the default); rebuilt Models pages with a drop-down for the model in use; Translate under a chat answer; chat ideas under the message bar; and a readable REST API page in a browser at http://127.0.0.1:8080. It builds on v0.3.2 (voice in and out), v0.3.1 (OCR in the chat) and v0.3.0 (Chat, the translator, Hugging Face models). v0.3.3 passed all 58 emulator checks and the update check from v0.3.2, and was tested by hand on a Galaxy S26; see [verification/REPORT.md](verification/REPORT.md), [verification/REAL-DEVICE.md](verification/REAL-DEVICE.md), [CHANGELOG.md](CHANGELOG.md) and [benchmarks](docs/benchmarks.md). Requirements are in [docs/PRD.md](docs/PRD.md).
 
+## Why this app
+
+**Fully multimodal, on your phone.** Local Second Brain works with text, pictures and voice, all offline once the models are downloaded. It finds photos by what they show. It answers questions about a picture with a model that can see. It reads text in pictures and scanned pages (OCR), and it translates. It writes down what you say with Whisper and reads answers aloud. Apps that run AI on a phone usually do one piece of this; this one puts it all in one app, with search over your own files and a local API for your other apps.
+
+**Your choice of model, checked against your phone.** Pick the small language model that suits you, from four places: the app's suggested list (Qwen, Liquid AI, OpenBMB, Tencent, IBM, Mistral and others), a search of Hugging Face, a model file already on your phone, or a cloud model with your own NVIDIA or OpenRouter key. The app reads your phone's memory and free storage and marks each model as fitting, a squeeze, or too large, so you know before you download. Nothing over 4 GB is suggested.
+
+## Features
+
+1. **Choose your own small language model:** One Models page shows the model in use in a drop-down, and everything on the phone with its size and quantization, with Remove. Add a model offers the app's suggested list or a search of Hugging Face; Import takes a model file already on the phone; cloud models work with your own NVIDIA or OpenRouter key. Each model is marked as fitting, a squeeze, or too large for your phone before you download. Nothing over 4 GB is suggested.
+2. **Chat with translation and voice built in:** Talk to the model directly, or attach a picture or a PDF and ask about it. Under every answer: Copy, Retry, Share, Read aloud, and Translate, which puts the translation right below the answer. Speak instead of typing with the microphone. Ideas to start with sit under the message bar.
+3. **Ask your own files:** Search documents, photos and screenshots by what is in them, in plain words. The app says what you have and in which folder, and writes a short answer naming each file.
+4. **Find pictures by what they show:** “Photos of circuit boards” finds them by how they look, not by file name.
+5. **Read text in pictures (OCR):** Screenshots, photos of paper and scanned PDFs are read on the phone; then ask about the text.
+6. **Translate:** 11 languages, including Chinese, Hindi and Arabic. Typed text, or the text of a picture or PDF, with the microphone and read aloud.
+7. **Voice:** Answers read aloud by Supertonic 3, Kokoro or Pocket TTS, with Android's own voice as the fallback; Whisper small writes down what you say. Each is an optional download from one drop-down, with Try and Remove.
+8. **Folders and indexing:** Pick any folder, an SD card too. Only new and changed files are indexed, and files are only read. Reads PDF, Word, text, Markdown, HTML, CSV and JSON, and JPG, PNG, WebP, HEIC and GIF pictures; audio and video are found by their tags and subtitle files.
+9. **Compare models side by side:** Give several models the same questions and pictures, see the time, speed and memory each used, and rate the answers.
+10. **REST API for Termux, Tasker and scripts:** A web address that works only on this phone. In a browser it shows a page with every address and curl examples.
+11. **Private and offline:** Files are never changed or uploaded, and the index stays in the app, out of backups. Once the models are downloaded it works offline. The network is used only for downloads, Hugging Face search, and cloud answers if you turn them on.
+12. **Made for phones and tablets:** Tabs at the bottom on a phone, down the side on a tablet.
+
+
 ## Using it
 
 Install the APK (Android 13+, arm64 or x86_64), allow "All files access", download the search and text-reading models once (about 200 MB) and, if you want written answers, an answer model: Qwen3.5 4B for 12 GB phones (3.4 GB, also describes your photos), Qwen2.5 1.5B for 8 GB devices (1.1 GB) or the small 0.5B, add folders and tap "Index now". Then ask, for example "find everything I have about neural networks" or "photos of circuit boards". See [installation](docs/installation.md), the [user guide](docs/user-guide.md) and the [REST API](docs/api.md) (127.0.0.1:8080, for Termux and scripts).

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Second Brain: ask your phone about your own files</title>
+<meta name="description" content="An Android app that finds, reads, answers about and translates your own files, on the phone. Free and open source.">
+<style>
+:root{--ink:#14142b;--muted:#5b5b76;--line:#e6e6f0;--bg:#f7f7fb;--card:#fff;--brand:#4f46e5;--brand2:#7c3aed;--teal:#14b8a6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.tile{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center}
+.tile svg{width:24px;height:24px}
+.toplinks a{color:var(--muted);text-decoration:none;font-size:.92rem;margin-left:1.1rem}
+.hero{background:linear-gradient(135deg,#312e81 0%,#4f46e5 45%,#7c3aed 100%);color:#fff;border-radius:24px;padding:2.6rem 1.6rem;margin:.4rem 0 2.4rem;display:grid;gap:2rem;grid-template-columns:1fr}
+.hero h1{font-size:2.1rem;line-height:1.15;margin:0 0 .8rem;letter-spacing:-.02em}
+.hero p.lead{font-size:1.08rem;color:#e0e7ff;margin:0 0 1.6rem;max-width:34rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:#fff;color:#312e81;font-weight:700;font-size:1.05rem;padding:.95rem 1.4rem;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.btn svg{width:22px;height:22px}
+.btn:active{transform:translateY(1px)}
+.meta{font-size:.86rem;color:#c7d2fe;margin-top:.8rem}
+.meta a{color:#fff}
+.shots{display:flex;gap:.9rem;justify-content:center;align-items:flex-start}
+.shots img{width:31%;max-width:200px;border-radius:18px;border:4px solid rgba(255,255,255,.25);box-shadow:0 12px 30px rgba(0,0,0,.3);background:#fff}
+.shots img:nth-child(2){margin-top:1.6rem}
+h2{font-size:1.45rem;letter-spacing:-.01em;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.4rem}
+.grid{display:grid;gap:1rem;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.25rem}
+.card h3{font-size:1.02rem;margin:.55rem 0 .3rem}
+.card p{font-size:.93rem;color:var(--muted);margin:0}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:var(--brand)}
+.ic svg{width:22px;height:22px}
+.ic.t{background:#ccfbf1;color:#0f766e}
+section{margin:0 0 2.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem 1rem 3.4rem;position:relative;font-size:.95rem}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:1rem;top:.95rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.steps b{display:block;margin-bottom:.15rem}
+.steps span{color:var(--muted)}
+.band{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.4rem 1.3rem;display:grid;gap:1.2rem;grid-template-columns:1fr}
+.band h3{margin:0 0 .3rem;font-size:1.02rem}
+.band p{margin:0;color:var(--muted);font-size:.93rem}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;background:#ccfbf1;color:#0f766e;margin-bottom:.5rem}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.88rem}
+footer a{color:var(--muted);margin-right:1rem;line-height:2}
+.cta2{text-align:center;margin:0 0 2.8rem}
+.cta2 .btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+@media(min-width:760px){
+  .hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:3.2rem 3rem}
+  .hero h1{font-size:2.7rem}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .band{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:420px){.toplinks a:not(.keep){display:none}}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#ececf6;--muted:#a3a3bd;--line:#2a2a3d;--bg:#0f0f1a;--card:#17172a}
+  .ic{background:#24244a;color:#a5b4fc}.ic.t{background:#123b38;color:#5eead4}.pill{background:#123b38;color:#5eead4}
+  a{color:#a5b4fc}
+}
+  .grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  ol.features{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  ol.features li{counter-increment:f;position:relative;padding:14px 16px 14px 52px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  ol.features li::before{content:counter(f);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:12px;background:var(--brand);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  ol.features b{display:block;margin-bottom:4px}
+  ol.features span{display:block;font-size:.92rem;line-height:1.5;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html"><span class="tile"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3C10 3 3 11 3 22c0 13 8 23 19 23" stroke="#fff" stroke-width="4.2"/><path d="M26 3c12 0 19 8 19 19 0 13-8 23-19 23" stroke="#fff" stroke-width="4.2"/><path d="M14 17l10 14 10-14" stroke="#5EEAD4" stroke-width="3"/><circle cx="14" cy="17" r="4.2" fill="#5EEAD4"/><circle cx="34" cy="17" r="4.2" fill="#5EEAD4"/><circle cx="24" cy="31" r="5" fill="#fff"/></svg></span>Local Second Brain</a>
+    <nav class="toplinks"><a href="user-guide.html">Guide</a><a href="verification.html">Tests</a><a class="keep" href="https://github.com/Jalam1001/local-second-brain">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Ask your phone about your own files.</h1>
+      <p class="lead">All in one, on your phone. Local Second Brain finds your documents, photos and screenshots by what is in them, and answers in plain words with the file it came from. It also chats, reads text in pictures, translates, speaks and listens, with a small language model you choose. Everything runs on your phone.</p>
+      <a class="btn" href="https://github.com/Jalam1001/local-second-brain/releases/download/v0.3.3/local-second-brain-v0.3.3.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Download for Android</a>
+      <div class="meta">Version 0.3.3 · 76 MB APK · Android 13 or newer, 64-bit · Free and open source<br><a href="https://github.com/Jalam1001/local-second-brain/releases/tag/v0.3.3">Release notes and checksum</a> · <a href="https://github.com/Jalam1001/local-second-brain/releases">All versions</a></div>
+    </div>
+    <div class="shots">
+      <img src="../../docs/site/img/ask.jpg" alt="Ask: an answer written from your files, naming each file">
+      <img src="../../docs/site/img/ocr.jpg" alt="Chat: the text read from a screenshot by OCR">
+      <img src="../../docs/site/img/translate.jpg" alt="Translate: English to Spanish, read aloud">
+    </div>
+  </div>
+
+  <section>
+    <h2>Why this app</h2>
+    <div class="grid two">
+      <div class="card"><h3>Fully multimodal, on your phone</h3><p>Local Second Brain works with text, pictures and voice, all offline once the models are downloaded. It finds photos by what they show. It answers questions about a picture with a model that can see. It reads text in pictures and scanned pages (OCR), and it translates. It writes down what you say with Whisper and reads answers aloud. Apps that run AI on a phone usually do one piece of this; this one puts it all in one app, with search over your own files and a local API for your other apps.</p></div>
+      <div class="card"><h3>Your choice of model, checked against your phone</h3><p>Pick the small language model that suits you, from four places: the app&#x27;s suggested list (Qwen, Liquid AI, OpenBMB, Tencent, IBM, Mistral and others), a search of Hugging Face, a model file already on your phone, or a cloud model with your own NVIDIA or OpenRouter key. The app reads your phone&#x27;s memory and free storage and marks each model as fitting, a squeeze, or too large, so you know before you download. Nothing over 4 GB is suggested.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <p class="sub">Everything the app does in version 0.3.3, all on the phone.</p>
+    <ol class="features">
+      <li><b>Choose your own small language model</b><span>One Models page shows the model in use in a drop-down, and everything on the phone with its size and quantization, with Remove. Add a model offers the app&#x27;s suggested list or a search of Hugging Face; Import takes a model file already on the phone; cloud models work with your own NVIDIA or OpenRouter key. Each model is marked as fitting, a squeeze, or too large for your phone before you download. Nothing over 4 GB is suggested.</span></li>
+      <li><b>Chat with translation and voice built in</b><span>Talk to the model directly, or attach a picture or a PDF and ask about it. Under every answer: Copy, Retry, Share, Read aloud, and Translate, which puts the translation right below the answer. Speak instead of typing with the microphone. Ideas to start with sit under the message bar.</span></li>
+      <li><b>Ask your own files</b><span>Search documents, photos and screenshots by what is in them, in plain words. The app says what you have and in which folder, and writes a short answer naming each file.</span></li>
+      <li><b>Find pictures by what they show</b><span>“Photos of circuit boards” finds them by how they look, not by file name.</span></li>
+      <li><b>Read text in pictures (OCR)</b><span>Screenshots, photos of paper and scanned PDFs are read on the phone; then ask about the text.</span></li>
+      <li><b>Translate</b><span>11 languages, including Chinese, Hindi and Arabic. Typed text, or the text of a picture or PDF, with the microphone and read aloud.</span></li>
+      <li><b>Voice</b><span>Answers read aloud by Supertonic 3, Kokoro or Pocket TTS, with Android&#x27;s own voice as the fallback; Whisper small writes down what you say. Each is an optional download from one drop-down, with Try and Remove.</span></li>
+      <li><b>Folders and indexing</b><span>Pick any folder, an SD card too. Only new and changed files are indexed, and files are only read. Reads PDF, Word, text, Markdown, HTML, CSV and JSON, and JPG, PNG, WebP, HEIC and GIF pictures; audio and video are found by their tags and subtitle files.</span></li>
+      <li><b>Compare models side by side</b><span>Give several models the same questions and pictures, see the time, speed and memory each used, and rate the answers.</span></li>
+      <li><b>REST API for Termux, Tasker and scripts</b><span>A web address that works only on this phone. In a browser it shows a page with every address and curl examples.</span></li>
+      <li><b>Private and offline</b><span>Files are never changed or uploaded, and the index stays in the app, out of backups. Once the models are downloaded it works offline. The network is used only for downloads, Hugging Face search, and cloud answers if you turn them on.</span></li>
+      <li><b>Made for phones and tablets</b><span>Tabs at the bottom on a phone, down the side on a tablet.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How it works now (version 0.3.3)</h2>
+    <p class="sub">Five things changed. Nothing you set up before is lost.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2m2.5 0c-1 4-3.5 7-6.5 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-9 4 9m-6.8-3h5.6"/></svg></div><h3>Translate under an answer</h3><p>In Chat, tap Translate under an answer and pick a language. The translation appears right below the answer, which stays, with its own Copy, Read aloud and Share. Pick another language for the same answer; no copy and paste.</p></div>
+      <div class="card"><div class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>One Models page</h3><p>Setup, then Models. The drop-down at the top is the model in use; tap it to switch. Below it is everything on the phone, with Remove. Add a model has two tabs: Suggested, sized for your phone, and Hugging Face search. A new download waits until you pick it. Leftover files show as their own row to remove.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Ideas under the message bar</h3><p>On an empty chat, and after OCR reads a picture, a row of ideas sits just below where you type. Tap one to send it.</p></div>
+      <div class="card"><div class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><h3>The REST API in a browser</h3><p>Turn it on in Setup, then tap Open in browser, or type http://127.0.0.1:8080 with the http:// in front. A page lists every address in plain words with curl examples for Termux, scripts and Tasker. It answers only on this phone.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 18z"/></svg></div><h3>Cloud models, only if you want them</h3><p>Paste your own NVIDIA or OpenRouter key on the Models page and turn cloud answers on. The key is kept encrypted with Android Keystore. Answers on the phone stay the default, and a cloud answer is marked.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Install in three steps</h2>
+    <p class="sub">The models download once; after that the app works offline.</p>
+    <ol class="steps">
+      <li><b>Download the app</b><span>Tap Download for Android on your phone, open the file, and allow installing from your browser if Android asks.</span></li>
+      <li><b>Choose your folders</b><span>On the Folders tab, allow file access (the app only reads), then add Documents, Pictures, Download or any other folder.</span></li>
+      <li><b>Get the models</b><span>On the Setup tab, open Models. Download the search models (about 180 MB, once), then tap Add a model if you want written answers.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="band">
+      <div><span class="pill">Private</span><h3>Your files stay yours</h3><p>Files are only read, never changed or uploaded. The index stays in the app and is left out of backups. The only network use is the downloads you start, and cloud answers if you turn them on.</p></div>
+      <div><span class="pill">Tested</span><h3>Checked before every release</h3><p>Each version passes a full emulator run at phone and tablet size, update checks from the version before, and a hand test on a real phone. <a href="verification.html">See the report</a>.</p></div>
+      <div><span class="pill">Coming next</span><h3>One search model for everything</h3><p>Version 0.4.0: one model to search text and pictures together, and better picture search. Later, network storage. <a href="roadmap.html">Roadmap</a>.</p></div>
+    </div>
+  </section>
+
+  <div class="cta2"><a class="btn" href="https://github.com/Jalam1001/local-second-brain/releases/download/v0.3.3/local-second-brain-v0.3.3.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>Download for Android</a></div>
+
+  <footer>
+    <a href="user-guide.html">User guide</a><a href="installation.html">Installation</a><a href="api.html">REST API</a><a href="model-selection.html">Models</a><a href="architecture.html">Architecture</a><a href="benchmarks.html">Benchmarks</a><a href="limitations.html">Limitations</a><a href="roadmap.html">Roadmap</a><a href="PRD.html">PRD</a><a href="https://github.com/Jalam1001/local-second-brain">Source code</a>
+    <div>Free and open source, on GitHub.</div>
+  </footer>
+</div>
+</body>
+</html>
