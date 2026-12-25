@@ -81,7 +81,21 @@ def bounds(x, rid):
     return tuple(map(int, m.groups())) if m else None
 
 
+def no_system_dialog():
+    """The emulator's own launcher (Quickstep) can stop answering on a slow runner, and Android then covers the screen with
+    a "isn't responding" box (run 51817023416); Wait closes it. It is never this app's box."""
+    for _ in range(3):
+        x = ui()
+        if "aerr_wait" not in x and "isn't responding" not in x: return
+        m = re.search(r'resource-id="android:id/aerr_wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+        else: sh("input keyevent 4")
+        say("closed a system 'not responding' box"); time.sleep(2)
+
+
 def open_chat(restart=True):
+    no_system_dialog()
     # The chat lives in the app's memory, so after an answer the app is not restarted: the tabs are switched instead.
     if restart: start_app()
     else:
