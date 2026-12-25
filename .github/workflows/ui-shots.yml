@@ -40,15 +40,16 @@ jobs:
           target: default
           profile: pixel_6
           arch: x86_64
-          ram-size: 4096M
+          ram-size: 8192M
+          disk-size: 12G
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
-          script: python3 tools/verify/ui_shots.py /tmp/old.apk app/android/build/outputs/apk/release/app-release.apk /tmp/shots
+          script: python3 tools/verify/models_shots.py app/android/build/outputs/apk/release/app-release.apk /tmp/shots
       - name: Keep the pictures on the ui-shots branch
         if: always()
         run: |
-          mkdir -p /tmp/pub && cp /tmp/shots/*.png /tmp/pub/ 2>/dev/null || true
+          mkdir -p /tmp/pub && cp /tmp/shots/* /tmp/pub/ 2>/dev/null || true
           cd /tmp/pub && git init -q -b ui-shots && git add . && \
             git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Screenshots from run ${{ github.run_id }}" && \
             git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-shots
