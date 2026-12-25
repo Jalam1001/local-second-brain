@@ -1,0 +1,32 @@
+name: site-check
+# Opens the live website from a GitHub server and checks that it serves the current landing page.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag the Download link should point at"
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the live page and check it
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -e
+          url="https://jalam1001.github.io/local-second-brain/"
+          for i in 1 2 3 4 5 6; do curl -sSL -H 'Cache-Control: no-cache' "$url?nocache=$RANDOM" -o page.html && grep -q "Fully multimodal" page.html && break; sleep 20; done
+          echo "HTTP: $(curl -s -o /dev/null -w '%{http_code}' "$url")"
+          grep -o '<title>[^<]*</title>' page.html
+          grep -q 'Fully multimodal,<br>on your phone.' page.html && echo "PASS headline"
+          grep -q 'id="theme"' page.html && echo "PASS day and night switch"
+          grep -q 'Please read before you install' page.html && echo "PASS install notice"
+          grep -q 'adb install -r local-second-brain-'"$TAG"'.apk' page.html && echo "PASS adb command"
+          apk="https://github.com/Jalam1001/local-second-brain/releases/download/$TAG/local-second-brain-$TAG.apk"
+          n=$(grep -c "$apk" page.html); echo "Download links to $TAG APK: $n"; [ "$n" -ge 3 ]
+          for f in ask chat-translate models add-model api; do c=$(curl -s -o /dev/null -w '%{http_code}' "${url}img/$f.jpg"); echo "img/$f.jpg $c"; [ "$c" = 200 ]; done
+          curl -sSL -o app.apk "$apk"; curl -sSL "$apk.sha256" | awk '{print $1"  app.apk"}' | sha256sum -c
+          echo "PASS the Download link serves the APK with the published checksum"
