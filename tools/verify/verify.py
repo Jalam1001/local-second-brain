@@ -150,9 +150,13 @@ def open_models(area):
         for _ in range(4):
             if 'resource-id="models_page_' not in xml: break
             sh("input keyevent 4", check=False); time.sleep(1.2); xml = ui_dump()
-        if 'resource-id="setup_models"' not in xml:
+        w, h = screen_size()
+        for _ in range(4):
+            if 'resource-id="setup_models"' in xml: break
+            # The keyboard can cover the tab bar (V53 left Chat with its keyboard up, run 51707808896): close it first.
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""):
+                sh("input keyevent 111", check=False); time.sleep(1); xml = ui_dump()
             if 'resource-id="tab_setup"' in xml: tap_id(xml, "tab_setup"); time.sleep(1.5)
-            w, h = screen_size()
             for _ in range(8): sh(f"input swipe {w // 2} {int(h * 0.35)} {w // 2} {int(h * 0.85)} 300", check=False)
             time.sleep(1); xml = ui_dump()
         tap_id(xml, "setup_models"); time.sleep(1.5); xml = ui_dump()
@@ -1994,7 +1998,7 @@ def main():
         """The tester on his S26, Dec 24: "There should be a button to interrupt", "And probably a progress bar too".
         A large model is started, the bar shows in its row, Stop ends it, and the part downloaded is deleted."""
         out, ev = {}, []
-        mid = "minicpm5-2b-q4_k_m"
+        mid = "ministral-3-3b-q4_k_m"   # 3.0 GB, so the download is still running when the row is reached
         sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
         time.sleep(15)
         try:
