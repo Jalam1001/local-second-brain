@@ -16,13 +16,15 @@ import java.io.File
  */
 class ApiServer(
     private val brain: SecondBrain,
-    port: Int = 8080,
+    private val port: Int = 8080,
     private val token: () -> String? = { null },
     private val appVersion: String = "dev",
     /** Platform-specific routes (model management). Return null when the route is not handled. */
     private val extra: (method: String, path: String, body: JSONObject?) -> ApiResponse? = { _, _, _ -> null },
     /** Locations new roots may be added under (storage the app is allowed to read). */
     private val allowedRootPrefixes: () -> List<String> = { listOf("/") },
+    /** Rows for the browser page (the answer model and such) that only the app knows. */
+    private val pageFacts: () -> List<Pair<String, String>> = { emptyList() },
 ) : NanoHTTPD("127.0.0.1", port) {
 
     class ApiResponse(val status: Int, val body: Any)
@@ -32,6 +34,8 @@ class ApiServer(
     override fun serve(session: IHTTPSession): Response {
         return try {
             checkHost(session)
+            // A browser opening the address gets a readable page (v0.3.3); programs get JSON as before.
+            if (session.method == Method.GET && session.uri.trimEnd('/').isEmpty() && (session.headers["accept"] ?: "").contains("text/html")) return page(session)
             checkToken(session)
             val method = session.method.name
             val path = session.uri.trimEnd('/').ifEmpty { "/" }
@@ -45,6 +49,18 @@ class ApiServer(
         } catch (e: Exception) {
             error(500, "internal_error", e.toString())
         }
+    }
+
+    private fun page(s: IHTTPSession): Response {
+        val t = token()
+        val allowed = t == null || (s.headers["authorization"] ?: "") == "Bearer $t"
+        val facts = mutableListOf("Version" to appVersion, "Address" to "http://127.0.0.1:$port",
+            "Access token" to if (t == null) "Not needed" else "Needed for every address")
+        if (allowed) {
+            runCatching { facts += "Files indexed" to String.format(java.util.Locale.US, "%,d", brain.stats().files) }
+            runCatching { facts += pageFacts() }
+        }
+        return newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", ApiDocs.page(facts))
     }
 
     private fun checkHost(s: IHTTPSession) {
@@ -99,12 +115,8 @@ class ApiServer(
             path == "/" && method == "GET" -> ok(JSONObject()
                 .put("service", "Local Second Brain")
                 .put("version", appVersion)
-                .put("endpoints", JSONArray(listOf(
-                    "GET /status", "GET /stats", "GET /categories", "GET /roots", "POST /roots", "DELETE /roots/{id}",
-                    "POST /index", "GET /index/progress", "POST /index/cancel", "POST /search", "POST /query",
-                    "GET /files", "GET /sources/{id}", "GET /models", "POST /models/download", "POST /models/import",
-                    "GET /llm", "POST /llm/download", "POST /llm/import", "POST /llm/select", "POST /llm/remove", "POST /llm/unload", "POST /llm/cancel",
-                ))))
+                .put("page", "Open http://127.0.0.1:$port in a browser for these addresses explained.")
+                .put("endpoints", JSONArray(ApiDocs.lines())))
             path == "/status" && method == "GET" -> ok(JSONObject()
                 .put("service", "Local Second Brain")
                 .put("version", appVersion)

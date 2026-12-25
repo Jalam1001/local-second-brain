@@ -59,6 +59,10 @@ class BrainService : Service() {
                 appVersion = BuildConfig.VERSION_NAME,
                 extra = { method, path, body -> modelRoutes(app, method, path, body) },
                 allowedRootPrefixes = { app.storageRoots() },
+                pageFacts = {
+                    val m = io.github.jalam1001.lsb.rag.LlmCatalog.byId(app.llm.selectedId)
+                    listOf("Answer model" to (if (app.cloud.active()) "Cloud: ${app.cloud.provider.name}" else m?.displayName?.substringBefore(" (") ?: "None yet"))
+                },
             ).also { it.start(5_000, true) }
             Log.i(TAG, "REST API listening on 127.0.0.1:${app.settings.apiPort}")
         } catch (e: Exception) {

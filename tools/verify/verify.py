@@ -2201,6 +2201,30 @@ def main():
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; label {out.get('label')!r}", all(out.get(k) for k in keys), ev)
     check("V57", "Translate under a chat answer, ideas under the bar", "works as drawn", v57)
 
+    # ---------------------------------------------------------------- V58 the REST API page in a browser (v0.3.3)
+    def v58():
+        """Dec 25: the tester's browser, given 127.0.0.1:8080 without http://, showed nothing, and GET / listed only part of the
+        addresses. A browser now gets a readable page; programs get JSON with every address; Setup shows the whole address."""
+        out, ev = {}, []
+        def fetch(accept):
+            req = urllib.request.Request(API + "/", headers={"Accept": accept})
+            with urllib.request.urlopen(req, timeout=30) as r: return r.headers.get("Content-Type") or "", r.read().decode()
+        ct, html = fetch("text/html,application/xhtml+xml,*/*;q=0.8")
+        out["browser_page"] = ct.startswith("text/html") and "Local Second Brain is running" in html and "/chat/translate" in html
+        out["examples"] = "Termux" in html and "Tasker" in html
+        ct2, js = fetch("*/*")
+        eps = json.loads(js).get("endpoints", [])
+        out["json_all"] = ct2.startswith("application/json") and len(eps) >= 50 and "GET /cloud" in eps and "POST /voice/speak" in eps
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(2)
+        tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+        xml = seek("api_address", 8); ev.append(shot("58_setup_api"))
+        out["setup_address"] = 'text="http://127.0.0.1:8080"' in xml and 'resource-id="api_open"' in xml and 'resource-id="api_copy"' in xml
+        keys = ["browser_page", "examples", "json_all", "setup_address"]
+        record("V58", "The REST API in a browser (v0.3.3): a readable page with every address, examples, and the whole address in Setup",
+               "a browser gets an HTML page, programs get JSON listing every address, Setup shows http://127.0.0.1:8080 with Copy and Open in browser",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; {len(eps)} addresses", all(out.get(k) for k in keys), ev)
+    check("V58", "REST API page in a browser", "page, JSON and Setup address", v58)
+
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():
         # V16 left the device offline; this check downloads a model, then V34 runs offline again.

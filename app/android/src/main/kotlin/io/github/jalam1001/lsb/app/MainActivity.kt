@@ -678,14 +678,32 @@ private fun SetupScreen(openModels: () -> Unit = {}) {
         }
         FoldCard("voice", "Voice (optional)", remember(tick) { voiceSummary(app) }) { VoiceSection(app, tick) }
         // For people who script the app: folded away until opened.
-        FoldCard("api", "Local REST API", if (apiOn) "On, at 127.0.0.1:${app.settings.apiPort}, this device only" else "Off") {
+        // The whole address with http:// (Dec 25: a browser given 127.0.0.1:8080 alone tried https and showed nothing).
+        val apiAddress = "http://127.0.0.1:${app.settings.apiPort}"
+        FoldCard("api", "Local REST API", if (apiOn) "On, at $apiAddress, this device only" else "Off") {
             run {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Serve on 127.0.0.1:${app.settings.apiPort} (this device only)", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) })
+                    Text("Serve on this phone only", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    Switch(checked = apiOn, onCheckedChange = { apiOn = it; app.settings.apiEnabled = it; BrainService.start(context, BrainService.ACTION_RESTART_API) },
+                        modifier = Modifier.testTag("api_switch"))
+                }
+                if (apiOn) {
+                    val clip = androidx.compose.ui.platform.LocalClipboardManager.current
+                    var copied by remember { mutableStateOf(false) }
+                    LaunchedEffect(copied) { if (copied) { kotlinx.coroutines.delay(1500); copied = false } }
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(apiAddress, Modifier.weight(1f).testTag("api_address"), style = MaterialTheme.typography.bodyLarge, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+                        TextButton(onClick = { clip.setText(androidx.compose.ui.text.AnnotatedString(apiAddress)); copied = true }, modifier = Modifier.testTag("api_copy")) {
+                            Text(if (copied) "Copied" else "Copy")
+                        }
+                    }
+                    Button(onClick = {
+                        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(apiAddress)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    }, modifier = Modifier.testTag("api_open")) { Text("Open in browser") }
                 }
                 OutlinedTextField(value = token, onValueChange = { token = it }, label = { Text("Access token (optional)") },
-                    supportingText = { Text("When set, requests must send: Authorization: Bearer <token>") },
+                    supportingText = { Text("When set, programs must send: Authorization: Bearer <token>") },
                     modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedButton(onClick = { app.settings.apiToken = token; BrainService.start(context, BrainService.ACTION_RESTART_API) }) { Text("Save token") }
             }
