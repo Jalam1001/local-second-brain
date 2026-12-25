@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--p:#4F46E5;--pc:#E0E7FF;--bg:#F6F7FB;--on:#161827;--var:#4A4E66;--muted:#6B7088;--line:#DCDFEA;--card:#FFFFFF;--sc:#EEF0F7;--ter:#0D9488;--terc:#CCFBF1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:Roboto,sans-serif;color:var(--on);-webkit-font-smoothing:antialiased;width:412px}
+.screen{width:412px;height:892px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:500}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6D28D9,#4F46E5);display:flex;align-items:center;justify-content:center}
+.top h1{font-size:22px;font-weight:500;flex:1}
+.pill{font-size:13px;color:#065F46;background:#D1FAE5;border-radius:16px;padding:6px 12px}
+.seg{margin:6px 16px 10px;display:flex;border:1px solid #79747E;border-radius:22px;overflow:hidden;height:40px}
+.seg div{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.seg .on{background:var(--pc)}
+.chat{flex:1;overflow:hidden;padding:4px 16px}
+.q{margin-left:auto;max-width:80%;background:var(--p);color:#fff;border-radius:20px 20px 6px 20px;padding:12px 16px;font-size:15px;line-height:21px;margin-bottom:14px}
+.a{display:flex;gap:10px;align-items:flex-start}
+.av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6D28D9,#4F46E5);flex:none}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:6px 20px 20px 20px;padding:12px 14px;font-size:15px;line-height:22px;flex:1}
+.lab{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--var);background:var(--sc);border-radius:12px;padding:3px 10px;margin-bottom:6px}
+.lab.tr{background:var(--terc);color:#115E59}
+.icons{display:flex;gap:2px;margin:4px 0 14px 42px;align-items:center}
+.ic{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;position:relative}
+.ic.hi{background:var(--pc);outline:2px solid var(--p)}
+.ic svg{width:22px;height:22px;fill:var(--var)}
+.ic.hi svg{fill:var(--p)}
+.compose{margin:8px 12px 30px;background:var(--card);border:1px solid var(--line);border-radius:26px;height:56px;display:flex;align-items:center;padding:0 14px;color:var(--muted);font-size:15px}
+.menu{position:absolute;background:var(--card);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.22);width:210px;padding:6px 0;z-index:3}
+.menu .h{font-size:12px;color:var(--muted);padding:8px 16px 6px}
+.menu .it{height:44px;display:flex;align-items:center;padding:0 16px;font-size:15px;gap:10px}
+.menu .it small{color:var(--muted);font-size:13px}
+.menu .sep{border-top:1px solid var(--line);margin:4px 0}
+.menu .sel{background:var(--sc)}
+.cap{position:absolute;left:0;right:0;bottom:0;height:30px;background:#1E1B4B;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;letter-spacing:.2px}
+.bar{height:4px;border-radius:2px;background:var(--sc);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:4px;width:35%;background:var(--p)}
+.stop{color:#B3261E;font-size:14px;font-weight:500}
+</style></head><body>
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute">
+<symbol id="copy" viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></symbol>
+<symbol id="speak" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a3 3 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65A2.92 2.92 0 1 0 18 16.08z"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="tr" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></symbol>
+</svg>
+<script>
+const Q='What does my lease say about the deposit?';
+const A='Your lease says the deposit is $1,200, held for the length of the lease and returned within 30 days of moving out, less any repairs [1].';
+const T='Tu contrato dice que el depósito es de 1.200 $, retenido durante el contrato y devuelto dentro de los 30 días posteriores a la mudanza, menos las reparaciones [1].';
+const ic=(id,hi)=>`<div class="ic${hi?' hi':''}"><svg><use href="#${id}"/></svg></div>`;
+const head=`<div class="status"><span>10:58</span><span>▾ ▮ 75</span></div>
+<div class="top"><div class="brand"></div><h1>Second Brain</h1><span class="pill">On this phone</span></div>
+<div class="seg"><div class="on">Chat</div><div>Translate</div></div>`;
+const qa=(hi)=>`<div class="q">${Q}</div>
+<div class="a"><div class="av"></div><div class="bub"><div class="lab">LFM3-VL 2B</div><div>${A}</div></div></div>
+<div class="icons">${ic('copy')}${ic('retry')}${ic('speak')}${ic('share')}${ic('tr',hi)}${ic('more')}</div>`;
+const foot=(c)=>`<div class="compose">Message</div><div class="cap">${c}</div>`;
+const screens=[
+ head+`<div class="chat">${qa(true)}</div>`+foot('1 · A Translate icon joins the row under each answer'),
+ head+`<div class="chat">${qa(true)}</div>
+ <div class="menu" style="left:150px;top:420px"><div class="h">Translate into</div>
+ <div class="it sel">Spanish <small>· last used</small></div><div class="sep"></div>
+ <div class="it">English</div><div class="it">Chinese</div><div class="it">Hindi</div><div class="it">Arabic</div><div class="it">French</div><div class="it">More languages…</div></div>`+foot('2 · Tap it: pick the language, your last one on top'),
+ head+`<div class="chat">${qa(false)}
+ <div class="a"><div class="av" style="background:var(--terc)"></div><div class="bub"><div class="lab tr">Translation · Spanish · Hy-MT2 1.8B</div>
+ <div style="color:var(--muted);font-size:14px">Loading the translator…</div><div class="bar"><i></i></div><div class="stop">Stop</div></div></div></div>`+foot('3 · The translation starts below the answer'),
+ head+`<div class="chat">${qa(false)}
+ <div class="a"><div class="av" style="background:var(--terc)"></div><div class="bub"><div class="lab tr">Translation · Spanish · Hy-MT2 1.8B</div><div>${T}</div></div></div>
+ <div class="icons">${ic('copy')}${ic('speak',true)}${ic('share')}</div></div>`+foot('4 · Done: its own Copy, Read aloud in Spanish, Share'),
+];
+document.write(screens.map(s=>`<div class="screen">${s}</div>`).join(''));
+</script>
+</body></html>
