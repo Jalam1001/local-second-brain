@@ -8,6 +8,10 @@ on:
         description: "Released version to show first"
         required: false
         default: "v0.3.2"
+      script:
+        description: "Screenshot script in tools/verify"
+        required: false
+        default: "models_shots.py"
 permissions:
   contents: write
 jobs:
@@ -45,7 +49,7 @@ jobs:
           cores: 4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
-          script: python3 tools/verify/models_shots.py app/android/build/outputs/apk/release/app-release.apk /tmp/shots
+          script: python3 tools/verify/${{ inputs.script || 'models_shots.py' }} app/android/build/outputs/apk/release/app-release.apk /tmp/shots
       - name: Keep the pictures on the ui-shots branch
         if: always()
         run: |
