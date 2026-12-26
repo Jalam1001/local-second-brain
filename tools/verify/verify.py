@@ -144,7 +144,8 @@ def screen_size():
 MODELS_AREAS = (("hf_", "hf"), ("tab_hf", "hf"), ("advice_", "add"), ("sug_", "add"), ("llm_download_", "add"), ("llm_dl_", "add"), ("llm_why_", "add"),
                 ("tab_suggested", "add"), ("cloud_", "cloud"), ("llm_enabled", "menu"), ("llm_describe", "menu"), ("describe_status", "menu"),
                 ("menu_", "menu"), ("model_text", "search"), ("model_visual", "search"), ("model_ocr", "search"), ("llm_", "home"),
-                ("download_models", "home"), ("models_", "home"), ("search_", "home"), ("leftover_", "home"), ("add_model", "home"))
+                ("download_models", "home"), ("models_", "home"), ("search_", "home"), ("leftover_", "home"), ("add_model", "home"),
+                ("picture_", "home"), ("wemm_", "home"), ("storage_", "home"))
 
 
 def models_area(rid):
@@ -2224,6 +2225,150 @@ def main():
                "a browser gets an HTML page, programs get JSON listing every address, Setup shows http://127.0.0.1:8080 with Copy and Open in browser",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; {len(eps)} addresses", all(out.get(k) for k in keys), ev)
     check("V58", "REST API page in a browser", "page, JSON and Setup address", v58)
+
+    # ---------------------------------------------------------------- V59 picture search model: CLIP built in, WeMM optional (v0.4.0)
+    qfile_v4 = json.load(open(QUERIES))
+    def picture_questions():
+        """The picture questions of the WeMM comparison (step 2, Dec 26): image questions, picture-only findability, the rose."""
+        out = [(q["id"], q["text"], q["relevant"]) for q in qfile_v4["queries"] if q.get("category") == "image" and q.get("relevant")]
+        out += [(f"F{i + 1:02d}", phrase, [f]) for i, (f, phrase) in enumerate(qfile_v4.get("findability", [])) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".heic"))]
+        out += [(d["id"], d["text"], [d["file"]]) for d in qfile_v4.get("describe_search", [])]
+        out.append(("R2", "rose", ["DCIM/Camera/IMG_20240307_101500.jpg"]))
+        return out
+
+    def picture_run():
+        res = {}
+        for qid, text, rel in picture_questions():
+            _, r = api("POST", "/search", {"query": text, "categories": ["image"], "limit": 10}, timeout=300)
+            names = [rel_of(h["file"]["location"]) for h in (r.get("results") or [])] if isinstance(r, dict) else []
+            res[qid] = {"top": names[0] if names else None, "names": names[:5], "ok": bool(names) and names[0] in rel}
+        return res
+
+    def wait_pictures(cond, seconds):
+        end = time.time() + seconds; p = {}
+        while time.time() < end:
+            st, p = api("GET", "/picture-search")
+            if st == 200 and cond(p): return p
+            time.sleep(5)
+        return p
+
+    def v59():
+        """The tester's drawings of Dec 26 (his words: "It's not a replacement, it's an option"): two drop-downs under Search
+        models, both on the built-in choice; the first pick of WeMM asks first, downloads it and indexes the pictures again in the
+        background while CLIP keeps answering; when it is done search uses WeMM, both indexes are kept, switching back is instant,
+        and Remove asks first and leaves CLIP as before."""
+        out, ev = {}, []
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        _, p0 = api("GET", "/picture-search")
+        out["defaults"] = p0.get("picked") == "clip" and p0.get("active") == "clip" and p0.get("storage") == "standard"
+        base = picture_run()
+        out["clip_baseline_top1"] = sum(x["ok"] for x in base.values())
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        xml = seek("storage_menu", 8); ev.append(shot("59_models_page"))
+        out["two_dropdowns"] = 'resource-id="picture_menu"' in xml and 'resource-id="storage_menu"' in xml and "CLIP ViT-B/32" in xml and "Standard" in xml
+        xml = seek("picture_menu", 4); tap_id(xml, "picture_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("59_picture_menu"))
+        out["menu_items"] = 'resource-id="picture_item_clip"' in xml and 'resource-id="picture_item_wemm"' in xml and "Optional" in xml and "1.35 GB download" in xml
+        tap_id(xml, "picture_item_wemm"); time.sleep(2); xml = ui_dump(); ev.append(shot("59_sheet"))
+        out["sheet"] = 'resource-id="wemm_sheet"' in xml and "1.35 GB, once" in xml and "Kept. Switch back at any time" in xml and "Pictures to index" in xml
+        tap_id(xml, "wemm_sheet_cancel"); time.sleep(1.5)
+        _, p1 = api("GET", "/picture-search")
+        out["cancel_changes_nothing"] = p1.get("picked") == "clip" and not p1.get("download", {}).get("running") and not p1.get("wemm_files_ready")
+        xml = seek("picture_menu", 4); tap_id(xml, "picture_menu"); time.sleep(1.2); tap_id(ui_dump(), "picture_item_wemm"); time.sleep(2)
+        t0 = time.time(); tap_id(ui_dump(), "wemm_sheet_go"); time.sleep(3)
+        xml = seek("wemm_row", 6); ev.append(shot("59_downloading"))
+        p = wait_pictures(lambda p: not p.get("download", {}).get("running"), 1800)
+        metrics["wemm_download_seconds"] = round(time.time() - t0)
+        out["downloaded"] = bool(p.get("wemm_files_ready")) and not p.get("download", {}).get("error")
+        p = wait_pictures(lambda p: p.get("pass", {}).get("running") and p["pass"].get("done", 0) >= 1, 900)
+        out["clip_while_indexing"] = all(picture_run()[k]["top"] == base[k]["top"] for k in list(base)[:3]) and api("GET", "/picture-search")[1]["last_search"]["picture_model"] == "clip"
+        wake(); xml = seek("wemm_row", 6); ev.append(shot("59_indexing"))
+        out["progress_row"] = "Indexing pictures" in xml and 'resource-id="wemm_stop"' in xml and "Built in · WeMM is being prepared" in seek("picture_menu", 4)
+        # The time left shows once 20 pictures were measured on this device.
+        total = (p.get("pass") or {}).get("total", 0)
+        if total >= 20:
+            wait_pictures(lambda p: p.get("pass", {}).get("ms_left") is not None or not p.get("pass", {}).get("running"), 3600)
+            wake(); xml = seek("wemm_time_left", 6); ev.append(shot("59_time_left"))
+            out["time_left"] = bool(re.search(r"About \d+( h)?( \d+)? min left|About \d+ h left", xml))
+        else:
+            out["time_left"] = True; out["time_left_note"] = f"only {total} pictures, fewer than 20"
+        p = wait_pictures(lambda p: not p.get("pass", {}).get("running") and p.get("wemm_indexed"), 7200)
+        ps = p.get("pass") or {}
+        metrics["wemm_seconds_per_picture"] = round((ps.get("finished_at_ms", 0) - ps.get("started_at_ms", 0)) / 1000 / max(1, ps.get("done", 1)), 1)
+        out["indexed"] = p.get("active") == "wemm" and ps.get("failed", 1) == 0
+        wake(); xml = seek("wemm_row", 6); ev.append(shot("59_done"))
+        out["done_screen"] = "WeMM-Embedding-Omni 0.9B" in xml and "Both picture indexes are kept" in xml and "pictures indexed" in xml
+        wres = picture_run()
+        out["wemm_used"] = api("GET", "/picture-search")[1]["last_search"]["picture_model"] == "wemm"
+        out["wemm_top1"] = sum(x["ok"] for x in wres.values())
+        out["rose_first"] = wres.get("R2", {}).get("ok") and wres.get("P02", {}).get("ok", True)
+        metrics["picture_questions"] = {k: {"clip": base[k]["top"], "wemm": wres[k]["top"], "clip_ok": base[k]["ok"], "wemm_ok": wres[k]["ok"]} for k in base}
+        # Back to CLIP from the drop-down: instant, nothing indexed again, the same results as before.
+        fin = ps.get("finished_at_ms")
+        xml = seek("picture_menu", 4); tap_id(xml, "picture_menu"); time.sleep(1.2); tap_id(ui_dump(), "picture_item_clip"); time.sleep(2)
+        back = picture_run()
+        _, p2 = api("GET", "/picture-search")
+        out["back_to_clip"] = p2.get("active") == "clip" and p2["last_search"]["picture_model"] == "clip" and all(back[k]["names"] == base[k]["names"] for k in base)
+        out["nothing_reindexed"] = (p2.get("pass") or {}).get("finished_at_ms") == fin and p2.get("wemm_indexed")
+        api("POST", "/picture-search", {"model": "wemm"}); time.sleep(3)
+        _, p3 = api("GET", "/picture-search")
+        out["wemm_again_instant"] = p3.get("active") == "wemm"
+        # Remove asks first, then CLIP is back as before.
+        wake(); xml = seek("wemm_more", 6); tap_id(xml, "wemm_more"); time.sleep(1); tap_id(ui_dump(), "wemm_remove"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("59_remove"))
+        out["remove_asks"] = "Remove WeMM?" in xml and "1.35 GB" in xml and "goes back to CLIP" in xml
+        tap_id(xml, "wemm_remove_confirm")
+        p4 = wait_pictures(lambda p: not p.get("wemm_files_ready"), 120)
+        after = picture_run()
+        out["removed"] = p4.get("wemm_on_phone_bytes") == 0 and p4.get("active") == "clip" and p4.get("picked") == "clip" and all(after[k]["names"] == base[k]["names"] for k in base)
+        keys = ["defaults", "two_dropdowns", "menu_items", "sheet", "cancel_changes_nothing", "downloaded", "clip_while_indexing", "progress_row", "time_left",
+                "indexed", "done_screen", "wemm_used", "rose_first", "back_to_clip", "nothing_reindexed", "wemm_again_instant", "remove_asks", "removed"]
+        record("V59", "Picture search model (v0.4.0, the tester's drawings of Dec 26): CLIP built in and the default, WeMM-Embedding-Omni 0.9B optional",
+               "two drop-downs on the built-in choices; WeMM's first pick asks, downloads 1.35 GB and indexes the pictures in the background while CLIP answers, with progress and the time left; "
+               "then WeMM answers, both indexes are kept, switching back is instant with the same CLIP results, Remove asks first and leaves CLIP as it was",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; right picture first: CLIP {out['clip_baseline_top1']}, WeMM {out.get('wemm_top1')} of {len(base)}; "
+               f"{metrics.get('wemm_seconds_per_picture')} s a picture, download {metrics.get('wemm_download_seconds')} s on this emulator",
+               all(out.get(k) for k in keys), ev)
+    check("V59", "Picture search model choice", "works as drawn", v59)
+
+    # ---------------------------------------------------------------- V60 search storage: Standard built in, sqlite-vector optional (v0.4.0)
+    def v60():
+        """sqlite-vector keeps a compressed copy of the vectors and rescores the best ones exactly: every search must give the
+        same files in the same order as Standard storage, and switching back to Standard drops the copy."""
+        out, ev = {}, []
+        qs = [(q["id"], q["text"], q.get("filter")) for q in queries]
+        def run_all():
+            res = {}
+            for qid, text, filt in qs:
+                body = {"query": text, "limit": 10}
+                if filt: body["categories"] = filt
+                _, r = api("POST", "/search", body, timeout=300)
+                res[qid] = [(rel_of(h["file"]["location"]), round(h["score"], 3)) for h in (r.get("results") or [])] if isinstance(r, dict) else None
+            return res
+        std = run_all()
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        xml = seek("storage_menu", 8); tap_id(xml, "storage_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("60_storage_menu"))
+        out["menu_items"] = 'resource-id="storage_item_standard"' in xml and 'resource-id="storage_item_sqlite_vector"' in xml and "For large collections" in xml
+        tap_id(xml, "storage_item_sqlite_vector"); time.sleep(2)
+        p = wait_pictures(lambda p: not p["sqlite_vector"].get("running") and len(p["sqlite_vector"].get("ready_spaces") or []) >= 2, 600)
+        out["ready"] = p.get("storage") == "sqlite-vector" and not p["sqlite_vector"].get("error") and len(p["sqlite_vector"].get("ready_spaces") or []) >= 2
+        out["ready_detail"] = p.get("sqlite_vector")
+        wake(); xml = seek("storage_help", 6); ev.append(shot("60_storage_chosen"))
+        out["shown"] = "sqlite-vector" in xml and "Optional · for large collections" in xml
+        sv = run_all()
+        out["used"] = api("GET", "/picture-search")[1]["last_search"]["storage"] == "sqlite-vector"
+        diff = [k for k in std if [n for n, _ in (std[k] or [])] != [n for n, _ in (sv[k] or [])]]
+        out["same_results"] = not diff
+        out["diff"] = diff[:5]
+        xml = seek("storage_menu", 6); tap_id(xml, "storage_menu"); time.sleep(1.2); tap_id(ui_dump(), "storage_item_standard"); time.sleep(2)
+        _, p2 = api("GET", "/picture-search")
+        back = run_all()
+        out["back_to_standard"] = p2.get("storage") == "standard" and p2["sqlite_vector"].get("file_bytes") == 0 and \
+            api("GET", "/picture-search")[1]["last_search"]["storage"] == "standard" and all([n for n, _ in (back[k] or [])] == [n for n, _ in (std[k] or [])] for k in std)
+        keys = ["menu_items", "ready", "shown", "used", "same_results", "back_to_standard"]
+        record("V60", "Search storage (v0.4.0, the tester's drawings of Dec 26): Standard built in and the default, sqlite-vector optional for large collections",
+               f"sqlite-vector gets ready in the background and gives the same files in the same order for all {len(qs)} test questions; Standard again drops its copy",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; differing questions {out['diff']}; copy {out['ready_detail']}", all(out.get(k) for k in keys), ev)
+    check("V60", "Search storage choice", "same results, works as drawn", v60)
 
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():

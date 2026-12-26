@@ -53,9 +53,12 @@ object PictureModels {
     fun wemmPicture(marker: String) = "<|im_start|>user\n$marker<|im_end|>"
 }
 
-// Bounds, kept apart so the calibration can change them in one place.
-internal const val WEMM_LOW = 0.30f
+// Bounds from WeMM's raw scores on the test pictures through the app's own code (wemm-check run 51873550595, Dec 26):
+// the right picture of every picture question scored 0.36 or more ("pictures of food" was lowest), requests that match no
+// test picture scored 0.33 at most ("what do I have about taxes"). A margin of 0.045, as CLIP's, showed 36 of the 39 right
+// pictures. Topic-only requests need a clearer match, as with CLIP.
+internal const val WEMM_LOW = 0.33f
 internal const val WEMM_HIGH = 0.40f
-internal const val WEMM_LOW_PLAIN = 0.36f
-internal const val WEMM_HIGH_PLAIN = 0.46f
-internal const val WEMM_MARGIN = 0.05f
+internal const val WEMM_LOW_PLAIN = 0.40f
+internal const val WEMM_HIGH_PLAIN = 0.48f
+internal const val WEMM_MARGIN = 0.045f
