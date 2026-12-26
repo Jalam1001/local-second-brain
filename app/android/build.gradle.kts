@@ -8,7 +8,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val appVersion = "0.3.3"
+val appVersion = "0.4.0"
 val commitCount: Int = runCatching {
     providers.exec { commandLine("git", "rev-list", "--count", "HEAD"); workingDir = rootDir }.standardOutput.asText.get().trim().toInt()
 }.getOrDefault(0)
