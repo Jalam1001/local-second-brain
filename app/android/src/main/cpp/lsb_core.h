@@ -54,4 +54,19 @@ std::string render_prompt(Session *s, const std::string &system, const std::stri
 bool generate(Session *s, const std::string &system, const std::string &user, const Rgb *image, bool no_think,
               int max_tokens, const Sink &sink, std::string &out);
 
+// ---- Embeddings (v0.4.0): WeMM-Embedding-Omni as an optional picture-search model ----
+
+/** Loads a model for embeddings: last-token pooling, the whole prompt in one batch of n_ctx tokens. */
+Session *load_embed(const std::string &path, int n_ctx, int n_threads);
+/** Loads the image part for embeddings with a token budget per picture (min and max, 0 = the model's default). */
+bool load_vision_embed(Session *s, const std::string &mmproj, int min_image_tokens, int max_image_tokens);
+/** The marker that stands for the picture in an embedding prompt. */
+const char *media_marker();
+/**
+ * Embeds a prompt the way llama-server's /v1/embeddings does (special tokens parsed, BOS/EOS as the
+ * model asks). With an image, the prompt holds media_marker() where the picture goes. out gets the
+ * pooled vector, not normalized. Returns false when the prompt could not be processed.
+ */
+bool embed(Session *s, const std::string &prompt, const Rgb *image, std::vector<float> &out);
+
 }  // namespace lsb

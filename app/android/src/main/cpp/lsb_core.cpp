@@ -202,4 +202,86 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
     return true;
 }
 
+// ---- Embeddings (v0.4.0) ----
+
+Session *load_embed(const std::string &path, int n_ctx, int n_threads) {
+    llama_model_params mp = llama_model_default_params();
+    mp.n_gpu_layers = 0;
+    llama_model *model = llama_model_load_from_file(path.c_str(), mp);
+    if (!model) return nullptr;
+    llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = static_cast<uint32_t>(n_ctx);
+    // The whole prompt (picture tokens and text) is processed in one batch, as llama-server does with -ub = -b = n_ctx.
+    cp.n_batch = static_cast<uint32_t>(n_ctx);
+    cp.n_ubatch = static_cast<uint32_t>(n_ctx);
+    cp.n_threads = n_threads;
+    cp.n_threads_batch = n_threads;
+    cp.embeddings = true;
+    cp.pooling_type = LLAMA_POOLING_TYPE_LAST;
+    cp.no_perf = true;
+    llama_context *ctx = llama_init_from_model(model, cp);
+    if (!ctx) { llama_model_free(model); return nullptr; }
+    auto *s = new Session();
+    s->model = model; s->ctx = ctx; s->vocab = llama_model_get_vocab(model); s->threads = n_threads;
+    return s;
+}
+
+bool load_vision_embed(Session *s, const std::string &mmproj, int min_image_tokens, int max_image_tokens) {
+    mtmd_context_params p = mtmd_context_params_default();
+    p.use_gpu = false;
+    p.n_threads = s->threads;
+    p.print_timings = false;
+    p.warmup = false;
+    if (min_image_tokens > 0) p.image_min_tokens = min_image_tokens;
+    if (max_image_tokens > 0) p.image_max_tokens = max_image_tokens;
+    s->vision = mtmd_init_from_file(mmproj.c_str(), s->model, p);
+    return s->vision != nullptr && mtmd_support_vision(s->vision);
+}
+
+const char *media_marker() { return mtmd_default_marker(); }
+
+bool embed(Session *s, const std::string &prompt, const Rgb *image, std::vector<float> &out) {
+    std::lock_guard<std::mutex> g(s->lock);
+    s->stats = Stats{};
+    out.clear();
+    const int n_batch = static_cast<int>(llama_n_batch(s->ctx));
+    llama_memory_clear(llama_get_memory(s->ctx), true);
+    int64_t t0 = now_us();
+    if (image) {
+        if (!s->vision) return false;
+        mtmd_bitmap *bmp = mtmd_bitmap_init(image->width, image->height, image->data.data());
+        mtmd_input_chunks *chunks = mtmd_input_chunks_init();
+        mtmd_input_text text{prompt.c_str(), prompt.size(), true, true};
+        const mtmd_bitmap *bitmaps[1] = {bmp};
+        int32_t rc = mtmd_tokenize(s->vision, chunks, &text, bitmaps, 1);
+        size_t n_tok = rc == 0 ? mtmd_helper_get_n_tokens(chunks) : 0;
+        for (size_t i = 0; rc == 0 && i < mtmd_input_chunks_size(chunks); ++i) {
+            const mtmd_input_chunk *c = mtmd_input_chunks_get(chunks, i);
+            if (mtmd_input_chunk_get_type(c) == MTMD_INPUT_CHUNK_TYPE_IMAGE) s->stats.image_tokens += static_cast<int64_t>(mtmd_input_chunk_get_n_tokens(c));
+        }
+        if (rc != 0 || static_cast<int>(n_tok) > n_batch) { mtmd_input_chunks_free(chunks); mtmd_bitmap_free(bmp); return false; }
+        llama_pos new_past = 0;
+        rc = mtmd_helper_eval_chunks(s->vision, s->ctx, chunks, 0, 0, n_batch, true, &new_past);
+        mtmd_input_chunks_free(chunks); mtmd_bitmap_free(bmp);
+        if (rc != 0) return false;
+        s->stats.prompt_tokens = static_cast<int64_t>(n_tok);
+    } else {
+        std::vector<llama_token> tokens = tokenize(s->vocab, prompt, true);
+        if (tokens.empty() || static_cast<int>(tokens.size()) > n_batch) return false;
+        llama_batch_ext *batch = llama_batch_ext_init(s->ctx);
+        fill(batch, tokens.data(), 0, tokens.size(), 0, true);
+        int rc = llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, batch);
+        llama_batch_ext_free(batch);
+        if (rc != 0) return false;
+        s->stats.prompt_tokens = static_cast<int64_t>(tokens.size());
+    }
+    const float *e = llama_get_embeddings_seq(s->ctx, 0);
+    if (!e) return false;
+    const int n = llama_model_n_embd_out(s->model);
+    out.assign(e, e + n);
+    s->stats.prefill_us = now_us() - t0;
+    if (image) s->stats.image_us = s->stats.prefill_us;
+    return true;
+}
+
 }  // namespace lsb

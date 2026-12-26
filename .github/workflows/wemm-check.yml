@@ -1,0 +1,58 @@
+name: wemm-check
+# v0.4.0 build check: the app's own WeMM embedding code (app/android/src/main/cpp, lsb_core embed) on this computer,
+# compared with llama-server (which step 2 measured), and WeMM's raw scores for the app's picture questions.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      WEMM: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/resolve/main
+      OUT: tools/embed-probe/results
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq espeak-ng ffmpeg fonts-dejavu-core cmake ninja-build > /dev/null
+          python3 -m pip install --quiet pillow pillow-heif matplotlib reportlab numpy
+      - name: Cache test dataset
+        id: dataset
+        uses: actions/cache@v4
+        with:
+          path: ~/lsb-dataset
+          key: dataset-${{ hashFiles('tools/dataset/make_dataset.py') }}
+      - name: Generate test dataset
+        if: steps.dataset.outputs.cache-hit != 'true'
+        run: python3 tools/dataset/make_dataset.py ~/lsb-dataset
+      - name: WeMM files, checked against the app's pins
+        run: |
+          mkdir -p ~/wemm; for f in language-Q4_K_M.gguf mmproj.gguf; do curl -fsSL --retry 4 -o ~/wemm/$f "$WEMM/$f"; done
+          printf '%s\n' "fd9e4d29948abc739c7ed04c0aa5fc4c30ca44d6a619108852f133e44819699b  language-Q4_K_M.gguf" "849e9e10dc96d2a71e71efcc0a54fc63d6926e9a11dde028e6dff126b5eda925  mmproj.gguf" > /tmp/w.sha
+          (cd ~/wemm && sha256sum -c /tmp/w.sha)
+      - name: llama.cpp at the app's pin, llama-server and the app's embedding code
+        run: |
+          TAG=$(grep -o 'LLAMA_CPP_TAG "[^"]*"' app/android/src/main/cpp/CMakeLists.txt | cut -d'"' -f2)
+          git clone -q --depth 1 --branch $TAG https://github.com/ggml-org/llama.cpp.git ~/llama
+          cmake -S ~/llama -B ~/build-server -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_COMMON=ON \
+            -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF > /dev/null
+          cmake --build ~/build-server --target llama-server -j 4 > /tmp/b1.log 2>&1 || { tail -30 /tmp/b1.log; exit 1; }
+          cmake -S tools/vlm-probe -B ~/build-probe -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_SRC=$HOME/llama > /dev/null
+          cmake --build ~/build-probe --target embed-probe -j 4 > /tmp/b2.log 2>&1 || { tail -30 /tmp/b2.log; exit 1; }
+      - name: Compare and score
+        run: |
+          ~/build-server/bin/llama-server -m ~/wemm/language-Q4_K_M.gguf --mmproj ~/wemm/mmproj.gguf --embedding --pooling last --embd-normalize -1 \
+            --image-min-tokens 64 --image-max-tokens 256 -t 4 -c 4096 -ub 2048 -b 2048 --port 8090 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 120); do curl -sf localhost:8090/health > /dev/null && break; sleep 2; done
+          python3 tools/embed-probe/wemm_check.py ~/lsb-dataset tools/dataset/queries.json ~/build-probe/embed-probe ~/wemm/language-Q4_K_M.gguf ~/wemm/mmproj.gguf http://127.0.0.1:8090 $OUT/wemm-check.json
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add $OUT; git commit -m "WeMM build check results from run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
