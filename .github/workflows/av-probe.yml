@@ -36,24 +36,31 @@ jobs:
           wc -l $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt
           mkdir -p $GITHUB_WORKSPACE/$OUT/src
           # keep the build files and the media code to read (text only, small)
-          for f in $(grep -iE 'runtime/gguf/.*(CMakeLists|\.md$|audio|video|media|ffmpeg|frontend|request|native)' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt | head -60); do
+          for f in $(grep -E '^\./(runtime/|docs/|examples/|README.md|configs?/)|\.json$' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt | grep -vE '\.(png|jpg|wav|mp4|bin|safetensors)$' | head -150); do
             s=$(stat -c%s "$f"); if [ "$s" -lt 200000 ]; then mkdir -p "$GITHUB_WORKSPACE/$OUT/src/$(dirname $f)"; cp "$f" "$GITHUB_WORKSPACE/$OUT/src/$f"; fi
           done
           du -sh $GITHUB_WORKSPACE/$OUT/src
       - name: Model files
         run: |
           cd $WORK/m
-          for f in language-Q4_K_M.gguf mmproj.gguf audio.gguf frontend.safetensors; do
+          for f in language-Q4_K_M.gguf mmproj.gguf audio.gguf config.json preprocessor_config.json tokenizer_config.json; do
             curl -sSfL --retry 4 -o $f "$WEMM/$f" || echo "missing $f"
           done
           ls -l | tee $GITHUB_WORKSPACE/$OUT/model-files.txt
+      - name: llama.cpp at WeMM's pinned commit
+        run: |
+          R=$(cat $WORK/src/runtime/gguf/llama.cpp.rev | head -1); echo "$R" > $OUT/llama-rev.txt
+          git init -q $WORK/llama && cd $WORK/llama && git remote add origin https://github.com/ggml-org/llama.cpp.git
+          git fetch -q --depth 1 origin $R && git checkout -q FETCH_HEAD && git rev-parse HEAD
+          # what the repository says about prompts and token ids, to read
+          cd $WORK/src && grep -rn "im_start\|<embedding>\|_token_id\|seconds_per_token\|max_seconds\|chunk_seconds\|sample_rate\s*=" --include=*.py --include=*.h --include=*.cpp --include=*.json --include=*.md . | head -200 > $GITHUB_WORKSPACE/$OUT/prompt-and-ids.txt || true
       - name: Build the native runner on this computer
         continue-on-error: true
         run: |
           cd $WORK/src
           D=$(dirname $(grep -l 'wemm-native-embed' $(grep 'CMakeLists.txt' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt) | head -1))
           echo "cmake dir: $D" | tee $GITHUB_WORKSPACE/$OUT/build-host.txt
-          (cmake -S $D -B build -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 && cmake --build build --target wemm-native-embed -j4 2>&1) | tail -80 >> $GITHUB_WORKSPACE/$OUT/build-host.txt
+          (cmake -S $D -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_CPP_SOURCE=$WORK/llama -DGGML_NATIVE=OFF 2>&1 && cmake --build build --target wemm-native-embed -j4 2>&1) | grep -iE "error|warning: unused|Built target|FAILED" | tail -60 >> $GITHUB_WORKSPACE/$OUT/build-host.txt
           find build -name wemm-native-embed -type f | tee -a $GITHUB_WORKSPACE/$OUT/build-host.txt
           B=$(find build -name wemm-native-embed -type f | head -1); [ -n "$B" ] && cp $B $WORK/runner
           [ -f $WORK/runner ] && (ldd $WORK/runner; $WORK/runner --help 2>&1 | head -60) >> $GITHUB_WORKSPACE/$OUT/build-host.txt
