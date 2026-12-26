@@ -19,10 +19,41 @@ on:
       check:
         description: "1 = check the app's own sound and video code against Tencent's runner (av_check.py)"
         default: "0"
+      ctx:
+        description: "1 = instead, measure the phone answer models' memory at larger context sizes (tools/ctx-probe)"
+        default: "0"
 permissions:
   contents: write
 jobs:
+  ctx:
+    if: inputs.ctx == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/share/swift /opt/microsoft
+          df -h /; nproc; free -m
+      - uses: actions/checkout@v4
+      - name: The app's native code at the app's llama.cpp
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq cmake ninja-build time > /dev/null
+          TAG=$(grep -o 'LLAMA_CPP_TAG "[^"]*"' app/android/src/main/cpp/CMakeLists.txt | cut -d'"' -f2)
+          git clone -q --depth 1 --branch $TAG https://github.com/ggml-org/llama.cpp.git /tmp/llama-app
+          cmake -S tools/vlm-probe -B /tmp/bp -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_SRC=/tmp/llama-app > /dev/null
+          cmake --build /tmp/bp --target vlm-probe -j 4 > /tmp/b.txt 2>&1 || { tail -40 /tmp/b.txt; exit 1; }
+      - name: Measure
+        timeout-minutes: 320
+        continue-on-error: true
+        run: python3 tools/ctx-probe/measure_ctx.py /tmp/bp/vlm-probe tools/ctx-probe/models.json tools/ctx-probe/results.json
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add tools/ctx-probe/results.json; git commit -m "Context size memory from run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
   probe:
+    if: inputs.ctx != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:

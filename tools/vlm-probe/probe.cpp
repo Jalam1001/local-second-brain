@@ -36,7 +36,9 @@ int main(int argc, char **argv) {
     lsb::init_backend([](const char *t) { std::fputs(t, stderr); });
     int threads = std::getenv("THREADS") ? std::atoi(std::getenv("THREADS")) : 4;
     int max_img = std::getenv("MAX_IMAGE_TOKENS") ? std::atoi(std::getenv("MAX_IMAGE_TOKENS")) : 0;
-    lsb::Session *s = lsb::load(argv[1], 4096, threads);
+    // CTX: the context size to load with (the app uses 4,096); the context-size probe sets it (Dec 26).
+    const int ctx = std::getenv("CTX") ? std::atoi(std::getenv("CTX")) : 4096;
+    lsb::Session *s = lsb::load(argv[1], ctx, threads);
     if (!s) { std::fprintf(stderr, "model did not load\n"); return 1; }
     if (std::string(argv[2]) != "-" && !lsb::load_vision(s, argv[2], max_img)) { std::fprintf(stderr, "image part did not load\n"); return 1; }
     if (std::getenv("PRINT_TEMPLATE")) {
