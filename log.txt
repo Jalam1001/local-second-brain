@@ -1,0 +1,27 @@
+Performing Streamed Install
+Success
+search models (202, {'started': True})
+push speech_weather.wav 
+push speech_cake.wav 
+push speech_football.wav 
+push speech_doctor.wav 
+push tones.wav 
+push video_redball.mp4 
+push video_birthday.mp4 
+push video_10s.mp4 
+root (201, {'id': 1, 'location': '/storage/emulated/0/AVTest', 'label': 'AVTest', 'enabled': True})
+index (202, {'started': True, 'progress': {'running': True, 'phase': 'starting', 'scanned': 0, 'added': 0, 'modified': 0, 'unchanged': 0, 'removed': 0, 'to_process': 0, 'processed': 0, 'indexed': 0, 'failed': 0, 'unsupported': 0, 'to_describe': 0, 'described': 0, 'describe_failed': 0, 'last_describe_ms': None, 'describe_ms_total': 0, 'current': None, 'started_at': '2026-12-26T12:09:53Z', 'finished_at': None, 'elapsed_ms': 0, 'cancelled': False, 'error': None, 'recent_errors': []}})
+indexed {'files': 14, 'by_category': {'audio': 5, 'image': 6, 'video': 3}, 'by_status': {'indexed': 14}, 'chunks': 38, 'chunks_by_source_type': {'extracted_content': 6, 'file_metadata': 14, 'visual_embedding': 18}, 'vectors': {'text': 20, 'visual': 18}, 'database_bytes': 670416, 'last_indexed_at': '2026-12-26T12:10:02Z'}
+shot av_01_picture_menu
+shot av_02_use_wemm_panel
+download {'running': False, 'file': None, 'bytes_done': 1568742464, 'bytes_total': 1568742464, 'error': None, 'finished_at_ms': 1798287250422}
+pass {'running': True, 'total': 14, 'done': 6, 'failed': 0, 'already_indexed': 0, 'ms_per_picture': None, 'ms_left': None, 'cancelled': False, 'error': None, 'started_at_ms': 1798287250912, 'finished_at_ms': None, 'kind': 'video', 'ms_per_video': None, 'ms_per_audio': None, 'totals': {'picture': 6, 'video': 3, 'audio': 5}, 'indexed': {'picture': 6, 'video': 0, 'audio': 0}, 'failed_by': {}}
+shot av_03_indexing_videos
+done {'running': False, 'total': 14, 'done': 14, 'failed': 0, 'already_indexed': 0, 'ms_per_picture': None, 'ms_left': 0, 'cancelled': False, 'error': None, 'started_at_ms': 1798287250912, 'finished_at_ms': 1798288923399, 'kind': None, 'ms_per_video': 311746, 'ms_per_audio': 71842, 'totals': {'picture': 6, 'video': 3, 'audio': 5}, 'indexed': {'picture': 6, 'video': 3, 'audio': 5}, 'failed_by': {}}
+shot av_04_wemm_done
+search weather forecast with rain and storms ['speech_weather.wav', 'video_10s.mp4']
+search how to bake a chocolate cake ['speech_cake.wav']
+search a football match and a goal ['speech_football.wav']
+search a dentist appointment on Monday []
+search a red ball moving on green grass ['video_redball.mp4']
+search happy birthday ['video_birthday.mp4']

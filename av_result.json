@@ -1,0 +1,111 @@
+{
+ "stats": {
+  "files": 14,
+  "by_category": {
+   "audio": 5,
+   "image": 6,
+   "video": 3
+  },
+  "by_status": {
+   "indexed": 14
+  },
+  "chunks": 38,
+  "chunks_by_source_type": {
+   "extracted_content": 6,
+   "file_metadata": 14,
+   "visual_embedding": 18
+  },
+  "vectors": {
+   "text": 20,
+   "visual": 18
+  },
+  "database_bytes": 670416,
+  "last_indexed_at": "2026-12-26T12:10:02Z"
+ },
+ "menu_line": true,
+ "panel": true,
+ "download": {
+  "running": false,
+  "file": null,
+  "bytes_done": 1568742464,
+  "bytes_total": 1568742464,
+  "error": null,
+  "finished_at_ms": 1798287250422
+ },
+ "indexing_row": true,
+ "pass": {
+  "running": false,
+  "total": 14,
+  "done": 14,
+  "failed": 0,
+  "already_indexed": 0,
+  "ms_per_picture": null,
+  "ms_left": 0,
+  "cancelled": false,
+  "error": null,
+  "started_at_ms": 1798287250912,
+  "finished_at_ms": 1798288923399,
+  "kind": null,
+  "ms_per_video": 311746,
+  "ms_per_audio": 71842,
+  "totals": {
+   "picture": 6,
+   "video": 3,
+   "audio": 5
+  },
+  "indexed": {
+   "picture": 6,
+   "video": 3,
+   "audio": 5
+  },
+  "failed_by": {}
+ },
+ "done_row": true,
+ "ranks": {
+  "weather forecast with rain and storms": {
+   "want": "speech_weather.wav",
+   "top": [
+    "speech_weather.wav",
+    "video_10s.mp4"
+   ],
+   "first": true
+  },
+  "how to bake a chocolate cake": {
+   "want": "speech_cake.wav",
+   "top": [
+    "speech_cake.wav"
+   ],
+   "first": true
+  },
+  "a football match and a goal": {
+   "want": "speech_football.wav",
+   "top": [
+    "speech_football.wav"
+   ],
+   "first": true
+  },
+  "a dentist appointment on Monday": {
+   "want": "speech_doctor.wav",
+   "top": [],
+   "first": false
+  },
+  "a red ball moving on green grass": {
+   "want": "video_redball.mp4",
+   "top": [
+    "video_redball.mp4"
+   ],
+   "first": true
+  },
+  "happy birthday": {
+   "want": "video_birthday.mp4",
+   "top": [
+    "video_birthday.mp4"
+   ],
+   "first": true
+  }
+ },
+ "last_search": {
+  "picture_model": "wemm",
+  "storage": "standard"
+ }
+}
