@@ -243,10 +243,13 @@ say("model", api("POST", "/cloud/settings", {"provider": "openrouter", "model": 
 say("enabled", api("POST", "/cloud/settings", {"enabled": True}))
 api("POST", "/chat/reset")
 # No restart here: the stand-in address is kept in memory only, so a restart would turn the cloud off.
-back(3)
-for _ in range(10):
-    if tap(ui(), "tab_chat"): break
-    back(); time.sleep(1)
+sh("input keyevent KEYCODE_HOME"); time.sleep(1)
+sh(f"am start -n {PKG}/io.github.jalam1001.lsb.app.MainActivity"); time.sleep(4)   # the same process, brought to the front
+x = ui()
+for _ in range(6):
+    if tap(x, "tab_chat"): break
+    back(); time.sleep(1); x = ui()
+    if 'resource-id="tab_' not in x: sh(f"am start -n {PKG}/io.github.jalam1001.lsb.app.MainActivity"); time.sleep(3); x = ui()
 tap(ui(), "mode_chat"); time.sleep(1)
 x = ui(); m = re.search(r'resource-id="chat_input"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
 if m:
@@ -258,6 +261,9 @@ end = time.time() + 300; x = ui()
 while time.time() < end and "Mock cloud answer" not in x and 'resource-id="chat_note_0"' not in x: time.sleep(3); x = ui()
 time.sleep(2); x = ui(); shot("chat_01_cloud_thinker_answer")
 result["thinker_answer_shown"] = "Mock cloud answer" in x
+st, r = chat(QUESTION, mx=512)
+result["thinker_api"] = {k: r.get(k) for k in ("reply", "model", "note", "fallback_note", "cloud")}
+result["thinker_api_answers"] = st == 200 and "agent swarm" in (r.get("reply") or "") and r.get("cloud") is True
 result["thinker_requests"] = list(seen)
 result["thinker_room_to_think"] = bool(seen) and seen[-1]["max_tokens"] > 1500
 
@@ -265,18 +271,15 @@ result["thinker_room_to_think"] = bool(seen) and seen[-1]["max_tokens"] > 1500
 st, r = chat("think-only: In one sentence, what is a greenhouse used for?")
 result["think_only"] = {k: r.get(k) for k in ("reply", "model", "note", "fallback_note", "cloud")}
 result["think_only_falls_back"] = st == 200 and len((r.get("reply") or "").strip()) > 5 and r.get("cloud") is False and "only its thinking" in str(r.get("fallback_note"))
-x = ui()
-for _ in range(10):
-    if tap(x, "tab_chat"): break
-    back(); x = ui()
-time.sleep(2); shot("chat_02_think_only_phone_answer")
+sh(f"am start -n {PKG}/io.github.jalam1001.lsb.app.MainActivity"); time.sleep(3)
+tap(ui(), "tab_chat"); time.sleep(2); shot("chat_02_think_only_phone_answer")
 result["cloud_state"] = api("GET", "/cloud")[1]
 srv.shutdown()
 api("POST", "/cloud/test-address", {"provider": "openrouter", "base": None})
 api("POST", "/cloud/settings", {"enabled": False})
 logs = adb("logcat", "-d")
 result["key_not_logged"] = KEY not in logs
-keys = ["local_answers", "local_answers_while_wemm_indexes", "thinker_answer_shown", "thinker_room_to_think", "think_only_falls_back", "key_not_logged"]
+keys = ["local_answers", "local_answers_while_wemm_indexes", "thinker_answer_shown", "thinker_api_answers", "thinker_room_to_think", "think_only_falls_back", "key_not_logged"]
 result["all_pass"] = all(result.get(k) for k in keys)
 say("result", {k: result.get(k) for k in keys})
 json.dump(result, open(os.path.join(out, "chat_result.json"), "w"), indent=1)
