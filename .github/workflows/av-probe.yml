@@ -59,7 +59,7 @@ jobs:
       - name: llama.cpp at WeMM's pinned commit
         run: |
           R=$(cat $WORK/src/runtime/gguf/llama.cpp.rev | head -1)
-          [ -n "${{ inputs.llama }}" ] && R="${{ inputs.llama }}"
+          if [ -n "${{ inputs.llama }}" ]; then R="${{ inputs.llama }}"; echo "$R" > $WORK/src/runtime/gguf/llama.cpp.rev; fi
           echo "$R" > $OUT/llama-rev-${{ inputs.label || 'host' }}.txt
           git init -q $WORK/llama && cd $WORK/llama && git remote add origin https://github.com/ggml-org/llama.cpp.git
           git fetch -q --depth 1 origin $R && git checkout -q FETCH_HEAD && git rev-parse HEAD

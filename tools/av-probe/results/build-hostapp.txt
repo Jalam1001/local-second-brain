@@ -1,3 +1,0 @@
-cmake dir: ./runtime/gguf
-CMake Error at CMakeLists.txt:23 (message):
--- Configuring incomplete, errors occurred!
