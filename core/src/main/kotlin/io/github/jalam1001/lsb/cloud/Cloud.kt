@@ -271,7 +271,7 @@ class CloudLanguageModel(
     override fun generate(system: String, user: String, maxTokens: Int, onText: ((String) -> Boolean)?): Generation {
         // Thinking models count their thinking against max_tokens: with the phone's 512 they could spend it all thinking
         // and write no answer (the tester's phone, Dec 26: an empty Chat answer at 129 tokens/s). They get room to think.
-        val r = client.chat(model.id, system, user, maxTokens + THINKING_TOKENS, onText)
+        val r = client.chat(model.id, system, user, maxOf(maxTokens, ANSWER_TOKENS), onText)
         // An answer that is only thinking is no answer: the phone model writes it instead, and the note says why.
         if (io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(r.text).isBlank())
             throw CloudException("empty", if (r.stoppedByLimit) "the model wrote only its thinking and ran out of room before the answer" else "the model wrote only its thinking, no answer")
@@ -281,8 +281,8 @@ class CloudLanguageModel(
     }
 
     companion object {
-        /** Room given to a cloud model's thinking on top of the answer's own length. */
-        const val THINKING_TOKENS = 3072
+        /** The longest cloud answer, thinking included: room for a thinking model (Kimi K3 on the tester's phone) to think and then answer. */
+        const val ANSWER_TOKENS = 4096
         fun isCloud(id: String?) = id?.startsWith("cloud:") == true
         /** "NVIDIA · deepseek-v3.2" for "cloud:nvidia:deepseek-ai/deepseek-v3.2". */
         fun label(id: String): String {
