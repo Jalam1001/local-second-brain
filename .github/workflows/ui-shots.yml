@@ -33,10 +33,11 @@ jobs:
           OLD: ${{ inputs.old }}
         run: gh release download "$OLD" -R "$GITHUB_REPOSITORY" -p "local-second-brain-$OLD.apk" -O /tmp/old.apk
       - name: Test clips for audio and video (av_shots.py)
-        if: inputs.script == 'av_shots.py' || inputs.script == 'chat_shots.py'
+        if: inputs.script == 'av_shots.py' || inputs.script == 'chat_shots.py' || inputs.script == 's26_shots.py'
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
           python3 tools/av-probe/make_media.py /tmp/media
+          if [ "${{ inputs.script }}" = "s26_shots.py" ]; then sudo apt-get install -y -qq python3-pil fonts-dejavu-core > /dev/null; /usr/bin/python3 tools/verify/make_tree.py /tmp/media/IMG_20241226_180000.png; fi
           ffmpeg -y -loglevel error -i /tmp/media/video_redball.mp4 -c copy /tmp/media/video_redball.mkv
           ffmpeg -y -loglevel error -i /tmp/media/video_birthday.mp4 -c:v libvpx-vp9 -b:v 500k -c:a libopus /tmp/media/video_birthday.webm
       - name: Enable KVM
