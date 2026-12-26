@@ -180,9 +180,81 @@ class PictureSearchTest {
     }
 
     @Test fun wemmPinsAndFit() {
-        assertEquals(1_352_737_440L, PictureModels.wemmBytes)
+        // The picture part and, from v0.4.0's audio and video, the sound part (1.57 GB in all).
+        assertEquals(1_568_742_464L, PictureModels.wemmBytes)
+        assertEquals(listOf("wemm/language-Q4_K_M.gguf", "wemm/mmproj.gguf", "wemm/audio.gguf"), PictureModels.wemmFiles.map { it.path })
+        assertEquals(60.0, PictureModels.WEMM_SOUND_SECONDS); assertEquals(16, PictureModels.WEMM_VIDEO_FRAMES)
         assertTrue(PictureModels.wemmFiles.all { it.url.startsWith("https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/resolve/${PictureModels.WEMM_REV}/") && it.sha256.length == 64 })
         assertEquals(io.github.jalam1001.lsb.advice.PhoneAdvisor.Fit.FITS, PictureModels.wemmFit(12L shl 30))
         assertEquals(io.github.jalam1001.lsb.advice.PhoneAdvisor.Fit.TOO_LARGE, PictureModels.wemmFit(3L shl 30))
+    }
+
+    /**
+     * v0.4.0, audio and video inside WeMM (the tester's drawings of Dec 26, his words "Yes, build it"): with a model that
+     * takes media, the pass does the pictures first, then the videos, then the sound files. A video's frames and its sound
+     * go on two of its passages, a video without sound is indexed by its frames, a sound file on its details passage.
+     * Each kind is counted on its own, the time left comes from the speed on the phone, and search finds them.
+     */
+    @Test fun mediaPassDoesPicturesThenVideosThenAudio() {
+        val store = MemoryIndexStore()
+        val dir = Files.createTempDirectory("lsb-media").toFile()
+        File(dir, "red.png").writeText("red"); File(dir, "blue.png").writeText("blue")
+        File(dir, "party.mp4").writeText("video"); File(dir, "silent.mp4").writeText("video")
+        File(dir, "forecast.mp3").writeText("sound"); File(dir, "broken.mp3").writeText("sound")
+        val media = object : io.github.jalam1001.lsb.extraction.audio.MediaPlatform {
+            override fun probe(location: String) = mapOf("duration_ms" to "8000", "has_video" to (if (location.endsWith(".mp4")) "true" else "false"))
+            override fun frame(location: String, timeUs: Long, minShortSide: Int) = Rgb(8, 8, IntArray(64) { 0xff00ff00.toInt() })
+        }
+        val te = HashTextEncoder(); val ve = ColourVisualEncoder()
+        var now = 0L
+        val seen = ArrayList<String>()
+        val wemm = object : PictureEmbedder {
+            override val dim = 4
+            override val takesMedia = true
+            override fun embedPicture(img: Rgb): FloatArray { now += 1_000; seen += "picture"; return FakeWemm().embedPicture(img) }
+            override fun embedVideoFrames(location: String): FloatArray { now += 40_000; seen += "video:" + File(location).name; return l2normalize(floatArrayOf(0f, 1f, 0f, 0f)) }
+            override fun embedSound(location: String): FloatArray? {
+                now += 15_000; seen += "sound:" + File(location).name
+                return when (File(location).name) { "silent.mp4", "broken.mp3" -> null; else -> l2normalize(floatArrayOf(0f, 0f, 0f, 1f)) }
+            }
+        }
+        val pass = PictureIndexer(store, Spaces.VISUAL_WEMM, { wemm }, { ColourImages.decode(it, 448) }, clock = { now }, media = { true })
+        val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(ColourImages),
+            io.github.jalam1001.lsb.extraction.video.VideoExtractor(media), io.github.jalam1001.lsb.extraction.audio.AudioExtractor(media)), { te }, { ve }, LocalAccess)
+        val retriever = Retriever(store, { te }, { ve },
+            pictureModel = { PictureModel(PictureModels.WEMM, Spaces.VISUAL_WEMM, 4, bounds) { t -> if ("weather" in t) l2normalize(floatArrayOf(0f, 0f, 0f, 1f)) else FakeWemm().text(t) } })
+        val brain = SecondBrain(store, indexer, retriever, object : ModelStatus {
+            override fun textReady() = true; override fun visualReady() = true; override fun describe() = emptyMap<String, Any?>()
+        })
+        store.addRoot(dir.absolutePath, "media"); brain.indexBlocking()
+
+        assertEquals(PictureIndexer.Coverage(2, 0, 2, 0, 2, 0), pass.coverage())
+        val updates = ArrayList<io.github.jalam1001.lsb.indexing.PicturePassProgress>()
+        pass.addListener { updates += it }
+        pass.run()
+        val kinds = updates.mapNotNull { it.kind }.distinct()
+        assertEquals(listOf(io.github.jalam1001.lsb.indexing.MediaKind.PICTURE, io.github.jalam1001.lsb.indexing.MediaKind.VIDEO, io.github.jalam1001.lsb.indexing.MediaKind.AUDIO), kinds, "pictures, then videos, then audio")
+        assertEquals(listOf("picture", "picture"), seen.take(2))
+        assertTrue(seen.indexOf("sound:forecast.mp3") > seen.indexOf("video:silent.mp4"))
+        val p = pass.progress
+        assertEquals(5, p.done, "the silent video counts by its frames"); assertEquals(1, p.failed, "the sound file that cannot be read")
+        assertEquals(mapOf(io.github.jalam1001.lsb.indexing.MediaKind.PICTURE to 2, io.github.jalam1001.lsb.indexing.MediaKind.VIDEO to 2, io.github.jalam1001.lsb.indexing.MediaKind.AUDIO to 2), p.totals)
+        assertEquals(1, p.failedBy[io.github.jalam1001.lsb.indexing.MediaKind.AUDIO])
+        assertEquals(PictureIndexer.Coverage(2, 2, 2, 2, 2, 1), pass.coverage())
+        // The party video has its frames and its sound, two vectors; the silent one its frames only.
+        assertEquals(2 + 3 + 1, store.chunkIdsWithVector(Spaces.VISUAL_WEMM).size)
+        // Search finds the sound file by what is said in it.
+        assertEquals("forecast.mp3", brain.search("weather forecast", null).firstOrNull()?.file?.name)
+
+        // The time left: pictures measured after 20, videos and sound after 3; until then the server's ratios.
+        val half = io.github.jalam1001.lsb.indexing.PicturePassProgress(totals = mapOf(io.github.jalam1001.lsb.indexing.MediaKind.PICTURE to 40, io.github.jalam1001.lsb.indexing.MediaKind.VIDEO to 10),
+            indexed = mapOf(io.github.jalam1001.lsb.indexing.MediaKind.PICTURE to 20), millisPerPicture = 2_000)
+        assertEquals(20 * 2_000L + 10 * 2_000L * PictureIndexer.VIDEO_PER_PICTURE, half.millisLeft)
+        assertEquals(20 * 2_000L + 10 * 50_000L, half.copy(millisPerVideo = 50_000).millisLeft)
+        assertNull(half.copy(millisPerPicture = null).millisLeft, "not known before it is measured")
+
+        // A model without media leaves videos and sound files alone.
+        val plain = PictureIndexer(MemoryIndexStore(), Spaces.VISUAL_WEMM, { FakeWemm() }, { null })
+        assertTrue(plain.items().none { it.kind != io.github.jalam1001.lsb.indexing.MediaKind.PICTURE })
     }
 }

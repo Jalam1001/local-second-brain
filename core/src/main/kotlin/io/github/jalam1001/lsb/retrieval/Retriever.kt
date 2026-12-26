@@ -155,7 +155,9 @@ class Retriever(
             vs?.let { s -> runCatching { s.topK(space, dim, qv, k) }.getOrNull()?.let { usedStorage = true; return it } }
             return topK(matrix(space, dim), qv, k)
         }
-        val allow: (Chunk) -> Boolean = if (looks) { c -> c.locator == Indexer.DESCRIPTION } else { _ -> true }
+        // A request about looks matches pictures by their description, and by the words read in them only when there are a
+        // few (a card saying "Happy birthday" is a birthday card); search() leaves those out when they name the thing asked for.
+        val allow: (Chunk) -> Boolean = if (looks) { c -> c.locator == Indexer.DESCRIPTION || c.locator == ImageExtractor.TEXT_IN_PICTURE } else { _ -> true }
         val text = if (qText != null) bestPerFile(nearest(Spaces.TEXT, te.dim, qText, if (looks) 3000 else 300), allow) else emptyMap()
         val visual = when {
             qPm != null -> bestPerFile(nearest(pm!!.space, pm.dim, qPm, 300))

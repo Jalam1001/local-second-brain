@@ -117,9 +117,13 @@ class LooksTest {
         assertTrue("IMG_0004.jpg" in names("birthday card", setOf(Category.IMAGE)), "the card is found for what it is")
     }
 
-    /** The emulator's run of v0.4.0: the card's description named its colour and not that it is a card. */
+    /**
+     * The emulator's runs of v0.4.0: the card's description named its colour and not that it is a card or a birthday.
+     * The few words read in it are part of what it shows ("Happy birthday" makes it a birthday card), unless they name
+     * the very thing asked for ("rose").
+     */
     @Test fun aFewWordsWithADescriptionOfTheLookOnly() {
-        cardDescription = "White words Happy birthday Rose on a plain red background."
+        cardDescription = "White words on a plain red background."
         val b = brain()
         fun names(text: String, cats: Set<Category>? = null) = b.search(text, cats).map { it.file.name }
         assertEquals(listOf("IMG_0001.jpg"), names("photos of a red rose"))

@@ -909,6 +909,13 @@ private fun TwoLineField(label: String, name: String, sub: String, open: Boolean
         textStyle = MaterialTheme.typography.bodyLarge, modifier = modifier.fillMaxWidth().testTag(tag))
 }
 
+/** "pictures", "videos" or "audio", as the indexing row names the kind it is on. */
+private fun kindWord(k: io.github.jalam1001.lsb.indexing.MediaKind) = when (k) {
+    io.github.jalam1001.lsb.indexing.MediaKind.PICTURE -> "pictures"
+    io.github.jalam1001.lsb.indexing.MediaKind.VIDEO -> "videos"
+    io.github.jalam1001.lsb.indexing.MediaKind.AUDIO -> "audio"
+}
+
 @Composable
 private fun OptionalTag() = Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.primaryContainer) {
     Text("Optional", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -931,6 +938,8 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
     val wemm = io.github.jalam1001.lsb.inference.PictureModels
     val stats = remember(tick / 5) { runCatching { app.brain.store.stats() }.getOrNull() }
     val pictures = stats?.byCategory?.get(io.github.jalam1001.lsb.model.Category.IMAGE) ?: 0
+    val videos = stats?.byCategory?.get(io.github.jalam1001.lsb.model.Category.VIDEO) ?: 0
+    val sounds = stats?.byCategory?.get(io.github.jalam1001.lsb.model.Category.AUDIO) ?: 0
     val textParts = stats?.vectors?.get(io.github.jalam1001.lsb.model.Spaces.TEXT) ?: 0
     var coverage by remember { mutableStateOf<io.github.jalam1001.lsb.indexing.PictureIndexer.Coverage?>(null) }
     LaunchedEffect(tick / 10, ready) { if (ready) coverage = withContext(Dispatchers.IO) { runCatching { ps.pass.coverage() }.getOrNull() } }
@@ -955,7 +964,7 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
             DropdownMenuItem(text = {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) { Text(wemm.WEMM_NAME, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false)); Spacer(Modifier.width(8.dp)); OptionalTag() }
-                    Text((if (ready) "On this phone" else "${gb2(wemm.wemmBytes)} download") + " · finds the right photo more often · much slower to index",
+                    Text((if (ready) "On this phone" else "${gb2(wemm.wemmBytes)} download") + " · finds the right photo more often · also listens to audio and looks through videos · much slower to index",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }, leadingIcon = { Icon(painterResource(if (ready) R.drawable.ic_image else R.drawable.ic_download), null, tint = MaterialTheme.colorScheme.primary) },
@@ -971,36 +980,47 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
         Spacer(Modifier.height(12.dp))
         Group {
             val cov = coverage
-            val total = if (pass.running) pass.alreadyIndexed + pass.total else cov?.pictures ?: pictures
-            val doneNow = if (pass.running) pass.alreadyIndexed + pass.done else cov?.indexed ?: 0
+            // While a pass runs, the counts are those of the kind being indexed (pictures, then videos, then audio).
+            val kind = pass.kind ?: io.github.jalam1001.lsb.indexing.MediaKind.PICTURE
+            val kindTotals = pass.totals.isNotEmpty()
+            val total = if (pass.running) (if (kindTotals) pass.totals[kind] ?: 0 else pass.alreadyIndexed + pass.total) else cov?.pictures ?: pictures
+            val doneNow = if (pass.running) (if (kindTotals) pass.indexed[kind] ?: 0 else pass.alreadyIndexed + pass.done) else cov?.indexed ?: 0
             when {
                 dl.running -> ModelRowUi(wemm.WEMM_NAME, "Downloading", R.drawable.ic_image, tag = "wemm_row", onClick = null,
                     progress = dl.bytesDone to dl.bytesTotal, progressTag = "wemm_dl_progress",
                     action = { StopButton("wemm_dl_stop") { ps.cancelDownload() } })
                 pass.running -> ModelRowUi(wemm.WEMM_NAME, "", R.drawable.ic_image, tag = "wemm_row", onClick = null,
                     why = null, action = { StopButton("wemm_stop") { ps.stopPass() } }, body = {
-                        Text("Indexing pictures · ${count(doneNow)} of ${count(total)}", style = MaterialTheme.typography.bodyMedium,
+                        Text("Indexing ${kindWord(kind)} · ${count(doneNow)} of ${count(total)}", style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("wemm_progress"))
                         Spacer(Modifier.height(6.dp))
                         LinearProgressIndicator(progress = { if (total > 0) doneNow.toFloat() / total else 0f }, modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape))
                         Spacer(Modifier.height(4.dp))
-                        Text(pass.millisLeft?.let { "About ${duration(it)} left" } ?: "Working out the time left…", style = MaterialTheme.typography.bodyMedium,
+                        val order = io.github.jalam1001.lsb.indexing.MediaKind.values().filter { (pass.totals[it] ?: 0) > 0 }
+                        val doneKinds = order.filter { it.ordinal < kind.ordinal }.map { kindWord(it).replaceFirstChar(Char::uppercase) + " done" }
+                        val nextKinds = order.filter { it.ordinal > kind.ordinal }.map { kindWord(it) }
+                        val steps = (doneKinds + (if (nextKinds.isEmpty()) emptyList() else listOf(nextKinds.joinToString(" and ") + " next"))).joinToString(" · ")
+                        val time = pass.millisLeft?.let { "About ${duration(it)} left" } ?: "Working out the time left…"
+                        Text(if (steps.isEmpty()) time else "$steps · $time", style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("wemm_time_left"))
                     })
                 !ready -> ModelRowUi(wemm.WEMM_NAME, "Download stopped", R.drawable.ic_image, tag = "wemm_row", onClick = null,
                     why = dl.error?.takeIf { it != "stopped" }?.let { "Last attempt failed: $it" },
                     action = { OutlinedButton(onClick = { ps.startDownload() }, modifier = Modifier.testTag("wemm_download")) { Text("Download") } })
                 picked == wemm.WEMM && cov != null && !cov.complete && (ps.stopped || pass.cancelled || pass.error != null) ->
-                    ModelRowUi(wemm.WEMM_NAME, "Indexing stopped · ${count(cov.indexed)} of ${count(cov.pictures)} pictures", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                    ModelRowUi(wemm.WEMM_NAME, "Indexing stopped · ${count(cov.indexed + cov.videosIndexed + cov.audioIndexed)} of ${count(cov.pictures + cov.videos + cov.audio)} ${if (cov.videos + cov.audio > 0) "files" else "pictures"}", R.drawable.ic_image, tag = "wemm_row", onClick = null,
                         why = pass.error?.let { "Last attempt failed: $it" },
                         action = { OutlinedButton(onClick = { ps.continuePass() }, modifier = Modifier.testTag("wemm_continue")) { Text("Continue") } },
                         menu = { WemmMenu { removing = true } })
-                else -> ModelRowUi(wemm.WEMM_NAME, "${gb2(ps.filesOnPhoneBytes())} · ${count(cov?.indexed ?: 0)} pictures indexed", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                else -> ModelRowUi(wemm.WEMM_NAME, "${gb2(ps.filesOnPhoneBytes())} · " + if (cov == null || cov.videos + cov.audio == 0) "${count(cov?.indexed ?: 0)} pictures indexed"
+                        else listOfNotNull("${count(cov.indexed)} pictures", if (cov.videos > 0) "${count(cov.videosIndexed)} videos" else null,
+                            if (cov.audio > 0) "${count(cov.audioIndexed)} audio" else null).joinToString(", "), R.drawable.ic_image, tag = "wemm_row", onClick = null,
                     action = { if (active == wemm.WEMM) Tick("wemm_in_use") else Spacer(Modifier.width(8.dp)) }, menu = { WemmMenu { removing = true } })
             }
         }
-        Help(if (active == wemm.WEMM) "Both picture indexes are kept. Switch back to CLIP at any time; nothing is indexed again."
-             else "Picture search uses CLIP until WeMM is ready. It runs in the background like today's indexing.", "picture_help")
+        Help(if (active == wemm.WEMM) "Both indexes are kept. Switch back to CLIP at any time; nothing is indexed again. From audio and video, WeMM uses " +
+                "the first ${wemm.WEMM_SOUND_SECONDS.toInt()} s of sound and ${wemm.WEMM_VIDEO_FRAMES} pictures across each video."
+             else "Search uses CLIP until WeMM is ready. It runs in the background like today's indexing.", "picture_help")
     }
 
     // Search storage
@@ -1033,7 +1053,7 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
          else if (st.error != null) "sqlite-vector could not start on this phone, so search uses Standard."
          else "sqlite-vector searches it inside the index, compressed."), "storage_help")
 
-    if (sheet) WemmSheet(app, pictures) { go -> sheet = false; if (go) ps.pick(wemm.WEMM) }
+    if (sheet) WemmSheet(app, pictures, videos, sounds) { go -> sheet = false; if (go) ps.pick(wemm.WEMM) }
     if (removing) AlertDialog(onDismissRequest = { removing = false },
         title = { Text("Remove WeMM?") },
         text = { Text("Its ${gb2(wemm.wemmBytes)} of files and its picture index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.") },
@@ -1058,7 +1078,7 @@ private fun WemmMenu(onRemove: () -> Unit) {
 /** The panel shown the first time WeMM is picked (drawing 3 of Dec 26). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun WemmSheet(app: LsbApp, pictures: Int, onDone: (Boolean) -> Unit) {
+private fun WemmSheet(app: LsbApp, pictures: Int, videos: Int, sounds: Int, onDone: (Boolean) -> Unit) {
     val wemm = io.github.jalam1001.lsb.inference.PictureModels
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val fit = wemm.wemmFit(app.llm.deviceRamBytes)
@@ -1066,7 +1086,7 @@ private fun WemmSheet(app: LsbApp, pictures: Int, onDone: (Boolean) -> Unit) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp).testTag("wemm_sheet")) {
             Text("Use WeMM for picture search?", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(10.dp))
-            Text("The app downloads WeMM and indexes your pictures again with it, in the background. Until it finishes, picture search keeps using CLIP.",
+            Text("The app downloads WeMM and indexes your pictures, audio and videos again with it, in the background. Until it finishes, search keeps using CLIP.",
                 style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(12.dp))
             @Composable fun kv(k: String, v: String, tag: String) {
@@ -1078,7 +1098,8 @@ private fun WemmSheet(app: LsbApp, pictures: Int, onDone: (Boolean) -> Unit) {
             }
             kv("Download", "${gb2(wemm.wemmBytes)}, once", "wemm_sheet_download")
             kv("Memory while indexing", "About ${gb(wemm.WEMM_MEMORY_BYTES)} · ${fitWord(fit)}", "wemm_sheet_memory")
-            kv("Pictures to index", count(pictures), "wemm_sheet_pictures")
+            kv("To index", "${count(pictures)} pictures, ${count(videos)} videos, ${count(sounds)} audio files", "wemm_sheet_pictures")
+            kv("Audio and video", "First ${wemm.WEMM_SOUND_SECONDS.toInt()} s of sound; ${wemm.WEMM_VIDEO_FRAMES} pictures across each video", "wemm_sheet_media")
             kv("Time", "Measured on your phone after the first ${io.github.jalam1001.lsb.indexing.PictureIndexer.MEASURE_AFTER} pictures", "wemm_sheet_time")
             kv("CLIP index", "Kept. Switch back at any time", "wemm_sheet_clip")
             Spacer(Modifier.height(16.dp))

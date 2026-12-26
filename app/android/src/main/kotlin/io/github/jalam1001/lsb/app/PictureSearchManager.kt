@@ -32,7 +32,8 @@ class PictureSearchManager(private val context: Context, private val cache: Mode
     @Volatile private var cancel = false
     @Volatile private var model: EmbedModel? = null
     @Volatile var lastLoadError: String? = null; private set
-    val pass = PictureIndexer(store, Spaces.VISUAL_WEMM, { encoder() }, { AndroidImagePlatform.decode(it, 448) })
+    // With WeMM's sound part on the phone, videos and sound files follow the pictures (the drawing of Dec 26).
+    val pass = PictureIndexer(store, Spaces.VISUAL_WEMM, { encoder() }, { AndroidImagePlatform.decode(it, 448) }, media = { filesReady() })
     val storage = SqliteVectorStorage(context, store)
     @Volatile private var passThread: Thread? = null
 
@@ -121,7 +122,7 @@ class PictureSearchManager(private val context: Context, private val cache: Mode
         model?.let { return it }
         if (!filesReady()) return null
         return try {
-            EmbedModel.load(fileOf(PictureModels.wemmFiles[0])!!, fileOf(PictureModels.wemmFiles[1])!!).also { model = it; lastLoadError = null }
+            EmbedModel.load(fileOf(PictureModels.wemmFiles[0])!!, fileOf(PictureModels.wemmFiles[1])!!, fileOf(PictureModels.wemmFiles[2])).also { model = it; lastLoadError = null }
         } catch (e: Throwable) { lastLoadError = e.message ?: e.toString(); null }
     }
 
@@ -221,7 +222,11 @@ class PictureSearchManager(private val context: Context, private val cache: Mode
                 "bytes_total" to install.bytesTotal, "error" to install.error, "finished_at_ms" to install.finishedAtMillis),
             "pass" to mapOf("running" to p.running, "total" to p.total, "done" to p.done, "failed" to p.failed, "already_indexed" to p.alreadyIndexed,
                 "ms_per_picture" to p.millisPerPicture, "ms_left" to p.millisLeft, "cancelled" to p.cancelled, "error" to p.error,
-                "started_at_ms" to p.startedAtMillis, "finished_at_ms" to p.finishedAtMillis),
+                "started_at_ms" to p.startedAtMillis, "finished_at_ms" to p.finishedAtMillis,
+                "kind" to p.kind?.name?.lowercase(), "ms_per_video" to p.millisPerVideo, "ms_per_audio" to p.millisPerAudio,
+                "totals" to p.totals.mapKeys { it.key.name.lowercase() }, "indexed" to p.indexed.mapKeys { it.key.name.lowercase() },
+                "failed_by" to p.failedBy.mapKeys { it.key.name.lowercase() }),
+            "limits" to mapOf("sound_seconds" to PictureModels.WEMM_SOUND_SECONDS, "video_frames" to PictureModels.WEMM_VIDEO_FRAMES),
             "storage" to storageChoice, "sqlite_vector" to storage.describe(),
         )
     }

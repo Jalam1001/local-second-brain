@@ -199,6 +199,8 @@ class BrainService : Service() {
                 app.models.state.running -> "Installing models: ${app.models.state.bytesDone / 1_000_000} of ${app.models.state.bytesTotal / 1_000_000} MB"
                 app.llm.state.running -> "Installing the answer model: ${app.llm.state.bytesDone / 1_000_000} of ${app.llm.state.bytesTotal / 1_000_000} MB"
                 wd.running -> "Downloading WeMM for picture search: ${wd.bytesDone / 1_000_000} of ${wd.bytesTotal / 1_000_000} MB"
+                wp.running && wp.totals.isNotEmpty() -> (wp.kind ?: io.github.jalam1001.lsb.indexing.MediaKind.PICTURE).let { k ->
+                    "Indexing ${k.name.lowercase().let { if (it == "audio") it else it + "s" }} with WeMM: ${wp.indexed[k] ?: 0} of ${wp.totals[k] ?: 0}" }
                 wp.running -> "Indexing pictures with WeMM: ${wp.alreadyIndexed + wp.done} of ${wp.alreadyIndexed + wp.total}"
                 else -> "Ready" + if (api != null) " - API on 127.0.0.1:${app.settings.apiPort}" else ""
             }

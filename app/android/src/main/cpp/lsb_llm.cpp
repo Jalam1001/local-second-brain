@@ -140,4 +140,65 @@ Java_io_github_jalam1001_lsb_app_EmbedModel_nativeEmbed(JNIEnv *env, jclass, jlo
     return a;
 }
 
+// ---- Audio and video (v0.4.0, inside WeMM) ----
+
+JNIEXPORT jlong JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeLoadAudio(JNIEnv *env, jclass, jstring jpath, jint n_threads) {
+    lsb::AudioEncoder *a = lsb::load_audio_encoder(path(env, jpath), n_threads);
+    if (!a) LOGE("could not load WeMM's sound part");
+    return reinterpret_cast<jlong>(a);
+}
+
+JNIEXPORT void JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeFreeAudio(JNIEnv *, jclass, jlong a) {
+    lsb::free_audio_encoder(reinterpret_cast<lsb::AudioEncoder *>(a));
+}
+
+// pcm: mono float samples at rate. Returns the vector (not normalized), or null.
+JNIEXPORT jfloatArray JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeEmbedAudio(JNIEnv *env, jclass, jlong h, jlong a, jfloatArray jpcm, jint rate, jdouble max_seconds) {
+    std::vector<float> pcm(static_cast<size_t>(env->GetArrayLength(jpcm)));
+    env->GetFloatArrayRegion(jpcm, 0, static_cast<jsize>(pcm.size()), pcm.data());
+    std::vector<float> out;
+    double used = 0;
+    if (!lsb::embed_audio(reinterpret_cast<lsb::Session *>(h), reinterpret_cast<lsb::AudioEncoder *>(a), pcm.data(), pcm.size(), rate, max_seconds, out, used)) {
+        LOGE("sound embedding failed"); return nullptr;
+    }
+    jfloatArray r = env->NewFloatArray(static_cast<jsize>(out.size()));
+    env->SetFloatArrayRegion(r, 0, static_cast<jsize>(out.size()), out.data());
+    return r;
+}
+
+JNIEXPORT jlongArray JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeFrameIndices(JNIEnv *env, jclass, jlong total, jdouble fps, jint max_frames) {
+    std::vector<int64_t> v = lsb::video_frame_indices(total, fps, max_frames);
+    jlongArray r = env->NewLongArray(static_cast<jsize>(v.size()));
+    std::vector<jlong> j(v.begin(), v.end());
+    env->SetLongArrayRegion(r, 0, static_cast<jsize>(j.size()), j.data());
+    return r;
+}
+
+// frames: RGB rows of width x height each, in the order of indices.
+JNIEXPORT jfloatArray JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeEmbedFrames(JNIEnv *env, jclass, jlong h, jobjectArray jframes, jint width, jint height,
+                                                             jlongArray jindices, jdouble fps) {
+    const jsize n = env->GetArrayLength(jframes);
+    std::vector<lsb::Rgb> frames(static_cast<size_t>(n));
+    for (jsize i = 0; i < n; ++i) {
+        auto b = static_cast<jbyteArray>(env->GetObjectArrayElement(jframes, i));
+        frames[i].width = static_cast<uint32_t>(width); frames[i].height = static_cast<uint32_t>(height);
+        frames[i].data.resize(static_cast<size_t>(env->GetArrayLength(b)));
+        env->GetByteArrayRegion(b, 0, static_cast<jsize>(frames[i].data.size()), reinterpret_cast<jbyte *>(frames[i].data.data()));
+        env->DeleteLocalRef(b);
+    }
+    std::vector<jlong> ji(static_cast<size_t>(env->GetArrayLength(jindices)));
+    env->GetLongArrayRegion(jindices, 0, static_cast<jsize>(ji.size()), ji.data());
+    std::vector<int64_t> idx(ji.begin(), ji.end());
+    std::vector<float> out;
+    if (!lsb::embed_frames(reinterpret_cast<lsb::Session *>(h), frames, idx, fps, out)) { LOGE("video embedding failed"); return nullptr; }
+    jfloatArray r = env->NewFloatArray(static_cast<jsize>(out.size()));
+    env->SetFloatArrayRegion(r, 0, static_cast<jsize>(out.size()), out.data());
+    return r;
+}
+
 }  // extern "C"
