@@ -13,6 +13,9 @@ on:
       frames:
         description: "most video frames the runner takes (empty = WeMM's own 64)"
         default: ""
+      llama:
+        description: "llama.cpp commit to build against (empty = WeMM's own pin)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -55,7 +58,9 @@ jobs:
           ls -l | tee $GITHUB_WORKSPACE/$OUT/model-files.txt
       - name: llama.cpp at WeMM's pinned commit
         run: |
-          R=$(cat $WORK/src/runtime/gguf/llama.cpp.rev | head -1); echo "$R" > $OUT/llama-rev.txt
+          R=$(cat $WORK/src/runtime/gguf/llama.cpp.rev | head -1)
+          [ -n "${{ inputs.llama }}" ] && R="${{ inputs.llama }}"
+          echo "$R" > $OUT/llama-rev-${{ inputs.label || 'host' }}.txt
           git init -q $WORK/llama && cd $WORK/llama && git remote add origin https://github.com/ggml-org/llama.cpp.git
           git fetch -q --depth 1 origin $R && git checkout -q FETCH_HEAD && git rev-parse HEAD
           # what the repository says about prompts and token ids, to read
@@ -72,7 +77,8 @@ jobs:
           fi
           D=$(dirname $(grep -l 'wemm-native-embed' $(grep 'CMakeLists.txt' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt) | head -1))
           echo "cmake dir: $D" | tee $GITHUB_WORKSPACE/$OUT/build-host.txt
-          (cmake -S $D -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_CPP_SOURCE=$WORK/llama -DGGML_NATIVE=OFF 2>&1 && cmake --build build --target wemm-native-embed -j4 2>&1) | grep -iE "error|warning: unused|Built target|FAILED" | tail -60 >> $GITHUB_WORKSPACE/$OUT/build-host.txt
+          (cmake -S $D -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_CPP_SOURCE=$WORK/llama -DGGML_NATIVE=OFF 2>&1 && cmake --build build --target wemm-native-embed -j4 2>&1) | grep -iE "error|warning: unused|Built target|FAILED" | tail -120 >> $GITHUB_WORKSPACE/$OUT/build-host.txt
+          cp $GITHUB_WORKSPACE/$OUT/build-host.txt $GITHUB_WORKSPACE/$OUT/build-${{ inputs.label || 'host' }}.txt
           find build -name wemm-native-embed -type f | tee -a $GITHUB_WORKSPACE/$OUT/build-host.txt
           B=$(find build -name wemm-native-embed -type f | head -1); [ -n "$B" ] && cp $B $WORK/runner
           [ -f $WORK/runner ] && (ldd $WORK/runner; $WORK/runner --help 2>&1 | head -60) >> $GITHUB_WORKSPACE/$OUT/build-host.txt
