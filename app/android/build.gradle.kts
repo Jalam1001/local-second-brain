@@ -1,5 +1,6 @@
 import java.net.URI
 import java.security.MessageDigest
+import java.util.zip.ZipFile
 
 plugins {
     id("com.android.application")
@@ -148,7 +149,7 @@ val fetchSqliteVector = tasks.register("fetchSqliteVector") {
             val got = sha(aar)
             if (got != sqliteVectorSha256) { aar.delete(); throw GradleException("sqlite-vector AAR checksum $got, expected $sqliteVectorSha256") }
         }
-        java.util.zip.ZipFile(aar).use { z ->
+        ZipFile(aar).use { z ->
             for (abi in listOf("arm64-v8a", "x86_64")) {
                 val e = z.getEntry("jni/$abi/vector.so") ?: throw GradleException("sqlite-vector has no $abi library")
                 val dest = File(dir, "$abi/libvector.so"); dest.parentFile.mkdirs()
