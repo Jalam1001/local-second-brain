@@ -1,5 +1,7 @@
-total 1939148
--rw-r--r-- 1 runner runner  216005024 Dec 26 00:45 audio.gguf
--rw-r--r-- 1 runner runner  416930512 Dec 26 00:45 frontend.safetensors
--rw-r--r-- 1 runner runner 1147750752 Dec 26 00:45 language-Q4_K_M.gguf
--rw-r--r-- 1 runner runner  204986688 Dec 26 00:45 mmproj.gguf
+total 1531996
+-rw-r--r-- 1 runner runner  216005024 Dec 26 00:50 audio.gguf
+-rw-r--r-- 1 runner runner       6058 Dec 26 00:50 config.json
+-rw-r--r-- 1 runner runner 1147750752 Dec 26 00:50 language-Q4_K_M.gguf
+-rw-r--r-- 1 runner runner  204986688 Dec 26 00:50 mmproj.gguf
+-rw-r--r-- 1 runner runner        390 Dec 26 00:50 preprocessor_config.json
+-rw-r--r-- 1 runner runner       1129 Dec 26 00:50 tokenizer_config.json

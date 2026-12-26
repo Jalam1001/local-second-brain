@@ -1,0 +1,199 @@
+./mmeb_v3_eval/README.md:120:- `<embedding>` token: appended automatically by the model-side chat
+./mmeb_v3_eval/src/model/processor.py:1091:      tokenizer post-processor appends the final <embedding> token)
+./mmeb_v3_eval/src/model/processor.py:1558:    audio_sample_rate = model_inputs.get("audio_sample_rate", None)
+./mmeb_v3_eval/src/model/processor.py:1765:    max_audio_seconds = model_inputs.get("audio_max_seconds", None)
+./mmeb_v3_eval/src/model/processor.py:1950:    audio_sample_rate = model_inputs.get("audio_sample_rate", None)
+./mmeb_v3_eval/src/model/wemm_omni.py:38:    pad_id = processor.tokenizer.pad_token_id
+./mmeb_v3_eval/src/arguments.py:114:    audio_max_seconds: float = field(default=None, metadata={"help": "Maximum audio duration in seconds. If set,"
+./mmeb_v3_eval/src/arguments.py:117:                                                                   " audio_max_seconds is not set"})
+./mmeb_v3_eval/src/data/collator/train_collator_omni.py:102:        # Unified max audio length: audio_max_seconds takes precedence over audio_max_samples
+./mmeb_v3_eval/src/data/collator/train_collator_omni.py:103:        max_audio_seconds = getattr(self.data_args, "audio_max_seconds", None)
+./mmeb_v3_eval/src/data/collator/eval_collator.py:87:                input_ids, batch_first=True, padding_value=self.txt_processors.pad_token_id
+./mmeb_v3_eval/src/data/collator/eval_collator.py:89:            attention_mask = input_ids.ne(self.txt_processors.pad_token_id)
+./mmeb_v3_eval/src/data/collator/eval_collator.py:401:            max_audio_seconds = getattr(self.data_args, "audio_max_seconds", None)
+./mmeb_v3_eval/src/data/collator/eval_collator_omni.py:94:        max_audio_seconds = getattr(self.data_args, "audio_max_seconds", None)
+./mmeb_v3_eval/src/data/eval_dataset/tutsound_hard_dataset.py:117:            audio_info = types.SimpleNamespace(num_frames=_si.frames, sample_rate=_si.samplerate)
+./mmeb_v3_eval/src/data/eval_dataset/tutsound_dataset.py:120:            audio_info = types.SimpleNamespace(num_frames=_si.frames, sample_rate=_si.samplerate)
+./runtime/native_media/native_audio_config.h:11:    double seconds_per_token=0;
+./runtime/native_media/native_audio_config.h:29:    p.seconds_per_token=stride;
+./runtime/native_media/native_audio_features.h:9:constexpr int sample_rate = 16000, segment_samples = 480000;
+./runtime/native_media/native_audio_features.h:230:inline std::vector<int64_t> timestamp_groups(int64_t count,double duration,double interval,double seconds_per_token=0.1) {
+./runtime/native_media/native_audio_features.h:232:    need(std::isfinite(seconds_per_token) && seconds_per_token>0,"Invalid checkpoint audio token duration");
+./runtime/native_media/native_audio_features.h:233:    duration=std::min(duration,count*seconds_per_token);
+./runtime/native_media/native_audio_features.h:234:    const int64_t effective=std::max<int64_t>(1,std::min<int64_t>(count,std::ceil(duration/seconds_per_token-1e-9)));
+./runtime/gguf/native_av.h:101:                              int audio_tokens, double seconds_per_token, const std::string & trace) {
+./runtime/gguf/native_av.h:156:    const float audio_scale = float(2 / fps / seconds_per_token);
+./runtime/gguf/runtime.py:132:                where = ids == self.config[key + '_token_id']
+./runtime/gguf/native_worker.cpp:226:        const int image_id = options.at("image_token_id");
+./runtime/gguf/native_worker.cpp:227:        const int embed_id = options.at("embedding_token_id");
+./runtime/gguf/native_worker.cpp:301:            const int audio_id = options.value("audio_token_id", 248076);
+./runtime/gguf/native_worker.cpp:302:            const int vision_end = options.value("vision_end_token_id", 248054);
+./runtime/gguf/native_worker.cpp:330:                    const double tick = audio_protocol.seconds_per_token;
+./runtime/gguf/native_worker.cpp:384:                        audio_protocol.seconds_per_token, evidence.string());
+./runtime/gguf/native_worker.cpp:423:                    const int media_id = has_video ? options.at("video_token_id").get<int>() : image_id;
+./runtime/gguf/native_worker.cpp:435:                    "expected a final <embedding> token within the context");
+./runtime/gguf/transport.py:18:    if text.lstrip('\n').startswith('<|im_start|>user\n'):
+./runtime/gguf/transport.py:19:        text = text.lstrip('\n').removesuffix('<embedding>')[len('<|im_start|>user\n'):]
+./runtime/gguf/transport.py:87:                    clean_up_tokenization_spaces=False).removesuffix('<embedding>')
+./runtime/gguf/transport.py:88:            rendered = text.lstrip('\n').startswith('<|im_start|>user\n')
+./runtime/gguf/transport.py:188:                    'prompt_token_ids': inputs['input_ids'][0].tolist(),
+./patch/vllm/0.31.0/overlay/vllm/multimodal/wemm_audio.py:81:                sample_rate=SAMPLE_RATE,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding.py:141:        for modality, token in (("image", config.image_token_id),
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding.py:142:                                 ("video", config.video_token_id),
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding.py:143:                                 ("audio", config.audio_token_id)):
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding.py:148:                mask |= torch.tensor(ids) == config.audio_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding.py:166:        return mm_input(prompt_token_ids=ids, mm_kwargs=kwargs, mm_hashes=hashes, mm_placeholders=placeholders)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:167:        self.image_token_id = (
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:168:            tokenizer.image_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:169:            if getattr(tokenizer, "image_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:172:        self.video_token_id = (
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:173:            tokenizer.video_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:174:            if getattr(tokenizer, "video_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:177:        self.audio_token_id = (
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:178:            tokenizer.audio_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:179:            if getattr(tokenizer, "audio_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:195:        self.vision_start_token_id = (
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:196:            tokenizer.vision_start_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:197:            if getattr(tokenizer, "vision_start_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:200:        self.vision_end_token_id = (
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:201:            tokenizer.vision_end_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:202:            if getattr(tokenizer, "vision_end_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:396:                    self.tokenizer.pad_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:469:                    self.tokenizer.pad_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:487:            mm_token_type_ids[array_ids == self.image_token_id] = 1
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:488:            mm_token_type_ids[array_ids == self.video_token_id] = 2
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:489:            mm_token_type_ids[array_ids == self.audio_token_id] = 3
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:878:        vision_start_id = hf_config.vision_start_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:879:        vision_end_id = getattr(hf_config, "vision_end_token_id", vision_start_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1178:            video_token_id = hf_config.video_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1179:            vision_start_id = hf_config.vision_start_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1180:            getattr(hf_config, "vision_end_token_id", vision_start_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1182:            video_pad_count = sum(1 for t in prompt_ids if t == video_token_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1197:                image_token_id = getattr(hf_config, "image_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1198:                if image_token_id:
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1199:                    image_pad_count = sum(1 for t in prompt_ids if t == image_token_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1357:        video_token_id = hf_config.video_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1358:        image_token_id = getattr(hf_config, "image_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1359:        vision_start_id = hf_config.vision_start_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1360:        vision_end_id = getattr(hf_config, "vision_end_token_id", vision_start_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1371:        # --- Video placeholders (video_token_id only) ---
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1449:                    video_token_id,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1459:                video_embed_ids = {video_token_id, audio_pad_id}
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1470:                video_embed_ids = {video_token_id}
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1497:        if "image" in mm_prompt_updates and image_token_id is not None:
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1510:                {image_token_id},
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1549:        embed_token_ids,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1559:        - Within each region, count embed tokens (tokens in embed_token_ids)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1576:            if tid in embed_token_ids:
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1634:            # Stop at: newline, im_start, im_end, another vision_end, or another embed
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1648:                im_start_id = tokenizer.convert_tokens_to_ids("<|im_start|>")
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1650:                stop_tokens = {region_end_id, im_start_id, im_end_id}
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1651:                stop_tokens.update(embed_token_ids)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1690:                [t in embed_token_ids for t in region_tokens], dtype=torch.bool
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1711:        video_token_id,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:1728:            if tid == video_token_id:
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2460:        video_token_id = hf_config.video_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2461:        vision_start_token_id = hf_config.vision_start_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2462:        vision_end_token_id = getattr(
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2463:            hf_config, "vision_end_token_id", vision_start_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2660:                audio_token_ids = build_video_audio_input_ids(
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2674:                    1 for t in audio_token_ids if t == video_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2676:                num_audio_tokens = sum(1 for t in audio_token_ids if t == audio_pad_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2680:                    len(audio_token_ids),
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2687:                return PromptUpdateDetails.select_token_ids(
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2688:                    audio_token_ids, [video_token_id, audio_pad_id]
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2714:                        [vision_start_token_id]
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2715:                        + [video_token_id] * num_tokens_per_frame
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2716:                        + [vision_end_token_id]
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2718:                return PromptUpdateDetails.select_token_id(placeholder, video_token_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2754:            audio_token_ids = build_audio_input_ids(
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2765:            return PromptUpdateDetails.select_token_id(audio_token_ids, audio_pad_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2915:        self.audio_token_id = getattr(config, "audio_token_id", None)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2943:                "WeMM-Embedding-Omni: audio encoder loaded (audio_token_id=%s)",
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:2944:                self.audio_token_id,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:3210:        vision_mask = (input_ids == self.config.image_token_id) | (input_ids == self.config.video_token_id)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_base.py:3211:        audio_mask = (input_ids == self.audio_token_id if self.audio_token_id is not None
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:22:    "get_special_token_ids",
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:27:def get_special_token_ids(tokenizer) -> dict[str, int]:
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:241:    special_tokens = get_special_token_ids(tokenizer)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:371:    special_tokens = get_special_token_ids(tokenizer)
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:460:        video_token_id=config.video_token_id,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:461:        vision_start_token_id=config.vision_start_token_id,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:462:        vision_end_token_id=config.vision_end_token_id,
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:465:        if count and input_tokens[offset] == config.video_token_id:
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:469:                and input_tokens[video_end] == config.video_token_id
+./patch/vllm/0.31.0/overlay/vllm/model_executor/models/wemm_embedding_processor.py:475:            offset = input_tokens.index(config.image_token_id, offset)
+./patch/common/preprocessing.py:85:        return read_audio(Path(path).read_bytes(), max_seconds=self.max_audio_seconds, return_metadata=True)
+./patch/common/preprocessing.py:138:                    max_seconds=self.max_audio_seconds, second_per_window=self.profile.second_per_window,
+./patch/common/preprocessing.py:175:            inputs['attention_mask'] = inputs['input_ids'].ne(self.tokenizer.pad_token_id)
+./patch/common/preprocessing.py:186:        if inputs['input_ids'][0, -1] != self.tokenizer.convert_tokens_to_ids('<embedding>'):
+./patch/common/processor_core.py:23:def get_rope_index_qwen3_5(spatial_merge_size=2, input_ids=None, image_grid_thw=None, video_grid_thw=None, second_per_grid_ts=None, attention_mask=None, image_token_id=248056, video_token_id=248057, vision_start_token_id=248053):
+./patch/common/processor_core.py:46:            vision_start_indices = torch.argwhere(sample_input_ids == vision_start_token_id).squeeze(1)
+./patch/common/processor_core.py:51:            image_nums = (vision_tokens == image_token_id).sum().item()
+./patch/common/processor_core.py:52:            video_nums = (vision_tokens == video_token_id).sum().item()
+./patch/common/processor_core.py:58:                if remain_images > 0 and image_token_id in input_tokens:
+./patch/common/processor_core.py:59:                    ed_image = input_tokens.index(image_token_id, st)
+./patch/common/processor_core.py:62:                if remain_videos > 0 and video_token_id in input_tokens:
+./patch/common/processor_core.py:63:                    ed_video = input_tokens.index(video_token_id, st)
+./patch/common/processor_core.py:256:        self.im_start_id = self.tokenizer.convert_tokens_to_ids('<|im_start|>')
+./patch/common/chat_template.py:57:  {{- '<|im_start|>system\n' }}
+./patch/common/chat_template.py:75:    {{- '<|im_start|>system\n' + content + '<|im_end|>\n' }}
+./patch/common/chat_template.py:90:    {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+./patch/common/chat_template.py:105:    {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content + '\n</think>\n\n' + content }}
+./patch/common/chat_template.py:135:      {{- '<|im_start|>user' }}
+./patch/common/chat_template.py:150:  {{- '<|im_start|>assistant\n' }}
+./patch/common/omni_av_decode.py:74:def decode_external_audio(path, sample_rate, max_seconds):
+./patch/common/omni_av_decode.py:75:    return decode_audio(path,sample_rate,max_seconds)[0]
+./patch/common/omni_av_decode.py:81:                                     policy.decode_max_seconds)
+./patch/common/codec.py:11:def audio_decoder(source, *, sample_rate=None, num_channels=None):
+./patch/common/codec.py:14:               dict(sample_rate=sample_rate, num_channels=num_channels).items() if value is not None}
+./patch/common/codec.py:52:def _decode_audio_torchcodec(source, sample_rate=16000, max_seconds=None, *, start=None, end=None):
+./patch/common/codec.py:60:    return _audio_samples(decoder, sample_rate, max_seconds, start=start, end=end)
+./patch/common/codec.py:63:def _decode_av_audio_torchcodec(source, sample_rate=16000, max_seconds=None, *, start=None, end=None):
+./patch/common/codec.py:69:    decoder = audio_decoder(source, sample_rate=sample_rate, num_channels=1)
+./patch/common/codec.py:70:    return _audio_samples(decoder, sample_rate, max_seconds, start=start, end=end)
+./patch/common/codec.py:73:def _audio_samples(decoder, sample_rate, max_seconds, *, start, end):
+./patch/common/codec.py:77:    if max_seconds is not None:
+./patch/common/codec.py:78:        stop = min(stop, begin + float(max_seconds))
+./patch/common/codec.py:147:def decode_audio(source, sample_rate=16000, max_seconds=None, *, start=None, end=None, return_metadata=False):
+./patch/common/codec.py:153:                                       max_seconds, start=start, end=end))
+./patch/common/codec.py:154:    soundfile = ('SoundFile', partial(soundfile_audio, source, sample_rate, max_seconds, start, end, resample_audio))
+./patch/common/codec.py:155:    pyav = ('PyAV', partial(pyav_audio, source, sample_rate, max_seconds, start, end, resample_audio))
+./patch/common/media.py:41:def read_audio(blob, sample_rate=16000, max_seconds=None, *, return_metadata=False):
+./patch/common/media.py:42:    decoded = decode_audio(blob, sample_rate, max_seconds, return_metadata=return_metadata)
+./patch/common/media.py:54:def load_audio_16k_from_bytes(blob, sample_rate=16000):
+./patch/common/decoder_fallback.py:12:def soundfile_audio(source, sample_rate, max_seconds, start, end, resample):
+./patch/common/decoder_fallback.py:18:        if max_seconds is not None:
+./patch/common/decoder_fallback.py:19:            stop = min(stop, begin + float(max_seconds))
+./patch/common/decoder_fallback.py:34:def pyav_audio(source, sample_rate, max_seconds, start, end, resample):
+./patch/common/decoder_fallback.py:46:        if max_seconds is not None:
+./patch/common/decoder_fallback.py:47:            stop = min(stop, begin + float(max_seconds))
+./patch/common/av_fallback.py:68:    sample_rate = policy.audio_sampling_rate
+./patch/common/av_fallback.py:151:def decode_external_audio(path, sample_rate, max_seconds):
+./patch/common/av_fallback.py:154:    limit = math.ceil(max_seconds * sample_rate)
+./patch/common/av_fallback.py:191:    waveform = decode_external_audio(audio_path, policy.audio_sampling_rate, policy.decode_max_seconds)
+./patch/common/transport.py:16:    if text.lstrip('\n').startswith('<|im_start|>user\n'):
+./patch/common/transport.py:17:        text = text.lstrip('\n').removesuffix('<embedding>')[len('<|im_start|>user\n'):]
+./patch/common/transport.py:64:                    clean_up_tokenization_spaces=False).removesuffix('<embedding>')
+./patch/common/transport.py:65:            rendered = text.lstrip('\n').startswith('<|im_start|>user\n')
+./patch/common/omni_av_policy.py:27:                 sampling_mode=None, max_seconds=360, max_frames=64):
+./patch/common/omni_av_policy.py:30:            warnings.warn('AV profiles/zip_audio_fill_chunk are retired; use max_seconds/max_frames',
+./patch/common/omni_av_policy.py:34:        self.max_seconds = float(max_seconds)
+./patch/common/omni_av_policy.py:36:        if not math.isfinite(self.max_seconds) or self.max_seconds <= 0:
+./patch/common/omni_av_policy.py:37:            raise ValueError('AV max_seconds must be finite and positive')
+./patch/common/omni_av_policy.py:53:    def decode_max_seconds(self):
+./patch/common/omni_av_policy.py:54:        return self.max_seconds
+./patch/common/omni_av_policy.py:66:        end = min(audio_end, start + self.max_seconds)
+./patch/common/omni_av.py:29:                 zip_audio_fill_chunk=False, sampling_mode=None, max_seconds=360,
+./patch/common/omni_av.py:36:                           sampling_mode=sampling_mode, max_seconds=max_seconds, max_frames=max_frames)
+./patch/common/omni_av.py:87:def read_joint_video(video, audio=None, *, max_frames=64, max_seconds=300, second_per_window=0.1):
+./patch/common/omni_av.py:113:        output = ReadVideoAudio(max_frames=max_frames, max_seconds=max_seconds,
+./patch/sglang/0.5.19/overlay/sglang/srt/models/wemm_embedding_base.py:32:        self.audio_token_id = config.audio_token_id
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:80:            (Modality.IMAGE, "pixel_values", "image_grid_thw", config.image_token_id),
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:81:            (Modality.VIDEO, "pixel_values_videos", "video_grid_thw", config.video_token_id),
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:82:            (Modality.AUDIO, "audio_feature", None, config.audio_token_id),
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:100:            im_token_id=config.image_token_id,
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:101:            im_start_id=config.vision_start_token_id,
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:102:            im_end_id=config.vision_end_token_id,
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:103:            video_token_id=config.video_token_id,
+./patch/sglang/0.5.19/overlay/sglang/srt/multimodal/processors/wemm_embedding.py:104:            audio_token_id=config.audio_token_id,
