@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--p:#4F46E5;--pc:#E0E7FF;--onpc:#1E1B4B;--bg:#F6F7FB;--on:#161827;--var:#4A4E66;--muted:#6B7088;--line:#DCDFEA;--card:#FFFFFF;--sc:#EEF0F7;--sch:#E8EAF3;--err:#B3261E;--ter:#0D9488;--terc:#CCFBF1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:Roboto,sans-serif;color:var(--on);-webkit-font-smoothing:antialiased;width:412px}
+.screen{width:412px;height:892px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:500;color:var(--on)}
+.navbar{position:absolute;bottom:0;left:0;right:0;height:24px;display:flex;justify-content:center;align-items:center;background:var(--bg)}
+.navbar i{width:108px;height:4px;border-radius:2px;background:#1b1b1f;opacity:.85}
+.appbar{height:64px;display:flex;align-items:center;padding:0 4px 0 4px;gap:4px}
+.icbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px}
+.appbar h1{font-size:22px;font-weight:400;flex:1;letter-spacing:0}
+.content{flex:1;overflow:hidden;padding:0 16px 40px}
+.phone{font-size:12px;color:var(--muted);letter-spacing:.2px;margin:0 4px 14px}
+.sec{font-size:14px;font-weight:500;color:var(--p);margin:18px 4px 8px;letter-spacing:.1px;display:flex;justify-content:space-between;align-items:baseline}
+.sec small{font-size:12px;font-weight:400;color:var(--muted)}
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:12px 8px 12px 14px;min-height:64px;position:relative}
+.row+.row{border-top:1px solid var(--line)}
+.tile{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.t1{background:var(--pc)} .t2{background:var(--terc)} .t3{background:#FDE9D7} .t4{background:#F1E4FF} .t5{background:var(--sch)}
+.txt{flex:1;min-width:0}
+.name{font-size:16px;font-weight:400;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:14px;color:var(--var);line-height:20px}
+.sub2{font-size:12px;color:var(--muted);line-height:16px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--ter);text-transform:uppercase;margin-bottom:1px}
+.btn{height:36px;padding:0 16px;border-radius:18px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;flex:none;letter-spacing:.1px}
+.filled{background:var(--p);color:#fff}
+.tonal{background:var(--pc);color:var(--onpc)}
+.outl{border:1px solid #7A7F96;color:var(--p)}
+.text{color:var(--p);padding:0 10px}
+.dis{border:1px solid #DCDFEA;color:#A9ADC0}
+.inuse{background:var(--terc);color:#053B36;height:32px;border-radius:8px;padding:0 12px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;flex:none}
+.more{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:20px}
+.bar{height:4px;border-radius:2px;background:var(--sch);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);border-radius:2px}
+.stop{color:var(--err);font-size:14px;font-weight:500;padding:0 8px;flex:none}
+.empty{padding:18px 16px;font-size:14px;color:var(--var);line-height:20px}
+.empty b{display:block;font-weight:500;font-size:16px;color:var(--on);margin-bottom:2px}
+.showmore{display:flex;justify-content:center;padding:10px;font-size:14px;font-weight:500;color:var(--p);border-top:1px solid var(--line)}
+.chev{flex:none;margin-right:8px}
+.menu{position:absolute;right:20px;top:46px;background:#fff;border-radius:8px;box-shadow:0 4px 14px rgba(20,20,50,.22),0 1px 3px rgba(20,20,50,.15);width:196px;padding:8px 0;z-index:5}
+.menu div{height:48px;display:flex;align-items:center;padding:0 16px;font-size:14px;gap:12px}
+.label{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:0}
+.setcard{background:var(--card);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.tabs{position:absolute;bottom:24px;left:0;right:0;height:80px;background:var(--sc);display:flex;justify-content:space-around;align-items:center;font-size:12px;font-weight:500;color:var(--var)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs .on span{background:var(--pc);border-radius:16px;width:64px;height:32px;display:flex;align-items:center;justify-content:center}
+.hero{background:var(--pc);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px}
+.hero .tile{background:#fff}
+.hero .name{font-size:18px;font-weight:500;color:var(--onpc)}
+.hero .sub{color:#3B3F6B}
+.muted{padding:14px 16px;font-size:14px;color:var(--muted)}
+.sec{margin-top:16px}
+.field{position:relative;border:1px solid #7A7F96;border-radius:8px;height:60px;display:flex;align-items:center;padding:0 12px 0 16px;background:var(--card);margin-top:6px}
+.field.focus{border:2px solid var(--p)}
+.field label{position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 4px;font-size:12px;color:var(--var)}
+.field.focus label{color:var(--p)}
+.field .v{flex:1;font-size:16px}
+.help{font-size:12px;color:var(--muted);margin:4px 16px 0}
+.dd{position:absolute;left:16px;right:16px;background:#fff;border-radius:4px;box-shadow:0 4px 14px rgba(20,20,50,.22),0 1px 3px rgba(20,20,50,.15);padding:8px 0;z-index:6}
+.dd .it{height:56px;display:flex;align-items:center;padding:0 16px;gap:14px}
+.dd .it.sel{background:#EEF0FF}
+.dd .it .n{font-size:16px}.dd .it .d{font-size:12px;color:var(--muted)}
+.fab{position:absolute;right:16px;bottom:44px;height:56px;border-radius:16px;background:var(--pc);color:var(--onpc);display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;font-size:15px;font-weight:500;box-shadow:0 3px 8px rgba(20,20,50,.22)}
+.seg{display:flex;border:1px solid #7A7F96;border-radius:20px;height:40px;overflow:hidden;margin:4px 0 6px}
+.seg div{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;gap:6px}
+.seg div+div{border-left:1px solid #7A7F96}
+.seg .on{background:var(--sch);color:var(--onpc)}
+.ibtn{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrim{position:absolute;inset:0;background:rgba(10,10,30,.32);z-index:7}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;z-index:8;padding:10px 24px 48px}
+.handle{width:32px;height:4px;border-radius:2px;background:#7A7F96;margin:6px auto 18px;opacity:.6}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.kv span:first-child{color:var(--var)}
+.selrow{background:#F3F4FF}
+.rowtag{font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--ter);text-transform:uppercase}
+.why{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{height:32px;border:1px solid #7A7F96;border-radius:8px;padding:0 12px;display:flex;align-items:center;font-size:14px;color:var(--var)}
+.dialog{position:absolute;left:40px;right:40px;top:300px;background:#fff;border-radius:28px;padding:24px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dialog h2{font-size:24px;font-weight:400;margin-bottom:16px}
+.dialog p{font-size:14px;color:var(--var);line-height:20px}
+.dlgb{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.bottombar{position:absolute;left:0;right:0;bottom:24px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.bigbtn{height:48px;border-radius:24px;background:var(--p);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+</style></head>
+
+<!-- SVG icons -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-4.86 8.86-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/></symbol>
+<symbol id="txt" viewBox="0 0 24 24"><path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm14-11h-4V3H9v6H5l7 7 7-7z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+<symbol id="del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+<symbol id="ask" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></symbol>
+<symbol id="cmp" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></symbol>
+<symbol id="ask" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></symbol>
+<symbol id="cmp" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+<symbol id="dropup" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></symbol>
+<symbol id="stopi" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7.03 7.03 0 0 0-1.62-.94L14.88 3.6h-3.84l-.36 2.58c-.58.24-1.12.56-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.58h3.84l.36-2.58c.58-.24 1.12-.56 1.62-.94l2.39.96 1.92-3.32-2.03-1.58zM12.96 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
+</defs></svg>
+<style>
+.sub{color:#3F4360}.help{font-size:13px;color:#3F4360;margin:6px 16px 0;line-height:18px}
+.ddv{font-size:16px}.ddv small{display:block;font-size:12px;color:#3F4360}
+.field{height:64px}
+.opt{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.3px;color:#3730A3;background:#E0E7FF;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.dd .it{height:auto;min-height:64px;padding:10px 16px;align-items:flex-start}.dd .it .d{color:#3F4360;line-height:16px;margin-top:2px}
+.kv span:last-child{text-align:right;max-width:58%;color:#161827}
+.sheet h2{font-size:22px;font-weight:400;margin-bottom:8px}.sheet p{font-size:14px;color:#3F4360;line-height:20px;margin-bottom:12px}
+.sbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.fade{opacity:.55}
+</style>
+<body>
+<div class="screen">
+  <div class="status"><span>9:41</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="help">Finds photos by what they show. CLIP is built in and fast.</div>
+    <div class="field" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="help">Your index: 2,140 pictures and 9,830 text parts. Standard works well up to about 100,000.</div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field focus" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#dropup"/></svg></div>
+    <div class="help">Finds photos by what they show. CLIP is built in and fast.</div>
+    <div class="field" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="help">Your index: 2,140 pictures and 9,830 text parts. Standard works well up to about 100,000.</div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="dd" style="top:404px">
+    <div class="it sel"><svg width="22" height="22" fill="#0F766E" style="margin-top:2px"><use href="#pic"/></svg><div style="flex:1"><div class="n">CLIP ViT-B/32</div><div class="d">Built in · fast · on this phone</div></div><svg width="20" height="20" fill="#4F46E5"><use href="#check"/></svg></div>
+    <div class="it"><svg width="22" height="22" fill="#4338CA" style="margin-top:2px"><use href="#dl"/></svg><div style="flex:1"><div class="n">WeMM-Embedding-Omni 0.9B<span class="opt">Optional</span></div><div class="d">1.35 GB download · finds the right photo more often · much slower to index</div></div></div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="help">Finds photos by what they show. CLIP is built in and fast.</div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="scrim"></div>
+  <div class="sheet"><div class="handle"></div>
+    <h2>Use WeMM for picture search?</h2>
+    <p>The app downloads WeMM and indexes your pictures again with it, in the background. Until it finishes, picture search keeps using CLIP.</p>
+    <div class="kv"><span>Download</span><span>1.35 GB, once</span></div>
+    <div class="kv"><span>Memory while indexing</span><span>About 1.8 GB · Fits this phone</span></div>
+    <div class="kv"><span>Pictures to index</span><span>2,140</span></div>
+    <div class="kv"><span>Time</span><span>Measured on your phone after the first 20 pictures</span></div>
+    <div class="kv"><span>CLIP index</span><span>Kept. Switch back at any time</span></div>
+    <div class="sbtns"><div class="btn text">Cancel</div><div class="btn filled">Download and index</div></div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>9:58</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in · WeMM is being prepared</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="group" style="margin-top:12px">
+      <div class="row" style="align-items:flex-start;padding-top:14px"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">WeMM-Embedding-Omni 0.9B</div><div class="sub">Indexing pictures · 312 of 2,140</div><div class="bar"><i style="width:15%"></i></div><div class="sub2" style="color:#3F4360;font-size:13px">About 3 h 40 min left</div></div><div class="stop" style="margin-top:8px">Stop</div></div>
+    </div>
+    <div class="help">Picture search uses CLIP until WeMM is ready. It runs in the background like today's indexing.</div>
+    <div class="field" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>13:41</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label>Picture search</label><div class="v ddv">WeMM-Embedding-Omni 0.9B<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="group" style="margin-top:12px">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">WeMM-Embedding-Omni 0.9B</div><div class="sub">1.35 GB · 2,140 pictures indexed</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="help">Both picture indexes are kept. Switch back to CLIP at any time; nothing is indexed again.</div>
+    <div class="field" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>13:42</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="help">Finds photos by what they show. CLIP is built in and fast.</div>
+    <div class="field focus" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#dropup"/></svg></div>
+    <div class="help">Your index: 2,140 pictures and 9,830 text parts. Standard works well up to about 100,000.</div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="dd" style="top:562px">
+    <div class="it sel"><div style="flex:1"><div class="n">Standard</div><div class="d">Built in · best up to about 100,000 pictures and text parts</div></div><svg width="20" height="20" fill="#4F46E5"><use href="#check"/></svg></div>
+    <div class="it"><div style="flex:1"><div class="n">sqlite-vector<span class="opt">Optional</span></div><div class="d">For large collections · searches inside the index, compressed · 1 million in about 0.1 s on the test emulator</div></div></div>
+  </div>
+  <div class="navbar"><i></i></div>
+</div>
+<div class="screen">
+  <div class="status"><span>13:43</span><span>5G ▮▮▮ 82%</span></div>
+  <div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+  <div class="content">
+    <div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+    <div class="group fade">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="sec">Search models</div>
+    <div class="group">
+      <div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div>
+        <div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label>Picture search</label><div class="v ddv">WeMM-Embedding-Omni 0.9B<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+    <div class="group" style="margin-top:12px">
+      <div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#pic"/></svg></div>
+        <div class="txt"><div class="name">WeMM-Embedding-Omni 0.9B</div><div class="sub">1.35 GB · 2,140 pictures indexed</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div>
+    </div>
+    <div class="help">Both picture indexes are kept. Switch back to CLIP at any time; nothing is indexed again.</div>
+  </div>
+  <div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div>
+  <div class="scrim"></div>
+  <div class="dialog" style="top:280px"><h2>Remove WeMM?</h2><p>Its 1.35 GB of files and its picture index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.</p><div class="dlgb"><div class="btn text">Cancel</div><div class="btn text" style="color:#B3261E">Remove</div></div></div>
+  <div class="navbar"><i></i></div>
+</div>
+</body></html>
