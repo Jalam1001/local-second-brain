@@ -66,7 +66,8 @@ object PictureModels {
 // the right picture of every picture question scored 0.36 or more ("pictures of food" was lowest), requests that match no
 // test picture scored 0.33 at most ("what do I have about taxes"). A margin of 0.045, as CLIP's, showed 36 of the 39 right
 // pictures. Topic-only requests need a clearer match, as with CLIP.
-internal const val AUDIO_SHA256 = "TO_BE_FILLED"
+// audio.gguf at the pinned commit, checked on GitHub's server (av-probe run 51942834791, Dec 26).
+internal const val AUDIO_SHA256 = "7fc0a6d5a8c1b11d533663dfa969526e0d77e8635e8245930310eb73124f54ab"
 internal const val WEMM_LOW = 0.33f
 internal const val WEMM_HIGH = 0.40f
 internal const val WEMM_LOW_PLAIN = 0.40f
