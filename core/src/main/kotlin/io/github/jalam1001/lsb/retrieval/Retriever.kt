@@ -226,11 +226,11 @@ class Retriever(
             val inText = terms.filter { term -> read.any { it.startsWith(term) } }
             if (inText.isEmpty()) return@mapNotNull null
             if (mostlyText(t)) return@mapNotNull fid to true
-            // A few words: the description tells what the picture is; when it names more of the request than the words
-            // read in the picture ("a birthday card" for a card saying "Happy birthday Rose"), the match is real.
-            val desc = Keywords.tokens(description(fid))
-            val inDesc = terms.filter { term -> desc.any { it.startsWith(term) } }
-            if ((inDesc - inText.toSet()).isEmpty()) fid to false else null
+            // A few words: what the request asks for is its last word ("a red rose" asks for a rose, "a birthday card"
+            // for a card). When that word is read in the picture, the picture only names it. The description can't
+            // settle it: on the emulator it said "red" and left out "card" (verify run 51889509423).
+            val head = terms.lastOrNull()
+            if (head != null && head in inText) fid to false else null
         }.toMap() else emptyMap()
         val named = worded.filterValues { it }.keys
         val fewWords = worded.filterValues { !it }.keys

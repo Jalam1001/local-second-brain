@@ -48,13 +48,15 @@ class LooksTest {
         }
         override fun close() {}
     }
+    /** How the card is described: the emulator's picture model said what it looks like, not that it is a card. */
+    private var cardDescription = "A birthday card with the name Rose written on it."
     private val describer = object : PictureDescriber {
         override val id = "fake-vision"
         override fun describe(img: Rgb): Description? = when (img.argb.firstOrNull()) {
             ROSE -> Description("A photo of a single red rose in a glass vase.", 10, 200, 10)
             PAGE -> Description("A page of printed text titled The Rose Garden.", 10, 200, 10)
             NOTES -> Description("A printed page of notes with a small drawing of a rose.", 10, 200, 10)
-            CARD -> Description("A birthday card with the name Rose written on it.", 10, 200, 10)
+            CARD -> Description(cardDescription, 10, 200, 10)
             else -> Description("A clear blue sky over an empty field.", 10, 200, 10)
         }
     }
@@ -111,6 +113,18 @@ class LooksTest {
         assertEquals(listOf("IMG_0001.jpg"), names("photos of a red rose"))
         assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))
         assertEquals(listOf("IMG_0001.jpg"), names("picture of a rose"))
+        assertTrue("IMG_0004.jpg" in names("rose"), "a plain search still finds the card by its words")
+        assertTrue("IMG_0004.jpg" in names("birthday card", setOf(Category.IMAGE)), "the card is found for what it is")
+    }
+
+    /** The emulator's run of v0.4.0: the card's description named its colour and not that it is a card. */
+    @Test fun aFewWordsWithADescriptionOfTheLookOnly() {
+        cardDescription = "White words Happy birthday Rose on a plain red background."
+        val b = brain()
+        fun names(text: String, cats: Set<Category>? = null) = b.search(text, cats).map { it.file.name }
+        assertEquals(listOf("IMG_0001.jpg"), names("photos of a red rose"))
+        assertEquals(listOf("IMG_0001.jpg"), names("photo of a red rose"))
+        assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))
         assertTrue("IMG_0004.jpg" in names("rose"), "a plain search still finds the card by its words")
         assertTrue("IMG_0004.jpg" in names("birthday card", setOf(Category.IMAGE)), "the card is found for what it is")
     }

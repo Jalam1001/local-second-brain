@@ -2304,6 +2304,8 @@ def main():
         metrics["wemm_seconds_per_picture"] = round((ps.get("finished_at_ms", 0) - ps.get("started_at_ms", 0)) / 1000 / max(1, ps.get("done", 1)), 1)
         out["indexed"] = p.get("active") == "wemm" and ps.get("failed", 1) == 0
         wake(); xml = seek("wemm_row", 6); ev.append(shot("59_done"))
+        # The note under the row can sit below the screen's edge: scroll to it too (run 51889509423)
+        xml += seek("picture_help", 6); ev.append(shot("59_done_note"))
         out["done_screen"] = "WeMM-Embedding-Omni 0.9B" in xml and "Both picture indexes are kept" in xml and "pictures indexed" in xml
         wres = picture_run()
         out["wemm_used"] = api("GET", "/picture-search")[1]["last_search"]["picture_model"] == "wemm"
