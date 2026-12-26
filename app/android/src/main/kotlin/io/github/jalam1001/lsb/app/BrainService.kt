@@ -85,6 +85,24 @@ class BrainService : Service() {
             .put("heap_used_mb", (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1_048_576))
         path == "/models" && method == "GET" -> ApiServer.ApiResponse(200, (io.github.jalam1001.lsb.api.Json.any(app.models.describe()) as JSONObject)
             .put("language_model", io.github.jalam1001.lsb.api.Json.any(app.llm.describe())))
+        path == "/picture-search" && method == "GET" -> ApiServer.ApiResponse(200, (io.github.jalam1001.lsb.api.Json.any(app.pictures.describe()) as JSONObject)
+            .put("last_search", JSONObject().put("picture_model", app.brain.retriever.lastPictureModel).put("storage", app.brain.retriever.lastStorage)))
+        path == "/picture-search" && method == "POST" -> {
+            val id = body?.optString("model")?.takeIf { it == "clip" || it == "wemm" }
+                ?: throw ApiServer.ApiError(400, "bad_model", "give {\"model\": \"clip\"} or {\"model\": \"wemm\"}")
+            app.pictures.pick(id)
+            ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.pictures.describe()))
+        }
+        path == "/picture-search/stop" && method == "POST" -> { app.pictures.stopPass(); ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.pictures.describe())) }
+        path == "/picture-search/continue" && method == "POST" -> { app.pictures.continuePass(); ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.pictures.describe())) }
+        path == "/picture-search/cancel" && method == "POST" -> { app.pictures.cancelDownload(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.pictures.install.running)) }
+        path == "/picture-search/remove" && method == "POST" -> ApiServer.ApiResponse(200, JSONObject().put("removed", app.pictures.remove()))
+        path == "/search-storage" && method == "POST" -> {
+            val c = body?.optString("storage")?.takeIf { it == PictureSearchManager.STANDARD || it == PictureSearchManager.SQLITE_VECTOR }
+                ?: throw ApiServer.ApiError(400, "bad_storage", "give {\"storage\": \"standard\"} or {\"storage\": \"sqlite-vector\"}")
+            app.pictures.pickStorage(c)
+            ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.pictures.describe()))
+        }
         path == "/llm" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.llm.describe()))
         path == "/llm/download" && method == "POST" -> {
             val m = llmModel(body)
@@ -172,14 +190,19 @@ class BrainService : Service() {
         while (!stopping) {
             val app = LsbApp.of(this)
             val p = app.brain.progress()
+            runCatching { app.pictures.tick() }
+            val wp = app.pictures.pass.progress
+            val wd = app.pictures.install
             val text = when {
                 p.running && p.phase == "describing" -> "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}"
                 p.running -> "Indexing: ${p.processed} of ${p.toProcess} files" + (p.current?.let { " - " + it.substringAfterLast('/') } ?: "")
                 app.models.state.running -> "Installing models: ${app.models.state.bytesDone / 1_000_000} of ${app.models.state.bytesTotal / 1_000_000} MB"
                 app.llm.state.running -> "Installing the answer model: ${app.llm.state.bytesDone / 1_000_000} of ${app.llm.state.bytesTotal / 1_000_000} MB"
+                wd.running -> "Downloading WeMM for picture search: ${wd.bytesDone / 1_000_000} of ${wd.bytesTotal / 1_000_000} MB"
+                wp.running -> "Indexing pictures with WeMM: ${wp.alreadyIndexed + wp.done} of ${wp.alreadyIndexed + wp.total}"
                 else -> "Ready" + if (api != null) " - API on 127.0.0.1:${app.settings.apiPort}" else ""
             }
-            if (p.running || app.models.state.running || app.llm.state.running) acquire() else release()
+            if (p.running || app.models.state.running || app.llm.state.running || wd.running || wp.running) acquire() else release()
             if (text != last) { nm.notify(NOTE_ID, note(text)); last = text }
             try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
         }

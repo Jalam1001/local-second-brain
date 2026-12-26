@@ -253,7 +253,7 @@ sealed class Detail {
 private fun ModelRowUi(name: String, sub: String, icon: Int?, vector: ImageVector? = null, tag: String, onClick: (() -> Unit)?,
                        label: String? = null, why: String? = null, whyTag: String? = null, selected: Boolean = false,
                        progress: Pair<Long, Long>? = null, progressTag: String? = null,
-                       action: @Composable () -> Unit = {}, menu: (@Composable () -> Unit)? = null) {
+                       action: @Composable () -> Unit = {}, menu: (@Composable () -> Unit)? = null, body: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth().background(if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f) else Color.Transparent)
         .let { if (onClick != null) it.clickable(onClick = onClick) else it }.padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically) {
@@ -266,7 +266,8 @@ private fun ModelRowUi(name: String, sub: String, icon: Int?, vector: ImageVecto
             label?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.tertiary) }
             // Two lines at most, so the quantization at the end of a name is never cut off.
             Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (progress != null) {
+            if (body != null) body()
+            else if (progress != null) {
                 val (done, total) = progress
                 val frac = if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
                 Text("${gb(done)} of ${gb(total)} · ${(frac * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -431,6 +432,8 @@ private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, Str
                     }
                 })
         }
+        // v0.4.0 (the tester's drawings of Dec 26): picture search model and search storage, both built in by default.
+        SearchChoices(app, tick)
         Spacer(Modifier.height(24.dp))
     }
     removing?.let { m ->
@@ -880,3 +883,208 @@ private fun DetailsButton(app: LsbApp, m: LlmCatalog.LlmModel, s: Standing, use:
         else -> Button(onClick = { app.llm.startDownload(m); onDismiss() }, modifier = mod) { Text("Download") }
     }
 }
+
+// ---------------------------------------------------------------- v0.4.0: picture search model and search storage
+
+private fun duration(ms: Long): String {
+    val min = (ms + 59_999) / 60_000
+    return when { min < 60 -> "$min min"; min % 60 == 0L -> "${min / 60} h"; else -> "${min / 60} h ${min % 60} min" }
+}
+
+private fun count(n: Int) = String.format(Locale.US, "%,d", n)
+
+/** A read-only field with a name over a smaller second line, as drawn ("CLIP ViT-B/32" over "Built in"). */
+@Composable
+private fun TwoLineField(label: String, name: String, sub: String, open: Boolean, tag: String, modifier: Modifier) {
+    val subColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val value = androidx.compose.ui.text.buildAnnotatedString {
+        append(name); append("\n")
+        pushStyle(androidx.compose.ui.text.SpanStyle(fontSize = MaterialTheme.typography.bodyMedium.fontSize, color = subColor)); append(sub); pop()
+    }
+    OutlinedTextField(value = androidx.compose.ui.text.input.TextFieldValue(value), onValueChange = {}, readOnly = true, label = { Text(label) },
+        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) }, minLines = 2, maxLines = 3,
+        textStyle = MaterialTheme.typography.bodyLarge, modifier = modifier.fillMaxWidth().testTag(tag))
+}
+
+@Composable
+private fun OptionalTag() = Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+    Text("Optional", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
+}
+
+@Composable
+private fun Help(text: String, tag: String) = Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp).testTag(tag))
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SearchChoices(app: LsbApp, tick: Int) {
+    val ps = app.pictures
+    val picked = ps.picked
+    val active = ps.active()
+    val dl = ps.install
+    val pass = ps.pass.progress
+    val ready = ps.filesReady()
+    val wemm = io.github.jalam1001.lsb.inference.PictureModels
+    val stats = remember(tick / 5) { runCatching { app.brain.store.stats() }.getOrNull() }
+    val pictures = stats?.byCategory?.get(io.github.jalam1001.lsb.model.Category.IMAGE) ?: 0
+    val textParts = stats?.vectors?.get(io.github.jalam1001.lsb.model.Spaces.TEXT) ?: 0
+    var coverage by remember { mutableStateOf<io.github.jalam1001.lsb.indexing.PictureIndexer.Coverage?>(null) }
+    LaunchedEffect(tick / 10, ready) { if (ready) coverage = withContext(Dispatchers.IO) { runCatching { ps.pass.coverage() }.getOrNull() } }
+    var sheet by remember { mutableStateOf(false) }
+    var removing by remember { mutableStateOf(false) }
+    val preparing = picked == wemm.WEMM && active == wemm.CLIP
+
+    // Picture search
+    Spacer(Modifier.height(14.dp))
+    var open by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+        if (active == wemm.WEMM) TwoLineField("Picture search", wemm.WEMM_NAME, "Optional · on this phone", open, "picture_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        else TwoLineField("Picture search", "CLIP ViT-B/32", if (preparing) "Built in · WeMM is being prepared" else "Built in", open, "picture_menu",
+            Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            DropdownMenuItem(text = {
+                Column { Text("CLIP ViT-B/32", style = MaterialTheme.typography.bodyLarge)
+                    Text("Built in · fast · on this phone", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }, leadingIcon = { Icon(painterResource(R.drawable.ic_image), null, tint = MaterialTheme.colorScheme.tertiary) },
+                trailingIcon = { if (picked == wemm.CLIP) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { open = false; ps.pick(wemm.CLIP) }, modifier = Modifier.testTag("picture_item_clip"))
+            DropdownMenuItem(text = {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) { Text(wemm.WEMM_NAME, style = MaterialTheme.typography.bodyLarge); Spacer(Modifier.width(8.dp)); OptionalTag() }
+                    Text((if (ready) "On this phone" else "${gb(wemm.wemmBytes)} download") + " · finds the right photo more often · much slower to index",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }, leadingIcon = { Icon(painterResource(if (ready) R.drawable.ic_image else R.drawable.ic_download), null, tint = MaterialTheme.colorScheme.primary) },
+                trailingIcon = { if (picked == wemm.WEMM) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { open = false; if (ready) ps.pick(wemm.WEMM) else if (!dl.running) sheet = true }, modifier = Modifier.testTag("picture_item_wemm"))
+        }
+    }
+
+    // WeMM's row: downloading, indexing, stopped or on the phone.
+    val showRow = dl.running || ready || (picked == wemm.WEMM && dl.error != null)
+    if (!showRow) Help("Finds photos by what they show. CLIP is built in and fast.", "picture_help")
+    else {
+        Spacer(Modifier.height(12.dp))
+        Group {
+            val cov = coverage
+            val total = if (pass.running) pass.alreadyIndexed + pass.total else cov?.pictures ?: pictures
+            val doneNow = if (pass.running) pass.alreadyIndexed + pass.done else cov?.indexed ?: 0
+            when {
+                dl.running -> ModelRowUi(wemm.WEMM_NAME, "Downloading", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                    progress = dl.bytesDone to dl.bytesTotal, progressTag = "wemm_dl_progress",
+                    action = { StopButton("wemm_dl_stop") { ps.cancelDownload() } })
+                pass.running -> ModelRowUi(wemm.WEMM_NAME, "", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                    why = null, action = { StopButton("wemm_stop") { ps.stopPass() } }, body = {
+                        Text("Indexing pictures · ${count(doneNow)} of ${count(total)}", style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("wemm_progress"))
+                        Spacer(Modifier.height(6.dp))
+                        LinearProgressIndicator(progress = { if (total > 0) doneNow.toFloat() / total else 0f }, modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape))
+                        Spacer(Modifier.height(4.dp))
+                        Text(pass.millisLeft?.let { "About ${duration(it)} left" } ?: "Working out the time left…", style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("wemm_time_left"))
+                    })
+                !ready -> ModelRowUi(wemm.WEMM_NAME, "Download stopped", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                    why = dl.error?.takeIf { it != "stopped" }?.let { "Last attempt failed: $it" },
+                    action = { OutlinedButton(onClick = { ps.startDownload() }, modifier = Modifier.testTag("wemm_download")) { Text("Download") } })
+                picked == wemm.WEMM && cov != null && !cov.complete && (ps.stopped || pass.cancelled || pass.error != null) ->
+                    ModelRowUi(wemm.WEMM_NAME, "Indexing stopped · ${count(cov.indexed)} of ${count(cov.pictures)} pictures", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                        why = pass.error?.let { "Last attempt failed: $it" },
+                        action = { OutlinedButton(onClick = { ps.continuePass() }, modifier = Modifier.testTag("wemm_continue")) { Text("Continue") } },
+                        menu = { WemmMenu { removing = true } })
+                else -> ModelRowUi(wemm.WEMM_NAME, "${gb(ps.filesOnPhoneBytes())} · ${count(cov?.indexed ?: 0)} pictures indexed", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                    action = { if (active == wemm.WEMM) Tick("wemm_in_use") else Spacer(Modifier.width(8.dp)) }, menu = { WemmMenu { removing = true } })
+            }
+        }
+        Help(if (active == wemm.WEMM) "Both picture indexes are kept. Switch back to CLIP at any time; nothing is indexed again."
+             else "Picture search uses CLIP until WeMM is ready. It runs in the background like today's indexing.", "picture_help")
+    }
+
+    // Search storage
+    Spacer(Modifier.height(18.dp))
+    var openS by remember { mutableStateOf(false) }
+    val sv = ps.storageChoice == PictureSearchManager.SQLITE_VECTOR
+    ExposedDropdownMenuBox(expanded = openS, onExpandedChange = { openS = it }) {
+        TwoLineField("Search storage", if (sv) "sqlite-vector" else "Standard", if (sv) "Optional · for large collections" else "Built in", openS, "storage_menu",
+            Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        ExposedDropdownMenu(expanded = openS, onDismissRequest = { openS = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            DropdownMenuItem(text = {
+                Column { Text("Standard", style = MaterialTheme.typography.bodyLarge)
+                    Text("Built in · best up to about 100,000 pictures and text parts", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }, trailingIcon = { if (!sv) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { openS = false; ps.pickStorage(PictureSearchManager.STANDARD) }, modifier = Modifier.testTag("storage_item_standard"))
+            DropdownMenuItem(text = {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) { Text("sqlite-vector", style = MaterialTheme.typography.bodyLarge); Spacer(Modifier.width(8.dp)); OptionalTag() }
+                    Text("For large collections · searches inside the index, compressed · 1 million in about 0.1 s on the test emulator",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }, trailingIcon = { if (sv) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { openS = false; ps.pickStorage(PictureSearchManager.SQLITE_VECTOR) }, modifier = Modifier.testTag("storage_item_sqlite_vector"))
+        }
+    }
+    val st = ps.storage.state
+    Help("Your index: ${count(pictures)} pictures and ${count(textParts)} text parts. " +
+        (if (!sv) "Standard works well up to about 100,000."
+         else if (st.running) "sqlite-vector is getting ready: ${if (st.total > 0) (st.done * 100 / st.total) else 0}%."
+         else if (st.error != null) "sqlite-vector could not get ready: ${st.error}. Search uses Standard."
+         else "sqlite-vector searches it inside the index, compressed."), "storage_help")
+
+    if (sheet) WemmSheet(app, pictures) { go -> sheet = false; if (go) ps.pick(wemm.WEMM) }
+    if (removing) AlertDialog(onDismissRequest = { removing = false },
+        title = { Text("Remove WeMM?") },
+        text = { Text("Its ${gb(wemm.wemmBytes)} of files and its picture index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.") },
+        confirmButton = { TextButton(onClick = { removing = false; kotlin.concurrent.thread(isDaemon = true) { ps.remove() } }, modifier = Modifier.testTag("wemm_remove_confirm"),
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
+        dismissButton = { TextButton(onClick = { removing = false }, modifier = Modifier.testTag("wemm_remove_cancel")) { Text("Cancel") } },
+        modifier = Modifier.semantics { testTagsAsResourceId = true })
+}
+
+@Composable
+private fun WemmMenu(onRemove: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { menu = true }, modifier = Modifier.testTag("wemm_more")) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            DropdownMenuItem(text = { Text("Remove", color = MaterialTheme.colorScheme.error) }, leadingIcon = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                onClick = { menu = false; onRemove() }, modifier = Modifier.testTag("wemm_remove"))
+        }
+    }
+}
+
+/** The panel shown the first time WeMM is picked (drawing 3 of Dec 26). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun WemmSheet(app: LsbApp, pictures: Int, onDone: (Boolean) -> Unit) {
+    val wemm = io.github.jalam1001.lsb.inference.PictureModels
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val fit = wemm.wemmFit(app.llm.deviceRamBytes)
+    ModalBottomSheet(onDismissRequest = { onDone(false) }, sheetState = sheet, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp).testTag("wemm_sheet")) {
+            Text("Use WeMM for picture search?", style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(10.dp))
+            Text("The app downloads WeMM and indexes your pictures again with it, in the background. Until it finishes, picture search keeps using CLIP.",
+                style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(12.dp))
+            @Composable fun kv(k: String, v: String, tag: String) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).testTag(tag)) {
+                    Text(k, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.45f))
+                    Text(v, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(0.55f))
+                }
+            }
+            kv("Download", "${gb(wemm.wemmBytes)}, once", "wemm_sheet_download")
+            kv("Memory while indexing", "About ${gb(wemm.WEMM_MEMORY_BYTES)} · ${fitWord(fit)}", "wemm_sheet_memory")
+            kv("Pictures to index", count(pictures), "wemm_sheet_pictures")
+            kv("Time", "Measured on your phone after the first ${io.github.jalam1001.lsb.indexing.PictureIndexer.MEASURE_AFTER} pictures", "wemm_sheet_time")
+            kv("CLIP index", "Kept. Switch back at any time", "wemm_sheet_clip")
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onDone(false) }, modifier = Modifier.testTag("wemm_sheet_cancel")) { Text("Cancel") }
+                Spacer(Modifier.width(12.dp))
+                Button(onClick = { onDone(true) }, enabled = fit != PhoneAdvisor.Fit.TOO_LARGE, modifier = Modifier.height(48.dp).testTag("wemm_sheet_go")) { Text("Download and index") }
+            }
+        }
+    }
+}
+

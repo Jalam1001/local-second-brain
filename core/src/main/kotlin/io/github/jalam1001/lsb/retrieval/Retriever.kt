@@ -67,6 +67,18 @@ data class Hit(
 
 data class SearchTimings(val encodeMillis: Long, val searchMillis: Long)
 
+/** Where a picture model's similarities sit, mapped onto the 0..1 confidence scale like [RetrievalConfig]'s CLIP bounds. */
+data class VisualBounds(val low: Float, val high: Float, val lowPlain: Float, val highPlain: Float, val margin: Float)
+
+/**
+ * A picture model used for how pictures look instead of CLIP (v0.4.0: WeMM-Embedding-Omni 0.9B, picked by the person).
+ * Its vectors are in their own [space]; CLIP's stay where they are. [encodeQuery] gets the request as it was typed.
+ */
+class PictureModel(val id: String, val space: String, val dim: Int, val bounds: VisualBounds, val encodeQuery: (String) -> FloatArray)
+
+/** Finds the [k] nearest vectors of a space, best first; null when it cannot, and the in-memory search is used (v0.4.0: sqlite-vector). */
+fun interface VectorSearch { fun topK(space: String, dim: Int, q: FloatArray, k: Int): List<Pair<Long, Float>>? }
+
 /**
  * Retrieval and ranking engine (PRD section 11, item 8): hybrid search over
  * the TEXT space (MiniLM), the VISUAL space (CLIP) and the keyword index,
@@ -78,7 +90,15 @@ class Retriever(
     private val textEncoder: () -> TextEncoder?,
     private val visualEncoder: () -> VisualEncoder?,
     var config: RetrievalConfig = RetrievalConfig(),
+    /** The picked picture model when it is not CLIP and its index is complete; null uses CLIP, as before v0.4.0. */
+    private val pictureModel: () -> PictureModel? = { null },
+    /** The picked search storage when it is not the built-in one; null searches in memory, as before v0.4.0. */
+    private val vectorSearch: () -> VectorSearch? = { null },
 ) {
+    /** The picture model the last search used for how pictures look ("clip" or the picked model's id). */
+    @Volatile var lastPictureModel: String = "clip"; private set
+    /** Whether the last search's vectors were found by the picked search storage. */
+    @Volatile var lastStorage: String = "standard"; private set
     private var cacheVersion = -1L
     private val cache = HashMap<String, VectorMatrix>()
 
@@ -89,7 +109,9 @@ class Retriever(
     }
 
     /** Raw per-file similarity scores, exposed for the evaluation harness. */
-    data class Scores(val text: Map<Long, Pair<Long, Float>>, val visual: Map<Long, Pair<Long, Float>>, val keyword: Map<Long, Pair<Long, Float>>)
+    data class Scores(val text: Map<Long, Pair<Long, Float>>, val visual: Map<Long, Pair<Long, Float>>, val keyword: Map<Long, Pair<Long, Float>>,
+                      /** The picked picture model's bounds when [visual] came from it, else null (CLIP's are in [config]). */
+                      val bounds: VisualBounds? = null)
 
     var lastTimings: SearchTimings? = null; private set
 
@@ -113,18 +135,34 @@ class Retriever(
     fun scores(q: ParsedQuery, looks: Boolean = false): Scores {
         val t0 = System.nanoTime()
         val te = textEncoder()
-        val ve = visualEncoder()
+        val pm = runCatching { pictureModel() }.getOrNull()
+        // The picked picture model reads the whole request (step 2 of v0.4.0 measured it that way); if it fails, CLIP answers.
+        val qPm = pm?.let { m -> runCatching { m.encodeQuery(q.original) }.getOrNull()?.takeIf { it.size == m.dim }?.let { l2normalize(it.copyOf()) } }
+        val ve = if (qPm == null) visualEncoder() else null
         val qText = te?.encode(listOf(q.subject))?.first()
-        val qVis = ve?.let { enc ->
+        val qVis = qPm ?: ve?.let { enc ->
             val vs = enc.encodeText(listOf(q.visualPhrase, q.subject))
             // Average the phrase and the bare subject (a light prompt ensemble).
             val v = FloatArray(vs[0].size) { (vs[0][it] + vs[1][it]) / 2f }
             l2normalize(v)
         }
+        lastPictureModel = if (qPm != null) pm!!.id else "clip"
         val t1 = System.nanoTime()
+        val vs = runCatching { vectorSearch() }.getOrNull()
+        var usedStorage = false
+        fun nearest(space: String, dim: Int, qv: FloatArray, k: Int): List<Pair<Long, Float>> {
+            vs?.let { s -> runCatching { s.topK(space, dim, qv, k) }.getOrNull()?.let { usedStorage = true; return it } }
+            return topK(matrix(space, dim), qv, k)
+        }
         val allow: (Chunk) -> Boolean = if (looks) { c -> c.locator == Indexer.DESCRIPTION } else { _ -> true }
-        val text = if (qText != null) bestPerFile(topK(matrix(Spaces.TEXT, te.dim), qText, if (looks) 3000 else 300), allow) else emptyMap()
-        val visual = if (qVis != null) bestPerFile(topK(matrix(Spaces.VISUAL, ve.dim), qVis, 300)) else emptyMap()
+        val text = if (qText != null) bestPerFile(nearest(Spaces.TEXT, te.dim, qText, if (looks) 3000 else 300), allow) else emptyMap()
+        val visual = when {
+            qPm != null -> bestPerFile(nearest(pm!!.space, pm.dim, qPm, 300))
+            qVis != null && ve != null -> bestPerFile(nearest(Spaces.VISUAL, ve.dim, qVis, 300))
+            else -> emptyMap()
+        }
+        lastStorage = if (usedStorage) "sqlite-vector" else "standard"
+        val bounds = if (qPm != null) pm!!.bounds else null
         val terms = Keywords.queryTerms(q.subject)
         val kwRaw = store.keywordSearch(terms, 300)
         val kw = HashMap<Long, Pair<Long, Float>>()
@@ -140,7 +178,7 @@ class Retriever(
             }
         }
         lastTimings = SearchTimings((t1 - t0) / 1_000_000, (System.nanoTime() - t1) / 1_000_000)
-        return Scores(text, visual, kw)
+        return Scores(text, visual, kw, bounds)
     }
 
     private fun topK(m: VectorMatrix, q: FloatArray, k: Int): List<Pair<Long, Float>> {
@@ -183,7 +221,8 @@ class Retriever(
         val bestVisual = sc.visual.filterKeys { it !in named }.values.maxOfOrNull { it.second } ?: 0f
         // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look.
         val visual = q.visualIntent || (categories.isNotEmpty() && categories.all { it == Category.IMAGE || it == Category.VIDEO })
-        val (vLow, vHigh) = if (visual) c.visualLow to c.visualHigh else c.visualLowPlain to c.visualHighPlain
+        val b = sc.bounds ?: VisualBounds(c.visualLow, c.visualHigh, c.visualLowPlain, c.visualHighPlain, c.visualMargin)
+        val (vLow, vHigh) = if (visual) b.low to b.high else b.lowPlain to b.highPlain
         val fileIds = sc.text.keys + sc.visual.keys + sc.keyword.keys
         val chunkIds = (sc.text.values + sc.visual.values + sc.keyword.values).map { it.first }
         val chunks = store.chunks(chunkIds)
@@ -208,7 +247,7 @@ class Retriever(
             }
             sc.visual[fid]?.let { (cid, s) ->
                 val conf = conf(s, vLow, vHigh)
-                if (conf > 0f && s >= bestVisual - c.visualMargin) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "visual", s) } }
+                if (conf > 0f && s >= bestVisual - b.margin) { score = maxOf(score, conf); chunks[cid]?.let { ev += Evidence(it, "visual", s) } }
             }
             sc.keyword[fid]?.takeUnless { textPicture }?.let { (cid, cov) ->
                 if (cov >= c.keywordCoverage) {

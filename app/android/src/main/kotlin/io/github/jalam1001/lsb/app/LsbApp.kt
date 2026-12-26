@@ -39,6 +39,8 @@ class LsbApp : Application() {
     /** Cloud answer models, off unless turned on (v0.3.3). */
     lateinit var cloud: CloudManager; private set
     lateinit var brain: SecondBrain; private set
+    /** Picture search model and search storage choices (v0.4.0). */
+    lateinit var pictures: PictureSearchManager; private set
     /** The test bench that compares answer models on this device. */
     val bench by lazy { BenchRunner(this) }
     /** Chat mode and the translator. */
@@ -72,7 +74,9 @@ class LsbApp : Application() {
             // Pictures and PDFs indexed before the text reader was installed are read once more.
             needsRedo = { f -> models.ocrReady() && f.metadata[ImageExtractor.TEXT_READ] == null &&
                 (f.category == io.github.jalam1001.lsb.model.Category.IMAGE || f.format == "pdf") })
-        val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() })
+        pictures = PictureSearchManager(this, ModelCache(File(filesDir, "picture"), { sharedModels("picture") }, record), store) { brain.progress().running }
+        val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() },
+            pictureModel = { pictures.retrievalModel() }, vectorSearch = { pictures.vectorSearch() })
         brain = SecondBrain(store, indexer, retriever, models, languageModel = { cloud.answerModel() ?: llm.model() })
         adoptModels()
         // Entries of folders removed before 0.2.0 stayed in the index; drop them once at start-up.
@@ -113,7 +117,7 @@ class LsbApp : Application() {
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         // Give the language model's memory back when Android asks for it; it loads again on the next answer.
-        if (level >= TRIM_MEMORY_BACKGROUND) llm.unload()
+        if (level >= TRIM_MEMORY_BACKGROUND) { llm.unload(); pictures.unload() }
     }
 
     companion object {

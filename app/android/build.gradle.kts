@@ -122,4 +122,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
+    // v0.4.0 search storage option: sqlite-vector (Apache-2.0) and the SQLite build that loads it (Apache-2.0).
+    implementation("com.github.requery:sqlite-android:3.49.0")
+    implementation("ai.sqlite:vector:1.2.0")
 }

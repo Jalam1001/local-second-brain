@@ -63,6 +63,15 @@ interface IndexStore {
 
     /** All vectors of a space; implementations may cache until the next write. */
     fun vectors(space: String, dim: Int): VectorMatrix
+
+    /** Adds or replaces vectors of chunks that already exist (chunk id, space, vector), e.g. a second picture model's (v0.4.0). */
+    fun putVectors(vectors: List<Triple<Long, String, FloatArray>>)
+    /** Ids of the chunks that have a vector in [space]. */
+    fun chunkIdsWithVector(space: String): Set<Long>
+    /** The vectors of [space] for the given chunk ids (missing ids are left out), read without loading the whole space. */
+    fun vectorsOf(space: String, chunkIds: Collection<Long>): Map<Long, FloatArray>
+    /** Deletes every vector of [space] (the other spaces stay). */
+    fun deleteSpace(space: String)
     /** Keyword (BM25-style) search over chunk text. Returns chunk id to score, best first. */
     fun keywordSearch(terms: List<String>, limit: Int): List<Pair<Long, Double>>
 

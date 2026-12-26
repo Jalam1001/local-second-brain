@@ -210,6 +210,33 @@ class SqlIndexStore(private val db: SqlDb) : IndexStore {
         return VectorMatrix(ids, dim, data).also { cache[space] = version to it }
     }
 
+    @Synchronized override fun putVectors(vectors: List<Triple<Long, String, FloatArray>>) {
+        if (vectors.isEmpty()) return
+        db.transaction {
+            for ((cid, space, v) in vectors) {
+                // Only for a chunk that is still there: a file indexed again meanwhile has new chunks.
+                db.exec("INSERT OR REPLACE INTO vectors(chunk_id, space, vec) SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM chunks WHERE id = ?)",
+                    listOf(cid, space, toBlob(v), cid))
+            }
+        }
+        bump()
+    }
+
+    @Synchronized override fun chunkIdsWithVector(space: String): Set<Long> =
+        db.query("SELECT chunk_id FROM vectors WHERE space = ?", listOf(space)) { it.long(0) }.toHashSet()
+
+    @Synchronized override fun vectorsOf(space: String, chunkIds: Collection<Long>): Map<Long, FloatArray> {
+        val out = HashMap<Long, FloatArray>()
+        for (part in chunkIds.distinct().chunked(400)) {
+            val marks = part.joinToString(",") { "?" }
+            db.query("SELECT chunk_id, vec FROM vectors WHERE space = ? AND chunk_id IN ($marks)", listOf<Any?>(space) + part) { it.long(0) to it.blob(1)!! }
+                .forEach { (id, b) -> out[id] = FloatArray(b.size / 4).also { f -> ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer().get(f) } }
+        }
+        return out
+    }
+
+    @Synchronized override fun deleteSpace(space: String) { db.exec("DELETE FROM vectors WHERE space = ?", listOf(space)); bump() }
+
     /**
      * BM25 (k1 = 1.2, b = 0.75) over FTS4 prefix matches. matchinfo('pcnalx')
      * supplies phrase and column counts, row count, average and current

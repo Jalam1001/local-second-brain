@@ -90,6 +90,15 @@ class MemoryIndexStore : IndexStore {
     @Synchronized override fun chunks(ids: Collection<Long>) = ids.mapNotNull { id -> chunks[id]?.let { id to it } }.toMap()
     @Synchronized override fun chunksOf(fileId: Long) = chunks.values.filter { it.fileId == fileId }.sortedBy { it.ordinal }
 
+    @Synchronized override fun putVectors(vectors: List<Triple<Long, String, FloatArray>>) {
+        for ((cid, space, v) in vectors) if (chunks.containsKey(cid)) this.vectors.getOrPut(space) { LinkedHashMap() }[cid] = v
+        version++
+    }
+    @Synchronized override fun chunkIdsWithVector(space: String): Set<Long> = vectors[space]?.keys?.toHashSet() ?: emptySet()
+    @Synchronized override fun vectorsOf(space: String, chunkIds: Collection<Long>): Map<Long, FloatArray> =
+        vectors[space]?.let { m -> chunkIds.mapNotNull { id -> m[id]?.let { id to it.copyOf() } }.toMap() } ?: emptyMap()
+    @Synchronized override fun deleteSpace(space: String) { vectors.remove(space); version++ }
+
     @Synchronized override fun vectors(space: String, dim: Int): VectorMatrix {
         val m = vectors[space] ?: return VectorMatrix.empty(dim)
         val ids = m.keys.toLongArray()

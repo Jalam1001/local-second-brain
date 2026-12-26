@@ -100,4 +100,44 @@ Java_io_github_jalam1001_lsb_app_LlamaModel_nativeGenerate(JNIEnv *env, jclass, 
     return jbytes(env, out);
 }
 
+// ---- Embeddings (v0.4.0, WeMM picture search) ----
+
+JNIEXPORT jlong JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeLoadEmbed(JNIEnv *env, jclass, jstring jpath, jstring jmmproj, jint n_ctx, jint n_threads,
+                                                            jint min_image_tokens, jint max_image_tokens) {
+    lsb::init_backend([](const char *t) { __android_log_print(ANDROID_LOG_WARN, TAG, "%s", t); });
+    lsb::Session *s = lsb::load_embed(path(env, jpath), n_ctx, n_threads);
+    if (!s) { LOGE("could not load the embedding model"); return 0; }
+    if (!lsb::load_vision_embed(s, path(env, jmmproj), min_image_tokens, max_image_tokens)) {
+        LOGE("could not load the embedding model's image part"); lsb::free_session(s); return 0;
+    }
+    LOGI("embedding model loaded, n_ctx=%d threads=%d", n_ctx, n_threads);
+    return reinterpret_cast<jlong>(s);
+}
+
+JNIEXPORT void JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeFree(JNIEnv *, jclass, jlong h) {
+    lsb::free_session(reinterpret_cast<lsb::Session *>(h));
+}
+
+JNIEXPORT jstring JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeMarker(JNIEnv *env, jclass) { return env->NewStringUTF(lsb::media_marker()); }
+
+// rgb may be null (a text prompt); otherwise width*height*3 bytes of the picture, whose place the prompt marks.
+JNIEXPORT jfloatArray JNICALL
+Java_io_github_jalam1001_lsb_app_EmbedModel_nativeEmbed(JNIEnv *env, jclass, jlong h, jbyteArray jprompt, jbyteArray jrgb, jint width, jint height) {
+    auto *s = reinterpret_cast<lsb::Session *>(h);
+    lsb::Rgb img;
+    if (jrgb) {
+        img.width = static_cast<uint32_t>(width); img.height = static_cast<uint32_t>(height);
+        img.data.resize(static_cast<size_t>(env->GetArrayLength(jrgb)));
+        env->GetByteArrayRegion(jrgb, 0, static_cast<jsize>(img.data.size()), reinterpret_cast<jbyte *>(img.data.data()));
+    }
+    std::vector<float> out;
+    if (!lsb::embed(s, jstr(env, jprompt), jrgb ? &img : nullptr, out)) { LOGE("embedding failed"); return nullptr; }
+    jfloatArray a = env->NewFloatArray(static_cast<jsize>(out.size()));
+    env->SetFloatArrayRegion(a, 0, static_cast<jsize>(out.size()), out.data());
+    return a;
+}
+
 }  // extern "C"

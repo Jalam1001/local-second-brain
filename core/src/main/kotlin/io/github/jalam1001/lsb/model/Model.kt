@@ -91,6 +91,11 @@ object Spaces {
     const val TEXT = "text"
     /** CLIP image embedding of images and video frames (ViT-B/32, 512 dims). */
     const val VISUAL = "visual"
+    /**
+     * WeMM-Embedding-Omni 0.9B picture embedding (1024 dims), the optional picture-search model of v0.4.0.
+     * It is kept beside the CLIP one, on the same picture passage, so either can be used and switching back costs nothing.
+     */
+    const val VISUAL_WEMM = "visual_wemm"
 }
 
 /** A vector belonging to a chunk. */

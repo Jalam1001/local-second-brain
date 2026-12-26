@@ -28,6 +28,8 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        // requery's SQLite for Android, which can load the sqlite-vector extension (v0.4.0); only that group comes from here.
+        maven("https://jitpack.io") { content { includeGroup("com.github.requery") } }
     }
 }
 
