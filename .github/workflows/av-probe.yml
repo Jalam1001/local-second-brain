@@ -36,7 +36,7 @@ jobs:
           wc -l $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt
           mkdir -p $GITHUB_WORKSPACE/$OUT/src
           # keep the build files and the media code to read (text only, small)
-          for f in $(grep -E '^\./(runtime/|docs/|examples/|README.md|configs?/)|\.json$' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt | grep -vE '\.(png|jpg|wav|mp4|bin|safetensors)$' | head -150); do
+          for f in $(grep -E '^\./(runtime/|examples/|README.md|configs?/)' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt | grep -vE '\.(png|jpg|webp|pdf|wav|mp4|bin|safetensors)$' | head -150); do
             s=$(stat -c%s "$f"); if [ "$s" -lt 200000 ]; then mkdir -p "$GITHUB_WORKSPACE/$OUT/src/$(dirname $f)"; cp "$f" "$GITHUB_WORKSPACE/$OUT/src/$f"; fi
           done
           du -sh $GITHUB_WORKSPACE/$OUT/src
@@ -68,6 +68,7 @@ jobs:
         run: python3 tools/av-probe/make_media.py $WORK/media
       - name: Measure on this computer
         continue-on-error: true
+        timeout-minutes: 270
         run: python3 tools/av-probe/measure.py $WORK/runner $WORK/m $WORK/media $OUT host
       - name: Commit results
         if: always()

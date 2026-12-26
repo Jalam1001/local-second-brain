@@ -18,6 +18,7 @@ for f in ("config.json", "preprocessor_config.json", "tokenizer_config.json"):
         except Exception as e: log.write(f"{f}: {e}\n")
 cfg.setdefault("audio_token_id", 248076); cfg.setdefault("video_token_id", 248057); cfg.setdefault("embedding_token_id", 248077)
 log.write(f"token ids {cfg}\n")
+LIMIT = int(os.environ.get("CASE_LIMIT", "1500"))
 TEXT = os.environ.get("TEXT_WRAP", "<|im_start|>user\n{}<|im_end|><embedding>")
 def case(name, kind, path=None, text=None):
     if kind == "text": return {"name": name, "prompt": TEXT.format(text)}
@@ -30,11 +31,19 @@ def run(cases, tag):
     cmd = ["/usr/bin/time", "-v", runner, "--model", f"{mdir}/language-Q4_K_M.gguf", "--mmproj", f"{mdir}/mmproj.gguf",
            "--input", f"{d}/req.json", "--output", f"{d}/out.json", "--audio-gguf", f"{mdir}/audio.gguf"]
     t0 = time.time(); stamps = {}
-    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    # stderr goes to a file: the runner writes a lot there, and a full pipe nobody reads stops it for good
+    errf = open(f"{d}/err.txt", "w")
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=errf, text=True)
+    import threading
+    killer = threading.Timer(LIMIT, p.kill); killer.start()
     for line in p.stdout:
         m = re.match(r"NATIVE_CASE (\S+) (\d+)", line)
-        if m: stamps[m.group(1)] = (time.time() - t0, int(m.group(2)))
-    err = p.stderr.read(); p.wait(); wall = time.time() - t0
+        if m:
+            stamps[m.group(1)] = (time.time() - t0, int(m.group(2)))
+            print(f"  {tag}: {m.group(1)} at {stamps[m.group(1)][0]:.1f}s, {m.group(2)} tokens", flush=True)
+    p.wait(); killer.cancel(); wall = time.time() - t0; errf.close()
+    err = open(f"{d}/err.txt", errors="replace").read()
+    if wall >= LIMIT - 1: err += f"\nSTOPPED after {LIMIT}s\n"
     rss = re.search(r"Maximum resident set size \(kbytes\): (\d+)", err)
     log.write(f"=== {tag} rc={p.returncode} wall={wall:.1f}s stamps={stamps}\n{err[-3000:]}\n"); log.flush()
     vecs = {}
@@ -50,7 +59,7 @@ order = ["speech_weather", "speech_cake", "speech_football", "speech_doctor", "t
 for name in order:
     kind = "video" if name.startswith("video") else "audio"
     rc, wall, peak, st, v = run([case("warm", "text", text="hello"), case(name, kind, clips[name])], name)
-    r = {"rc": rc, "process_seconds": round(wall, 1), "peak_mb": peak}
+    r = {"rc": rc, "process_seconds": round(wall, 1), "peak_mb": peak, "stopped": wall >= LIMIT - 1}
     if "warm" in st and name in st:
         r["clip_seconds"] = round(st[name][0] - st["warm"][0], 1); r["tokens"] = st[name][1]; r["load_seconds"] = round(st["warm"][0], 1)
     res["timing"][name] = r; print(name, r, flush=True)
