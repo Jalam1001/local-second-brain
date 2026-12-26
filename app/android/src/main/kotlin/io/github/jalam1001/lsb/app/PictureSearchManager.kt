@@ -61,7 +61,7 @@ class PictureSearchManager(private val context: Context, private val cache: Mode
         private set(v) { prefs.edit().putString("storage", v).apply() }
 
     /** The picture model searches use now. */
-    fun active(): String = if (picked == PictureModels.WEMM && wemmIndexed && filesReady()) PictureModels.WEMM else PictureModels.CLIP
+    fun active(): String = if (picked == PictureModels.WEMM && wemmIndexed && filesReady() && pass.ready()) PictureModels.WEMM else PictureModels.CLIP
 
     /** Picks a picture model. WeMM without its files starts the download; its pass starts when the files are there. */
     fun pick(id: String): Boolean {

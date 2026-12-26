@@ -79,8 +79,10 @@ class PictureSearchTest {
         val s = setup(store)
         val clipBefore = store.vectors(Spaces.VISUAL, 3).size
         assertEquals(PictureIndexer.Coverage(3, 0), s.pass.coverage())
+        assertFalse(s.pass.ready(), "nothing in WeMM's index yet")
         s.pass.run()
         assertEquals(3, s.pass.progress.done); assertFalse(s.pass.progress.running)
+        assertTrue(s.pass.ready())
         assertEquals(PictureIndexer.Coverage(3, 3), s.pass.coverage())
         assertEquals(clipBefore, store.vectors(Spaces.VISUAL, 3).size, "the CLIP index is not touched")
         // Again: nothing left to do, so nothing is embedded twice.
@@ -90,7 +92,29 @@ class PictureSearchTest {
         File(s.dir, "green.png").writeText("blue"); File(s.dir, "green.png").setLastModified(System.currentTimeMillis() + 5000)
         s.brain.indexBlocking()
         assertEquals(PictureIndexer.Coverage(3, 2), s.pass.coverage())
+        // Until then search stays with CLIP (the tester's S26, Dec 26: WeMM was used with none of his pictures in its index).
+        assertFalse(s.pass.ready(), "a picture indexed again has no WeMM vector yet")
         s.pass.run(); assertEquals(1, s.pass.progress.done); assertEquals(PictureIndexer.Coverage(3, 3), s.pass.coverage())
+        assertTrue(s.pass.ready())
+    }
+
+    @Test fun readyLeavesOutWhatCouldNotBeEmbeddedButNeedsSomePictures() {
+        val s = setup(MemoryIndexStore())
+        // One picture WeMM cannot read: the others are searched with WeMM.
+        val one = PictureIndexer(s.store, Spaces.VISUAL_WEMM, { object : PictureEmbedder {
+            override val dim = 4
+            override fun embedPicture(img: Rgb): FloatArray { if ((img.argb[0] shr 16) and 0xff > 200 && (img.argb[0] and 0xff) < 50 && ((img.argb[0] shr 8) and 0xff) < 50) error("cannot read"); return s.wemm.embedPicture(img) }
+        } }, { ColourImages.decode(it, 448) })
+        one.run()
+        assertEquals(1, one.progress.failed); assertTrue(one.ready(), "the picture it could not read is left out")
+        // None it can read: WeMM has nothing to search with, so search stays with CLIP.
+        s.store.deleteSpace(Spaces.VISUAL_WEMM)
+        val none = PictureIndexer(s.store, Spaces.VISUAL_WEMM, { object : PictureEmbedder {
+            override val dim = 4
+            override fun embedPicture(img: Rgb): FloatArray = error("cannot read")
+        } }, { ColourImages.decode(it, 448) })
+        none.run()
+        assertEquals(3, none.progress.failed); assertFalse(none.ready())
     }
 
     @Test fun passMemory() = passIndexesEveryPictureOnceAndKeepsClip(MemoryIndexStore())

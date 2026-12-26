@@ -139,6 +139,28 @@ class PictureIndexer(
             of(MediaKind.AUDIO).size, with(MediaKind.AUDIO))
     }
 
+    /** Files the last pass could not embed (a broken picture, a video it cannot read), by the passage their vector goes on. */
+    @Volatile private var failedChunks: Set<Long> = emptySet()
+    @Volatile private var readyAt = -1L to false
+
+    /**
+     * Whether this model's index covers what is indexed now, so search can use it: every picture, video and sound file has
+     * its vector, apart from those the last pass could not embed, and each kind present has at least one. Indexing a file
+     * again drops its vectors, this model's too, so until the pass has caught up search stays with CLIP (the tester's S26,
+     * Dec 26: WeMM was used with none of his 10 pictures in its index, and picture searches found nothing).
+     */
+    fun ready(): Boolean {
+        val v = store.version()
+        readyAt.let { (at, r) -> if (at == v) return r }
+        val have = store.chunkIdsWithVector(space)
+        val all = items()
+        val missing = all.filter { it.chunkId !in have }
+        val r = all.isNotEmpty() && missing.all { it.chunkId in failedChunks } &&
+            MediaKind.values().all { k -> all.none { it.kind == k } || all.any { it.kind == k && it.chunkId in have } }
+        readyAt = v to r
+        return r
+    }
+
     /** Embeds every file that has no vector of this model yet. Blocking; call from a worker thread. */
     fun run() {
         cancel.set(false)
@@ -152,6 +174,7 @@ class PictureIndexer(
         var p = PicturePassProgress(running = true, total = todo.size, alreadyIndexed = all.size - todo.size, startedAtMillis = started,
             totals = if (withMedia) totals else emptyMap(), indexed = if (withMedia) indexed else emptyMap())
         update(p)
+        val failedNow = HashSet<Long>()
         try {
             val e = embedder() ?: throw IllegalStateException("the picture model is not on this phone")
             val spent = HashMap<MediaKind, Long>()
@@ -175,6 +198,7 @@ class PictureIndexer(
                 } catch (x: OutOfMemoryError) { vectors.clear() } catch (x: Exception) { vectors.clear() }
                 val took = clock() - t0
                 if (vectors.isEmpty() || vectors.any { it.third.size != e.dim }) {
+                    failedNow += item.chunkId
                     p = p.copy(failed = p.failed + 1, current = null, failedBy = p.failedBy + (item.kind to (p.failedBy[item.kind] ?: 0) + 1))
                     update(p); continue
                 }
@@ -192,11 +216,13 @@ class PictureIndexer(
         } catch (t: Throwable) {
             p = p.copy(error = t.message ?: t.toString())
         }
+        if (!p.cancelled && p.error == null) failedChunks = failedNow
+        readyAt = -1L to false
         update(p.copy(running = false, current = null, kind = null, finishedAtMillis = clock()))
     }
 
     /** Deletes this model's vectors; the CLIP index stays. */
-    fun clear() = store.deleteSpace(space)
+    fun clear() { store.deleteSpace(space); failedChunks = emptySet(); readyAt = -1L to false }
 
     companion object {
         /** The time left is shown once this many pictures were measured on the phone (the drawing of Dec 26). */
