@@ -237,8 +237,10 @@ class Retriever(
         val named = worded.filterValues { it }.keys
         val fewWords = worded.filterValues { !it }.keys
         val bestVisual = sc.visual.filterKeys { it !in worded }.values.maxOfOrNull { it.second } ?: 0f
-        // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look.
-        val visual = q.visualIntent || (categories.isNotEmpty() && categories.all { it == Category.IMAGE || it == Category.VIDEO })
+        // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look;
+        // one limited to them or to Audio is about what the files hold, which the picture model's vectors carry (v0.4.0:
+        // WeMM listens to sound files; CLIP has no vectors for them, so for CLIP nothing changes).
+        val visual = q.visualIntent || (categories.isNotEmpty() && categories.all { it == Category.IMAGE || it == Category.VIDEO || it == Category.AUDIO })
         val b = sc.bounds ?: VisualBounds(c.visualLow, c.visualHigh, c.visualLowPlain, c.visualHighPlain, c.visualMargin)
         val (vLow, vHigh) = if (visual) b.low to b.high else b.lowPlain to b.highPlain
         val fileIds = sc.text.keys + sc.visual.keys + sc.keyword.keys

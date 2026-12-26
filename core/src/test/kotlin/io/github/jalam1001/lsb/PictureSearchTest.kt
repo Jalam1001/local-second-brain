@@ -222,7 +222,11 @@ class PictureSearchTest {
         val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(ColourImages),
             io.github.jalam1001.lsb.extraction.video.VideoExtractor(media), io.github.jalam1001.lsb.extraction.audio.AudioExtractor(media)), { te }, { ve }, LocalAccess)
         val retriever = Retriever(store, { te }, { ve },
-            pictureModel = { PictureModel(PictureModels.WEMM, Spaces.VISUAL_WEMM, 4, bounds) { t -> if ("weather" in t) l2normalize(floatArrayOf(0f, 0f, 0f, 1f)) else FakeWemm().text(t) } })
+            pictureModel = { PictureModel(PictureModels.WEMM, Spaces.VISUAL_WEMM, 4, bounds) { t -> when {
+                "weather" in t -> l2normalize(floatArrayOf(0f, 0f, 0f, 1f))
+                "dentist" in t -> floatArrayOf(0f, 0f, 0.6614f, 0.75f)   // 0.75 to the sound: above its low bound, below the plain one
+                else -> FakeWemm().text(t)
+            } } })
         val brain = SecondBrain(store, indexer, retriever, object : ModelStatus {
             override fun textReady() = true; override fun visualReady() = true; override fun describe() = emptyMap<String, Any?>()
         })
@@ -245,6 +249,9 @@ class PictureSearchTest {
         assertEquals(2 + 3 + 1, store.chunkIdsWithVector(Spaces.VISUAL_WEMM).size)
         // Search finds the sound file by what is said in it.
         assertEquals("forecast.mp3", brain.search("weather forecast", null).firstOrNull()?.file?.name)
+        // A request limited to Audio is about what the sound holds, like Images and Video for how things look: the picture
+        // model's own bounds apply (emulator run 51944414515: the dentist memo, 0.34 to its request, was cut by the plain bound).
+        assertEquals("forecast.mp3", brain.search("dentist appointment", setOf(io.github.jalam1001.lsb.model.Category.AUDIO)).firstOrNull()?.file?.name)
 
         // The time left: pictures measured after 20, videos and sound after 3; until then the server's ratios.
         val half = io.github.jalam1001.lsb.indexing.PicturePassProgress(totals = mapOf(io.github.jalam1001.lsb.indexing.MediaKind.PICTURE to 40, io.github.jalam1001.lsb.indexing.MediaKind.VIDEO to 10),
