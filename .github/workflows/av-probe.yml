@@ -10,6 +10,9 @@ on:
       label:
         description: "results name"
         default: "host"
+      frames:
+        description: "most video frames the runner takes (empty = WeMM's own 64)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -61,6 +64,12 @@ jobs:
         continue-on-error: true
         run: |
           cd $WORK/src
+          F="${{ inputs.frames }}"
+          if [ -n "$F" ]; then
+            # a lower cap on video frames, with the picture budget cut in the same proportion
+            sed -i "s/{\"max_frames\", 64}/{\"max_frames\", $F}/; s/{\"total_pixels\", 8192 \* 1024}/{\"total_pixels\", $((8192 * 1024 * F / 64))}/" runtime/gguf/native_worker.cpp
+            grep -n "max_frames\|total_pixels" runtime/gguf/native_worker.cpp | tee -a $GITHUB_WORKSPACE/$OUT/frames-${{ inputs.label || 'host' }}.txt
+          fi
           D=$(dirname $(grep -l 'wemm-native-embed' $(grep 'CMakeLists.txt' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt) | head -1))
           echo "cmake dir: $D" | tee $GITHUB_WORKSPACE/$OUT/build-host.txt
           (cmake -S $D -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_CPP_SOURCE=$WORK/llama -DGGML_NATIVE=OFF 2>&1 && cmake --build build --target wemm-native-embed -j4 2>&1) | grep -iE "error|warning: unused|Built target|FAILED" | tail -60 >> $GITHUB_WORKSPACE/$OUT/build-host.txt
