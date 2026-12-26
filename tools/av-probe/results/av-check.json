@@ -1,0 +1,239 @@
+{
+ "app": {
+  "rc": 0,
+  "seconds": 192.0,
+  "stderr_tail": "ngs required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\n"
+ },
+ "tencent": {
+  "rc": 0,
+  "seconds": 251.0,
+  "stderr_tail": "e input tokens were not marked as outputs -> overriding\nfind_slot: non-consecutive token position 189 after 188 for sequence 0 with 240 new tokens\nfind_slot: non-consecutive token position 189 after 188 for sequence 0 with 240 new tokens\nimage decoded (batch 1/1) in 4118 ms\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\nfind_slot: non-consecutive token position 218 after 189 for sequence 0 with 10 new tokens\nfind_slot: non-consecutive token position 218 after 189 for sequence 0 with 10 new tokens\nencoding image slice...\nclip_encode: copying image 1/2 to input buffer (nx=640, ny=384)\nclip_encode: copying image 2/2 to input buffer (nx=640, ny=384)\nclip_encode: output embedding shape [1024, 240, 1]\nimage slice encoded in 1552 ms\ndecoding image batch 1/1, n_tokens_batch = 240\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\nfind_slot: non-consecutive token position 219 after 218 for sequence 0 with 240 new tokens\nfind_slot: non-consecutive token position 219 after 218 for sequence 0 with 240 new tokens\nimage decoded (batch 1/1) in 4138 ms\ninit: embeddings required but some input tokens were not marked as outputs -> overriding\nfind_slot: non-consecutive token position 242 after 219 for sequence 0 with 4 new tokens\nfind_slot: non-consecutive token position 242 after 219 for sequence 0 with 4 new tokens\n~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB\n"
+ },
+ "items": {
+  "speech_weather": {
+   "app_ms": 5568,
+   "app_tokens": 168,
+   "app_media_tokens": 150,
+   "app_seconds": 6.92,
+   "app_error": null,
+   "tencent_tokens": 168,
+   "cosine": 0.99943
+  },
+  "speech_cake": {
+   "app_ms": 5323,
+   "app_tokens": 168,
+   "app_media_tokens": 150,
+   "app_seconds": 7.54,
+   "app_error": null,
+   "tencent_tokens": 168,
+   "cosine": 0.99938
+  },
+  "speech_football": {
+   "app_ms": 5330,
+   "app_tokens": 168,
+   "app_media_tokens": 150,
+   "app_seconds": 6.36,
+   "app_error": null,
+   "tencent_tokens": 168,
+   "cosine": 0.99947
+  },
+  "speech_doctor": {
+   "app_ms": 5331,
+   "app_tokens": 168,
+   "app_media_tokens": 150,
+   "app_seconds": 6.2,
+   "app_error": null,
+   "tencent_tokens": 168,
+   "cosine": 0.99939
+  },
+  "tones": {
+   "app_ms": 5321,
+   "app_tokens": 168,
+   "app_media_tokens": 150,
+   "app_seconds": 6.0,
+   "app_error": null,
+   "tencent_tokens": 168,
+   "cosine": 0.99884
+  },
+  "speech_10s": {
+   "app_ms": 5321,
+   "app_tokens": 168,
+   "app_media_tokens": 150,
+   "app_seconds": 10.0,
+   "app_error": null,
+   "tencent_tokens": 168,
+   "cosine": 0.99955
+  },
+  "speech_30s": {
+   "app_ms": 5715,
+   "app_tokens": 196,
+   "app_media_tokens": 150,
+   "app_seconds": 30.0,
+   "app_error": null,
+   "tencent_tokens": 196,
+   "cosine": 0.99941
+  },
+  "speech_60s": {
+   "app_ms": 11384,
+   "app_tokens": 388,
+   "app_media_tokens": 300,
+   "app_seconds": 60.0,
+   "app_error": null,
+   "tencent_tokens": 388,
+   "cosine": 0.99953
+  },
+  "speech_300s": {
+   "app_ms": 11415,
+   "app_tokens": 388,
+   "app_media_tokens": 300,
+   "app_seconds": 60.0,
+   "app_error": null,
+   "tencent_tokens": null,
+   "cosine": null
+  },
+  "video_redball": {
+   "app_ms": 13158,
+   "app_tokens": 998,
+   "app_media_tokens": 960,
+   "app_seconds": 0.0,
+   "app_error": null,
+   "tencent_tokens": 998,
+   "cosine": 0.99971
+  },
+  "video_birthday": {
+   "app_ms": 13145,
+   "app_tokens": 998,
+   "app_media_tokens": 960,
+   "app_seconds": 0.0,
+   "app_error": null,
+   "tencent_tokens": 998,
+   "cosine": 0.99971
+  },
+  "video_10s": {
+   "app_ms": 16546,
+   "app_tokens": 1246,
+   "app_media_tokens": 1200,
+   "app_seconds": 0.0,
+   "app_error": null,
+   "tencent_tokens": 1246,
+   "cosine": 0.9997
+  },
+  "video_60s": {
+   "app_ms": 26802,
+   "app_tokens": 1997,
+   "app_media_tokens": 1920,
+   "app_seconds": 0.0,
+   "app_error": null,
+   "tencent_tokens": 1997,
+   "cosine": 0.99958
+  },
+  "video_300s": {
+   "app_ms": 26898,
+   "app_tokens": 2003,
+   "app_media_tokens": 1920,
+   "app_seconds": 0.0,
+   "app_error": null,
+   "tencent_tokens": 2003,
+   "cosine": 0.99957
+  }
+ },
+ "queries": {
+  "weather forecast with rain and storms": {
+   "cosine": 0.99954
+  },
+  "how to bake a chocolate cake": {
+   "cosine": 0.99971
+  },
+  "a football match and a goal": {
+   "cosine": 0.99972
+  },
+  "a dentist appointment on Monday": {
+   "cosine": 0.99972
+  },
+  "musical tones, beeps": {
+   "cosine": 0.99974
+  },
+  "a red ball moving on green grass": {
+   "cosine": 0.9998
+  },
+  "happy birthday": {
+   "cosine": 0.99966
+  }
+ },
+ "check": {
+  "app": {
+   "weather forecast with rain and storms": {
+    "want": "speech_weather",
+    "rank": 1,
+    "top": "speech_weather"
+   },
+   "how to bake a chocolate cake": {
+    "want": "speech_cake",
+    "rank": 1,
+    "top": "speech_cake"
+   },
+   "a football match and a goal": {
+    "want": "speech_football",
+    "rank": 1,
+    "top": "speech_football"
+   },
+   "a dentist appointment on Monday": {
+    "want": "speech_doctor",
+    "rank": 1,
+    "top": "speech_doctor"
+   },
+   "musical tones, beeps": {
+    "want": "tones",
+    "rank": 1,
+    "top": "tones"
+   },
+   "a red ball moving on green grass": {
+    "want": "video_redball",
+    "rank": 1,
+    "top": "video_redball"
+   },
+   "happy birthday": {
+    "want": "video_birthday",
+    "rank": 1,
+    "top": "video_birthday"
+   }
+  },
+  "tencent": {
+   "weather forecast with rain and storms": {
+    "want": "speech_weather",
+    "rank": 1,
+    "top": "speech_weather"
+   },
+   "how to bake a chocolate cake": {
+    "want": "speech_cake",
+    "rank": 1,
+    "top": "speech_cake"
+   },
+   "a football match and a goal": {
+    "want": "speech_football",
+    "rank": 1,
+    "top": "speech_football"
+   },
+   "a dentist appointment on Monday": {
+    "want": "speech_doctor",
+    "rank": 1,
+    "top": "speech_doctor"
+   },
+   "musical tones, beeps": {
+    "want": "tones",
+    "rank": 1,
+    "top": "tones"
+   },
+   "a red ball moving on green grass": {
+    "want": "video_redball",
+    "rank": 1,
+    "top": "video_redball"
+   },
+   "happy birthday": {
+    "want": "video_birthday",
+    "rank": 1,
+    "top": "video_birthday"
+   }
+  }
+ }
+}
