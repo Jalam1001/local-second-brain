@@ -1,0 +1,145 @@
+name: embed-probe
+# v0.4.0 step 2: WeMM-Embedding-Omni 0.9B as an optional picture-search model next to CLIP, and
+# sqlite-vector next to today's vector search. Measures only; nothing in the app changes.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      LLAMA_APP_TAG: b13468
+      LLAMA_WEMM_COMMIT: 88aaf325a7026ac1127d0897394b0a3d6413dc2a
+      WEMM: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/resolve/main
+      CLIP: https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/6b7c523703ae26e39be4b03774966f8571c7f523
+      WORK: /home/runner/work-probe
+      OUT: tools/embed-probe/results
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift /opt/microsoft /opt/google/chrome
+          sudo docker image prune --all --force > /dev/null 2>&1 || true
+          df -h /; nproc; grep -m1 flags /proc/cpuinfo | grep -o "avx2\|fma\|avx512f" | sort -u | tr "\n" " "
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg fonts-dejavu-core cmake ninja-build > /dev/null
+          python3 -m pip install --quiet pillow pillow-heif matplotlib reportlab numpy onnxruntime transformers
+          mkdir -p $WORK/wemm $WORK/clip $WORK/pics $WORK/pics_png $WORK/vec $OUT
+      - name: Cache test dataset
+        id: dataset
+        uses: actions/cache@v4
+        with:
+          path: ~/lsb-dataset
+          key: dataset-${{ hashFiles('tools/dataset/make_dataset.py') }}
+      - name: Generate test dataset
+        if: steps.dataset.outputs.cache-hit != 'true'
+        run: python3 tools/dataset/make_dataset.py ~/lsb-dataset
+      - name: Model files (WeMM Q4_K_M with its picture part; CLIP as the app pins it)
+        run: |
+          for f in language-Q4_K_M.gguf mmproj.gguf; do curl -fsSL -H "User-Agent: local-second-brain-ci" -o $WORK/wemm/$f "$WEMM/$f"; done
+          curl -fsSL -o $WORK/clip/text_model.onnx "$CLIP/onnx/text_model_quantized.onnx"
+          curl -fsSL -o $WORK/clip/vision_model.onnx "$CLIP/onnx/vision_model_quantized.onnx"
+          curl -fsSL -o $WORK/clip/vocab.json "$CLIP/vocab.json"; curl -fsSL -o $WORK/clip/merges.txt "$CLIP/merges.txt"
+          printf '%s\n' "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a  text_model.onnx" "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299  vision_model.onnx" "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363  vocab.json" "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a  merges.txt" > /tmp/clip.sha
+          sed -i 's/^ *//' /tmp/clip.sha; (cd $WORK/clip && sha256sum -c /tmp/clip.sha)
+          (cd $WORK/wemm && ls -l && sha256sum *) | tee $OUT/wemm-files.txt
+      - name: llama.cpp for the host, first the app's own version, then the one Tencent names
+        id: llama
+        run: |
+          try() {
+            src=$1; rm -rf build-host; cmake -S $src -B build-host -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TOOLS=ON \
+              -DLLAMA_BUILD_COMMON=ON -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF > /dev/null && \
+            cmake --build build-host --target llama-server -j 4 > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log; return 1; }
+            ./build-host/bin/llama-server -m $WORK/wemm/language-Q4_K_M.gguf --mmproj $WORK/wemm/mmproj.gguf --embedding --pooling last --embd-normalize -1 \
+              --image-min-tokens 64 --image-max-tokens 1024 -t 4 -c 4096 -ub 2048 -b 2048 --port 8090 > /tmp/server.log 2>&1 &
+            for i in $(seq 1 120); do curl -sf localhost:8090/health > /dev/null && break; sleep 2; done
+            python3 tools/embed-probe/llama_check.py || { tail -40 /tmp/server.log; pkill llama-server; return 1; }
+            pkill llama-server; sleep 2; return 0
+          }
+          git clone -q --depth 1 --branch $LLAMA_APP_TAG https://github.com/ggml-org/llama.cpp.git llama-app
+          if try llama-app; then echo "src=llama-app" >> $GITHUB_OUTPUT; echo "rev=$LLAMA_APP_TAG (the app's own)" >> $GITHUB_OUTPUT; echo "app version works" | tee $OUT/llama-version.txt
+          else
+            echo "the app's llama.cpp $LLAMA_APP_TAG could not embed with WeMM" | tee $OUT/llama-version.txt
+            git init -q llama-wemm && git -C llama-wemm fetch -q --depth 1 https://github.com/ggml-org/llama.cpp.git $LLAMA_WEMM_COMMIT && git -C llama-wemm checkout -q FETCH_HEAD
+            try llama-wemm && { echo "src=llama-wemm" >> $GITHUB_OUTPUT; echo "rev=$LLAMA_WEMM_COMMIT (Tencent's)" >> $GITHUB_OUTPUT; echo "Tencent's commit works" | tee -a $OUT/llama-version.txt; } || { echo "neither version works" | tee -a $OUT/llama-version.txt; exit 1; }
+          fi
+          for d in llama-app llama-wemm; do [ -d $d ] && git -C $d log -1 --format="$d %H %cs" | tee -a $OUT/llama-version.txt; done; true
+      - name: Pictures, CLIP and WeMM side by side (host CPU)
+        run: |
+          for budget in 1024 256; do
+            ./build-host/bin/llama-server -m $WORK/wemm/language-Q4_K_M.gguf --mmproj $WORK/wemm/mmproj.gguf --embedding --pooling last --embd-normalize -1 \
+              --image-min-tokens 64 --image-max-tokens $budget -t 4 -c 4096 -ub 2048 -b 2048 --port 8090 > /tmp/server_$budget.log 2>&1 &
+            PID=$!; for i in $(seq 1 120); do curl -sf localhost:8090/health > /dev/null && break; sleep 2; done
+            python3 tools/embed-probe/pictures.py ~/lsb-dataset tools/dataset/queries.json verification/scores.json $WORK/clip http://127.0.0.1:8090 $OUT/pictures-$budget.json
+            grep VmHWM /proc/$PID/status | tee $OUT/host-server-memory-$budget.txt; kill $PID; sleep 2
+          done
+      - name: "Build for the emulator (Android x86_64): llama-server, sqlite3, Bench, sqlite-vector"
+        run: |
+          NDK=$ANDROID_NDK_LATEST_HOME; TC=$NDK/build/cmake/android.toolchain.cmake
+          cmake -S ${{ steps.llama.outputs.src }} -B build-android -G Ninja -DCMAKE_TOOLCHAIN_FILE=$TC -DANDROID_ABI=x86_64 -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static \
+            -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_LLAMAFILE=OFF -DGGML_BACKEND_DL=OFF \
+            -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_COMMON=ON -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF > /dev/null
+          cmake --build build-android --target llama-server -j 4 > /tmp/abuild.log 2>&1 || { tail -40 /tmp/abuild.log; exit 1; }
+          cp build-android/bin/llama-server $WORK/llama-server
+          zipurl=$(curl -fsSL https://www.sqlite.org/download.html | grep -o '[0-9]\{4\}/sqlite-amalgamation-[0-9]*\.zip' | head -1); echo "sqlite $zipurl"
+          curl -fsSL -o /tmp/sq.zip "https://www.sqlite.org/$zipurl"; unzip -q -o /tmp/sq.zip -d /tmp/sq; SQ=$(ls -d /tmp/sq/sqlite-amalgamation-*)
+          $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android28-clang -O2 -DSQLITE_ENABLE_LOAD_EXTENSION -o $WORK/sqlite3 $SQ/shell.c $SQ/sqlite3.c -ldl -lm
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          mkdir -p /tmp/bench && javac --release 11 -d /tmp/bench tools/embed-probe/Bench.java && $BT/d8 --min-api 28 --output /tmp/bench /tmp/bench/*.class && cp /tmp/bench/classes.dex $WORK/bench.dex
+      - name: sqlite-vector for Android x86_64
+        continue-on-error: true
+        run: |
+          curl -fsSL https://api.github.com/repos/sqliteai/sqlite-vector/releases/latest > /tmp/rel.json
+          python3 -c "import json;r=json.load(open('/tmp/rel.json'));print(r['tag_name']);[print(a['name']) for a in r['assets']]" | tee $OUT/sqlite-vector-release.txt
+          mkdir -p /tmp/vec
+          for url in $(python3 -c "import json;r=json.load(open('/tmp/rel.json'));print(' '.join(a['browser_download_url'] for a in r['assets'] if 'android' in a['name'].lower()))"); do
+            f=/tmp/vec/$(basename $url); curl -fsSL -o $f "$url"; (cd /tmp/vec && (unzip -q -o $f -d ${f}.d 2>/dev/null || (mkdir -p ${f}.d && tar xf $f -C ${f}.d)))
+          done
+          so=$(find /tmp/vec -name "*.so" | grep -i "x86_64\|x86-64" | head -1)
+          if [ -z "$so" ]; then
+            v=$(python3 -c "import json;print(json.load(open('/tmp/rel.json'))['tag_name'].lstrip('v'))")
+            curl -fsSL -o /tmp/vec/vector.aar "https://repo1.maven.org/maven2/ai/sqlite/vector/$v/vector-$v.aar" && (cd /tmp/vec && unzip -q -o vector.aar -d aar)
+            so=$(find /tmp/vec -name "*.so" | grep -i "x86_64" | head -1)
+          fi
+          find /tmp/vec -name "*.so" | tee -a $OUT/sqlite-vector-release.txt
+          echo "using $so" | tee -a $OUT/sqlite-vector-release.txt
+          cp "$so" $WORK/vector.so
+      - name: Pictures and vectors for the emulator
+        run: |
+          python3 tools/embed-probe/prep_pics.py ~/lsb-dataset $WORK
+          python3 tools/embed-probe/make_vectors.py $WORK/vec; ls -la $WORK/vec; df -h /
+          curl -fsSL -o $WORK/app.apk https://github.com/Jalam1001/local-second-brain/releases/download/v0.3.3/local-second-brain-v0.3.3.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: On the emulator (8 GB, 4 cores, as in the verification runs)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          profile: pixel_6
+          arch: x86_64
+          ram-size: 8192M
+          heap-size: 576M
+          disk-size: 14000M
+          cores: 4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: python3 tools/embed-probe/emulator.py $WORK $OUT/emulator.json || true
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $OUT
+          git commit -m "Embedding probe results from run ${{ github.run_id }} [skip ci]" || exit 0
+          git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"
