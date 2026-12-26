@@ -242,10 +242,11 @@ for _ in range(20):
 say("model", api("POST", "/cloud/settings", {"provider": "openrouter", "model": "mock/thinker:free"})[0])
 say("enabled", api("POST", "/cloud/settings", {"enabled": True}))
 api("POST", "/chat/reset")
-start_app()
+# No restart here: the stand-in address is kept in memory only, so a restart would turn the cloud off.
+back(3)
 for _ in range(10):
     if tap(ui(), "tab_chat"): break
-    time.sleep(2)
+    back(); time.sleep(1)
 tap(ui(), "mode_chat"); time.sleep(1)
 x = ui(); m = re.search(r'resource-id="chat_input"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
 if m:
@@ -264,11 +265,12 @@ result["thinker_room_to_think"] = bool(seen) and seen[-1]["max_tokens"] > 1500
 st, r = chat("think-only: In one sentence, what is a greenhouse used for?")
 result["think_only"] = {k: r.get(k) for k in ("reply", "model", "note", "fallback_note", "cloud")}
 result["think_only_falls_back"] = st == 200 and len((r.get("reply") or "").strip()) > 5 and r.get("cloud") is False and "only its thinking" in str(r.get("fallback_note"))
-start_app()
+x = ui()
 for _ in range(10):
-    if tap(ui(), "tab_chat"): break
-    time.sleep(2)
+    if tap(x, "tab_chat"): break
+    back(); x = ui()
 time.sleep(2); shot("chat_02_think_only_phone_answer")
+result["cloud_state"] = api("GET", "/cloud")[1]
 srv.shutdown()
 api("POST", "/cloud/test-address", {"provider": "openrouter", "base": None})
 api("POST", "/cloud/settings", {"enabled": False})
