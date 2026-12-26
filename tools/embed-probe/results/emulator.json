@@ -1,0 +1,212 @@
+{
+ "errors": [],
+ "device": {
+  "ro.product.model": "Android SDK built for x86_64",
+  "ro.build.version.release": "14",
+  "ro.product.cpu.abi": "x86_64",
+  "dalvik.vm.heapsize": "576m",
+  "dalvik.vm.heapgrowthlimit": "192m",
+  "memory": "MemTotal:        8138716 kB",
+  "cpus": "4"
+ },
+ "wemm": [
+  {
+   "max_image_tokens": 256,
+   "load_seconds": 2.0,
+   "question_ms": [
+    766,
+    912,
+    825,
+    725,
+    774
+   ],
+   "question_ms_median": 774,
+   "picture_seconds": [
+    32.4,
+    33.3,
+    32.1,
+    32.9,
+    32.5,
+    32.3
+   ],
+   "picture_seconds_median": 32.45,
+   "peak_memory_mb": 1628,
+   "memory_after_mb": 1589
+  },
+  {
+   "max_image_tokens": 1024,
+   "load_seconds": 2.0,
+   "question_ms": [
+    743,
+    888,
+    830,
+    707,
+    751
+   ],
+   "question_ms_median": 751,
+   "picture_seconds": [
+    137.0,
+    142.0,
+    138.8
+   ],
+   "picture_seconds_median": 138.8,
+   "peak_memory_mb": 1780,
+   "memory_after_mb": 1739
+  }
+ ],
+ "clip_app": {
+  "pictures": 19,
+  "index_seconds": 15.0,
+  "seconds_per_picture": 0.79,
+  "note": "indexing includes reading text in each picture (OCR) as well as CLIP",
+  "search_ms": [
+   304,
+   56,
+   27,
+   22,
+   59
+  ],
+  "search_ms_median": 56,
+  "peak_pss_mb": 726
+ },
+ "vector_search": [
+  {
+   "vectors": 10000,
+   "dimensions": 512,
+   "today_heap_512m": {
+    "n": 10000,
+    "dim": 512,
+    "load_ms": 9,
+    "search_ms_median": 16,
+    "dot_products_ms_median": 15,
+    "heap_max_mb": 512
+   },
+   "today_heap_4g": "",
+   "sqlite_raw": "\nRun Time: real 0.000265 user 0.000000 sys 0.000266\n20480000\nRun Time: real 0.007700 user 0.003993 sys 0.003677\n8\nRun Time: real 0.006186 user 0.000000 sys 0.006154\n8\nRun Time: real 0.006190 user 0.000005 sys 0.006108\n8\nRun Time: real 0.006262 user 0.003945 sys 0.002294\n8\nRun Time: real 0.006375 user 0.004084 sys 0.002261\n8\nRun Time: real 0.006148 user 0.000000 sys 0.006118\n10000\nRun Time: real 0.032471 user 0.015657 sys 0.014196\n\nRun Time: real 0.003092 user 0.003058 sys 0.000000\n8\nRun Time: real 0.000956 user 0.000867 sys 0.000060\n8\nRun Time: real 0.000851 user 0.000088 sys 0.000739\n8\nRun Time: real 0.000827 user 0.000086 sys 0.000723\n8\nRun Time: real 0.000879 user 0.000858 sys 0.000000\n8\nRun Time: real 0.000844 user 0.000825 sys 0.000000\n",
+   "sqlite_vector": {
+    "read_all_blobs_ms": 8,
+    "full_scan_ms_median": 6,
+    "quantize_once_ms": 32,
+    "preload_ms": 3,
+    "int8_scan_ms_median": 1,
+    "top_result_rowids": [
+     "8",
+     "8",
+     "8",
+     "8",
+     "8"
+    ]
+   }
+  },
+  {
+   "vectors": 100000,
+   "dimensions": 512,
+   "today_heap_512m": {
+    "n": 100000,
+    "dim": 512,
+    "load_ms": 72,
+    "search_ms_median": 163,
+    "dot_products_ms_median": 144,
+    "heap_max_mb": 512
+   },
+   "today_heap_4g": "",
+   "sqlite_raw": "\nRun Time: real 0.000100 user 0.000000 sys 0.000101\n204800000\nRun Time: real 0.114054 user 0.024249 sys 0.089696\n8\nRun Time: real 0.055140 user 0.019848 sys 0.035295\n8\nRun Time: real 0.055639 user 0.003885 sys 0.051656\n8\nRun Time: real 0.056248 user 0.024072 sys 0.032179\n8\nRun Time: real 0.055865 user 0.011943 sys 0.043839\n8\nRun Time: real 0.056299 user 0.020065 sys 0.036151\n100000\nRun Time: real 0.295936 user 0.130788 sys 0.145580\n\nRun Time: real 0.030006 user 0.003344 sys 0.026632\n8\nRun Time: real 0.007256 user 0.007257 sys 0.000000\n8\nRun Time: real 0.007218 user 0.005534 sys 0.001685\n8\nRun Time: real 0.007123 user 0.007125 sys 0.000000\n8\nRun Time: real 0.007208 user 0.007209 sys 0.000000\n8\nRun Time: real 0.007184 user 0.007175 sys 0.000000\n",
+   "sqlite_vector": {
+    "read_all_blobs_ms": 114,
+    "full_scan_ms_median": 56,
+    "quantize_once_ms": 296,
+    "preload_ms": 30,
+    "int8_scan_ms_median": 7,
+    "top_result_rowids": [
+     "8",
+     "8",
+     "8",
+     "8",
+     "8"
+    ]
+   }
+  },
+  {
+   "vectors": 1000000,
+   "dimensions": 512,
+   "today_heap_512m": {
+    "n": 1000000,
+    "dim": 512,
+    "error": "out of memory for 2048 MB"
+   },
+   "today_heap_4g": "",
+   "sqlite_raw": "\nRun Time: real 0.000085 user 0.000000 sys 0.000085\n2048000000\nRun Time: real 3.959541 user 0.131970 sys 0.782175\n8\nRun Time: real 0.555089 user 0.172989 sys 0.381578\n8\nRun Time: real 0.534268 user 0.157422 sys 0.376397\n8\nRun Time: real 0.534191 user 0.149238 sys 0.384465\n8\nRun Time: real 0.533303 user 0.184703 sys 0.348142\n8\nRun Time: real 0.536991 user 0.177016 sys 0.359618\n1000000\nRun Time: real 2.644812 user 1.253435 sys 1.386309\n\nRun Time: real 0.317657 user 0.034193 sys 0.283184\n8\nRun Time: real 0.071353 user 0.069679 sys 0.001677\n8\nRun Time: real 0.071769 user 0.071680 sys 0.000000\n8\nRun Time: real 0.072128 user 0.072059 sys 0.000000\n8\nRun Time: real 0.072519 user 0.072424 sys 0.000000\n8\nRun Time: real 0.072403 user 0.072406 sys 0.000000\n",
+   "sqlite_vector": {
+    "read_all_blobs_ms": 3960,
+    "full_scan_ms_median": 534,
+    "quantize_once_ms": 2645,
+    "preload_ms": 318,
+    "int8_scan_ms_median": 72,
+    "top_result_rowids": [
+     "8",
+     "8",
+     "8",
+     "8",
+     "8"
+    ]
+   }
+  },
+  {
+   "vectors": 10000,
+   "dimensions": 1024,
+   "today_heap_512m": {
+    "n": 10000,
+    "dim": 1024,
+    "load_ms": 17,
+    "search_ms_median": 30,
+    "dot_products_ms_median": 29,
+    "heap_max_mb": 512
+   },
+   "today_heap_4g": "",
+   "sqlite_raw": "\nRun Time: real 0.000120 user 0.000121 sys 0.000000\n40960000\nRun Time: real 0.002347 user 0.002348 sys 0.000000\n8\nRun Time: real 0.008979 user 0.001653 sys 0.007315\n8\nRun Time: real 0.008532 user 0.000400 sys 0.008134\n8\nRun Time: real 0.008237 user 0.000121 sys 0.008116\n8\nRun Time: real 0.008218 user 0.004043 sys 0.004176\n8\nRun Time: real 0.008311 user 0.004098 sys 0.004215\n10000\nRun Time: real 0.056720 user 0.030994 sys 0.022773\n\nRun Time: real 0.006729 user 0.000000 sys 0.006731\n8\nRun Time: real 0.001752 user 0.000300 sys 0.001453\n8\nRun Time: real 0.001693 user 0.001694 sys 0.000000\n8\nRun Time: real 0.001645 user 0.001647 sys 0.000000\n8\nRun Time: real 0.001660 user 0.001661 sys 0.000000\n8\nRun Time: real 0.001626 user 0.001627 sys 0.000000\n",
+   "sqlite_vector": {
+    "read_all_blobs_ms": 2,
+    "full_scan_ms_median": 8,
+    "quantize_once_ms": 57,
+    "preload_ms": 7,
+    "int8_scan_ms_median": 2,
+    "top_result_rowids": [
+     "8",
+     "8",
+     "8",
+     "8",
+     "8"
+    ]
+   }
+  },
+  {
+   "vectors": 100000,
+   "dimensions": 1024,
+   "today_heap_512m": {
+    "n": 100000,
+    "dim": 1024,
+    "load_ms": 140,
+    "search_ms_median": 309,
+    "dot_products_ms_median": 287,
+    "heap_max_mb": 512
+   },
+   "today_heap_4g": "",
+   "sqlite_raw": "\nRun Time: real 0.000101 user 0.000000 sys 0.000103\n409600000\nRun Time: real 0.013738 user 0.003391 sys 0.010332\n8\nRun Time: real 0.079026 user 0.036607 sys 0.042344\n8\nRun Time: real 0.076071 user 0.028026 sys 0.048048\n8\nRun Time: real 0.076705 user 0.022761 sys 0.053862\n8\nRun Time: real 0.077088 user 0.024389 sys 0.052614\n8\nRun Time: real 0.077804 user 0.028610 sys 0.049117\n100000\nRun Time: real 0.491421 user 0.279872 sys 0.207915\n\nRun Time: real 0.067639 user 0.011844 sys 0.055797\n8\nRun Time: real 0.015683 user 0.015685 sys 0.000000\n8\nRun Time: real 0.015938 user 0.015844 sys 0.000000\n8\nRun Time: real 0.015773 user 0.015776 sys 0.000000\n8\nRun Time: real 0.015630 user 0.015632 sys 0.000000\n8\nRun Time: real 0.015555 user 0.015557 sys 0.000000\n",
+   "sqlite_vector": {
+    "read_all_blobs_ms": 14,
+    "full_scan_ms_median": 77,
+    "quantize_once_ms": 491,
+    "preload_ms": 68,
+    "int8_scan_ms_median": 16,
+    "top_result_rowids": [
+     "8",
+     "8",
+     "8",
+     "8",
+     "8"
+    ]
+   }
+  }
+ ],
+ "vector_db": "-rw-rw-rw- 1 shell shell 5756436480 2026-12-26 00:32 /data/local/tmp/lsb/vectors.db"
+}

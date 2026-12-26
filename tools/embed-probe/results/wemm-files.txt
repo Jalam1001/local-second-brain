@@ -1,0 +1,5 @@
+total 1321036
+-rw-r--r-- 1 runner runner 1147750752 Dec 26 00:09 language-Q4_K_M.gguf
+-rw-r--r-- 1 runner runner  204986688 Dec 26 00:09 mmproj.gguf
+fd9e4d29948abc739c7ed04c0aa5fc4c30ca44d6a619108852f133e44819699b  language-Q4_K_M.gguf
+849e9e10dc96d2a71e71efcc0a54fc63d6926e9a11dde028e6dff126b5eda925  mmproj.gguf

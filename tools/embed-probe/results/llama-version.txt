@@ -1,0 +1,2 @@
+app version works
+llama-app 87a9305f08205364d0b1c3fcee77ef72f6477501 2026-12-18

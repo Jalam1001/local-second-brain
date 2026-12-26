@@ -1,0 +1,1666 @@
+{
+ "pictures": 20,
+ "questions": 33,
+ "results": {
+  "clip": {
+   "summary": {
+    "questions": 33,
+    "top1_correct": 27,
+    "relevant_above_every_wrong_picture": 27,
+    "mean_recall": 0.818
+   },
+   "per_question": {
+    "Q02": {
+     "text": "Show me all photographs of electronic equipment",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240210_091233.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 15,
+     "best_minus_next": 0.002
+    },
+    "Q06": {
+     "text": "Find screenshots containing programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 15,
+     "best_minus_next": 0.004
+    },
+    "Q07": {
+     "text": "Show images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/IMG_20240115_093544.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.004
+    },
+    "Q08": {
+     "text": "Find a poster about artificial intelligence",
+     "relevant": [
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20231020_181500.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 15,
+     "best_minus_next": 0.04
+    },
+    "Q13": {
+     "text": "Show me photos of my cat",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 13,
+     "best_minus_next": 0.049
+    },
+    "H01": {
+     "text": "Show me photos of mountains",
+     "relevant": [
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240302_120202.webp",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 6,
+     "best_minus_next": 0.038
+    },
+    "H02": {
+     "text": "Find pictures of food",
+     "relevant": [
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240303_193003.jpg",
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 8,
+     "best_minus_next": 0.009
+    },
+    "H04": {
+     "text": "Show me a bar chart image",
+     "relevant": [
+      "Pictures/IMG_20240501_120000.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.027
+    },
+    "P01": {
+     "text": "a rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.023
+    },
+    "P02": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.045
+    },
+    "D01": {
+     "text": "a kitten",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 6,
+     "best_minus_next": 0.034
+    },
+    "D02": {
+     "text": "someone's bike parked outside",
+     "relevant": [
+      "DCIM/Camera/IMG_20240304_080404.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 6,
+     "best_minus_next": 0.068
+    },
+    "F01": {
+     "text": "Photo of equations written on a blackboard",
+     "relevant": [
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.003
+    },
+    "F02": {
+     "text": "Photos of electronic circuit boards",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 17,
+     "best_minus_next": 0.003
+    },
+    "F03": {
+     "text": "Photos of electronic circuit boards",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141530.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 17,
+     "best_minus_next": 0.003
+    },
+    "F04": {
+     "text": "Photo of an oscilloscope",
+     "relevant": [
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 17,
+     "best_minus_next": 0.026
+    },
+    "F05": {
+     "text": "Photo of a multimeter",
+     "relevant": [
+      "DCIM/Camera/IMG_20240210_091233.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "Pictures/anim_0001.gif",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.003
+    },
+    "F06": {
+     "text": "Pictures of a cat",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 14,
+     "best_minus_next": 0.053
+    },
+    "F07": {
+     "text": "Photos of mountains",
+     "relevant": [
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240302_120202.webp",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.035
+    },
+    "F08": {
+     "text": "Photos of food",
+     "relevant": [
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240303_193003.jpg",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.021
+    },
+    "F09": {
+     "text": "Photo of a bicycle",
+     "relevant": [
+      "DCIM/Camera/IMG_20240304_080404.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.04
+    },
+    "F32": {
+     "text": "Poster about artificial intelligence",
+     "relevant": [
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20231020_181500.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.048
+    },
+    "F33": {
+     "text": "Images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093012.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.003
+    },
+    "F34": {
+     "text": "Images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.003
+    },
+    "F35": {
+     "text": "Bar chart image",
+     "relevant": [
+      "Pictures/IMG_20240501_120000.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.029
+    },
+    "F36": {
+     "text": "Screenshots of programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.003
+    },
+    "F37": {
+     "text": "Screenshots of programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.003
+    },
+    "F38": {
+     "text": "Animation of an orange circle",
+     "relevant": [
+      "Pictures/anim_0001.gif"
+     ],
+     "top3": [
+      "Pictures/anim_0001.gif",
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 13,
+     "best_minus_next": 0.08
+    },
+    "F39": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.052
+    },
+    "F42": {
+     "text": "Climbing gym booking confirmation",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.002
+    },
+    "F43": {
+     "text": "Receipt from Maple Street Bakery",
+     "relevant": [
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.086
+    },
+    "R1": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.045
+    },
+    "R2": {
+     "text": "rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.025
+    }
+   }
+  },
+  "wemm_1024": {
+   "summary": {
+    "questions": 33,
+    "top1_correct": 29,
+    "relevant_above_every_wrong_picture": 28,
+    "mean_recall": 0.871
+   },
+   "per_question": {
+    "Q02": {
+     "text": "Show me all photographs of electronic equipment",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240210_091233.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg"
+     ],
+     "top1": true,
+     "recall": 0.75,
+     "clean": false,
+     "rose_page_rank": 14,
+     "best_minus_next": 0.024
+    },
+    "Q06": {
+     "text": "Find screenshots containing programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.001
+    },
+    "Q07": {
+     "text": "Show images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/IMG_20240115_093544.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.033
+    },
+    "Q08": {
+     "text": "Find a poster about artificial intelligence",
+     "relevant": [
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20231020_181500.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.196
+    },
+    "Q13": {
+     "text": "Show me photos of my cat",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.138
+    },
+    "H01": {
+     "text": "Show me photos of mountains",
+     "relevant": [
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240302_120202.webp",
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.097
+    },
+    "H02": {
+     "text": "Find pictures of food",
+     "relevant": [
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240303_193003.jpg",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.035
+    },
+    "H04": {
+     "text": "Show me a bar chart image",
+     "relevant": [
+      "Pictures/IMG_20240501_120000.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.14
+    },
+    "P01": {
+     "text": "a rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.059
+    },
+    "P02": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.178
+    },
+    "D01": {
+     "text": "a kitten",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.14
+    },
+    "D02": {
+     "text": "someone's bike parked outside",
+     "relevant": [
+      "DCIM/Camera/IMG_20240304_080404.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 6,
+     "best_minus_next": 0.181
+    },
+    "F01": {
+     "text": "Photo of equations written on a blackboard",
+     "relevant": [
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 15,
+     "best_minus_next": 0.004
+    },
+    "F02": {
+     "text": "Photos of electronic circuit boards",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 17,
+     "best_minus_next": 0.058
+    },
+    "F03": {
+     "text": "Photos of electronic circuit boards",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141530.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 17,
+     "best_minus_next": 0.058
+    },
+    "F04": {
+     "text": "Photo of an oscilloscope",
+     "relevant": [
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240210_091233.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 14,
+     "best_minus_next": 0.127
+    },
+    "F05": {
+     "text": "Photo of a multimeter",
+     "relevant": [
+      "DCIM/Camera/IMG_20240210_091233.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_091233.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 14,
+     "best_minus_next": 0.076
+    },
+    "F06": {
+     "text": "Pictures of a cat",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 4,
+     "best_minus_next": 0.158
+    },
+    "F07": {
+     "text": "Photos of mountains",
+     "relevant": [
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240302_120202.webp",
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 13,
+     "best_minus_next": 0.116
+    },
+    "F08": {
+     "text": "Photos of food",
+     "relevant": [
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240303_193003.jpg",
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.045
+    },
+    "F09": {
+     "text": "Photo of a bicycle",
+     "relevant": [
+      "DCIM/Camera/IMG_20240304_080404.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 5,
+     "best_minus_next": 0.129
+    },
+    "F32": {
+     "text": "Poster about artificial intelligence",
+     "relevant": [
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20231020_181500.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.212
+    },
+    "F33": {
+     "text": "Images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093012.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.042
+    },
+    "F34": {
+     "text": "Images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.042
+    },
+    "F35": {
+     "text": "Bar chart image",
+     "relevant": [
+      "Pictures/IMG_20240501_120000.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/IMG_20240115_093544.png",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.176
+    },
+    "F36": {
+     "text": "Screenshots of programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.031
+    },
+    "F37": {
+     "text": "Screenshots of programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.031
+    },
+    "F38": {
+     "text": "Animation of an orange circle",
+     "relevant": [
+      "Pictures/anim_0001.gif"
+     ],
+     "top3": [
+      "Pictures/anim_0001.gif",
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.165
+    },
+    "F39": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.178
+    },
+    "F42": {
+     "text": "Climbing gym booking confirmation",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 13,
+     "best_minus_next": 0.303
+    },
+    "F43": {
+     "text": "Receipt from Maple Street Bakery",
+     "relevant": [
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 8,
+     "best_minus_next": 0.286
+    },
+    "R1": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.178
+    },
+    "R2": {
+     "text": "rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.065
+    }
+   }
+  },
+  "wemm_256": {
+   "summary": {
+    "questions": 33,
+    "top1_correct": 29,
+    "relevant_above_every_wrong_picture": 27,
+    "mean_recall": 0.861
+   },
+   "per_question": {
+    "Q02": {
+     "text": "Show me all photographs of electronic equipment",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240210_091233.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": true,
+     "recall": 0.75,
+     "clean": false,
+     "rose_page_rank": 7,
+     "best_minus_next": 0.019
+    },
+    "Q06": {
+     "text": "Find screenshots containing programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 6,
+     "best_minus_next": 0.007
+    },
+    "Q07": {
+     "text": "Show images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/IMG_20240115_093544.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png"
+     ],
+     "top1": true,
+     "recall": 0.667,
+     "clean": false,
+     "rose_page_rank": 7,
+     "best_minus_next": 0.023
+    },
+    "Q08": {
+     "text": "Find a poster about artificial intelligence",
+     "relevant": [
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20231020_181500.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.215
+    },
+    "Q13": {
+     "text": "Show me photos of my cat",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 8,
+     "best_minus_next": 0.158
+    },
+    "H01": {
+     "text": "Show me photos of mountains",
+     "relevant": [
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240302_120202.webp",
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.102
+    },
+    "H02": {
+     "text": "Find pictures of food",
+     "relevant": [
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240303_193003.jpg",
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 5,
+     "best_minus_next": 0.075
+    },
+    "H04": {
+     "text": "Show me a bar chart image",
+     "relevant": [
+      "Pictures/IMG_20240501_120000.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 19,
+     "best_minus_next": 0.152
+    },
+    "P01": {
+     "text": "a rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.098
+    },
+    "P02": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.209
+    },
+    "D01": {
+     "text": "a kitten",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.156
+    },
+    "D02": {
+     "text": "someone's bike parked outside",
+     "relevant": [
+      "DCIM/Camera/IMG_20240304_080404.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "LSBRoseTest/IMG_20240610_120000.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 3,
+     "best_minus_next": 0.213
+    },
+    "F01": {
+     "text": "Photo of equations written on a blackboard",
+     "relevant": [
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 11,
+     "best_minus_next": 0.007
+    },
+    "F02": {
+     "text": "Photos of electronic circuit boards",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.045
+    },
+    "F03": {
+     "text": "Photos of electronic circuit boards",
+     "relevant": [
+      "DCIM/Camera/IMG_20240203_141530.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240203_141122.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 16,
+     "best_minus_next": 0.045
+    },
+    "F04": {
+     "text": "Photo of an oscilloscope",
+     "relevant": [
+      "DCIM/Camera/IMG_20240210_090807.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240210_091233.jpg",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 14,
+     "best_minus_next": 0.099
+    },
+    "F05": {
+     "text": "Photo of a multimeter",
+     "relevant": [
+      "DCIM/Camera/IMG_20240210_091233.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240210_091233.jpg",
+      "DCIM/Camera/IMG_20240210_090807.jpg",
+      "DCIM/Camera/IMG_20240203_141530.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.096
+    },
+    "F06": {
+     "text": "Pictures of a cat",
+     "relevant": [
+      "DCIM/Camera/IMG_20240301_170001.heic"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240301_170001.heic",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.15
+    },
+    "F07": {
+     "text": "Photos of mountains",
+     "relevant": [
+      "DCIM/Camera/IMG_20240302_120202.webp"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240302_120202.webp",
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 8,
+     "best_minus_next": 0.13
+    },
+    "F08": {
+     "text": "Photos of food",
+     "relevant": [
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240303_193003.jpg",
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 5,
+     "best_minus_next": 0.06
+    },
+    "F09": {
+     "text": "Photo of a bicycle",
+     "relevant": [
+      "DCIM/Camera/IMG_20240304_080404.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240304_080404.jpg",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 4,
+     "best_minus_next": 0.149
+    },
+    "F32": {
+     "text": "Poster about artificial intelligence",
+     "relevant": [
+      "Pictures/IMG_20231020_181500.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20231020_181500.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 10,
+     "best_minus_next": 0.224
+    },
+    "F33": {
+     "text": "Images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093012.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 8,
+     "best_minus_next": 0.044
+    },
+    "F34": {
+     "text": "Images of mathematical equations",
+     "relevant": [
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240115_093544.png",
+      "Pictures/IMG_20240115_093012.png",
+      "DCIM/Camera/IMG_20240115_101010.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 8,
+     "best_minus_next": 0.044
+    },
+    "F35": {
+     "text": "Bar chart image",
+     "relevant": [
+      "Pictures/IMG_20240501_120000.png"
+     ],
+     "top3": [
+      "Pictures/IMG_20240501_120000.png",
+      "Pictures/IMG_20240115_093544.png",
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 15,
+     "best_minus_next": 0.166
+    },
+    "F36": {
+     "text": "Screenshots of programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240311_101512.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": false,
+     "recall": 0.0,
+     "clean": false,
+     "rose_page_rank": 7,
+     "best_minus_next": 0.019
+    },
+    "F37": {
+     "text": "Screenshots of programming code",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240402_220341.png",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "Pictures/IMG_20240115_093544.png"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 7,
+     "best_minus_next": 0.019
+    },
+    "F38": {
+     "text": "Animation of an orange circle",
+     "relevant": [
+      "Pictures/anim_0001.gif"
+     ],
+     "top3": [
+      "Pictures/anim_0001.gif",
+      "Pictures/Screenshots/Screenshot_20240311_101512.png",
+      "DCIM/Camera/IMG_20240203_141122.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 12,
+     "best_minus_next": 0.187
+    },
+    "F39": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.209
+    },
+    "F42": {
+     "text": "Climbing gym booking confirmation",
+     "relevant": [
+      "Pictures/Screenshots/Screenshot_20240409_183015.png"
+     ],
+     "top3": [
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 15,
+     "best_minus_next": 0.337
+    },
+    "F43": {
+     "text": "Receipt from Maple Street Bakery",
+     "relevant": [
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240316_084210.jpg",
+      "Pictures/Screenshots/Screenshot_20240409_183015.png",
+      "DCIM/Camera/IMG_20240303_193003.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 9,
+     "best_minus_next": 0.337
+    },
+    "R1": {
+     "text": "photo of a red rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "Pictures/anim_0001.gif"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.209
+    },
+    "R2": {
+     "text": "rose",
+     "relevant": [
+      "DCIM/Camera/IMG_20240307_101500.jpg"
+     ],
+     "top3": [
+      "DCIM/Camera/IMG_20240307_101500.jpg",
+      "LSBRoseTest/IMG_20240610_120000.png",
+      "DCIM/Camera/IMG_20240316_084210.jpg"
+     ],
+     "top1": true,
+     "recall": 1.0,
+     "clean": true,
+     "rose_page_rank": 2,
+     "best_minus_next": 0.108
+    }
+   }
+  }
+ },
+ "clip_agreement_with_app_scores": {
+  "pearson_per_question": [
+   0.992,
+   0.994,
+   0.996,
+   0.991,
+   0.994,
+   0.991,
+   0.994,
+   0.991,
+   0.996,
+   0.998
+  ]
+ },
+ "native_speed_ms_median": {
+  "clip_image_ms": 31,
+  "clip_text_ms": 12,
+  "wemm_image_ms": 1314,
+  "wemm_text_ms": 43
+ },
+ "native_counts": {
+  "clip_image_ms": 20,
+  "clip_text_ms": 43,
+  "wemm_image_ms": 20,
+  "wemm_text_ms": 66
+ },
+ "host_cpus": 4,
+ "python_peak_rss_mb": 387
+}
