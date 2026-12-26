@@ -18,7 +18,8 @@ import kotlin.concurrent.thread
  * The two search choices of v0.4.0 on the Models page (the tester's drawings of Dec 26, his words: "It's not a
  * replacement, it's an option"):
  *  - Picture search: CLIP ViT-B/32, built in and the default, or WeMM-Embedding-Omni 0.9B. The first pick of WeMM
- *    downloads it (1.35 GB, once) and indexes the pictures again with it in the background; search keeps using CLIP
+ *    downloads it (1.57 GB with its sound part, once) and indexes the pictures, then videos and sound files, again with it in
+ *    the background (the first 60 s of sound, 16 frames a video); search keeps using CLIP
  *    until that is done. Both picture indexes are kept, so switching back and forth is instant.
  *  - Search storage: Standard (built in, vectors searched in memory) or sqlite-vector for large collections.
  */

@@ -2243,6 +2243,16 @@ def main():
         out.append(("R2", "rose", ["DCIM/Camera/IMG_20240307_101500.jpg"]))
         return out
 
+    # V61: audio and video inside WeMM, measured during V59's pass (filled there, recorded after it).
+    av = {}
+    AV_QUESTIONS = [
+        ("M1", "a reminder to buy groceries and call the plumber", ["Music/Recordings/rec_0005.wav", "Music/Recordings/rec_0006.aac"]),
+        ("M2", "electronic circuit boards", ["Movies/VID_20240220_150000.mp4"]),
+        ("M3", "mountain scenery", ["Movies/VID_20240305_071500.webm"]),
+        ("M4", "a plate of food", ["Movies/VID_20240306_190000.mov"]),
+        ("M5", "a lecture about neural networks", ["Music/Recordings/rec_0001.mp3"]),
+    ]
+
     def picture_run():
         res = {}
         for qid, text, rel in picture_questions():
@@ -2275,9 +2285,15 @@ def main():
         xml = seek("storage_menu", 8); ev.append(shot("59_models_page"))
         out["two_dropdowns"] = 'resource-id="picture_menu"' in xml and 'resource-id="storage_menu"' in xml and "CLIP ViT-B/32" in xml and "Standard" in xml
         xml = seek("picture_menu", 4); tap_id(xml, "picture_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("59_picture_menu"))
-        out["menu_items"] = 'resource-id="picture_item_clip"' in xml and 'resource-id="picture_item_wemm"' in xml and "Optional" in xml and "1.35 GB download" in xml
+        out["menu_items"] = 'resource-id="picture_item_clip"' in xml and 'resource-id="picture_item_wemm"' in xml and "Optional" in xml and "1.57 GB download" in xml
+        av["menu_line"] = "also listens to audio and looks through videos" in xml
         tap_id(xml, "picture_item_wemm"); time.sleep(2); xml = ui_dump(); ev.append(shot("59_sheet"))
-        out["sheet"] = 'resource-id="wemm_sheet"' in xml and "1.35 GB, once" in xml and "Kept. Switch back at any time" in xml and "Pictures to index" in xml
+        out["sheet"] = 'resource-id="wemm_sheet"' in xml and "1.57 GB, once" in xml and "Kept. Switch back at any time" in xml and "To index" in xml
+        # Audio and video inside WeMM (the tester's drawings of Dec 26, "Yes, build it"): the panel counts them and gives the limits.
+        cats = (api("GET", "/stats")[1] or {}).get("by_category") or {}
+        av["dataset"] = {"videos": cats.get("video", 0), "audio": cats.get("audio", 0)}
+        av["panel"] = (f"{av['dataset']['videos']} videos" in xml and f"{av['dataset']['audio']} audio files" in xml
+                       and "First 60 s of sound; 16 pictures across each video" in xml and "audio and videos again" in xml)
         tap_id(xml, "wemm_sheet_cancel"); time.sleep(1.5)
         _, p1 = api("GET", "/picture-search")
         out["cancel_changes_nothing"] = p1.get("picked") == "clip" and not p1.get("download", {}).get("running") and not p1.get("wemm_files_ready")
@@ -2303,10 +2319,27 @@ def main():
         ps = p.get("pass") or {}
         metrics["wemm_seconds_per_picture"] = round((ps.get("finished_at_ms", 0) - ps.get("started_at_ms", 0)) / 1000 / max(1, ps.get("done", 1)), 1)
         out["indexed"] = p.get("active") == "wemm" and ps.get("failed", 1) == 0
+        if ps.get("ms_per_picture"): metrics["wemm_seconds_per_picture"] = round(ps["ms_per_picture"] / 1000, 1)
+        metrics["wemm_seconds_per_video"] = ps.get("ms_per_video") and round(ps["ms_per_video"] / 1000, 1)
+        metrics["wemm_seconds_per_audio"] = ps.get("ms_per_audio") and round(ps["ms_per_audio"] / 1000, 1)
+        metrics["wemm_pass_seconds"] = round((ps.get("finished_at_ms", 0) - ps.get("started_at_ms", 0)) / 1000)
+        av["pass"] = {k: ps.get(k) for k in ("totals", "indexed", "failed_by", "ms_per_picture", "ms_per_video", "ms_per_audio")}
+        av["all_indexed"] = (ps.get("totals") or {}).get("video") == av["dataset"]["videos"] and (ps.get("totals") or {}).get("audio") == av["dataset"]["audio"] \
+            and (ps.get("indexed") or {}).get("video") == av["dataset"]["videos"] and (ps.get("indexed") or {}).get("audio") == av["dataset"]["audio"]
         wake(); xml = seek("wemm_row", 6); ev.append(shot("59_done"))
         # The note under the row can sit below the screen's edge: scroll to it too (run 51889509423)
         xml += seek("picture_help", 6); ev.append(shot("59_done_note"))
-        out["done_screen"] = "WeMM-Embedding-Omni 0.9B" in xml and "Both picture indexes are kept" in xml and "pictures indexed" in xml
+        out["done_screen"] = "WeMM-Embedding-Omni 0.9B" in xml and "Both indexes are kept" in xml and "pictures" in xml
+        av["done_screen"] = f"{av['dataset']['videos']} videos" in xml and f"{av['dataset']['audio']} audio" in xml \
+            and "From audio and video, WeMM uses the first 60 s of sound and 16 pictures across each video" in xml
+        # Found for what they hold: a voice memo with no tags or transcript by what is said in it, videos by what they show.
+        found = {}
+        for qid, text, want in AV_QUESTIONS:
+            _, r = api("POST", "/search", {"query": text, "categories": ["audio", "video"], "limit": 10}, timeout=300)
+            names = [rel_of(h["file"]["location"]) for h in (r.get("results") or [])] if isinstance(r, dict) else []
+            found[qid] = {"top": names[:3], "ok": bool(names) and names[0] in want}
+        av["found"] = found
+        av["found_ok"] = all(v["ok"] for v in found.values())
         wres = picture_run()
         out["wemm_used"] = api("GET", "/picture-search")[1]["last_search"]["picture_model"] == "wemm"
         out["wemm_top1"] = sum(x["ok"] for x in wres.values())
@@ -2324,7 +2357,7 @@ def main():
         out["wemm_again_instant"] = p3.get("active") == "wemm"
         # Remove asks first, then CLIP is back as before.
         wake(); xml = seek("wemm_more", 6); tap_id(xml, "wemm_more"); time.sleep(1); tap_id(ui_dump(), "wemm_remove"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("59_remove"))
-        out["remove_asks"] = "Remove WeMM?" in xml and "1.35 GB" in xml and "goes back to CLIP" in xml
+        out["remove_asks"] = "Remove WeMM?" in xml and "1.57 GB" in xml and "goes back to CLIP" in xml
         tap_id(xml, "wemm_remove_confirm")
         p4 = wait_pictures(lambda p: not p.get("wemm_files_ready"), 120)
         after = picture_run()
@@ -2332,12 +2365,27 @@ def main():
         keys = ["defaults", "two_dropdowns", "menu_items", "sheet", "cancel_changes_nothing", "downloaded", "clip_while_indexing", "progress_row", "time_left",
                 "indexed", "done_screen", "wemm_used", "rose_first", "back_to_clip", "nothing_reindexed", "wemm_again_instant", "remove_asks", "removed"]
         record("V59", "Picture search model (v0.4.0, the tester's drawings of Dec 26): CLIP built in and the default, WeMM-Embedding-Omni 0.9B optional",
-               "two drop-downs on the built-in choices; WeMM's first pick asks, downloads 1.35 GB and indexes the pictures in the background while CLIP answers, with progress and the time left; "
+               "two drop-downs on the built-in choices; WeMM's first pick asks, downloads 1.57 GB and indexes the pictures in the background while CLIP answers, with progress and the time left; "
                "then WeMM answers, both indexes are kept, switching back is instant with the same CLIP results, Remove asks first and leaves CLIP as it was",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; right picture first: CLIP {out['clip_baseline_top1']}, WeMM {out.get('wemm_top1')} of {len(base)}; "
                f"{metrics.get('wemm_seconds_per_picture')} s a picture, download {metrics.get('wemm_download_seconds')} s on this emulator",
                all(out.get(k) for k in keys), ev)
     check("V59", "Picture search model choice", "works as drawn", v59)
+
+    # ---------------------------------------------------------------- V61 audio and video inside WeMM (v0.4.0), measured in V59's pass
+    def v61():
+        """The tester's audio and video drawings of Dec 26 ("Yes, build it") with his limits ("Use these limits": the first 60 s of
+        sound, 16 pictures across each video): WeMM's panel counts the videos and sound files and gives the limits, the pass indexes
+        them after the pictures, the done row counts them, and each is found for what it holds (a voice memo with no tags or
+        transcript by what is said in it, videos by what they show). Measured during V59, before WeMM is removed."""
+        keys = ["menu_line", "panel", "all_indexed", "done_screen", "found_ok"]
+        record("V61", "Audio and video inside WeMM (v0.4.0): first 60 s of sound, 16 pictures across each video",
+               "the panel lists the videos and sound files and the limits; all of them are indexed after the pictures; the done row counts them; "
+               "the voice memo and the videos come first for what they hold",
+               ", ".join(f"{k}={av.get(k)}" for k in keys) + f"; dataset {av.get('dataset')}; pass {av.get('pass')}; found {av.get('found')}; "
+               f"{metrics.get('wemm_seconds_per_video')} s a video, {metrics.get('wemm_seconds_per_audio')} s a sound file on this emulator",
+               bool(av) and all(av.get(k) for k in keys), [e for e in ("screenshots/59_sheet.png", "screenshots/59_done_note.png")])
+    check("V61", "Audio and video inside WeMM", "works as drawn", v61)
 
     # ---------------------------------------------------------------- V60 search storage: Standard built in, sqlite-vector optional (v0.4.0)
     def v60():

@@ -1056,7 +1056,7 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
     if (sheet) WemmSheet(app, pictures, videos, sounds) { go -> sheet = false; if (go) ps.pick(wemm.WEMM) }
     if (removing) AlertDialog(onDismissRequest = { removing = false },
         title = { Text("Remove WeMM?") },
-        text = { Text("Its ${gb2(wemm.wemmBytes)} of files and its picture index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.") },
+        text = { Text("Its ${gb2(wemm.wemmBytes)} of files and its index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.") },
         confirmButton = { TextButton(onClick = { removing = false; kotlin.concurrent.thread(isDaemon = true) { ps.remove() } }, modifier = Modifier.testTag("wemm_remove_confirm"),
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
         dismissButton = { TextButton(onClick = { removing = false }, modifier = Modifier.testTag("wemm_remove_cancel")) { Text("Cancel") } },
