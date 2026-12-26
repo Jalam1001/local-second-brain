@@ -1,5 +1,17 @@
 # Real-device results
 
+## v0.4.0 (test build, in progress)
+
+Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-26. Hardware results, not emulator results.
+
+With the test build of commit 45b612e (78,162,868 bytes, SHA-256 b6d7f94b542df517708c5a9ec9bdfd1fcc9c53205702232410d02e5a502c251f), installed over v0.3.3:
+PASS, the install and the WeMM download. The tester's words: "I am installed apk", "Downloading the webmm", then "I got webmm dpwnliad and working."
+WeMM search by kind, the tester's words: pictures "Work very well on image"; PDF "Pdf so so"; audio "Audio little"; video "Video very slow". How long a video took and which searches were tried are not recorded.
+FAIL, cloud answers in Chat: with Kimi K3 in the cloud, longer questions ("Tell me about the chemi agents, the agents swarm.") gave an empty answer with "129.4 tokens/s, 4 s". Short ones (a joke, a story) worked. His local LFM3 2B answered fine. Cause: the 512-token answer length was spent on the model's thinking (the same in v0.3.3). Fixed in the next build and checked with a stand-in server only.
+Cloud models was where it was in v0.3.3 (Models, the three dots, Cloud models).
+
+NOT TESTED on hardware yet in v0.4.0: switching back to CLIP and Remove, sqlite-vector storage, the rest of the regression steps.
+
 ## v0.3.3
 
 Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-25. Hardware results, not emulator results.
