@@ -35,7 +35,7 @@ class SqliteVectorStorage(private val context: Context, private val store: Index
 
     private fun open(): SQLiteDatabase = db ?: synchronized(lock) {
         db ?: run {
-            val ext = SQLiteCustomExtension(context.applicationInfo.nativeLibraryDir + "/vector", null)
+            val ext = SQLiteCustomExtension(context.applicationInfo.nativeLibraryDir + "/libvector", null)
             val config = SQLiteDatabaseConfiguration(file.path, SQLiteDatabase.CREATE_IF_NECESSARY or SQLiteDatabase.OPEN_READWRITE,
                 emptyList(), emptyList(), listOf(ext))
             SQLiteDatabase.openDatabase(config, null, null).also { db = it }

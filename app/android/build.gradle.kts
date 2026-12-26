@@ -122,7 +122,40 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
-    // v0.4.0 search storage option: sqlite-vector (Apache-2.0) and the SQLite build that loads it (Apache-2.0).
+    // v0.4.0 search storage option: the SQLite build that can load the sqlite-vector extension (Apache-2.0).
     implementation("com.github.requery:sqlite-android:3.49.0")
-    implementation("ai.sqlite:vector:1.2.0")
 }
+
+// sqlite-vector (Apache-2.0, v0.4.0 search storage option). Its Android package names the library vector.so, which the
+// installer does not unpack (only lib*.so files are), so the library is taken from the pinned package and shipped as
+// libvector.so; the app loads it from its native library folder (SqliteVectorStorage).
+val sqliteVectorVersion = "1.2.0"
+val sqliteVectorSha256 = "9d91af972fa8cf03d395b0f9e37a173ef59f3383983c28703c0e442f1d77f3ad"
+val sqliteVectorLibs = layout.buildDirectory.dir("sqlite-vector/jniLibs")
+val fetchSqliteVector = tasks.register("fetchSqliteVector") {
+    val out = sqliteVectorLibs
+    outputs.dir(out)
+    doLast {
+        val dir = out.get().asFile
+        val aar = File(dir.parentFile, "vector-$sqliteVectorVersion.aar")
+        fun sha(x: File) = MessageDigest.getInstance("SHA-256").let { md ->
+            x.inputStream().use { i -> val b = ByteArray(1 shl 16); while (true) { val n = i.read(b); if (n < 0) break; md.update(b, 0, n) } }
+            md.digest().joinToString("") { "%02x".format(it) }
+        }
+        if (!(aar.isFile && sha(aar) == sqliteVectorSha256)) {
+            aar.parentFile.mkdirs()
+            URI("https://repo1.maven.org/maven2/ai/sqlite/vector/$sqliteVectorVersion/vector-$sqliteVectorVersion.aar").toURL().openStream().use { i -> aar.outputStream().use { o -> i.copyTo(o) } }
+            val got = sha(aar)
+            if (got != sqliteVectorSha256) { aar.delete(); throw GradleException("sqlite-vector AAR checksum $got, expected $sqliteVectorSha256") }
+        }
+        java.util.zip.ZipFile(aar).use { z ->
+            for (abi in listOf("arm64-v8a", "x86_64")) {
+                val e = z.getEntry("jni/$abi/vector.so") ?: throw GradleException("sqlite-vector has no $abi library")
+                val dest = File(dir, "$abi/libvector.so"); dest.parentFile.mkdirs()
+                z.getInputStream(e).use { i -> dest.outputStream().use { o -> i.copyTo(o) } }
+            }
+        }
+    }
+}
+android.sourceSets.getByName("main").jniLibs.srcDir(sqliteVectorLibs)
+tasks.named("preBuild") { dependsOn(fetchSqliteVector) }

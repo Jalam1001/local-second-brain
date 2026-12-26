@@ -893,6 +893,9 @@ private fun duration(ms: Long): String {
 
 private fun count(n: Int) = String.format(Locale.US, "%,d", n)
 
+/** WeMM's size as drawn: 1.35 GB (one decimal would round it to 1.4). */
+private fun gb2(b: Long) = String.format(Locale.US, "%.2f GB", b / 1e9)
+
 /** A read-only field with a name over a smaller second line, as drawn ("CLIP ViT-B/32" over "Built in"). */
 @Composable
 private fun TwoLineField(label: String, name: String, sub: String, open: Boolean, tag: String, modifier: Modifier) {
@@ -909,7 +912,7 @@ private fun TwoLineField(label: String, name: String, sub: String, open: Boolean
 @Composable
 private fun OptionalTag() = Surface(shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.primaryContainer) {
     Text("Optional", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onPrimaryContainer,
-        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
+        maxLines = 1, softWrap = false, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
 }
 
 @Composable
@@ -951,8 +954,8 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
                 onClick = { open = false; ps.pick(wemm.CLIP) }, modifier = Modifier.testTag("picture_item_clip"))
             DropdownMenuItem(text = {
                 Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) { Text(wemm.WEMM_NAME, style = MaterialTheme.typography.bodyLarge); Spacer(Modifier.width(8.dp)); OptionalTag() }
-                    Text((if (ready) "On this phone" else "${gb(wemm.wemmBytes)} download") + " · finds the right photo more often · much slower to index",
+                    Row(verticalAlignment = Alignment.CenterVertically) { Text(wemm.WEMM_NAME, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false)); Spacer(Modifier.width(8.dp)); OptionalTag() }
+                    Text((if (ready) "On this phone" else "${gb2(wemm.wemmBytes)} download") + " · finds the right photo more often · much slower to index",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }, leadingIcon = { Icon(painterResource(if (ready) R.drawable.ic_image else R.drawable.ic_download), null, tint = MaterialTheme.colorScheme.primary) },
@@ -992,7 +995,7 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
                         why = pass.error?.let { "Last attempt failed: $it" },
                         action = { OutlinedButton(onClick = { ps.continuePass() }, modifier = Modifier.testTag("wemm_continue")) { Text("Continue") } },
                         menu = { WemmMenu { removing = true } })
-                else -> ModelRowUi(wemm.WEMM_NAME, "${gb(ps.filesOnPhoneBytes())} · ${count(cov?.indexed ?: 0)} pictures indexed", R.drawable.ic_image, tag = "wemm_row", onClick = null,
+                else -> ModelRowUi(wemm.WEMM_NAME, "${gb2(ps.filesOnPhoneBytes())} · ${count(cov?.indexed ?: 0)} pictures indexed", R.drawable.ic_image, tag = "wemm_row", onClick = null,
                     action = { if (active == wemm.WEMM) Tick("wemm_in_use") else Spacer(Modifier.width(8.dp)) }, menu = { WemmMenu { removing = true } })
             }
         }
@@ -1015,7 +1018,7 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
                 onClick = { openS = false; ps.pickStorage(PictureSearchManager.STANDARD) }, modifier = Modifier.testTag("storage_item_standard"))
             DropdownMenuItem(text = {
                 Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) { Text("sqlite-vector", style = MaterialTheme.typography.bodyLarge); Spacer(Modifier.width(8.dp)); OptionalTag() }
+                    Row(verticalAlignment = Alignment.CenterVertically) { Text("sqlite-vector", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false)); Spacer(Modifier.width(8.dp)); OptionalTag() }
                     Text("For large collections · searches inside the index, compressed · 1 million in about 0.1 s on the test emulator",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -1027,13 +1030,13 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
     Help("Your index: ${count(pictures)} pictures and ${count(textParts)} text parts. " +
         (if (!sv) "Standard works well up to about 100,000."
          else if (st.running) "sqlite-vector is getting ready: ${if (st.total > 0) (st.done * 100 / st.total) else 0}%."
-         else if (st.error != null) "sqlite-vector could not get ready: ${st.error}. Search uses Standard."
+         else if (st.error != null) "sqlite-vector could not start on this phone, so search uses Standard."
          else "sqlite-vector searches it inside the index, compressed."), "storage_help")
 
     if (sheet) WemmSheet(app, pictures) { go -> sheet = false; if (go) ps.pick(wemm.WEMM) }
     if (removing) AlertDialog(onDismissRequest = { removing = false },
         title = { Text("Remove WeMM?") },
-        text = { Text("Its ${gb(wemm.wemmBytes)} of files and its picture index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.") },
+        text = { Text("Its ${gb2(wemm.wemmBytes)} of files and its picture index are deleted from this phone. Picture search goes back to CLIP, which keeps working as before.") },
         confirmButton = { TextButton(onClick = { removing = false; kotlin.concurrent.thread(isDaemon = true) { ps.remove() } }, modifier = Modifier.testTag("wemm_remove_confirm"),
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
         dismissButton = { TextButton(onClick = { removing = false }, modifier = Modifier.testTag("wemm_remove_cancel")) { Text("Cancel") } },
@@ -1073,7 +1076,7 @@ private fun WemmSheet(app: LsbApp, pictures: Int, onDone: (Boolean) -> Unit) {
                     Text(v, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(0.55f))
                 }
             }
-            kv("Download", "${gb(wemm.wemmBytes)}, once", "wemm_sheet_download")
+            kv("Download", "${gb2(wemm.wemmBytes)}, once", "wemm_sheet_download")
             kv("Memory while indexing", "About ${gb(wemm.WEMM_MEMORY_BYTES)} · ${fitWord(fit)}", "wemm_sheet_memory")
             kv("Pictures to index", count(pictures), "wemm_sheet_pictures")
             kv("Time", "Measured on your phone after the first ${io.github.jalam1001.lsb.indexing.PictureIndexer.MEASURE_AFTER} pictures", "wemm_sheet_time")
