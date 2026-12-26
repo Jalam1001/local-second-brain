@@ -130,6 +130,7 @@ class Retriever(
      * how things look it can match only by its look.
      */
     private fun pictureText(fileId: Long) = store.chunksOf(fileId).filter { it.locator == ImageExtractor.TEXT_IN_PICTURE }.joinToString(" ") { it.text }
+    private fun description(fileId: Long) = store.chunksOf(fileId).filter { it.locator == Indexer.DESCRIPTION }.joinToString(" ") { it.text }
     private fun mostlyText(text: String) = text.split(Regex("\\s+")).count { w -> w.count(Char::isLetter) >= 2 } >= TEXT_PICTURE_WORDS
 
     fun scores(q: ParsedQuery, looks: Boolean = false): Scores {
@@ -215,10 +216,25 @@ class Retriever(
         val terms = if (looks) Keywords.queryTerms(q.subject) else emptyList()
         // Pictures of text whose words name what was asked for are left out of a request about looks, before
         // the best look is taken, so that a page saying "rose" does not set the bar for real rose photos.
-        val named = if (looks) sc.visual.keys.union(sc.text.keys).filter { fid ->
-            store.file(fid)?.category == Category.IMAGE && pictureText(fid).let { t -> mostlyText(t) && Keywords.tokens(t).any { tok -> terms.any { tok.startsWith(it) } } }
-        }.toSet() else emptySet()
-        val bestVisual = sc.visual.filterKeys { it !in named }.values.maxOfOrNull { it.second } ?: 0f
+        // Pictures with the asked-for word read in them (v0.4.0, the rose fix: a birthday card saying "Rose" came up for
+        // "photo of a rose"). Mostly text: left out. A few words: they match only by their look, and only when it beats
+        // every picture without the word, since the picture model reads the word too and the description quotes it.
+        val worded = if (looks) sc.visual.keys.union(sc.text.keys).mapNotNull { fid ->
+            if (store.file(fid)?.category != Category.IMAGE) return@mapNotNull null
+            val t = pictureText(fid)
+            val read = Keywords.tokens(t)
+            val inText = terms.filter { term -> read.any { it.startsWith(term) } }
+            if (inText.isEmpty()) return@mapNotNull null
+            if (mostlyText(t)) return@mapNotNull fid to true
+            // A few words: the description tells what the picture is; when it names more of the request than the words
+            // read in the picture ("a birthday card" for a card saying "Happy birthday Rose"), the match is real.
+            val desc = Keywords.tokens(description(fid))
+            val inDesc = terms.filter { term -> desc.any { it.startsWith(term) } }
+            if ((inDesc - inText.toSet()).isEmpty()) fid to false else null
+        }.toMap() else emptyMap()
+        val named = worded.filterValues { it }.keys
+        val fewWords = worded.filterValues { !it }.keys
+        val bestVisual = sc.visual.filterKeys { it !in worded }.values.maxOfOrNull { it.second } ?: 0f
         // A request limited to pictures or videos (by its words or by the Images and Video filters) is about how things look.
         val visual = q.visualIntent || (categories.isNotEmpty() && categories.all { it == Category.IMAGE || it == Category.VIDEO })
         val b = sc.bounds ?: VisualBounds(c.visualLow, c.visualHigh, c.visualLowPlain, c.visualHighPlain, c.visualMargin)
@@ -236,8 +252,9 @@ class Retriever(
             // v0.2.0: a photo of a page titled "The Rose Garden" came second for "photo of a red rose").
             // Other pictures of text match only by their look: their description quotes their words.
             val picText = if (looks && file.category == Category.IMAGE) pictureText(fid) else ""
-            val textPicture = picText.isNotEmpty() && mostlyText(picText)
             if (fid in named) continue
+            if (fid in fewWords && (sc.visual[fid]?.second ?: -2f) <= bestVisual) continue
+            val textPicture = (picText.isNotEmpty() && mostlyText(picText)) || fid in fewWords
             val ev = ArrayList<Evidence>()
             var score = 0f
             sc.text[fid]?.takeUnless { textPicture }?.let { (cid, s) ->

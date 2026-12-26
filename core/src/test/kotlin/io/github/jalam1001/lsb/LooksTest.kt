@@ -30,10 +30,12 @@ import kotlin.test.assertTrue
  */
 class LooksTest {
     private val ROSE = 0xffff0000.toInt(); private val PAGE = 0xfffe0000.toInt(); private val NOTES = 0xff00ff00.toInt(); private val SKY = 0xff0000ff.toInt()
+    /** A greeting card with the name Rose written on it: a few words only, and red-ish, so the picture model is pulled to it (v0.4.0). */
+    private val CARD = 0xfff01400.toInt()
 
     /** Pictures by name of what they show; the page about a rose is red-ish too, so it looks like the rose to the picture model. */
     private val platform = object : io.github.jalam1001.lsb.extraction.image.ImagePlatform {
-        private fun c(l: String) = when (File(l).readText().trim()) { "rose" -> ROSE; "page" -> PAGE; "notes" -> NOTES; "sky" -> SKY; else -> null }
+        private fun c(l: String) = when (File(l).readText().trim()) { "rose" -> ROSE; "page" -> PAGE; "notes" -> NOTES; "sky" -> SKY; "card" -> CARD; else -> null }
         override fun metadata(location: String) = if (c(location) != null) mapOf("width" to "8", "height" to "8") else emptyMap()
         override fun decode(location: String, minShortSide: Int) = c(location)?.let { v -> Rgb(8, 8, IntArray(64) { v }) }
     }
@@ -41,6 +43,7 @@ class LooksTest {
         override fun read(img: Rgb, maxSide: Int): OcrResult = when (img.argb.firstOrNull()) {
             PAGE -> OcrResult(listOf(OcrLine("The Rose Garden, a short poem about a rose by the river", 0.97f, 0, 0, 10, 2)))
             NOTES -> OcrResult(listOf(OcrLine("Weekly notes for the spring market and the price list", 0.97f, 0, 0, 10, 2)))
+            CARD -> OcrResult(listOf(OcrLine("Happy birthday Rose", 0.97f, 0, 0, 10, 2)))
             else -> OcrResult(emptyList())
         }
         override fun close() {}
@@ -51,6 +54,7 @@ class LooksTest {
             ROSE -> Description("A photo of a single red rose in a glass vase.", 10, 200, 10)
             PAGE -> Description("A page of printed text titled The Rose Garden.", 10, 200, 10)
             NOTES -> Description("A printed page of notes with a small drawing of a rose.", 10, 200, 10)
+            CARD -> Description("A birthday card with the name Rose written on it.", 10, 200, 10)
             else -> Description("A clear blue sky over an empty field.", 10, 200, 10)
         }
     }
@@ -62,6 +66,7 @@ class LooksTest {
         File(dir, "IMG_0002.jpg").writeText("page")     // a photo of a page about a rose
         File(dir, "IMG_0003.jpg").writeText("notes")    // a photo of market notes; its description mentions a rose
         File(dir, "rose_card.jpg").writeText("sky")     // named rose, shows the sky
+        File(dir, "IMG_0004.jpg").writeText("card")     // a birthday card saying "Happy birthday Rose" (v0.4.0, the rose fix)
         File(dir, "pruning.txt").writeText("Notes on pruning rose bushes in early spring.")
         store.addRoot(dir.absolutePath, "t")
         val te = HashTextEncoder(); val ve = ColourVisualEncoder()
@@ -92,6 +97,22 @@ class LooksTest {
         // Screenshots and scans are about their words, so text read in them still counts.
         val shots = names("screenshots about rose")
         assertTrue("IMG_0002.jpg" in shots, shots.toString())
+    }
+
+    /**
+     * v0.4.0, the rose word-match fix (the tester's phone test: picture searches still showed word matches for rose).
+     * A picture with a few words read in it, among them the word asked for, no longer comes up for how things look because
+     * of that word: its description quotes the word and the picture model reads it too. It still shows when its look alone
+     * beats every picture without the word, and a plain search still finds it by its words.
+     */
+    @Test fun aFewWordsInAPictureDoNotMakeItARose() {
+        val b = brain()
+        fun names(text: String, cats: Set<Category>? = null) = b.search(text, cats).map { it.file.name }
+        assertEquals(listOf("IMG_0001.jpg"), names("photos of a red rose"))
+        assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))
+        assertEquals(listOf("IMG_0001.jpg"), names("picture of a rose"))
+        assertTrue("IMG_0004.jpg" in names("rose"), "a plain search still finds the card by its words")
+        assertTrue("IMG_0004.jpg" in names("birthday card", setOf(Category.IMAGE)), "the card is found for what it is")
     }
 
     @Test fun parser() {
