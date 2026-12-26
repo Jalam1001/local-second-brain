@@ -1,0 +1,2758 @@
+{
+ "native_errors": [],
+ "native_seconds_total": 233.0,
+ "inputs": 79,
+ "agreement_min": {
+  "text": 0.99911,
+  "image_full": 0.9994,
+  "image_app_size": 0.97619
+ },
+ "agreement_mean": {
+  "text": 0.99966,
+  "image_full": 0.99965,
+  "image_app_size": 0.99304
+ },
+ "image_tokens": [
+  64,
+  230,
+  234,
+  238,
+  240,
+  247,
+  252
+ ],
+ "app_path": {
+  "top1_correct": 29,
+  "questions": 33,
+  "per_question": {
+   "Q02": {
+    "text": "Show me all photographs of electronic equipment",
+    "relevant": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240210_091233.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3003,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2822,
+     "Pictures/IMG_20240115_093012.png": 0.344,
+     "Pictures/IMG_20240115_093544.png": 0.3017,
+     "Pictures/IMG_20231020_181500.png": 0.3051,
+     "Pictures/IMG_20240501_120000.png": 0.2746,
+     "Pictures/anim_0001.gif": 0.3033,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2519,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2486,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.4201,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3943,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.397,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.3265,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.3208,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2579,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.303,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.246,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2768,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.309,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2861
+    }
+   },
+   "Q06": {
+    "text": "Find screenshots containing programming code",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.4726,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.4681,
+     "Pictures/IMG_20240115_093012.png": 0.3433,
+     "Pictures/IMG_20240115_093544.png": 0.3556,
+     "Pictures/IMG_20231020_181500.png": 0.2914,
+     "Pictures/IMG_20240501_120000.png": 0.2626,
+     "Pictures/anim_0001.gif": 0.3223,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.372,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2815,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3085,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2943,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3144,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2808,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2768,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2492,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.228,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1905,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2737,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2163,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2898
+    }
+   },
+   "Q07": {
+    "text": "Show images of mathematical equations",
+    "relevant": [
+     "Pictures/IMG_20240115_093012.png",
+     "Pictures/IMG_20240115_093544.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3655,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3466,
+     "Pictures/IMG_20240115_093012.png": 0.4532,
+     "Pictures/IMG_20240115_093544.png": 0.4855,
+     "Pictures/IMG_20231020_181500.png": 0.3209,
+     "Pictures/IMG_20240501_120000.png": 0.3034,
+     "Pictures/anim_0001.gif": 0.2906,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2989,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3169,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2843,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2508,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3538,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2644,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4001,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2328,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2703,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2413,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.239,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2665,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3076
+    }
+   },
+   "Q08": {
+    "text": "Find a poster about artificial intelligence",
+    "relevant": [
+     "Pictures/IMG_20231020_181500.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20231020_181500.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3549,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2635,
+     "Pictures/IMG_20240115_093012.png": 0.2907,
+     "Pictures/IMG_20240115_093544.png": 0.323,
+     "Pictures/IMG_20231020_181500.png": 0.544,
+     "Pictures/IMG_20240501_120000.png": 0.2586,
+     "Pictures/anim_0001.gif": 0.3073,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2422,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2108,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2844,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2462,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2272,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1758,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.321,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.221,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2282,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1736,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2645,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2798,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2676
+    }
+   },
+   "Q13": {
+    "text": "Show me photos of my cat",
+    "relevant": [
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240301_170001.heic",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3007,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3003,
+     "Pictures/IMG_20240115_093012.png": 0.2894,
+     "Pictures/IMG_20240115_093544.png": 0.2736,
+     "Pictures/IMG_20231020_181500.png": 0.2508,
+     "Pictures/IMG_20240501_120000.png": 0.2917,
+     "Pictures/anim_0001.gif": 0.3307,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2994,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2664,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2832,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2687,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2578,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2156,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2847,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.4667,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.3247,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2875,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2598,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.321,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2836
+    }
+   },
+   "H01": {
+    "text": "Show me photos of mountains",
+    "relevant": [
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240302_120202.webp",
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2937,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3135,
+     "Pictures/IMG_20240115_093012.png": 0.2589,
+     "Pictures/IMG_20240115_093544.png": 0.2751,
+     "Pictures/IMG_20231020_181500.png": 0.2711,
+     "Pictures/IMG_20240501_120000.png": 0.3208,
+     "Pictures/anim_0001.gif": 0.3115,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2837,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2335,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2819,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2443,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2516,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2192,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2819,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2998,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.4211,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.268,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2381,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.3008,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2717
+    }
+   },
+   "H02": {
+    "text": "Find pictures of food",
+    "relevant": [
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240303_193003.jpg",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2831,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2426,
+     "Pictures/IMG_20240115_093012.png": 0.222,
+     "Pictures/IMG_20240115_093544.png": 0.2495,
+     "Pictures/IMG_20231020_181500.png": 0.24,
+     "Pictures/IMG_20240501_120000.png": 0.2766,
+     "Pictures/anim_0001.gif": 0.333,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2633,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3107,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.281,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2161,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2536,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2165,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2688,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2646,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2812,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.3599,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2652,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.3188,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2693
+    }
+   },
+   "H04": {
+    "text": "Show me a bar chart image",
+    "relevant": [
+     "Pictures/IMG_20240501_120000.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3396,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3246,
+     "Pictures/IMG_20240115_093012.png": 0.2758,
+     "Pictures/IMG_20240115_093544.png": 0.3266,
+     "Pictures/IMG_20231020_181500.png": 0.2849,
+     "Pictures/IMG_20240501_120000.png": 0.4821,
+     "Pictures/anim_0001.gif": 0.3346,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.3347,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3158,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3226,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2937,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3153,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2637,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2733,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2932,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2627,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2747,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2684,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2668,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2937
+    }
+   },
+   "P01": {
+    "text": "a rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2307,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2615,
+     "Pictures/IMG_20240115_093012.png": 0.2787,
+     "Pictures/IMG_20240115_093544.png": 0.3007,
+     "Pictures/IMG_20231020_181500.png": 0.2705,
+     "Pictures/IMG_20240501_120000.png": 0.2735,
+     "Pictures/anim_0001.gif": 0.3043,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2522,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2654,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2433,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2485,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2264,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2145,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2914,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2617,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.295,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2718,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2905,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5023,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.4433
+    }
+   },
+   "P02": {
+    "text": "photo of a red rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1867,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2196,
+     "Pictures/IMG_20240115_093012.png": 0.2223,
+     "Pictures/IMG_20240115_093544.png": 0.2525,
+     "Pictures/IMG_20231020_181500.png": 0.2218,
+     "Pictures/IMG_20240501_120000.png": 0.2172,
+     "Pictures/anim_0001.gif": 0.2958,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2319,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2121,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2291,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.225,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1842,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2329,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2358,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.19,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2482,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2427,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2145,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5529,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3744
+    }
+   },
+   "D01": {
+    "text": "a kitten",
+    "relevant": [
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240301_170001.heic",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2174,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2417,
+     "Pictures/IMG_20240115_093012.png": 0.2353,
+     "Pictures/IMG_20240115_093544.png": 0.2283,
+     "Pictures/IMG_20231020_181500.png": 0.2169,
+     "Pictures/IMG_20240501_120000.png": 0.2192,
+     "Pictures/anim_0001.gif": 0.2193,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2186,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1939,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2341,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2144,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2161,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1992,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2251,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.4056,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2486,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2344,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2252,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2238,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2692
+    }
+   },
+   "D02": {
+    "text": "someone's bike parked outside",
+    "relevant": [
+     "DCIM/Camera/IMG_20240304_080404.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "Pictures/anim_0001.gif",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2561,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2732,
+     "Pictures/IMG_20240115_093012.png": 0.2456,
+     "Pictures/IMG_20240115_093544.png": 0.2217,
+     "Pictures/IMG_20231020_181500.png": 0.2301,
+     "Pictures/IMG_20240501_120000.png": 0.2529,
+     "Pictures/anim_0001.gif": 0.2798,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2756,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2333,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2332,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2335,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2349,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2369,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2177,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2698,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.261,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2548,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.4564,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2315,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2737
+    }
+   },
+   "F01": {
+    "text": "Photo of equations written on a blackboard",
+    "relevant": [
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3913,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3562,
+     "Pictures/IMG_20240115_093012.png": 0.4673,
+     "Pictures/IMG_20240115_093544.png": 0.4718,
+     "Pictures/IMG_20231020_181500.png": 0.2899,
+     "Pictures/IMG_20240501_120000.png": 0.2563,
+     "Pictures/anim_0001.gif": 0.2699,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2621,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3032,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2881,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3086,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2713,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4532,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2143,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2152,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2073,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2942,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.262,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2618
+    }
+   },
+   "F02": {
+    "text": "Photos of electronic circuit boards",
+    "relevant": [
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2109,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2075,
+     "Pictures/IMG_20240115_093012.png": 0.2522,
+     "Pictures/IMG_20240115_093544.png": 0.2357,
+     "Pictures/IMG_20231020_181500.png": 0.2731,
+     "Pictures/IMG_20240501_120000.png": 0.1713,
+     "Pictures/anim_0001.gif": 0.1934,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.1229,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1607,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.4298,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3813,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3416,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2239,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2217,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1218,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1639,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1283,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1729,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1414,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1315
+    }
+   },
+   "F03": {
+    "text": "Photos of electronic circuit boards",
+    "relevant": [
+     "DCIM/Camera/IMG_20240203_141530.jpg"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2109,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2075,
+     "Pictures/IMG_20240115_093012.png": 0.2522,
+     "Pictures/IMG_20240115_093544.png": 0.2357,
+     "Pictures/IMG_20231020_181500.png": 0.2731,
+     "Pictures/IMG_20240501_120000.png": 0.1713,
+     "Pictures/anim_0001.gif": 0.1934,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.1229,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1607,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.4298,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3813,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3416,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2239,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2217,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1218,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1639,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1283,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1729,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1414,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1315
+    }
+   },
+   "F04": {
+    "text": "Photo of an oscilloscope",
+    "relevant": [
+     "DCIM/Camera/IMG_20240210_090807.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240210_091233.jpg",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2982,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3004,
+     "Pictures/IMG_20240115_093012.png": 0.3612,
+     "Pictures/IMG_20240115_093544.png": 0.3207,
+     "Pictures/IMG_20231020_181500.png": 0.2418,
+     "Pictures/IMG_20240501_120000.png": 0.2724,
+     "Pictures/anim_0001.gif": 0.2785,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2097,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1986,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3901,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.358,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.5294,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.4052,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.3626,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1908,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1913,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2192,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2625,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2194,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2243
+    }
+   },
+   "F05": {
+    "text": "Photo of a multimeter",
+    "relevant": [
+     "DCIM/Camera/IMG_20240210_091233.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240210_091233.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2433,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2613,
+     "Pictures/IMG_20240115_093012.png": 0.295,
+     "Pictures/IMG_20240115_093544.png": 0.27,
+     "Pictures/IMG_20231020_181500.png": 0.1869,
+     "Pictures/IMG_20240501_120000.png": 0.2825,
+     "Pictures/anim_0001.gif": 0.2645,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2137,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2226,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3563,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3363,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.4109,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.4828,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2822,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1841,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2145,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2258,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2385,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2366,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2286
+    }
+   },
+   "F06": {
+    "text": "Pictures of a cat",
+    "relevant": [
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240301_170001.heic",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2641,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2518,
+     "Pictures/IMG_20240115_093012.png": 0.2605,
+     "Pictures/IMG_20240115_093544.png": 0.2621,
+     "Pictures/IMG_20231020_181500.png": 0.269,
+     "Pictures/IMG_20240501_120000.png": 0.2658,
+     "Pictures/anim_0001.gif": 0.291,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2401,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2399,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2711,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2319,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2478,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1868,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2849,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.4475,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2659,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2296,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.251,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2751,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2781
+    }
+   },
+   "F07": {
+    "text": "Photos of mountains",
+    "relevant": [
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240302_120202.webp",
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2687,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2941,
+     "Pictures/IMG_20240115_093012.png": 0.251,
+     "Pictures/IMG_20240115_093544.png": 0.2675,
+     "Pictures/IMG_20231020_181500.png": 0.2549,
+     "Pictures/IMG_20240501_120000.png": 0.3054,
+     "Pictures/anim_0001.gif": 0.2813,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2582,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2029,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.267,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2128,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2495,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1855,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2679,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.237,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.4228,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2388,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2355,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2683,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2491
+    }
+   },
+   "F08": {
+    "text": "Photos of food",
+    "relevant": [
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240303_193003.jpg",
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2372,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.217,
+     "Pictures/IMG_20240115_093012.png": 0.1874,
+     "Pictures/IMG_20240115_093544.png": 0.2233,
+     "Pictures/IMG_20231020_181500.png": 0.213,
+     "Pictures/IMG_20240501_120000.png": 0.2497,
+     "Pictures/anim_0001.gif": 0.2833,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2325,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3173,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2647,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1851,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2435,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.174,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2413,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2158,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2665,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.36,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2425,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2823,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.227
+    }
+   },
+   "F09": {
+    "text": "Photo of a bicycle",
+    "relevant": [
+     "DCIM/Camera/IMG_20240304_080404.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2236,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2278,
+     "Pictures/IMG_20240115_093012.png": 0.2288,
+     "Pictures/IMG_20240115_093544.png": 0.1953,
+     "Pictures/IMG_20231020_181500.png": 0.229,
+     "Pictures/IMG_20240501_120000.png": 0.245,
+     "Pictures/anim_0001.gif": 0.2666,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2827,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2253,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2093,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1866,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.236,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1991,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2696,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2104,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2431,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2501,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.4047,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2519,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2673
+    }
+   },
+   "F32": {
+    "text": "Poster about artificial intelligence",
+    "relevant": [
+     "Pictures/IMG_20231020_181500.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20231020_181500.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3278,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2653,
+     "Pictures/IMG_20240115_093012.png": 0.2587,
+     "Pictures/IMG_20240115_093544.png": 0.2959,
+     "Pictures/IMG_20231020_181500.png": 0.5354,
+     "Pictures/IMG_20240501_120000.png": 0.2385,
+     "Pictures/anim_0001.gif": 0.2745,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2082,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2035,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.285,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2504,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2136,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1691,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2822,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1632,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1876,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1498,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2268,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2178,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2513
+    }
+   },
+   "F33": {
+    "text": "Images of mathematical equations",
+    "relevant": [
+     "Pictures/IMG_20240115_093012.png"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3516,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3427,
+     "Pictures/IMG_20240115_093012.png": 0.4753,
+     "Pictures/IMG_20240115_093544.png": 0.5188,
+     "Pictures/IMG_20231020_181500.png": 0.3589,
+     "Pictures/IMG_20240501_120000.png": 0.3046,
+     "Pictures/anim_0001.gif": 0.2854,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2763,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2911,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.316,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2622,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.373,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2661,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4314,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2163,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2874,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.221,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2702,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2738,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2925
+    }
+   },
+   "F34": {
+    "text": "Images of mathematical equations",
+    "relevant": [
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3516,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3427,
+     "Pictures/IMG_20240115_093012.png": 0.4753,
+     "Pictures/IMG_20240115_093544.png": 0.5188,
+     "Pictures/IMG_20231020_181500.png": 0.3589,
+     "Pictures/IMG_20240501_120000.png": 0.3046,
+     "Pictures/anim_0001.gif": 0.2854,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2763,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2911,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.316,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2622,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.373,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2661,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4314,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2163,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2874,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.221,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2702,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2738,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2925
+    }
+   },
+   "F35": {
+    "text": "Bar chart image",
+    "relevant": [
+     "Pictures/IMG_20240501_120000.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/IMG_20240115_093544.png",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2873,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2844,
+     "Pictures/IMG_20240115_093012.png": 0.2438,
+     "Pictures/IMG_20240115_093544.png": 0.3111,
+     "Pictures/IMG_20231020_181500.png": 0.2753,
+     "Pictures/IMG_20240501_120000.png": 0.4863,
+     "Pictures/anim_0001.gif": 0.2845,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2706,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2828,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3042,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2596,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2663,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2025,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2377,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2276,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2163,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2313,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2442,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2044,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2468
+    }
+   },
+   "F36": {
+    "text": "Screenshots of programming code",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240311_101512.png"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.4067,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.4369,
+     "Pictures/IMG_20240115_093012.png": 0.2758,
+     "Pictures/IMG_20240115_093544.png": 0.2972,
+     "Pictures/IMG_20231020_181500.png": 0.2278,
+     "Pictures/IMG_20240501_120000.png": 0.1962,
+     "Pictures/anim_0001.gif": 0.2005,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2927,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.22,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2649,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.239,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2556,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2122,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1797,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1468,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1564,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1116,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.193,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1122,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2187
+    }
+   },
+   "F37": {
+    "text": "Screenshots of programming code",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.4067,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.4369,
+     "Pictures/IMG_20240115_093012.png": 0.2758,
+     "Pictures/IMG_20240115_093544.png": 0.2972,
+     "Pictures/IMG_20231020_181500.png": 0.2278,
+     "Pictures/IMG_20240501_120000.png": 0.1962,
+     "Pictures/anim_0001.gif": 0.2005,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2927,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.22,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2649,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.239,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2556,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2122,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1797,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1468,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1564,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1116,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.193,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1122,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2187
+    }
+   },
+   "F38": {
+    "text": "Animation of an orange circle",
+    "relevant": [
+     "Pictures/anim_0001.gif"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3144,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2797,
+     "Pictures/IMG_20240115_093012.png": 0.2944,
+     "Pictures/IMG_20240115_093544.png": 0.2538,
+     "Pictures/IMG_20231020_181500.png": 0.2361,
+     "Pictures/IMG_20240501_120000.png": 0.2385,
+     "Pictures/anim_0001.gif": 0.4939,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2368,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2306,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3251,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1819,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2326,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2659,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2971,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1974,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2026,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2037,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2208,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2758,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2402
+    }
+   },
+   "F39": {
+    "text": "photo of a red rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1867,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2196,
+     "Pictures/IMG_20240115_093012.png": 0.2223,
+     "Pictures/IMG_20240115_093544.png": 0.2525,
+     "Pictures/IMG_20231020_181500.png": 0.2218,
+     "Pictures/IMG_20240501_120000.png": 0.2172,
+     "Pictures/anim_0001.gif": 0.2958,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2319,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2121,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2291,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.225,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1842,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2329,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2358,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.19,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2482,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2427,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2145,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5529,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3744
+    }
+   },
+   "F42": {
+    "text": "Climbing gym booking confirmation",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2091,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2572,
+     "Pictures/IMG_20240115_093012.png": 0.2321,
+     "Pictures/IMG_20240115_093544.png": 0.1871,
+     "Pictures/IMG_20231020_181500.png": 0.2163,
+     "Pictures/IMG_20240501_120000.png": 0.2462,
+     "Pictures/anim_0001.gif": 0.2596,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.601,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3074,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.1557,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1703,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1872,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1578,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1313,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.192,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2045,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2082,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2171,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1682,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1929
+    }
+   },
+   "F43": {
+    "text": "Receipt from Maple Street Bakery",
+    "relevant": [
+     "DCIM/Camera/IMG_20240316_084210.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1045,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.1353,
+     "Pictures/IMG_20240115_093012.png": 0.1182,
+     "Pictures/IMG_20240115_093544.png": 0.1431,
+     "Pictures/IMG_20231020_181500.png": 0.1274,
+     "Pictures/IMG_20240501_120000.png": 0.1649,
+     "Pictures/anim_0001.gif": 0.1552,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2426,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.5428,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.0933,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1542,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.063,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.0764,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.0727,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.0796,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.0677,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2165,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1053,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.087,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1373
+    }
+   },
+   "R1": {
+    "text": "photo of a red rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1867,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2196,
+     "Pictures/IMG_20240115_093012.png": 0.2223,
+     "Pictures/IMG_20240115_093544.png": 0.2525,
+     "Pictures/IMG_20231020_181500.png": 0.2218,
+     "Pictures/IMG_20240501_120000.png": 0.2172,
+     "Pictures/anim_0001.gif": 0.2958,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2319,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2121,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2291,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.225,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1842,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2329,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2358,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.19,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2482,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2427,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2145,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5529,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3744
+    }
+   },
+   "R2": {
+    "text": "rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2269,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2602,
+     "Pictures/IMG_20240115_093012.png": 0.2738,
+     "Pictures/IMG_20240115_093544.png": 0.2924,
+     "Pictures/IMG_20231020_181500.png": 0.2672,
+     "Pictures/IMG_20240501_120000.png": 0.2731,
+     "Pictures/anim_0001.gif": 0.2946,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2555,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2659,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2157,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2373,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2078,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1901,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2745,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2251,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2846,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2534,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2683,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5202,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.4558
+    }
+   },
+   "N1": {
+    "text": "the Eiffel Tower",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "DCIM/Camera/IMG_20240115_101010.jpg",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2095,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2544,
+     "Pictures/IMG_20240115_093012.png": 0.2343,
+     "Pictures/IMG_20240115_093544.png": 0.2526,
+     "Pictures/IMG_20231020_181500.png": 0.2211,
+     "Pictures/IMG_20240501_120000.png": 0.2523,
+     "Pictures/anim_0001.gif": 0.2289,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2268,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2051,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2651,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1894,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2171,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1856,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2838,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2259,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2588,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2194,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2945,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2426,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2623
+    }
+   },
+   "N2": {
+    "text": "a bicycle",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.229,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2264,
+     "Pictures/IMG_20240115_093012.png": 0.2213,
+     "Pictures/IMG_20240115_093544.png": 0.2134,
+     "Pictures/IMG_20231020_181500.png": 0.2491,
+     "Pictures/IMG_20240501_120000.png": 0.2454,
+     "Pictures/anim_0001.gif": 0.2508,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2585,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2105,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2249,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1895,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2325,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.214,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2583,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2027,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2461,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2388,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.4217,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2401,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2592
+    }
+   },
+   "N3": {
+    "text": "an aeroplane in the sky",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240115_101010.jpg",
+     "Pictures/IMG_20231020_181500.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2488,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2488,
+     "Pictures/IMG_20240115_093012.png": 0.265,
+     "Pictures/IMG_20240115_093544.png": 0.2559,
+     "Pictures/IMG_20231020_181500.png": 0.2842,
+     "Pictures/IMG_20240501_120000.png": 0.2452,
+     "Pictures/anim_0001.gif": 0.3139,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2046,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2032,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2614,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2512,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2247,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2144,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2933,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2186,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2822,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2289,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2106,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2509,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2405
+    }
+   },
+   "N4": {
+    "text": "what do I have about taxes",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "DCIM/Camera/IMG_20240316_084210.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3004,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3159,
+     "Pictures/IMG_20240115_093012.png": 0.3026,
+     "Pictures/IMG_20240115_093544.png": 0.3016,
+     "Pictures/IMG_20231020_181500.png": 0.2229,
+     "Pictures/IMG_20240501_120000.png": 0.2816,
+     "Pictures/anim_0001.gif": 0.2796,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.3295,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3035,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2674,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2568,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.256,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.231,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2456,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.28,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.284,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2571,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2594,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1925,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2298
+    }
+   },
+   "N5": {
+    "text": "a snowy mountain",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240302_120202.webp",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2022,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.218,
+     "Pictures/IMG_20240115_093012.png": 0.1862,
+     "Pictures/IMG_20240115_093544.png": 0.2058,
+     "Pictures/IMG_20231020_181500.png": 0.1794,
+     "Pictures/IMG_20240501_120000.png": 0.2003,
+     "Pictures/anim_0001.gif": 0.1829,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.1816,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.164,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.1839,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1469,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1634,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1903,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1758,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1805,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2958,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1941,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1486,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1649,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1712
+    }
+   },
+   "N6": {
+    "text": "a birthday cake",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "DCIM/Camera/IMG_20240303_193003.jpg",
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1864,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2078,
+     "Pictures/IMG_20240115_093012.png": 0.2141,
+     "Pictures/IMG_20240115_093544.png": 0.2243,
+     "Pictures/IMG_20231020_181500.png": 0.191,
+     "Pictures/IMG_20240501_120000.png": 0.2425,
+     "Pictures/anim_0001.gif": 0.2464,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2179,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3076,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2475,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2162,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1991,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1944,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2358,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2392,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2206,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2647,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2258,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2627,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2447
+    }
+   }
+  }
+ },
+ "server_path": {
+  "top1_correct": 29,
+  "questions": 33,
+  "per_question": {
+   "Q02": {
+    "text": "Show me all photographs of electronic equipment",
+    "relevant": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240210_091233.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3003,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2811,
+     "Pictures/IMG_20240115_093012.png": 0.3428,
+     "Pictures/IMG_20240115_093544.png": 0.3019,
+     "Pictures/IMG_20231020_181500.png": 0.3138,
+     "Pictures/IMG_20240501_120000.png": 0.2745,
+     "Pictures/anim_0001.gif": 0.3037,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2468,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2485,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.4194,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3937,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3945,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.3261,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.3195,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2654,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.3037,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2465,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2924,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.3141,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2868
+    }
+   },
+   "Q06": {
+    "text": "Find screenshots containing programming code",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.4725,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.4675,
+     "Pictures/IMG_20240115_093012.png": 0.343,
+     "Pictures/IMG_20240115_093544.png": 0.356,
+     "Pictures/IMG_20231020_181500.png": 0.3029,
+     "Pictures/IMG_20240501_120000.png": 0.2627,
+     "Pictures/anim_0001.gif": 0.323,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.3715,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2746,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3082,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2988,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2976,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2819,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2771,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2547,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2284,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1923,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2713,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2166,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2901
+    }
+   },
+   "Q07": {
+    "text": "Show images of mathematical equations",
+    "relevant": [
+     "Pictures/IMG_20240115_093012.png",
+     "Pictures/IMG_20240115_093544.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3669,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3453,
+     "Pictures/IMG_20240115_093012.png": 0.4532,
+     "Pictures/IMG_20240115_093544.png": 0.4843,
+     "Pictures/IMG_20231020_181500.png": 0.3279,
+     "Pictures/IMG_20240501_120000.png": 0.3037,
+     "Pictures/anim_0001.gif": 0.2909,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2969,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3138,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2844,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2518,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3404,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2715,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.3992,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.236,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2707,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2375,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.251,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2684,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3082
+    }
+   },
+   "Q08": {
+    "text": "Find a poster about artificial intelligence",
+    "relevant": [
+     "Pictures/IMG_20231020_181500.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20231020_181500.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3555,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.263,
+     "Pictures/IMG_20240115_093012.png": 0.2903,
+     "Pictures/IMG_20240115_093544.png": 0.3238,
+     "Pictures/IMG_20231020_181500.png": 0.5547,
+     "Pictures/IMG_20240501_120000.png": 0.2574,
+     "Pictures/anim_0001.gif": 0.3079,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2379,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2109,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2846,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2452,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2288,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1761,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.3237,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2282,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2299,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.175,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2734,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2815,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2686
+    }
+   },
+   "Q13": {
+    "text": "Show me photos of my cat",
+    "relevant": [
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240301_170001.heic",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3006,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2986,
+     "Pictures/IMG_20240115_093012.png": 0.2881,
+     "Pictures/IMG_20240115_093544.png": 0.2738,
+     "Pictures/IMG_20231020_181500.png": 0.2636,
+     "Pictures/IMG_20240501_120000.png": 0.292,
+     "Pictures/anim_0001.gif": 0.3312,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2927,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2638,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2837,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2722,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.248,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2091,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2886,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.4657,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.3254,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2881,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2822,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.3219,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2849
+    }
+   },
+   "H01": {
+    "text": "Show me photos of mountains",
+    "relevant": [
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240302_120202.webp",
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2921,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3121,
+     "Pictures/IMG_20240115_093012.png": 0.2577,
+     "Pictures/IMG_20240115_093544.png": 0.2754,
+     "Pictures/IMG_20231020_181500.png": 0.2748,
+     "Pictures/IMG_20240501_120000.png": 0.3213,
+     "Pictures/anim_0001.gif": 0.3123,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2732,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2324,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2828,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2555,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2415,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2173,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2848,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.3046,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.4214,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.264,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2523,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.3024,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2728
+    }
+   },
+   "H02": {
+    "text": "Find pictures of food",
+    "relevant": [
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240303_193003.jpg",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2837,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2415,
+     "Pictures/IMG_20240115_093012.png": 0.2208,
+     "Pictures/IMG_20240115_093544.png": 0.2506,
+     "Pictures/IMG_20231020_181500.png": 0.2499,
+     "Pictures/IMG_20240501_120000.png": 0.2773,
+     "Pictures/anim_0001.gif": 0.3341,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2574,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3074,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2816,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2178,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2387,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2226,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2718,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2753,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.282,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.3654,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2798,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.3205,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2702
+    }
+   },
+   "H04": {
+    "text": "Show me a bar chart image",
+    "relevant": [
+     "Pictures/IMG_20240501_120000.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3392,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3228,
+     "Pictures/IMG_20240115_093012.png": 0.2746,
+     "Pictures/IMG_20240115_093544.png": 0.3281,
+     "Pictures/IMG_20231020_181500.png": 0.2947,
+     "Pictures/IMG_20240501_120000.png": 0.4829,
+     "Pictures/anim_0001.gif": 0.3356,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.3327,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3104,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3229,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2919,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3247,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2611,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2708,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.296,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2638,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2765,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2697,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2677,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2943
+    }
+   },
+   "P01": {
+    "text": "a rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2318,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2603,
+     "Pictures/IMG_20240115_093012.png": 0.2762,
+     "Pictures/IMG_20240115_093544.png": 0.3014,
+     "Pictures/IMG_20231020_181500.png": 0.2767,
+     "Pictures/IMG_20240501_120000.png": 0.2722,
+     "Pictures/anim_0001.gif": 0.3042,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2425,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2663,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2425,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2374,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2241,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2116,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2896,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2648,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2949,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2831,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2959,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5026,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.4425
+    }
+   },
+   "P02": {
+    "text": "photo of a red rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1889,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2174,
+     "Pictures/IMG_20240115_093012.png": 0.2199,
+     "Pictures/IMG_20240115_093544.png": 0.2521,
+     "Pictures/IMG_20231020_181500.png": 0.2296,
+     "Pictures/IMG_20240501_120000.png": 0.2165,
+     "Pictures/anim_0001.gif": 0.2962,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2174,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2113,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2289,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2171,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1778,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2338,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2327,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.198,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.248,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2468,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2169,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5554,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3751
+    }
+   },
+   "D01": {
+    "text": "a kitten",
+    "relevant": [
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240301_170001.heic",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2191,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.241,
+     "Pictures/IMG_20240115_093012.png": 0.235,
+     "Pictures/IMG_20240115_093544.png": 0.2282,
+     "Pictures/IMG_20231020_181500.png": 0.2271,
+     "Pictures/IMG_20240501_120000.png": 0.2186,
+     "Pictures/anim_0001.gif": 0.2201,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2116,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.191,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2345,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2253,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2167,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1995,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2286,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.4088,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2488,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2373,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2355,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2272,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2702
+    }
+   },
+   "D02": {
+    "text": "someone's bike parked outside",
+    "relevant": [
+     "DCIM/Camera/IMG_20240304_080404.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2544,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2726,
+     "Pictures/IMG_20240115_093012.png": 0.2459,
+     "Pictures/IMG_20240115_093544.png": 0.222,
+     "Pictures/IMG_20231020_181500.png": 0.2284,
+     "Pictures/IMG_20240501_120000.png": 0.252,
+     "Pictures/anim_0001.gif": 0.2797,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2733,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2313,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2333,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.242,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2281,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2356,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2203,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2772,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2615,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2598,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.4601,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2351,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2729
+    }
+   },
+   "F01": {
+    "text": "Photo of equations written on a blackboard",
+    "relevant": [
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3932,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3557,
+     "Pictures/IMG_20240115_093012.png": 0.4693,
+     "Pictures/IMG_20240115_093544.png": 0.4717,
+     "Pictures/IMG_20231020_181500.png": 0.2937,
+     "Pictures/IMG_20240501_120000.png": 0.2574,
+     "Pictures/anim_0001.gif": 0.2704,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2604,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3008,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3026,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2769,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3033,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2776,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4522,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2245,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2161,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1993,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.3107,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2661,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2618
+    }
+   },
+   "F02": {
+    "text": "Photos of electronic circuit boards",
+    "relevant": [
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2114,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.207,
+     "Pictures/IMG_20240115_093012.png": 0.2528,
+     "Pictures/IMG_20240115_093544.png": 0.2365,
+     "Pictures/IMG_20231020_181500.png": 0.2737,
+     "Pictures/IMG_20240501_120000.png": 0.1707,
+     "Pictures/anim_0001.gif": 0.1946,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.1193,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.154,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.4297,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3733,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3253,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2305,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2217,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1282,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1653,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1222,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1859,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1451,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1324
+    }
+   },
+   "F03": {
+    "text": "Photos of electronic circuit boards",
+    "relevant": [
+     "DCIM/Camera/IMG_20240203_141530.jpg"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "DCIM/Camera/IMG_20240203_141530.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2114,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.207,
+     "Pictures/IMG_20240115_093012.png": 0.2528,
+     "Pictures/IMG_20240115_093544.png": 0.2365,
+     "Pictures/IMG_20231020_181500.png": 0.2737,
+     "Pictures/IMG_20240501_120000.png": 0.1707,
+     "Pictures/anim_0001.gif": 0.1946,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.1193,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.154,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.4297,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3733,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3253,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2305,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2217,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1282,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1653,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1222,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1859,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1451,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1324
+    }
+   },
+   "F04": {
+    "text": "Photo of an oscilloscope",
+    "relevant": [
+     "DCIM/Camera/IMG_20240210_090807.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240210_091233.jpg",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2977,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2996,
+     "Pictures/IMG_20240115_093012.png": 0.3597,
+     "Pictures/IMG_20240115_093544.png": 0.3215,
+     "Pictures/IMG_20231020_181500.png": 0.2536,
+     "Pictures/IMG_20240501_120000.png": 0.2728,
+     "Pictures/anim_0001.gif": 0.2802,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2005,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1929,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3893,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3608,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.5296,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.405,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.3581,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1989,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1921,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2193,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2732,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2206,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2255
+    }
+   },
+   "F05": {
+    "text": "Photo of a multimeter",
+    "relevant": [
+     "DCIM/Camera/IMG_20240210_091233.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240210_091233.jpg",
+     "DCIM/Camera/IMG_20240210_090807.jpg",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.242,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2614,
+     "Pictures/IMG_20240115_093012.png": 0.2942,
+     "Pictures/IMG_20240115_093544.png": 0.2694,
+     "Pictures/IMG_20231020_181500.png": 0.1918,
+     "Pictures/IMG_20240501_120000.png": 0.2831,
+     "Pictures/anim_0001.gif": 0.2653,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2046,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2185,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3563,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.3401,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.4057,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.4809,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2817,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1913,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2159,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2258,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2587,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2358,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2292
+    }
+   },
+   "F06": {
+    "text": "Pictures of a cat",
+    "relevant": [
+     "DCIM/Camera/IMG_20240301_170001.heic"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240301_170001.heic",
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2649,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2496,
+     "Pictures/IMG_20240115_093012.png": 0.2605,
+     "Pictures/IMG_20240115_093544.png": 0.2625,
+     "Pictures/IMG_20231020_181500.png": 0.2804,
+     "Pictures/IMG_20240501_120000.png": 0.266,
+     "Pictures/anim_0001.gif": 0.2917,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2336,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2349,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2717,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.238,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2387,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1858,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2899,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.4499,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2674,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2331,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2624,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2773,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2792
+    }
+   },
+   "F07": {
+    "text": "Photos of mountains",
+    "relevant": [
+     "DCIM/Camera/IMG_20240302_120202.webp"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240302_120202.webp",
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2674,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2926,
+     "Pictures/IMG_20240115_093012.png": 0.2509,
+     "Pictures/IMG_20240115_093544.png": 0.2678,
+     "Pictures/IMG_20231020_181500.png": 0.2549,
+     "Pictures/IMG_20240501_120000.png": 0.3059,
+     "Pictures/anim_0001.gif": 0.2823,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2488,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1982,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2678,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2223,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2335,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1871,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2698,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2457,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.4236,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2273,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2443,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2737,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2494
+    }
+   },
+   "F08": {
+    "text": "Photos of food",
+    "relevant": [
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240303_193003.jpg",
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2371,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2153,
+     "Pictures/IMG_20240115_093012.png": 0.1862,
+     "Pictures/IMG_20240115_093544.png": 0.2236,
+     "Pictures/IMG_20231020_181500.png": 0.2152,
+     "Pictures/IMG_20240501_120000.png": 0.2502,
+     "Pictures/anim_0001.gif": 0.2843,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.23,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3133,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.266,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1857,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2231,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1819,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.243,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2293,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2668,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.3557,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2518,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.29,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2282
+    }
+   },
+   "F09": {
+    "text": "Photo of a bicycle",
+    "relevant": [
+     "DCIM/Camera/IMG_20240304_080404.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2227,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2264,
+     "Pictures/IMG_20240115_093012.png": 0.2279,
+     "Pictures/IMG_20240115_093544.png": 0.1953,
+     "Pictures/IMG_20231020_181500.png": 0.2278,
+     "Pictures/IMG_20240501_120000.png": 0.244,
+     "Pictures/anim_0001.gif": 0.2678,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2762,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2241,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2093,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1976,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2179,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2017,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2698,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2178,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2437,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.256,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.4088,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.256,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2677
+    }
+   },
+   "F32": {
+    "text": "Poster about artificial intelligence",
+    "relevant": [
+     "Pictures/IMG_20231020_181500.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20231020_181500.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3285,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.264,
+     "Pictures/IMG_20240115_093012.png": 0.2593,
+     "Pictures/IMG_20240115_093544.png": 0.2959,
+     "Pictures/IMG_20231020_181500.png": 0.541,
+     "Pictures/IMG_20240501_120000.png": 0.2373,
+     "Pictures/anim_0001.gif": 0.2753,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.207,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2858,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2453,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2119,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1724,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2849,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1733,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1886,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1455,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2345,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2196,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.253
+    }
+   },
+   "F33": {
+    "text": "Images of mathematical equations",
+    "relevant": [
+     "Pictures/IMG_20240115_093012.png"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3524,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3422,
+     "Pictures/IMG_20240115_093012.png": 0.4762,
+     "Pictures/IMG_20240115_093544.png": 0.5179,
+     "Pictures/IMG_20231020_181500.png": 0.3618,
+     "Pictures/IMG_20240501_120000.png": 0.3047,
+     "Pictures/anim_0001.gif": 0.2858,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2754,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2875,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.316,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2644,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3552,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2747,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4299,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2233,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2876,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2164,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2825,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2797,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2929
+    }
+   },
+   "F34": {
+    "text": "Images of mathematical equations",
+    "relevant": [
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240115_093544.png",
+     "Pictures/IMG_20240115_093012.png",
+     "DCIM/Camera/IMG_20240115_101010.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3524,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3422,
+     "Pictures/IMG_20240115_093012.png": 0.4762,
+     "Pictures/IMG_20240115_093544.png": 0.5179,
+     "Pictures/IMG_20231020_181500.png": 0.3618,
+     "Pictures/IMG_20240501_120000.png": 0.3047,
+     "Pictures/anim_0001.gif": 0.2858,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2754,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2875,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.316,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2644,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.3552,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2747,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.4299,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2233,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2876,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2164,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2825,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2797,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2929
+    }
+   },
+   "F35": {
+    "text": "Bar chart image",
+    "relevant": [
+     "Pictures/IMG_20240501_120000.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/IMG_20240501_120000.png",
+     "Pictures/IMG_20240115_093544.png",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2876,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2825,
+     "Pictures/IMG_20240115_093012.png": 0.2434,
+     "Pictures/IMG_20240115_093544.png": 0.3125,
+     "Pictures/IMG_20231020_181500.png": 0.2762,
+     "Pictures/IMG_20240501_120000.png": 0.4866,
+     "Pictures/anim_0001.gif": 0.2859,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2695,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2752,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.3045,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.256,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2675,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2057,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2355,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2369,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2177,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2306,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2398,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2101,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2466
+    }
+   },
+   "F36": {
+    "text": "Screenshots of programming code",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240311_101512.png"
+    ],
+    "acceptable": [],
+    "top1": false,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.4054,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.4361,
+     "Pictures/IMG_20240115_093012.png": 0.2759,
+     "Pictures/IMG_20240115_093544.png": 0.2965,
+     "Pictures/IMG_20231020_181500.png": 0.2319,
+     "Pictures/IMG_20240501_120000.png": 0.1959,
+     "Pictures/anim_0001.gif": 0.2013,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2909,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2084,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2648,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2337,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2398,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2216,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1777,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1543,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1567,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1078,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1868,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1173,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2196
+    }
+   },
+   "F37": {
+    "text": "Screenshots of programming code",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240402_220341.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.4054,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.4361,
+     "Pictures/IMG_20240115_093012.png": 0.2759,
+     "Pictures/IMG_20240115_093544.png": 0.2965,
+     "Pictures/IMG_20231020_181500.png": 0.2319,
+     "Pictures/IMG_20240501_120000.png": 0.1959,
+     "Pictures/anim_0001.gif": 0.2013,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2909,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2084,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2648,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2337,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2398,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2216,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1777,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1543,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.1567,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1078,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1868,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1173,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2196
+    }
+   },
+   "F38": {
+    "text": "Animation of an orange circle",
+    "relevant": [
+     "Pictures/anim_0001.gif"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240203_141122.jpg",
+     "Pictures/Screenshots/Screenshot_20240311_101512.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3133,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2799,
+     "Pictures/IMG_20240115_093012.png": 0.2932,
+     "Pictures/IMG_20240115_093544.png": 0.2547,
+     "Pictures/IMG_20231020_181500.png": 0.2461,
+     "Pictures/IMG_20240501_120000.png": 0.2384,
+     "Pictures/anim_0001.gif": 0.4944,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.238,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2224,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.326,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1794,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2331,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2647,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2942,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2034,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2028,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2116,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2185,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2816,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2407
+    }
+   },
+   "F39": {
+    "text": "photo of a red rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1889,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2174,
+     "Pictures/IMG_20240115_093012.png": 0.2199,
+     "Pictures/IMG_20240115_093544.png": 0.2521,
+     "Pictures/IMG_20231020_181500.png": 0.2296,
+     "Pictures/IMG_20240501_120000.png": 0.2165,
+     "Pictures/anim_0001.gif": 0.2962,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2174,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2113,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2289,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2171,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1778,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2338,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2327,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.198,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.248,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2468,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2169,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5554,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3751
+    }
+   },
+   "F42": {
+    "text": "Climbing gym booking confirmation",
+    "relevant": [
+     "Pictures/Screenshots/Screenshot_20240409_183015.png"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2106,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.257,
+     "Pictures/IMG_20240115_093012.png": 0.2315,
+     "Pictures/IMG_20240115_093544.png": 0.1898,
+     "Pictures/IMG_20231020_181500.png": 0.2236,
+     "Pictures/IMG_20240501_120000.png": 0.2452,
+     "Pictures/anim_0001.gif": 0.2591,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.6071,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3012,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.1569,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1717,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.169,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1526,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1264,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1966,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.205,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2025,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2243,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1715,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.193
+    }
+   },
+   "F43": {
+    "text": "Receipt from Maple Street Bakery",
+    "relevant": [
+     "DCIM/Camera/IMG_20240316_084210.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.103,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.1337,
+     "Pictures/IMG_20240115_093012.png": 0.118,
+     "Pictures/IMG_20240115_093544.png": 0.1429,
+     "Pictures/IMG_20231020_181500.png": 0.1261,
+     "Pictures/IMG_20240501_120000.png": 0.1648,
+     "Pictures/anim_0001.gif": 0.155,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2497,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.5376,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.0944,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1492,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.0589,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.075,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.0727,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.0833,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.0685,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2208,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1142,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.0933,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1382
+    }
+   },
+   "R1": {
+    "text": "photo of a red rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.1889,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2174,
+     "Pictures/IMG_20240115_093012.png": 0.2199,
+     "Pictures/IMG_20240115_093544.png": 0.2521,
+     "Pictures/IMG_20231020_181500.png": 0.2296,
+     "Pictures/IMG_20240501_120000.png": 0.2165,
+     "Pictures/anim_0001.gif": 0.2962,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2174,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2113,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2289,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2171,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1778,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2338,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2327,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.198,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.248,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2468,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2169,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5554,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.3751
+    }
+   },
+   "R2": {
+    "text": "rose",
+    "relevant": [
+     "DCIM/Camera/IMG_20240307_101500.jpg"
+    ],
+    "acceptable": [],
+    "top1": true,
+    "top3": [
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png",
+     "Pictures/anim_0001.gif"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2284,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.258,
+     "Pictures/IMG_20240115_093012.png": 0.2713,
+     "Pictures/IMG_20240115_093544.png": 0.2922,
+     "Pictures/IMG_20231020_181500.png": 0.273,
+     "Pictures/IMG_20240501_120000.png": 0.2717,
+     "Pictures/anim_0001.gif": 0.2935,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2439,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2668,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2151,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2282,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2054,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1924,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2732,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2292,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2854,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2643,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2722,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.5218,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.4557
+    }
+   },
+   "N1": {
+    "text": "the Eiffel Tower",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "DCIM/Camera/IMG_20240115_101010.jpg",
+     "DCIM/Camera/IMG_20240203_141122.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2102,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2534,
+     "Pictures/IMG_20240115_093012.png": 0.2353,
+     "Pictures/IMG_20240115_093544.png": 0.252,
+     "Pictures/IMG_20231020_181500.png": 0.2211,
+     "Pictures/IMG_20240501_120000.png": 0.2507,
+     "Pictures/anim_0001.gif": 0.2303,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2152,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.203,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2652,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1927,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2188,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.188,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2865,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2407,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2598,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2139,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2955,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2451,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2629
+    }
+   },
+   "N2": {
+    "text": "a bicycle",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240304_080404.jpg",
+     "DCIM/Camera/IMG_20240115_101010.jpg",
+     "LSBRoseTest/IMG_20240610_120000.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2283,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2258,
+     "Pictures/IMG_20240115_093012.png": 0.2211,
+     "Pictures/IMG_20240115_093544.png": 0.2137,
+     "Pictures/IMG_20231020_181500.png": 0.2503,
+     "Pictures/IMG_20240501_120000.png": 0.2437,
+     "Pictures/anim_0001.gif": 0.2518,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2547,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2085,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2246,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1962,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2293,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2162,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2599,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2089,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2462,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2487,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.427,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2444,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2591
+    }
+   },
+   "N3": {
+    "text": "an aeroplane in the sky",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "Pictures/anim_0001.gif",
+     "DCIM/Camera/IMG_20240115_101010.jpg",
+     "Pictures/IMG_20231020_181500.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2492,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2494,
+     "Pictures/IMG_20240115_093012.png": 0.2646,
+     "Pictures/IMG_20240115_093544.png": 0.2565,
+     "Pictures/IMG_20231020_181500.png": 0.2832,
+     "Pictures/IMG_20240501_120000.png": 0.2442,
+     "Pictures/anim_0001.gif": 0.3153,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2049,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2001,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2616,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2565,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2232,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2164,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2951,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2321,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2829,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2303,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2124,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2487,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2418
+    }
+   },
+   "N4": {
+    "text": "what do I have about taxes",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "Pictures/Screenshots/Screenshot_20240409_183015.png",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/IMG_20240115_093012.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.3001,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.3148,
+     "Pictures/IMG_20240115_093012.png": 0.3036,
+     "Pictures/IMG_20240115_093544.png": 0.3004,
+     "Pictures/IMG_20231020_181500.png": 0.242,
+     "Pictures/IMG_20240501_120000.png": 0.2807,
+     "Pictures/anim_0001.gif": 0.2806,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.328,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.2977,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2683,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2723,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.2558,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.2279,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2449,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2858,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2844,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.2638,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2814,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.192,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.2301
+    }
+   },
+   "N5": {
+    "text": "a snowy mountain",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240302_120202.webp",
+     "Pictures/Screenshots/Screenshot_20240402_220341.png",
+     "Pictures/IMG_20240115_093544.png"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.2018,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2173,
+     "Pictures/IMG_20240115_093012.png": 0.1861,
+     "Pictures/IMG_20240115_093544.png": 0.207,
+     "Pictures/IMG_20231020_181500.png": 0.1779,
+     "Pictures/IMG_20240501_120000.png": 0.2003,
+     "Pictures/anim_0001.gif": 0.1845,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.1756,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.1592,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.1848,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.1565,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1666,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1931,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.1775,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.1863,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.2956,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.1718,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.1524,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.1693,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.1724
+    }
+   },
+   "N6": {
+    "text": "a birthday cake",
+    "relevant": [],
+    "acceptable": [],
+    "top1": null,
+    "top3": [
+     "DCIM/Camera/IMG_20240316_084210.jpg",
+     "DCIM/Camera/IMG_20240307_101500.jpg",
+     "DCIM/Camera/IMG_20240303_193003.jpg"
+    ],
+    "scores": {
+     "Pictures/Screenshots/Screenshot_20240311_101512.png": 0.185,
+     "Pictures/Screenshots/Screenshot_20240402_220341.png": 0.2067,
+     "Pictures/IMG_20240115_093012.png": 0.2141,
+     "Pictures/IMG_20240115_093544.png": 0.2257,
+     "Pictures/IMG_20231020_181500.png": 0.19,
+     "Pictures/IMG_20240501_120000.png": 0.2416,
+     "Pictures/anim_0001.gif": 0.247,
+     "Pictures/Screenshots/Screenshot_20240409_183015.png": 0.2118,
+     "DCIM/Camera/IMG_20240316_084210.jpg": 0.3079,
+     "DCIM/Camera/IMG_20240203_141122.jpg": 0.2481,
+     "DCIM/Camera/IMG_20240203_141530.jpg": 0.2113,
+     "DCIM/Camera/IMG_20240210_090807.jpg": 0.1973,
+     "DCIM/Camera/IMG_20240210_091233.jpg": 0.1972,
+     "DCIM/Camera/IMG_20240115_101010.jpg": 0.2365,
+     "DCIM/Camera/IMG_20240301_170001.heic": 0.2482,
+     "DCIM/Camera/IMG_20240302_120202.webp": 0.221,
+     "DCIM/Camera/IMG_20240303_193003.jpg": 0.263,
+     "DCIM/Camera/IMG_20240304_080404.jpg": 0.2264,
+     "DCIM/Camera/IMG_20240307_101500.jpg": 0.2701,
+     "LSBRoseTest/IMG_20240610_120000.png": 0.246
+    }
+   }
+  }
+ },
+ "native_ms_median": {
+  "text": 154,
+  "image": 5755
+ }
+}
