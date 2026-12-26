@@ -47,7 +47,8 @@ if(NOT LLAMA_CPP_HEAD STREQUAL LLAMA_CPP_COMMIT)
     message(FATAL_ERROR "llama.cpp ${LLAMA_CPP_TAG} is at ${LLAMA_CPP_HEAD}, expected ${LLAMA_CPP_COMMIT}")
 endif()
 
-add_library(lsb_llm SHARED lsb_llm.cpp lsb_core.cpp)
-target_include_directories(lsb_llm PRIVATE ${llama_cpp_SOURCE_DIR}/tools/mtmd)
+add_library(lsb_llm SHARED lsb_llm.cpp lsb_core.cpp lsb_av.cpp)
+# lsb_av.cpp: WeMM's sound and video steps (wemm/, from Tencent's runner) and llama.cpp's bundled JSON reader.
+target_include_directories(lsb_llm PRIVATE ${llama_cpp_SOURCE_DIR}/tools/mtmd ${CMAKE_CURRENT_SOURCE_DIR}/wemm ${llama_cpp_SOURCE_DIR}/vendor)
 target_link_libraries(lsb_llm PRIVATE mtmd llama ggml android log)
 target_compile_options(lsb_llm PRIVATE -Wno-deprecated-declarations)

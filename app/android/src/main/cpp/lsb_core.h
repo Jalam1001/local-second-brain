@@ -69,4 +69,27 @@ const char *media_marker();
  */
 bool embed(Session *s, const std::string &prompt, const Rgb *image, std::vector<float> &out);
 
+// ---- Audio and video (v0.4.0, inside WeMM, with the tester's limits of Dec 26) ----
+// The sound and video code follows Tencent's own WeMM runner (wemm/wemm_av.h); the app passes in samples and
+// frames decoded by Android, where Tencent's runner calls the FFmpeg program.
+
+/** WeMM's sound encoder (audio.gguf), loaded beside the embedding session. */
+struct AudioEncoder;
+AudioEncoder *load_audio_encoder(const std::string &path, int n_threads);
+void free_audio_encoder(AudioEncoder *a);
+/**
+ * Embeds sound: mono float samples at the given rate. Only the first max_seconds are used (60 by the tester's
+ * limit). out gets the pooled vector, not normalized; seconds_used how much sound went in.
+ */
+bool embed_audio(Session *s, AudioEncoder *a, const float *pcm, size_t n, int rate, double max_seconds,
+                 std::vector<float> &out, double &seconds_used);
+/** Which frames of a video go in: one a second, spread over the whole video when there are more than max_frames. */
+std::vector<int64_t> video_frame_indices(int64_t total_frames, double fps, int max_frames);
+/**
+ * Embeds a video by its frames, the ones video_frame_indices() picked, decoded at the video's own size, in order
+ * (a repeated index repeats the frame before). out gets the pooled vector, not normalized.
+ */
+bool embed_frames(Session *s, const std::vector<Rgb> &frames, const std::vector<int64_t> &indices, double fps,
+                  std::vector<float> &out);
+
 }  // namespace lsb

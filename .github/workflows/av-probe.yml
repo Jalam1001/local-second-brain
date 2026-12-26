@@ -16,6 +16,9 @@ on:
       llama:
         description: "llama.cpp commit to build against (empty = WeMM's own pin)"
         default: ""
+      check:
+        description: "1 = check the app's own sound and video code against Tencent's runner (av_check.py)"
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -23,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
-      WEMM: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/resolve/main
+      WEMM: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/resolve/2dad52f2b1d0f64e177fddc65dd1067a11582fed
       WORK: /home/runner/av
       OUT: tools/av-probe/results
     steps:
@@ -56,6 +59,7 @@ jobs:
             curl -sSfL --retry 4 -o $f "$WEMM/$f" || echo "missing $f"
           done
           ls -l | tee $GITHUB_WORKSPACE/$OUT/model-files.txt
+          sha256sum language-Q4_K_M.gguf mmproj.gguf audio.gguf | tee $GITHUB_WORKSPACE/$OUT/model-sha256.txt
       - name: llama.cpp at WeMM's pinned commit
         run: |
           R=$(cat $WORK/src/runtime/gguf/llama.cpp.rev | head -1)
@@ -84,7 +88,20 @@ jobs:
           [ -f $WORK/runner ] && (ldd $WORK/runner; $WORK/runner --help 2>&1 | head -60) >> $GITHUB_WORKSPACE/$OUT/build-host.txt
       - name: Test clips
         run: python3 tools/av-probe/make_media.py $WORK/media
+      - name: The app's own code at the app's llama.cpp, checked against Tencent's runner
+        if: inputs.check == '1'
+        continue-on-error: true
+        timeout-minutes: 120
+        run: |
+          TAG=$(grep -o 'LLAMA_CPP_TAG "[^"]*"' app/android/src/main/cpp/CMakeLists.txt | cut -d'"' -f2)
+          git clone -q --depth 1 --branch $TAG https://github.com/ggml-org/llama.cpp.git $WORK/llama-app
+          cmake -S tools/vlm-probe -B $WORK/build-probe -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_SRC=$WORK/llama-app > /dev/null
+          cmake --build $WORK/build-probe --target embed-probe -j 4 > $OUT/build-app-probe.txt 2>&1 || { tail -40 $OUT/build-app-probe.txt; exit 1; }
+          grep -iE "error|warning" $OUT/build-app-probe.txt | head -40 > $OUT/build-app-probe-warnings.txt || true
+          rm $OUT/build-app-probe.txt
+          python3 tools/av-probe/av_check.py $WORK/build-probe/embed-probe $WORK/runner $WORK/m $WORK/media/clips.json $OUT/av-check.json
       - name: Measure on this computer
+        if: inputs.check != '1'
         continue-on-error: true
         timeout-minutes: 270
         run: ONLY="${{ inputs.only }}" python3 tools/av-probe/measure.py $WORK/runner $WORK/m $WORK/media $OUT ${{ inputs.label || 'host' }}
