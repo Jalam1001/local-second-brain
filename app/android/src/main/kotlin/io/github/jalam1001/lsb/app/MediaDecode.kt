@@ -80,14 +80,21 @@ object AndroidMediaDecode {
     }
 
     /** The frames [pick] chooses from the frame count and rate; null when the video cannot be read. */
+    /** Frames a second assumed for a video whose container gives no frame count (MKV and WebM; frames are then read by time). */
+    private const val NOMINAL_FPS = 30.0
+
     fun frames(location: String, pick: (total: Long, fps: Double) -> LongArray): Frames? {
         val r = MediaMetadataRetriever()
         try {
             r.setDataSource(location)
-            val total = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toLongOrNull() ?: return null
             val ms = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: return null
-            if (total < 2 || ms <= 0) return null
-            val fps = total * 1000.0 / ms
+            if (ms <= 0) return null
+            // MP4 and MOV give the frame count; MKV and WebM do not (verify run 51950544947: both failed), so
+            // their frames are picked as if at a nominal frame rate and read at those times. WeMM takes a frame
+            // a second, so the frames chosen are the same seconds either way.
+            val counted = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toLongOrNull()?.takeIf { it >= 2 }
+            val fps = if (counted != null) counted * 1000.0 / ms else NOMINAL_FPS
+            val total = counted ?: maxOf(2L, Math.round(ms * fps / 1000.0))
             val rotation = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
             val idx = pick(total, fps)
             if (idx.isEmpty()) return null
@@ -96,7 +103,10 @@ object AndroidMediaDecode {
             val params = MediaMetadataRetriever.BitmapParams().apply { preferredConfig = Bitmap.Config.ARGB_8888 }
             for ((k, i) in idx.withIndex()) {
                 if (k > 0 && i == idx[k - 1]) { rgb += rgb.last(); continue }
-                var b = r.getFrameAtIndex(i.toInt(), params) ?: return null
+                val byIndex = if (counted != null) runCatching { r.getFrameAtIndex(i.toInt(), params) }.getOrNull() else null
+                val timeUs = minOf((i * 1_000_000.0 / fps).toLong(), (ms - 1) * 1000)
+                var b = byIndex ?: r.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST, params) ?: return null
+                if (b.config != Bitmap.Config.ARGB_8888) b = b.copy(Bitmap.Config.ARGB_8888, false)
                 if (rotation != 0) b = Bitmap.createBitmap(b, 0, 0, b.width, b.height, Matrix().apply { postRotate(rotation.toFloat()) }, false)
                 if (k == 0) { w = b.width; h = b.height } else if (b.width != w || b.height != h) return null
                 val px = IntArray(w * h); b.getPixels(px, 0, w, 0, 0, w, h); b.recycle()

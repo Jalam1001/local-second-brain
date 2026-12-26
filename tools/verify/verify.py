@@ -1014,9 +1014,10 @@ def main():
         photo_ok = any(l.endswith(rose) for l in photos[:3]) and not any("LSBRoseTest" in l for l in photos)
         chip_ok = any(l.endswith(rose) for l in chip[:3]) and not any("LSBRoseTest" in l for l in chip)
         plain_ok = any("LSBRoseTest" in l for l in plain)
+        # Asked while the test folder is still there (run 51950544947 asked after removing it, so nothing could come back).
+        card_found = any("IMG_20240611_090000" in l for l in locs({"query": "birthday card", "categories": ["image"]})[:3])
         if rid is not None: api("DELETE", f"/roots/{rid}")
         metrics["pictures_by_look"] = {"page": page[:5], "photo_of_a_red_rose": photos[:5], "rose_pictures_filter": chip[:5], "rose_plain": plain[:5], "evidence": seen}
-        card_found = any("IMG_20240611_090000" in l for l in locs({"query": "birthday card", "categories": ["image"]})[:3])
         record("V40", "A request for pictures finds pictures that show the thing, not pages, cards or notes with its name (v0.4.0: also a card with a few words)",
                "the rose photo first; the photo of a page about a rose, a red birthday card saying 'Happy birthday Rose' and the note about roses left out; a plain question still finds them; the card is found as a birthday card",
                f"page found by its words={page_indexed}; 'photo of a red rose': rose photo in top 3 and no page, card or note={photo_ok}; 'rose' with Pictures: {chip_ok}; plain 'rose' finds the page or note={plain_ok}; card found as a birthday card={card_found}",

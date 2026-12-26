@@ -129,10 +129,10 @@ def wait(cond, seconds):
 # ----
 MEDIA = "/tmp/media"
 CLIPS = {"Music/AV/": ["speech_weather.wav", "speech_cake.wav", "speech_football.wav", "speech_doctor.wav", "tones.wav"],
-         "Movies/AV/": ["video_redball.mp4", "video_birthday.mp4", "video_10s.mp4"]}
+         "Movies/AV/": ["video_redball.mkv", "video_birthday.webm", "video_10s.mp4"]}   # MKV and WebM give no frame count (run 51950544947)
 QUERIES = {"weather forecast with rain and storms": "speech_weather.wav", "how to bake a chocolate cake": "speech_cake.wav",
            "a football match and a goal": "speech_football.wav", "a dentist appointment on Monday": "speech_doctor.wav",
-           "a red ball moving on green grass": "video_redball.mp4", "happy birthday": "video_birthday.mp4"}
+           "a red ball moving on green grass": "video_redball.mkv", "happy birthday": "video_birthday.webm"}
 result = {}
 
 for c in ("svc power stayon true", "settings put system screen_off_timeout 1800000", "input keyevent KEYCODE_WAKEUP", "wm dismiss-keyguard"):
@@ -188,6 +188,8 @@ for q, want in QUERIES.items():
     ranks[q] = {"want": want, "top": names[:3], "first": bool(names) and names[0] == want}
     say("search", q, names[:3])
 result["ranks"] = ranks
+pp = result.get("pass") or {}
+result["all_indexed"] = pp.get("failed") == 0 and (pp.get("indexed") or {}) == (pp.get("totals") or {})
 result["last_search"] = pictures_state().get("last_search")
 json.dump(result, open(os.path.join(out, "av_result.json"), "w"), indent=1)
 open(os.path.join(out, "log.txt"), "w").write("\n".join(log))
