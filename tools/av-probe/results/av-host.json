@@ -1,0 +1,129 @@
+{
+ "timing": {
+  "speech_weather": {
+   "rc": 127,
+   "seconds": 0.01,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_cake": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_football": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_doctor": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "tones": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_redball": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_birthday": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_10s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_30s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_60s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_120s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "speech_300s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_10s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_30s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_60s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_120s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  },
+  "video_300s": {
+   "rc": 127,
+   "seconds": 0.0,
+   "peak_mb": 1,
+   "dims": 0
+  }
+ },
+ "check": {
+  "weather forecast with rain and storms": {
+   "error": "no vector"
+  },
+  "how to bake a chocolate cake": {
+   "error": "no vector"
+  },
+  "a football match and a goal": {
+   "error": "no vector"
+  },
+  "a dentist appointment on Monday": {
+   "error": "no vector"
+  },
+  "musical tones, beeps": {
+   "error": "no vector"
+  },
+  "a red ball moving on green grass": {
+   "error": "no vector"
+  },
+  "happy birthday": {
+   "error": "no vector"
+  }
+ }
+}
