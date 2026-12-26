@@ -136,8 +136,9 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
             text = g.text; tps = g.stats.outputTokensPerSecond
             writer = g.modelId ?: lm.id; fallback = g.note
         }
-        val note = if (stop) "Stopped" else null
-        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, writer, tps, System.currentTimeMillis() - t0, note?.takeIf { text.isBlank() },
+        // Never an empty answer with no word on why (the tester's phone, Dec 26).
+        val note = if (stop) "Stopped" else "The model wrote no answer. Retry, or pick another model."
+        return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, writer, tps, System.currentTimeMillis() - t0, note.takeIf { LlmCatalog.withoutThinking(text).isBlank() },
             attachmentPath = attachment?.file?.absolutePath, fallbackNote = fallback)
             .also { messages = messages + it }
     }

@@ -269,13 +269,20 @@ class CloudLanguageModel(
     /** About three characters a token: more tokens than most tokenizers count, so a prompt sized with it fits. */
     override fun countTokens(text: String): Int = (text.length + 2) / 3
     override fun generate(system: String, user: String, maxTokens: Int, onText: ((String) -> Boolean)?): Generation {
-        val r = client.chat(model.id, system, user, maxTokens, onText)
+        // Thinking models count their thinking against max_tokens: with the phone's 512 they could spend it all thinking
+        // and write no answer (the tester's phone, Dec 26: an empty Chat answer at 129 tokens/s). They get room to think.
+        val r = client.chat(model.id, system, user, maxTokens + THINKING_TOKENS, onText)
+        // An answer that is only thinking is no answer: the phone model writes it instead, and the note says why.
+        if (io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(r.text).isBlank())
+            throw CloudException("empty", if (r.stoppedByLimit) "the model wrote only its thinking and ran out of room before the answer" else "the model wrote only its thinking, no answer")
         val outTokens = if (r.outputTokens > 0) r.outputTokens else countTokens(r.text)
         val gen = (r.millis - r.firstTextMillis).coerceAtLeast(1)
         return Generation(r.text, GenerationStats(if (r.promptTokens > 0) r.promptTokens else countTokens(system + user), outTokens, r.firstTextMillis, gen), r.stoppedByLimit)
     }
 
     companion object {
+        /** Room given to a cloud model's thinking on top of the answer's own length. */
+        const val THINKING_TOKENS = 3072
         fun isCloud(id: String?) = id?.startsWith("cloud:") == true
         /** "NVIDIA · deepseek-v3.2" for "cloud:nvidia:deepseek-ai/deepseek-v3.2". */
         fun label(id: String): String {

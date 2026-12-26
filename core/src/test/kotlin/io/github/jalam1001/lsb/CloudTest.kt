@@ -154,4 +154,46 @@ class CloudTest {
             assertEquals("Plain 4.", CloudLanguageModel(CloudProviders.NVIDIA, CloudModel("m", "m", null, true), CloudClient(base, { key })).generate("", "q", 8).text)
         } finally { s.stop(0) }
     }
+
+    /**
+     * A thinking model, as on the tester's phone (Dec 26, Chat: an empty answer shown with "129.4 tokens/s, 4 s"): its
+     * thinking comes as reasoning and counts against max_tokens. With 512 tokens it spends them all thinking and writes
+     * no answer; with room to think it writes one. [never] makes it think only, whatever the room.
+     */
+    private fun thinker(never: Boolean = false, inContent: Boolean = false): Pair<HttpServer, String> {
+        val s = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        s.createContext("/v1/chat/completions") { ex ->
+            val req = org.json.JSONObject(ex.requestBody.readBytes().toString(Charsets.UTF_8))
+            val max = req.optInt("max_tokens")
+            val thinking = 1500
+            val think = if (inContent) "data: {\"choices\":[{\"delta\":{\"content\":\"<think>Let me work this out\"}}]}\n\n"
+                else "data: {\"choices\":[{\"delta\":{\"content\":null,\"reasoning\":\"Let me work this out\"}}]}\n\n"
+            val body = if (never || max <= thinking)
+                think + "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":40,\"completion_tokens\":$max}}\n\ndata: [DONE]\n\n"
+            else think + "data: {\"choices\":[{\"delta\":{\"content\":\"Agent swarms split a task among many agents.\"}}]}\n\n" +
+                "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":40,\"completion_tokens\":${thinking + 9}}}\n\ndata: [DONE]\n\n"
+            ex.responseHeaders.add("Content-Type", "text/event-stream")
+            val b = body.toByteArray(); ex.sendResponseHeaders(200, b.size.toLong()); ex.responseBody.use { it.write(b) }
+        }
+        s.start()
+        return s to "http://127.0.0.1:${s.address.port}/v1"
+    }
+
+    @Test fun aThinkingModelHasRoomToAnswerAndNeverLeavesAnEmptyAnswer() {
+        val cloudOf = { base: String -> CloudLanguageModel(CloudProviders.NVIDIA, CloudModel("t", "t", null, true), CloudClient(base, { key })) }
+        // Chat asks for 512 tokens: the cloud model is given room to think as well, so it writes its answer.
+        val (s1, b1) = thinker()
+        try { assertEquals("Agent swarms split a task among many agents.", cloudOf(b1).generate("", "Tell me about agent swarms", 512).text) } finally { s1.stop(0) }
+        // A model that only thinks: no empty answer; the phone writes it and says why.
+        for (inContent in listOf(false, true)) {
+            val (s2, b2) = thinker(never = true, inContent = inContent)
+            try {
+                val e = assertFailsWith<CloudException> { cloudOf(b2).generate("", "q", 512) }
+                assertEquals("empty", e.kind)
+                val g = CloudOrLocalModel(cloudOf(b2), { localModel() }, { true }).generate("", "q", 512)
+                assertEquals("Local 4.", g.text)
+                assertTrue(g.note!!.startsWith("NVIDIA could not answer (the model wrote only its thinking"), g.note)
+            } finally { s2.stop(0) }
+        }
+    }
 }

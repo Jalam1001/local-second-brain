@@ -1839,6 +1839,14 @@ def main():
                 req = json.loads(body); seen["prompts"].append(req)
                 text = "Mock cloud answer: the greenhouse heater repair is in your files [1]." if "Source" in body or "[1]" in body else "Mock cloud answer: four."
                 self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.end_headers()
+                # A model that thinks first, its thinking counted against max_tokens (the tester's phone, Dec 26: empty
+                # Chat answers at about 129 tokens/s): 1,500 tokens of thinking, then the answer if there is room.
+                if "agents swarm" in body:
+                    self.wfile.write(("data: " + json.dumps({"choices": [{"delta": {"content": None, "reasoning": "Thinking. "}}]}) + "\n\n").encode())
+                    if int(req.get("max_tokens") or 0) <= 1500:
+                        self.wfile.write(("data: " + json.dumps({"choices": [{"delta": {}, "finish_reason": "length"}], "usage": {"completion_tokens": req.get("max_tokens")}}) + "\n\n").encode())
+                        self.wfile.write(b"data: [DONE]\n\n"); self.wfile.flush(); return
+                    text = "Mock cloud answer: an agent swarm splits one task among many agents."
                 for piece in text.split(" "):
                     self.wfile.write(("data: " + json.dumps({"choices": [{"delta": {"content": piece + " "}}]}) + "\n\n").encode()); self.wfile.flush(); time.sleep(0.05)
                 self.wfile.write(b"data: [DONE]\n\n"); self.wfile.flush()
@@ -1905,6 +1913,9 @@ def main():
             xml = wait_ui("chat_reply_0", 120); time.sleep(2); xml = ui_dump()
             out["chat_ui_badges"] = 'resource-id="chat_model_cloud"' in xml and 'resource-id="chat_cloud_0"' in xml
             ev.append(shot("53_chat_cloud"))
+            # A model that thinks before answering gets room to think, and its answer shows (Dec 26 phone test).
+            st, th = api("POST", "/chat", {"message": "Tell me about the chemi agents, the agents swarm.", "new": True}, timeout=300)
+            out["thinker_answers"] = st == 200 and "agent swarm" in th.get("reply", "") and th.get("cloud") is True
             # The cloud stops answering: the phone's answer model writes the answer, and says why.
             srv.shutdown(); srv.server_close(); adb("reverse", "--remove", f"tcp:{PORT}", check=False)
             st, fb = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 80}, timeout=1800)
@@ -1928,7 +1939,7 @@ def main():
             adb("reverse", "--remove", f"tcp:{PORT}", check=False)
         metrics["cloud"] = out
         keys = ["off_by_default", "test_address", "outside_address_refused", "key_hidden_while_typed", "key_saved_shown", "menu_free_only", "active",
-                "key_not_in_api", "chat_cloud", "ask_cloud", "ask_sent_passages", "auth_header_right", "chat_ui_badges", "fallback_local", "key_not_logged", "removed"]
+                "key_not_in_api", "chat_cloud", "ask_cloud", "ask_sent_passages", "auth_header_right", "chat_ui_badges", "thinker_answers", "fallback_local", "key_not_logged", "removed"]
         record("V53", "Cloud answer models (v0.3.3): the person pastes an API key in Setup, picks a free model from the provider's list, and Ask and Chat answers come from it, marked as cloud; "
                "when the cloud cannot answer the phone's model writes the answer and says why; the key is never shown, logged or given out by the API",
                "off by default; the key box hides the key; Saved shows no key; the drop-down lists the free model and hides the paid one; Chat and Ask answers marked cloud; "
