@@ -1,0 +1,241 @@
+{
+ "token_ids": {
+  "bos_token_id": 50257,
+  "decoder_start_token_id": 50258,
+  "eos_token_id": 50257,
+  "pad_token_id": 50257,
+  "audio_token_id": 248076,
+  "image_token_id": 248056,
+  "video_token_id": 248057,
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053,
+  "embedding_token_id": 248077
+ },
+ "text_wrap": "<|im_start|>user\n{}<|im_end|><embedding>",
+ "timing": {
+  "speech_weather": {
+   "rc": 0,
+   "process_seconds": 7.0,
+   "peak_mb": 2312,
+   "stopped": false,
+   "clip_seconds": 6.0,
+   "tokens": 168,
+   "load_seconds": 0.9
+  },
+  "speech_cake": {
+   "rc": 0,
+   "process_seconds": 7.0,
+   "peak_mb": 2311,
+   "stopped": false,
+   "clip_seconds": 6.0,
+   "tokens": 168,
+   "load_seconds": 0.9
+  },
+  "speech_football": {
+   "rc": 0,
+   "process_seconds": 7.0,
+   "peak_mb": 2312,
+   "stopped": false,
+   "clip_seconds": 5.9,
+   "tokens": 168,
+   "load_seconds": 0.9
+  },
+  "speech_doctor": {
+   "rc": 0,
+   "process_seconds": 7.1,
+   "peak_mb": 2312,
+   "stopped": false,
+   "clip_seconds": 6.0,
+   "tokens": 168,
+   "load_seconds": 0.9
+  },
+  "tones": {
+   "rc": 0,
+   "process_seconds": 7.1,
+   "peak_mb": 2312,
+   "stopped": false,
+   "clip_seconds": 6.0,
+   "tokens": 168,
+   "load_seconds": 0.9
+  },
+  "video_redball": {
+   "rc": 0,
+   "process_seconds": 20.7,
+   "peak_mb": 2372,
+   "stopped": false,
+   "clip_seconds": 19.6,
+   "tokens": 998,
+   "load_seconds": 1.0
+  },
+  "video_birthday": {
+   "rc": 0,
+   "process_seconds": 20.5,
+   "peak_mb": 2372,
+   "stopped": false,
+   "clip_seconds": 19.4,
+   "tokens": 998,
+   "load_seconds": 0.9
+  },
+  "video_60s": {
+   "rc": 1,
+   "process_seconds": 10.5,
+   "peak_mb": 2052,
+   "stopped": false
+  },
+  "video_300s": {
+   "rc": 1,
+   "process_seconds": 47.9,
+   "peak_mb": 2073,
+   "stopped": false
+  },
+  "frames_10s": {
+   "rc": 0,
+   "process_seconds": 25.6,
+   "peak_mb": 2379,
+   "stopped": false,
+   "clip_seconds": 24.6,
+   "tokens": 1246,
+   "load_seconds": 0.9
+  },
+  "frames_60s": {
+   "rc": 0,
+   "process_seconds": 42.7,
+   "peak_mb": 2400,
+   "stopped": false,
+   "clip_seconds": 41.6,
+   "tokens": 1997,
+   "load_seconds": 0.9
+  },
+  "frames_300s": {
+   "rc": 0,
+   "process_seconds": 53.7,
+   "peak_mb": 2401,
+   "stopped": false,
+   "clip_seconds": 52.7,
+   "tokens": 2003,
+   "load_seconds": 0.9
+  }
+ },
+ "check": {
+  "weather forecast with rain and storms": {
+   "want": "speech_weather",
+   "rank": 1,
+   "top": "speech_weather",
+   "scores": {
+    "speech_weather": 0.541,
+    "speech_doctor": 0.296,
+    "frames_60s": 0.281,
+    "frames_10s": 0.28,
+    "frames_300s": 0.28,
+    "speech_football": 0.266,
+    "video_redball": 0.247,
+    "video_birthday": 0.2,
+    "tones": 0.195,
+    "speech_cake": 0.173
+   }
+  },
+  "how to bake a chocolate cake": {
+   "want": "speech_cake",
+   "rank": 1,
+   "top": "speech_cake",
+   "scores": {
+    "speech_cake": 0.461,
+    "video_birthday": 0.313,
+    "frames_60s": 0.259,
+    "frames_300s": 0.252,
+    "video_redball": 0.251,
+    "frames_10s": 0.221,
+    "tones": 0.221,
+    "speech_weather": 0.186,
+    "speech_doctor": 0.164,
+    "speech_football": 0.152
+   }
+  },
+  "a football match and a goal": {
+   "want": "speech_football",
+   "rank": 1,
+   "top": "speech_football",
+   "scores": {
+    "speech_football": 0.46,
+    "video_redball": 0.343,
+    "frames_60s": 0.304,
+    "frames_300s": 0.301,
+    "frames_10s": 0.26,
+    "video_birthday": 0.242,
+    "speech_cake": 0.231,
+    "speech_doctor": 0.224,
+    "speech_weather": 0.223,
+    "tones": 0.203
+   }
+  },
+  "a dentist appointment on Monday": {
+   "want": "speech_doctor",
+   "rank": 1,
+   "top": "speech_doctor",
+   "scores": {
+    "speech_doctor": 0.341,
+    "tones": 0.308,
+    "video_redball": 0.291,
+    "video_birthday": 0.289,
+    "frames_300s": 0.253,
+    "frames_60s": 0.252,
+    "frames_10s": 0.234,
+    "speech_football": 0.223,
+    "speech_weather": 0.214,
+    "speech_cake": 0.185
+   }
+  },
+  "musical tones, beeps": {
+   "want": "tones",
+   "rank": 4,
+   "top": "frames_60s",
+   "scores": {
+    "frames_60s": 0.407,
+    "frames_300s": 0.402,
+    "frames_10s": 0.4,
+    "tones": 0.393,
+    "video_redball": 0.355,
+    "video_birthday": 0.334,
+    "speech_doctor": 0.289,
+    "speech_football": 0.289,
+    "speech_cake": 0.249,
+    "speech_weather": 0.247
+   }
+  },
+  "a red ball moving on green grass": {
+   "want": "video_redball",
+   "rank": 1,
+   "top": "video_redball",
+   "scores": {
+    "video_redball": 0.444,
+    "frames_60s": 0.335,
+    "frames_300s": 0.329,
+    "frames_10s": 0.299,
+    "speech_football": 0.258,
+    "tones": 0.238,
+    "video_birthday": 0.211,
+    "speech_doctor": 0.176,
+    "speech_weather": 0.168,
+    "speech_cake": 0.137
+   }
+  },
+  "happy birthday": {
+   "want": "video_birthday",
+   "rank": 1,
+   "top": "video_birthday",
+   "scores": {
+    "video_birthday": 0.55,
+    "speech_doctor": 0.294,
+    "video_redball": 0.286,
+    "frames_10s": 0.278,
+    "frames_60s": 0.277,
+    "frames_300s": 0.267,
+    "tones": 0.246,
+    "speech_football": 0.238,
+    "speech_weather": 0.222,
+    "speech_cake": 0.22
+   }
+  }
+ },
+ "query_process_seconds": 2.1
+}

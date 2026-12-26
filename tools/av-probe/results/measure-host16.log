@@ -1,0 +1,628 @@
+token ids {'bos_token_id': 50257, 'decoder_start_token_id': 50258, 'eos_token_id': 50257, 'pad_token_id': 50257, 'audio_token_id': 248076, 'image_token_id': 248056, 'video_token_id': 248057, 'vision_end_token_id': 248054, 'vision_start_token_id': 248053, 'embedding_token_id': 248077}
+=== speech_weather rc=0 wall=7.0s stamps={'warm': (0.8818013668060303, 6), 'speech_weather': (6.887251615524292, 168)}
+|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_end|><|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_speech_weather_1798266155571166242/req.json --output /tmp/av_speech_weather_1798266155571166242/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 23.50
+	System time (seconds): 0.90
+	Percent of CPU this job got: 347%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2367664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 431608
+	Voluntary context switches: 214
+	Involuntary context switches: 3484
+	Swaps: 0
+	File system inputs: 624
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== speech_cake rc=0 wall=7.0s stamps={'warm': (0.8795273303985596, 6), 'speech_cake': (6.879054069519043, 168)}
+udio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_end|><|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_speech_cake_1798266162611326480/req.json --output /tmp/av_speech_cake_1798266162611326480/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 23.65
+	System time (seconds): 0.84
+	Percent of CPU this job got: 348%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2367464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 432171
+	Voluntary context switches: 217
+	Involuntary context switches: 5255
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== speech_football rc=0 wall=7.0s stamps={'warm': (0.8859977722167969, 6), 'speech_football': (6.828975677490234, 168)}
+|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_end|><|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_speech_football_1798266169645392901/req.json --output /tmp/av_speech_football_1798266169645392901/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 23.60
+	System time (seconds): 0.84
+	Percent of CPU this job got: 350%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2367576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 432417
+	Voluntary context switches: 190
+	Involuntary context switches: 3595
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== speech_doctor rc=0 wall=7.1s stamps={'warm': (0.906362771987915, 6), 'speech_doctor': (6.942118883132935, 168)}
+_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_end|><|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_speech_doctor_1798266176627032933/req.json --output /tmp/av_speech_doctor_1798266176627032933/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 23.78
+	System time (seconds): 0.86
+	Percent of CPU this job got: 347%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2367740
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 433022
+	Voluntary context switches: 170
+	Involuntary context switches: 3565
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== tones rc=0 wall=7.1s stamps={'warm': (0.9342727661132812, 6), 'tones': (6.915471315383911, 168)}
+dio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_pad|><|audio_end|><|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_tones_1798266183722130910/req.json --output /tmp/av_tones_1798266183722130910/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 23.67
+	System time (seconds): 0.85
+	Percent of CPU this job got: 347%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2367588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 432689
+	Voluntary context switches: 300
+	Involuntary context switches: 3387
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 464
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== video_redball rc=0 wall=20.7s stamps={'warm': (0.9577591419219971, 6), 'video_redball': (20.508938550949097, 998)}
+ed as outputs -> overriding
+find_slot: non-consecutive token position 65 after 38 for sequence 0 with 8 new tokens
+find_slot: non-consecutive token position 65 after 38 for sequence 0 with 8 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1147 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 66 after 65 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 66 after 65 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3516 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 93 after 66 for sequence 0 with 8 new tokens
+find_slot: non-consecutive token position 93 after 66 for sequence 0 with 8 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1132 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 94 after 93 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 94 after 93 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3522 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 117 after 94 for sequence 0 with 4 new tokens
+find_slot: non-consecutive token position 117 after 94 for sequence 0 with 4 new tokens
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_video_redball_1798266190796414834/req.json --output /tmp/av_video_redball_1798266190796414834/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 76.64
+	System time (seconds): 0.80
+	Percent of CPU this job got: 374%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2428928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 383559
+	Voluntary context switches: 451
+	Involuntary context switches: 11776
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 12080
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== video_birthday rc=0 wall=20.5s stamps={'warm': (0.930974006652832, 6), 'video_birthday': (20.334080457687378, 998)}
+ as outputs -> overriding
+find_slot: non-consecutive token position 65 after 38 for sequence 0 with 8 new tokens
+find_slot: non-consecutive token position 65 after 38 for sequence 0 with 8 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1144 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 66 after 65 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 66 after 65 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3490 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 93 after 66 for sequence 0 with 8 new tokens
+find_slot: non-consecutive token position 93 after 66 for sequence 0 with 8 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1171 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 94 after 93 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 94 after 93 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3560 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 117 after 94 for sequence 0 with 4 new tokens
+find_slot: non-consecutive token position 117 after 94 for sequence 0 with 4 new tokens
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_video_birthday_1798266211465296748/req.json --output /tmp/av_video_birthday_1798266211465296748/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 76.50
+	System time (seconds): 0.79
+	Percent of CPU this job got: 376%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2429240
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 383930
+	Voluntary context switches: 456
+	Involuntary context switches: 12862
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 12080
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== video_60s rc=1 wall=10.5s stamps={'warm': (0.9107038974761963, 6)}
+]: n_dims = 1, name = v.patch_embd.bias, tensor_size=3072, offset=195536896, shape:[768, 1, 1, 1], type = f32
+clip_model_loader: tensor[151]: n_dims = 4, name = v.patch_embd.weight, tensor_size=1179648, offset=195539968, shape:[16, 16, 3, 768], type = f16
+clip_model_loader: tensor[152]: n_dims = 4, name = v.patch_embd.weight.1, tensor_size=1179648, offset=196719616, shape:[16, 16, 3, 768], type = f16
+clip_model_loader: tensor[153]: n_dims = 2, name = v.position_embd.weight, tensor_size=7077888, offset=197899264, shape:[768, 2304, 1, 1], type = f32
+clip_ctx: CLIP using CPU backend
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+load_hparams: projector:          qwen3vl_merger
+load_hparams: n_embd:             768
+load_hparams: n_head:             12
+load_hparams: n_ff:               3072
+load_hparams: n_layer:            12
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     1024
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   4096 (custom value)
+load_hparams: image_max_pixels:   8388608 (custom value)
+
+load_hparams: model size:         195.48 MiB
+load_hparams: metadata size:      0.05 MiB
+load_tensors: loaded 154 tensors from /home/runner/av/m/mmproj.gguf
+get_dummy_batch: warmup with image size = 1472 x 1472
+add_text: <|im_start|>user
+hello<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+Invalid AV video frame indices
+Command exited with non-zero status 1
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_video_60s_1798266231984541004/req.json --output /tmp/av_video_60s_1798266231984541004/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 29.23
+	System time (seconds): 0.76
+	Percent of CPU this job got: 286%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2102204
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 369173
+	Voluntary context switches: 3777
+	Involuntary context switches: 4292
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 328
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+
+=== video_300s rc=1 wall=47.9s stamps={'warm': (0.9123871326446533, 6)}
+dims = 1, name = v.patch_embd.bias, tensor_size=3072, offset=195536896, shape:[768, 1, 1, 1], type = f32
+clip_model_loader: tensor[151]: n_dims = 4, name = v.patch_embd.weight, tensor_size=1179648, offset=195539968, shape:[16, 16, 3, 768], type = f16
+clip_model_loader: tensor[152]: n_dims = 4, name = v.patch_embd.weight.1, tensor_size=1179648, offset=196719616, shape:[16, 16, 3, 768], type = f16
+clip_model_loader: tensor[153]: n_dims = 2, name = v.position_embd.weight, tensor_size=7077888, offset=197899264, shape:[768, 2304, 1, 1], type = f32
+clip_ctx: CLIP using CPU backend
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+load_hparams: projector:          qwen3vl_merger
+load_hparams: n_embd:             768
+load_hparams: n_head:             12
+load_hparams: n_ff:               3072
+load_hparams: n_layer:            12
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     1024
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   4096 (custom value)
+load_hparams: image_max_pixels:   8388608 (custom value)
+
+load_hparams: model size:         195.48 MiB
+load_hparams: metadata size:      0.05 MiB
+load_tensors: loaded 154 tensors from /home/runner/av/m/mmproj.gguf
+get_dummy_batch: warmup with image size = 1472 x 1472
+add_text: <|im_start|>user
+hello<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+Invalid AV video frame indices
+Command exited with non-zero status 1
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_video_300s_1798266242470825832/req.json --output /tmp/av_video_300s_1798266242470825832/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 143.06
+	System time (seconds): 0.95
+	Percent of CPU this job got: 300%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:47.92
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2123004
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 376922
+	Voluntary context switches: 19096
+	Involuntary context switches: 20052
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 336
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+
+=== frames_10s rc=0 wall=25.6s stamps={'warm': (0.891047477722168, 6), 'frames_10s': (25.475048303604126, 1246)}
+ as outputs -> overriding
+find_slot: non-consecutive token position 93 after 66 for sequence 0 with 8 new tokens
+find_slot: non-consecutive token position 93 after 66 for sequence 0 with 8 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1142 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 94 after 93 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 94 after 93 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3555 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 121 after 94 for sequence 0 with 8 new tokens
+find_slot: non-consecutive token position 121 after 94 for sequence 0 with 8 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1131 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 122 after 121 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 122 after 121 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3553 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 145 after 122 for sequence 0 with 4 new tokens
+find_slot: non-consecutive token position 145 after 122 for sequence 0 with 4 new tokens
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_frames_10s_1798266290399309365/req.json --output /tmp/av_frames_10s_1798266290399309365/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 95.90
+	System time (seconds): 0.82
+	Percent of CPU this job got: 377%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:25.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2436520
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 391272
+	Voluntary context switches: 646
+	Involuntary context switches: 14199
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 14984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== frames_60s rc=0 wall=42.7s stamps={'warm': (0.8974804878234863, 6), 'frames_60s': (42.5331654548645, 1997)}
+-> overriding
+find_slot: non-consecutive token position 183 after 155 for sequence 0 with 9 new tokens
+find_slot: non-consecutive token position 183 after 155 for sequence 0 with 9 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1143 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 184 after 183 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 184 after 183 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3613 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 212 after 184 for sequence 0 with 9 new tokens
+find_slot: non-consecutive token position 212 after 184 for sequence 0 with 9 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1137 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 213 after 212 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 213 after 212 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3626 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 236 after 213 for sequence 0 with 4 new tokens
+find_slot: non-consecutive token position 236 after 213 for sequence 0 with 4 new tokens
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_frames_60s_1798266316032207889/req.json --output /tmp/av_frames_60s_1798266316032207889/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 156.18
+	System time (seconds): 0.88
+	Percent of CPU this job got: 367%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:42.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2458060
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 396684
+	Voluntary context switches: 3780
+	Involuntary context switches: 23230
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 23720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== frames_300s rc=0 wall=53.7s stamps={'warm': (0.9225335121154785, 6), 'frames_300s': (53.57436156272888, 2003)}
+riding
+find_slot: non-consecutive token position 188 after 159 for sequence 0 with 10 new tokens
+find_slot: non-consecutive token position 188 after 159 for sequence 0 with 10 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1150 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 189 after 188 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 189 after 188 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3617 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 218 after 189 for sequence 0 with 10 new tokens
+find_slot: non-consecutive token position 218 after 189 for sequence 0 with 10 new tokens
+encoding image slice...
+clip_encode: copying image 1/2 to input buffer (nx=640, ny=384)
+clip_encode: copying image 2/2 to input buffer (nx=640, ny=384)
+clip_encode: output embedding shape [1024, 240, 1]
+image slice encoded in 1131 ms
+decoding image batch 1/1, n_tokens_batch = 240
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 219 after 218 for sequence 0 with 240 new tokens
+find_slot: non-consecutive token position 219 after 218 for sequence 0 with 240 new tokens
+image decoded (batch 1/1) in 3623 ms
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+find_slot: non-consecutive token position 242 after 219 for sequence 0 with 4 new tokens
+find_slot: non-consecutive token position 242 after 219 for sequence 0 with 4 new tokens
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_frames_300s_1798266358730003609/req.json --output /tmp/av_frames_300s_1798266358730003609/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 167.59
+	System time (seconds): 0.94
+	Percent of CPU this job got: 313%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:53.73
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2458964
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 397426
+	Voluntary context switches: 18237
+	Involuntary context switches: 23408
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 23720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== queries rc=0 wall=2.1s stamps={'q0': (0.9791042804718018, 11), 'q1': (1.1610913276672363, 11), 'q2': (1.3479266166687012, 11), 'q3': (1.5200815200805664, 10), 'q4': (1.702782154083252, 11), 'q5': (1.9028923511505127, 12), 'q6': (2.025174140930176, 7)}
+         768
+load_hparams: n_head:             12
+load_hparams: n_ff:               3072
+load_hparams: n_layer:            12
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     1024
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   4096 (custom value)
+load_hparams: image_max_pixels:   8388608 (custom value)
+
+load_hparams: model size:         195.48 MiB
+load_hparams: metadata size:      0.05 MiB
+load_tensors: loaded 154 tensors from /home/runner/av/m/mmproj.gguf
+get_dummy_batch: warmup with image size = 1472 x 1472
+add_text: <|im_start|>user
+weather forecast with rain and storms<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+add_text: <|im_start|>user
+how to bake a chocolate cake<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+add_text: <|im_start|>user
+a football match and a goal<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+add_text: <|im_start|>user
+a dentist appointment on Monday<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+add_text: <|im_start|>user
+musical tones, beeps<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+add_text: <|im_start|>user
+a red ball moving on green grass<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+add_text: <|im_start|>user
+happy birthday<|im_end|><embedding>
+init: embeddings required but some input tokens were not marked as outputs -> overriding
+~llama_context:        CPU compute buffer size is 504.5528 MiB, matches expectation of 504.5528 MiB
+	Command being timed: "/home/runner/av/runner --model /home/runner/av/m/language-Q4_K_M.gguf --mmproj /home/runner/av/m/mmproj.gguf --input /tmp/av_queries_1798266412474266088/req.json --output /tmp/av_queries_1798266412474266088/out.json --audio-gguf /home/runner/av/m/audio.gguf"
+	User time (seconds): 5.33
+	System time (seconds): 0.48
+	Percent of CPU this job got: 271%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1923472
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 236049
+	Voluntary context switches: 22
+	Involuntary context switches: 928
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
