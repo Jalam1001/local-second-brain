@@ -1,0 +1,70 @@
+name: av-probe
+# v0.4.0 check only (no app changes): what WeMM-Embedding-Omni 0.9B needs for audio and video,
+# how long and how much memory a clip takes, so a length limit can be proposed.
+on:
+  workflow_dispatch:
+    inputs:
+      emulator:
+        description: "also run on the Android emulator (1 = yes)"
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      WEMM: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/resolve/main
+      WORK: /home/runner/av
+      OUT: tools/av-probe/results
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/share/swift /opt/microsoft
+          df -h /; nproc
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libswscale-dev libavfilter-dev libavdevice-dev cmake ninja-build pkg-config time > /dev/null
+          mkdir -p $WORK/m $WORK/media $OUT
+      - name: WeMM source
+        run: |
+          git clone --depth 1 https://github.com/Tencent/WeMM-Embedding.git $WORK/src
+          cd $WORK/src && git log -1 --format='%H %ci' > $GITHUB_WORKSPACE/$OUT/wemm-src-commit.txt
+          find . -path ./.git -prune -o -type f -print | sort > $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt
+          wc -l $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt
+          mkdir -p $GITHUB_WORKSPACE/$OUT/src
+          # keep the build files and the media code to read (text only, small)
+          for f in $(grep -iE 'runtime/gguf/.*(CMakeLists|\.md$|audio|video|media|ffmpeg|frontend|request|native)' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt | head -60); do
+            s=$(stat -c%s "$f"); if [ "$s" -lt 200000 ]; then mkdir -p "$GITHUB_WORKSPACE/$OUT/src/$(dirname $f)"; cp "$f" "$GITHUB_WORKSPACE/$OUT/src/$f"; fi
+          done
+          du -sh $GITHUB_WORKSPACE/$OUT/src
+      - name: Model files
+        run: |
+          cd $WORK/m
+          for f in language-Q4_K_M.gguf mmproj.gguf audio.gguf frontend.safetensors; do
+            curl -sSfL --retry 4 -o $f "$WEMM/$f" || echo "missing $f"
+          done
+          ls -l | tee $GITHUB_WORKSPACE/$OUT/model-files.txt
+      - name: Build the native runner on this computer
+        continue-on-error: true
+        run: |
+          cd $WORK/src
+          D=$(dirname $(grep -l 'wemm-native-embed' $(grep 'CMakeLists.txt' $GITHUB_WORKSPACE/$OUT/wemm-src-tree.txt) | head -1))
+          echo "cmake dir: $D" | tee $GITHUB_WORKSPACE/$OUT/build-host.txt
+          (cmake -S $D -B build -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 && cmake --build build --target wemm-native-embed -j4 2>&1) | tail -80 >> $GITHUB_WORKSPACE/$OUT/build-host.txt
+          find build -name wemm-native-embed -type f | tee -a $GITHUB_WORKSPACE/$OUT/build-host.txt
+          B=$(find build -name wemm-native-embed -type f | head -1); [ -n "$B" ] && cp $B $WORK/runner
+          [ -f $WORK/runner ] && (ldd $WORK/runner; $WORK/runner --help 2>&1 | head -60) >> $GITHUB_WORKSPACE/$OUT/build-host.txt
+      - name: Test clips
+        run: python3 tools/av-probe/make_media.py $WORK/media
+      - name: Measure on this computer
+        continue-on-error: true
+        run: python3 tools/av-probe/measure.py $WORK/runner $WORK/m $WORK/media $OUT host
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+          git add $OUT; git commit -m "Audio and video probe results from run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push -q origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
