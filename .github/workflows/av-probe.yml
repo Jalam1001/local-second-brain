@@ -4,9 +4,12 @@ name: av-probe
 on:
   workflow_dispatch:
     inputs:
-      emulator:
-        description: "also run on the Android emulator (1 = yes)"
-        default: "0"
+      only:
+        description: "clips to measure, comma separated (empty = all)"
+        default: ""
+      label:
+        description: "results name"
+        default: "host"
 permissions:
   contents: write
 jobs:
@@ -69,7 +72,7 @@ jobs:
       - name: Measure on this computer
         continue-on-error: true
         timeout-minutes: 270
-        run: python3 tools/av-probe/measure.py $WORK/runner $WORK/m $WORK/media $OUT host
+        run: ONLY="${{ inputs.only }}" python3 tools/av-probe/measure.py $WORK/runner $WORK/m $WORK/media $OUT ${{ inputs.label || 'host' }}
       - name: Commit results
         if: always()
         run: |

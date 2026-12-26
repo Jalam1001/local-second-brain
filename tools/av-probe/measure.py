@@ -20,10 +20,10 @@ cfg.setdefault("audio_token_id", 248076); cfg.setdefault("video_token_id", 24805
 log.write(f"token ids {cfg}\n")
 LIMIT = int(os.environ.get("CASE_LIMIT", "1500"))
 TEXT = os.environ.get("TEXT_WRAP", "<|im_start|>user\n{}<|im_end|><embedding>")
-def case(name, kind, path=None, text=None):
+def case(name, kind, path=None, text=None, sound=True):
     if kind == "text": return {"name": name, "prompt": TEXT.format(text)}
     if kind == "audio": return {"name": name, "prompt": "<|im_start|>user<__audio__><|im_end|><embedding>", "audio": path}
-    return {"name": name, "prompt": "<|im_start|>user<|vision_start|><__media__><|vision_end|><|im_end|><embedding>", "video": path, "use_audio_in_video": True}
+    return {"name": name, "prompt": "<|im_start|>user<|vision_start|><__media__><|vision_end|><|im_end|><embedding>", "video": path, "use_audio_in_video": sound}
 def run(cases, tag):
     d = f"/tmp/av_{tag}_{time.time_ns()}"; os.makedirs(d)
     req = dict(cfg); req.update({"threads": 4, "context": 8192, "batch": 512, "mrl_dimensions": [1024], "cases": cases})
@@ -56,9 +56,16 @@ res = {"token_ids": cfg, "text_wrap": TEXT, "timing": {}, "check": {}}
 vecs = {}
 order = ["speech_weather", "speech_cake", "speech_football", "speech_doctor", "tones", "video_redball", "video_birthday",
          "speech_10s", "speech_30s", "speech_60s", "speech_120s", "speech_300s", "video_10s", "video_30s", "video_60s", "video_120s", "video_300s"]
+# Silent videos and picture-only runs: the clip's frames without its sound
+SILENT = {"video_redball", "video_birthday"}
+for s_ in (10, 30, 60, 120, 300): clips[f"frames_{s_}s"] = clips[f"video_{s_}s"]
+order += [f"frames_{s_}s" for s_ in (10, 30, 60, 120, 300)]
+ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]
+if ONLY: order = [n for n in order if n in ONLY]
 for name in order:
-    kind = "video" if name.startswith("video") else "audio"
-    rc, wall, peak, st, v = run([case("warm", "text", text="hello"), case(name, kind, clips[name])], name)
+    kind = "audio" if name.startswith(("speech", "tones")) else "video"
+    sound = not (name in SILENT or name.startswith("frames"))
+    rc, wall, peak, st, v = run([case("warm", "text", text="hello"), case(name, kind, clips[name], sound=sound)], name)
     r = {"rc": rc, "process_seconds": round(wall, 1), "peak_mb": peak, "stopped": wall >= LIMIT - 1}
     if "warm" in st and name in st:
         r["clip_seconds"] = round(st[name][0] - st["warm"][0], 1); r["tokens"] = st[name][1]; r["load_seconds"] = round(st["warm"][0], 1)
@@ -72,7 +79,7 @@ def cos(a, b):
     na = math.sqrt(sum(x*x for x in a)); nb = math.sqrt(sum(x*x for x in b))
     return sum(x*y for x, y in zip(a, b)) / (na * nb) if na and nb else 0
 rc, wall, peak, st, qv = run([case(f"q{i}", "text", text=q) for i, q in enumerate(queries)], "queries")
-pool = [k for k in queries.values() if k in vecs]
+pool = [k for k in vecs]
 for i, (q, want) in enumerate(queries.items()):
     v = qv.get(f"q{i}")
     if not v or want not in vecs: res["check"][q] = {"error": "no vector"}; continue
