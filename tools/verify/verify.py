@@ -2487,7 +2487,10 @@ def main():
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
             xml = seek("context_menu", 6); ev.append(shot("63_context_size"))
             field = re.search(r'resource-id="context_menu"', xml) is not None
-            out["default_shown"] = field and "4,096 tokens" in xml and re.search(r"Default · [\d.]+ (GB|MB) with this model · Fits this phone", xml) is not None \
+            # The fit is the Models page's own for this model on this device (run 52155316961: Qwen3.5 4B is too large for the 8 GB emulator).
+            fit = {"fits": "Fits this phone", "tight": "Fits, uses most free memory", "too_large": "Too large for this phone"}.get(((l0.get("context_memory") or {}).get("4096") or {}).get("fit"), "?")
+            out["fit_word"] = fit
+            out["default_shown"] = field and "4,096 tokens" in xml and re.search(r"Default · [\d.]+ (GB|MB) with this model · " + re.escape(fit), xml) is not None \
                 and 'resource-id="context_help"' in xml and "How much the model can read at once" in xml
             tap_id(xml, "context_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("63_context_list"))
             out["list"] = all(f'resource-id="context_item_{n}"' in xml for n in (4096, 8192, 16384, 24576, 32768, "own")) and "From 2,048 to 32,768 tokens" in xml
