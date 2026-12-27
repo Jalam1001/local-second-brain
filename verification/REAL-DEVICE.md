@@ -17,8 +17,9 @@ Cloud models was where it was in v0.3.3 (Models, the three dots, Cloud models).
 
 With the second test build (commit 7452044, 78,167,672 bytes, SHA-256 bb1ad381d8dc2875fba8658c308b04c1d41fede49a049c5a646e187461976268), on 2026-12-27:
 PASS, WeMM indexing and search of all three kinds, one example each. The tester's words: "All three image, audio, video index with webmm, one example each passed". Which searches were tried and how long indexing took are not recorded.
+PASS, the empty cloud answer fix: in Chat with Kimi K3, his agents swarm question now shows an answer. The tester's words: "Answer shows".
 
-NOT TESTED on hardware yet in v0.4.0: in the second build: the empty cloud answer fix with Kimi K3, the Folders tiles, the Pictures filter by printed words; switching back to CLIP and Remove, sqlite-vector storage, the rest of the regression steps.
+NOT TESTED on hardware yet in v0.4.0: in the second build: the Folders tiles, the Pictures filter by printed words; switching back to CLIP and Remove, sqlite-vector storage, the rest of the regression steps.
 
 ## v0.3.3
 
