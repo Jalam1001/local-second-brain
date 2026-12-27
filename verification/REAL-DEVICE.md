@@ -1,8 +1,8 @@
 # Real-device results
 
-## v0.4.0 (test build, in progress)
+## v0.4.0
 
-Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-26. Hardware results, not emulator results.
+Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-26 and 2026-12-27. Hardware results, not emulator results.
 
 With the test build of commit 45b612e (78,162,868 bytes, SHA-256 b6d7f94b542df517708c5a9ec9bdfd1fcc9c53205702232410d02e5a502c251f), installed over v0.3.3:
 PASS, the install and the WeMM download. The tester's words: "I am installed apk", "Downloading the webmm", then "I got webmm dpwnliad and working."
@@ -14,13 +14,14 @@ How he will use it, his words: "I will only use it for images that where it seem
 FAIL, cloud answers in Chat: with Kimi K3 in the cloud, longer questions ("Tell me about the chemi agents, the agents swarm.") gave an empty answer with "129.4 tokens/s, 4 s". Short ones (a joke, a story) worked. His local LFM3 2B answered fine. Cause: the 512-token answer length was spent on the model's thinking (the same in v0.3.3). Fixed in the next build and checked with a stand-in server only.
 Cloud models was where it was in v0.3.3 (Models, the three dots, Cloud models).
 
-
 With the second test build (commit 7452044, 78,167,672 bytes, SHA-256 bb1ad381d8dc2875fba8658c308b04c1d41fede49a049c5a646e187461976268), on 2026-12-27:
 PASS, WeMM indexing and search of all three kinds, one example each. The tester's words: "All three image, audio, video index with webmm, one example each passed". Which searches were tried and how long indexing took are not recorded.
 PASS, the empty cloud answer fix: in Chat with Kimi K3, his agents swarm question now shows an answer. The tester's words: "Answer shows".
 PASS, the Folders tiles: the Index card shows 21 files, 4 documents, 10 pictures, 4 audio and 3 videos, so the tiles add up (his screenshot at 13:05 UTC; his word: "Yes.").
 
-NOT TESTED on hardware yet in v0.4.0: in the second build: the Pictures filter by printed words; switching back to CLIP and Remove, sqlite-vector storage, the rest of the regression steps.
+NOT TESTED on hardware in v0.4.0: "on-device AI test" with the Pictures filter on the second build (fixed and checked on the emulator only, V40); switching back to CLIP and Remove; sqlite-vector storage; the rest of the regression steps; OnePlus 8 Pro, Galaxy Tab A9.
+
+The emulator report above (62 of 62) is from commit a3b8c1d. The second test build, commit 7452044, adds only the tile wording ("1 document" for one of a kind); the emulator check of the tester's findings passed on it (run 52034258636: tiles add up and read in the singular, the tree picture found with CLIP and WeMM), and the full suite was not run again on it.
 
 ## v0.3.3
 

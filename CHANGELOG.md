@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0 (2026-12-27)
+
+A choice of picture search model (the tester, Dec 26: "It's not a replacement, it's an option"; his OK on the drawings: "Yes, build it"). The Models page has a Picture search drop-down: CLIP, built in, stays the default; WeMM-Embedding-Omni 0.9B (Tencent, Apache 2.0) is optional and is downloaded (1.57 GB) only when you pick it, after the app says its size and asks. WeMM then indexes your pictures in the background, with Stop and Continue and the time left; until its index covers what is indexed, search keeps using CLIP. Both indexes are kept, so switching back to CLIP indexes nothing again, and Remove deletes WeMM and its index. On the emulator's 33 test pictures, the right picture came first 27 times with CLIP and 30 times with WeMM; WeMM indexes much more slowly (on the emulator about 81 s a picture, CLIP under 1 s).
+
+Audio and video inside WeMM (the tester, Dec 26: "Can we add audio video to but limit the size so the execution time is reasonable"; his limits: "Use these limits"). With WeMM picked, a sound file is searched by its first 60 seconds of sound, and a video by 16 pictures taken across the whole video plus its first 60 seconds of sound. Android's own decoders read the files (MP4, MKV, WebM, MP3, M4A, WAV, OGG and others); nothing is uploaded. On the emulator a video took about 4 minutes and a sound file about 1 minute. With CLIP, audio and video are found as before, by their tags and subtitle files.
+
+A choice of search storage. A Search storage drop-down: Standard, built in, stays the default; sqlite-vector (sqliteai, Apache 2.0) is optional, for large collections. On the emulator, searching 100,000 vectors took 163 ms with Standard (plus loading) and 56 ms with sqlite-vector (7 ms compressed); at 1,000,000, Standard ran out of memory and sqlite-vector took 534 ms (72 ms compressed).
+
+The rose fix (the tester, Dec 20 and Dec 26: "Add the rose fix"). A picture search no longer shows a picture only because a word printed on it names what you asked for, such as a page that says "rose" in a search for a rose. A picture is still found by a phrase printed on it, read in the same order (a screenshot that says "On-Device AI Test" for "on-device AI test").
+
+Fixed after the tester's first test of this version on his Galaxy S26 (Dec 26), each with a check that fails without the fix:
+- Empty answers in Chat from a cloud model that thinks before it answers (Kimi K3): its thinking used up the 512 tokens. Cloud answers now get room for 4,096 tokens, and an answer that is only thinking goes to the phone's model with a note.
+- The Folders tiles left out audio and video. Each kind of file has its tile, they add up to the file count, and one of a kind reads "1 document".
+- WeMM searches found nothing after pictures were indexed again: search now stays with CLIP until WeMM has caught up.
+- "on-device AI test" with the Pictures filter left out the picture with those words (the first rose fix); fixed as above.
+
+REST API: GET and POST /picture-search, POST /picture-search/stop, /continue, /cancel and /remove, and POST /search-storage (docs/api.md). New emulator checks V59 to V62.
+
 ## 0.3.3 (2026-12-25)
 
 Cloud answer models with your own API key (asked for by the tester on Dec 24, moved ahead of 0.4.0). Setup has a Cloud models (optional) card, folded to one line like the others. Pick NVIDIA (build.nvidia.com) or OpenRouter, create a key on the provider's site, paste it in the box (which hides what you type) and press Save key. The app then reads the provider's model list into a drop-down: OpenRouter's free models first, with the paid ones and their price behind All; NVIDIA's catalog models, free with a key. The NVIDIA card names a few free models to look for: Kimi K3.1 Pro, MiniMax M3.1 Flash, GLM 5.3 Flash, Qwen4 35B and Nemotron 3 Ultra (from NVIDIA's model list on Dec 24). Check key sends a two-word question to the chosen model.

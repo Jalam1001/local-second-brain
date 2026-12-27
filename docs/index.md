@@ -2,9 +2,9 @@
 
 Ask your Android phone or tablet about your own files in plain words. It tells you what you have and where it is, and a language model running on the phone writes a short answer that names the files it came from. It also chats, reads the text in pictures, translates and speaks. Your files are only read, never changed or uploaded, and everything runs on the phone.
 
-<p class="install"><a class="btn" href="https://github.com/Jalam1001/local-second-brain/releases/download/v0.3.3/local-second-brain-v0.3.3.apk">Install the Android app (v0.3.3, 76 MB)</a></p>
+<p class="install"><a class="btn" href="https://github.com/Jalam1001/local-second-brain/releases/download/v0.4.0/local-second-brain-v0.4.0.apk">Install the Android app (v0.4.0, 78 MB)</a></p>
 
-Open the button's link in your phone's browser, then open the downloaded file and allow installing from that browser if Android asks. Android 13 or newer, 64-bit. Its SHA-256 checksum, the verification report and the test files are on the [release page](https://github.com/Jalam1001/local-second-brain/releases/tag/v0.3.3), and every version is on the [releases list](https://github.com/Jalam1001/local-second-brain/releases). A newer version installs over the old one and keeps your index and models.
+Open the button's link in your phone's browser, then open the downloaded file and allow installing from that browser if Android asks. Android 13 or newer, 64-bit. Its SHA-256 checksum, the verification report and the test files are on the [release page](https://github.com/Jalam1001/local-second-brain/releases/tag/v0.4.0), and every version is on the [releases list](https://github.com/Jalam1001/local-second-brain/releases). A newer version installs over the old one and keeps your index and models.
 
 After installing: on the Folders tab allow All files access and add your folders; on the Setup tab tap Download models (about 180 MB, once). The [installation guide](installation.md) has the details.
 
@@ -34,10 +34,10 @@ Files are only read. The index stays in the app's private storage and is left ou
 
 ## How it is tested
 
-Every release passes unit tests and a full run on an Android emulator against a fixed set of test files, at a phone size and a tablet size, plus update checks from the previous release, and is then tested by hand on a phone (a OnePlus 8 Pro, and a Galaxy S26 since v0.3.3). v0.3.3 passed 58 of 58 emulator checks; see the [verification report](verification.md) and [benchmarks](benchmarks.md).
+Every release passes unit tests and a full run on an Android emulator against a fixed set of test files, at a phone size and a tablet size, plus update checks from the previous release, and is then tested by hand on a phone (a OnePlus 8 Pro, and a Galaxy S26 since v0.3.3). v0.4.0 passed 62 of 62 emulator checks; see the [verification report](verification.md) and [benchmarks](benchmarks.md).
 
 ## What is next
 
-v0.3.3, released Dec 25: optional cloud answer models with your own API key from NVIDIA (build.nvidia.com, free models) or OpenRouter, kept encrypted on the phone with Android Keystore; answers on the phone stay the default. Next, v0.4.0 brings one search model for text and pictures, and v0.6.0 network storage. See the [roadmap](roadmap.md).
+v0.4.0, released Dec 27: a choice of picture search model (CLIP built in, or WeMM-Embedding-Omni 0.9B as an optional download that also searches the sound of audio files and the pictures and sound of videos) and of search storage (Standard, or sqlite-vector for large collections). Next, v0.4.1 adds a Context size setting for the phone's models and a Longest answer setting for cloud models, then v0.6.0 network storage. See the [roadmap](roadmap.md).
 
 More: [user guide](user-guide.md), [architecture](architecture.md), [models](model-selection.md), [limitations](limitations.md), [requirements (PRD)](PRD.md), [source code](https://github.com/Jalam1001/local-second-brain).

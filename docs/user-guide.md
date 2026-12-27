@@ -66,9 +66,15 @@ On the Models page menu, open Cloud models. Pick NVIDIA (build.nvidia.com, free 
 
 Other apps on the phone, such as Termux, Tasker or your own scripts, can search and ask through a small web address that answers only on this phone. Turn it on in Setup, on the REST API card. The card shows the whole address, http://127.0.0.1:8080, with Copy and Open in browser. In a browser, type the http:// part too, or the browser tries https and shows nothing. The page lists every address in plain words, grouped, with curl examples to copy, for example: curl -s http://127.0.0.1:8080/status. Programs that ask for JSON get JSON. If you set an access token, programs send it as Authorization: Bearer and your token. Details are in api.md.
 
+## Picture search model and search storage (from 0.4.0)
+
+On the Models page, under Search models, the Picture search drop-down picks the model that searches pictures. CLIP is built in and is the default. WeMM-Embedding-Omni 0.9B is optional: pick it, read its size (1.57 GB) and tap Download. It then indexes your pictures, videos and sound files in the background; the row shows how many are done and the time left, with Stop and Continue. Until it has caught up, searches use CLIP. With WeMM, a sound file is searched by its first 60 seconds of sound, and a video by 16 pictures across it and its first 60 seconds of sound. Both indexes are kept: switch back to CLIP at any time and nothing is indexed again. The row's menu has Remove, which deletes WeMM and its index.
+
+The Search storage drop-down picks where vectors are searched: Standard, built in, or sqlite-vector, which is faster for very large collections.
+
 ## Search inside pictures, audio and video
 
-Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. Text inside pictures and scanned pages is read on the device (from 0.1.1). Speech is not recognised yet; see limitations.md.
+Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. Text inside pictures and scanned pages is read on the device (from 0.1.1). From 0.4.0, with WeMM picked as the picture search model, the sound of audio files and the pictures and sound of videos are searched too, as above. Speech is not written down as text; see limitations.md.
 
 ## Privacy
 

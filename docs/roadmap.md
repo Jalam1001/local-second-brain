@@ -17,12 +17,11 @@ v0.3.1, released Dec 22: OCR as a function in the chat (asked for by the tester 
 
 v0.3.2, released Dec 24: voice in and out (asked for by the tester on Dec 22). Three voices side by side (Supertonic 3, Kokoro, Pocket TTS) with Android's voice as the fallback, Whisper small to listen, all in one drop-down with Download, Try and Remove; the microphone and the speaker in Chat, Translate and Ask; Setup cards folded to one line (the tester on Dec 23: "The gui is cluttered").
 
-Next, v0.4.0, queued by the tester (Dec 19):
-- Tencent WeMM-Embedding-Omni (0.9B, GGUF published) as one search model for text, pictures and documents, later audio and video, in place of CLIP plus MiniLM. Before adopting it: check the model files' licence, the download size and the speed on a phone, and compare it in the Compare tab against the current models on the tester's own questions.
-- Rose search on the tester's phone (Dec 20): files that contain the word "rose" still came up on the picture-only build. Find out whether the question used a picture word or the Pictures filter, reproduce it on his files, and fix it.
-- sqlite-vector (sqliteai) for quantized vector search inside SQLite as the index grows. Before adopting it: check its licence (LICENSE.md) and measure search time and index size against the current search on the same files.
-
 v0.3.3, released Dec 25, moved ahead of v0.4.0 by the tester on Dec 24 ("that would be 0.3.3 before we move on to 4"): cloud answer models with the person's own API key, from NVIDIA's API catalog (build.nvidia.com, free models) and OpenRouter, both OpenAI-style APIs. The key is pasted in Setup and kept encrypted with Android Keystore; local models stay the default, a cloud answer is marked as one, and the phone writes the answer when the cloud cannot. This was planned as v0.5.0 on Dec 23. The release also has the rebuilt Models pages, Translate under a chat answer, the chat ideas under the message bar and a readable REST API page in a browser.
+
+v0.4.0, released Dec 27 (queued by the tester on Dec 19, scope set on Dec 26: "It's not a replacement, it's an option"): WeMM-Embedding-Omni 0.9B as an optional picture search model beside CLIP, with audio (the first 60 s of sound) and video (16 pictures and the first 60 s of sound) inside it; sqlite-vector as an optional search storage; the rose fix.
+
+Next, v0.4.1, agreed by the tester on Dec 27 ("build both"): a Context size setting for the models on the phone and a Longest answer setting for cloud models, as drawn on Dec 26.
 
 v0.5.0: open.
 
