@@ -213,7 +213,7 @@ for label in ("files", "documents", "pictures", "audio", "videos", "apps", "othe
 result["tiles"] = tiles
 parts = sum(v for k, v in tiles.items() if k != "files")
 result["tiles_add_up"] = bool(tiles) and tiles.get("files") == parts == (st or {}).get("files") and "audio" in tiles and "videos" in tiles
-words = {k: re.search(r'resource-id="stat_' + k + r'".*?text="\\d+".*?text="([^"]+)"', x, re.S) for k in tiles}
+words = {k: re.search(r'resource-id="stat_' + k + r'".*?text="\d+".*?text="([^"]+)"', x, re.S) for k in tiles}
 result["tile_words"] = {k: m.group(1) for k, m in words.items() if m}
 sing = {"files": "file", "documents": "document", "pictures": "picture", "videos": "video", "apps": "app"}
 result["tiles_singular"] = len(result["tile_words"]) == len(tiles) and all(w == (sing.get(k, k) if tiles[k] == 1 else k) for k, w in result["tile_words"].items())
