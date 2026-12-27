@@ -23,10 +23,11 @@ jobs:
           grep -o '<title>[^<]*</title>' page.html
           grep -q 'Fully multimodal,<br>on your phone.' page.html && echo "PASS headline"
           grep -q 'id="theme"' page.html && echo "PASS day and night switch"
+          grep -q "New in version ${TAG#v}." page.html && echo "PASS New in version ${TAG#v}"
           grep -q 'Please read before you install' page.html && echo "PASS install notice"
           grep -q 'adb install -r local-second-brain-'"$TAG"'.apk' page.html && echo "PASS adb command"
           apk="https://github.com/Jalam1001/local-second-brain/releases/download/$TAG/local-second-brain-$TAG.apk"
           n=$(grep -c "$apk" page.html); echo "Download links to $TAG APK: $n"; [ "$n" -ge 3 ]
-          for f in ask chat-translate models add-model api; do c=$(curl -s -o /dev/null -w '%{http_code}' "${url}img/$f.jpg"); echo "img/$f.jpg $c"; [ "$c" = 200 ]; done
+          for f in ask chat-translate models add-model api picture-search wemm-av search-storage; do c=$(curl -s -o /dev/null -w '%{http_code}' "${url}img/$f.jpg"); echo "img/$f.jpg $c"; [ "$c" = 200 ]; done
           curl -sSL -o app.apk "$apk"; curl -sSL "$apk.sha256" | awk '{print $1"  app.apk"}' | sha256sum -c
           echo "PASS the Download link serves the APK with the published checksum"
