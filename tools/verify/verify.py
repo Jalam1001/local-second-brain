@@ -2422,9 +2422,14 @@ def main():
         _, st = api("GET", "/stats")
         parts = sum(v for k, v in tiles.items() if k != "files")
         ok = tiles.get("files") == parts == st.get("files") and "audio" in tiles and "videos" in tiles
+        # One of a kind in the singular ("1 document"), more in the plural.
+        words = {k: re.search(r'resource-id="stat_' + k + r'".*?text="\d+".*?text="([^"]+)"', xml, re.S) for k in tiles}
+        words = {k: m.group(1) for k, m in words.items() if m}
+        sing = {"files": "file", "documents": "document", "pictures": "picture", "videos": "video", "apps": "app"}
+        ok = ok and all(w == (sing.get(k, k) if tiles[k] == 1 else k) for k, w in words.items()) and len(words) == len(tiles)
         record("V62", "Folders, In the index: a tile for each kind of file, adding up to the files (the tester's S26, Dec 26)",
-               "files, documents, pictures, audio and videos tiles (apps and other when there are some), adding up to the file count",
-               f"tiles {tiles}; files in the index {st.get('files')}", ok, ev)
+               "files, documents, pictures, audio and videos tiles (apps and other when there are some), adding up to the file count, 1 in the singular",
+               f"tiles {tiles}; words {words}; files in the index {st.get('files')}", ok, ev)
     check("V62", "In the index tiles add up", "a tile for each kind", v62)
 
     # ---------------------------------------------------------------- V60 search storage: Standard built in, sqlite-vector optional (v0.4.0)

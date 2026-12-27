@@ -833,8 +833,10 @@ private fun FoldersScreen() {
                 // missing). Apps and other files show only when there are some.
                 (listOf("files" to stats.files, "documents" to (stats.byCategory[Category.DOCUMENT] ?: 0), "pictures" to (stats.byCategory[Category.IMAGE] ?: 0),
                     "audio" to (stats.byCategory[Category.AUDIO] ?: 0), "videos" to (stats.byCategory[Category.VIDEO] ?: 0)) +
-                    listOf("apps" to (stats.byCategory[Category.APK] ?: 0), "other" to (stats.byCategory[Category.OTHER] ?: 0)).filter { it.second > 0 }).forEach { (label, n) ->
-                        Column(Modifier.widthIn(min = 88.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 14.dp, vertical = 10.dp).testTag("stat_$label")) {
+                    listOf("apps" to (stats.byCategory[Category.APK] ?: 0), "other" to (stats.byCategory[Category.OTHER] ?: 0)).filter { it.second > 0 }).forEach { (key, n) ->
+                    // One of a kind reads "1 document", not "1 documents".
+                    val label = if (n == 1) mapOf("files" to "file", "documents" to "document", "pictures" to "picture", "videos" to "video", "apps" to "app")[key] ?: key else key
+                        Column(Modifier.widthIn(min = 88.dp).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainer).padding(horizontal = 14.dp, vertical = 10.dp).testTag("stat_$key")) {
                             Text("$n", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, maxLines = 1)
                             Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
                         }
