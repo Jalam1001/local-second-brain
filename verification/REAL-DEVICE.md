@@ -1,6 +1,6 @@
 # Real-device results
 
-## v0.4.1 (test build, in progress)
+## v0.4.1
 
 Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-27. Hardware results, not emulator results.
 

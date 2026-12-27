@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.1 (not released yet)
+## 0.4.1 (2026-12-28)
 
 Context size for the model in use (the tester, Dec 26: "is there any way you could increase that number… Or better, if you give me a choice… I could assign my own number"; his OK on the drawings, Dec 27: "build both"). On the Models page, under Model in use, a Context size drop-down: 4,096 tokens (the default, as before), 8,192, 16,384, 24,576 or 32,768, or your own number from 2,048 to 32,768. Each size shows the memory it takes with the model in use and whether it fits the phone. The memory at 4,096 is the Models page's own figure; the extra for a larger size is what a larger cache took with the same model on a GitHub server (tools/ctx-probe, Dec 26). A size larger than the memory free right now is refused with a plain message, and the model stays at its size. The model loads again at the new size on its next answer; the translator stays at 4,096. A larger context lets Chat read a longer message, a longer document and more of the conversation; Ask gives the passages from your files the room the answer leaves (2,600 tokens at 4,096, as before).
 

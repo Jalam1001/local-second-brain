@@ -21,7 +21,7 @@ v0.3.3, released Dec 25, moved ahead of v0.4.0 by the tester on Dec 24 ("that wo
 
 v0.4.0, released Dec 27 (queued by the tester on Dec 19, scope set on Dec 26: "It's not a replacement, it's an option"): WeMM-Embedding-Omni 0.9B as an optional picture search model beside CLIP, with audio (the first 60 s of sound) and video (16 pictures and the first 60 s of sound) inside it; sqlite-vector as an optional search storage; the rose fix.
 
-Next, v0.4.1, agreed by the tester on Dec 27 ("build both"): a Context size setting for the models on the phone and a Longest answer setting for cloud models, as drawn on Dec 26.
+v0.4.1, released Dec 28 (agreed by the tester on Dec 27: "build both"): a Context size setting for the model on the phone and a Longest answer setting for cloud models, as drawn on Dec 26.
 
 v0.5.0: open.
 

@@ -72,6 +72,12 @@ On the Models page, under Search models, the Picture search drop-down picks the 
 
 The Search storage drop-down picks where vectors are searched: Standard, built in, or sqlite-vector, which is faster for very large collections.
 
+## Context size and Longest answer (from 0.4.1)
+
+On the Models page, under Model in use, Context size sets how many tokens the model on the phone reads at once: your question, the passages from your files or the conversation, and its answer. 4,096 is the default; 8,192, 16,384, 24,576 and 32,768 are in the list, and Your own number takes any size from 2,048 to 32,768. Each size shows the memory it takes with the model in use and whether it fits the phone. A larger size lets Chat read a longer message or document, but takes more memory and makes the model read longer before it answers. If a size needs more memory than is free right now, the app says so and keeps the size you had. The translator always reads 4,096.
+
+On the Cloud models page, under the model, Longest answer sets the most tokens a cloud model may write for one answer, its thinking included: 2,048, 4,096 (the default), 8,192 or 16,384, or your own number from 1,000 to 32,000. If a thinking model such as Kimi K3 stops short, pick a longer one.
+
 ## Search inside pictures, audio and video
 
 Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. Text inside pictures and scanned pages is read on the device (from 0.1.1). From 0.4.0, with WeMM picked as the picture search model, the sound of audio files and the pictures and sound of videos are searched too, as above. Speech is not written down as text; see limitations.md.
