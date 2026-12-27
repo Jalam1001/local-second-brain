@@ -44,6 +44,10 @@ def ui():
     for _ in range(5):
         sh("rm -f /sdcard/ui.xml"); sh("uiautomator dump /sdcard/ui.xml")
         x = adb("exec-out", "cat", "/sdcard/ui.xml")
+        # The emulator's own launcher can stop answering ("Quickstep isn't responding", run 52155319210): Wait closes it.
+        m = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x) if "isn't responding" in x else None
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); say("closed a system 'isn't responding' box"); time.sleep(2); continue
         if "<hierarchy" in x: return x
         time.sleep(2)
     return ""
