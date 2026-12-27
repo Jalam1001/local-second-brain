@@ -85,7 +85,15 @@ object Rag {
         val maxCharsPerPassage: Int = 700,
         val maxPromptTokens: Int = 2600,
         val maxAnswerTokens: Int = 320,
-    )
+    ) {
+        companion object {
+            /**
+             * The limits for a model that reads [contextTokens] at once (v0.4.1, Context size): the prompt gets what the
+             * answer and a margin leave, so at the default 4,096 it is 2,600 tokens as before, and a smaller context still fits.
+             */
+            fun forContext(contextTokens: Int) = Limits(maxPromptTokens = (contextTokens - 1496).coerceAtLeast(500))
+        }
+    }
 
     val SYSTEM = """
         You answer questions about the person's own files, using only the numbered sources given with the question. Each source is one file on their device.
@@ -216,7 +224,7 @@ object Rag {
         return t.startsWith(NOT_FOUND.lowercase().removeSuffix(".")) || (t.length < 160 && (t.contains("could not find") || t.contains("couldn't find") || t.contains("no information")))
     }
 
-    fun answer(model: LanguageModel, q: ParsedQuery, hits: List<Hit>, l: Limits = Limits(), onText: ((String) -> Boolean)? = null): RagAnswer {
+    fun answer(model: LanguageModel, q: ParsedQuery, hits: List<Hit>, l: Limits = Limits.forContext(model.contextTokens), onText: ((String) -> Boolean)? = null): RagAnswer {
         val p = prompt(q, hits, model::countTokens, l)
         val g = model.generate(p.system, p.user, l.maxAnswerTokens, onText)
         val (text, cited, invalid) = postProcess(g.text, p.sources)

@@ -94,7 +94,7 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         ApiServer.ApiResponse(200, JSONObject().put("reply", m.reply).put("model", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
             .put("tokens_per_s", m.tokensPerSecond).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL).put("turns", app.chat.messages.size)
             .put("kind", m.kind).put("about_read_text", att == null && app.chat.messages.dropLast(1).lastOrNull()?.kind == "text")
-            .put("cloud", m.cloud).put("fallback_note", m.fallbackNote ?: JSONObject.NULL))
+            .put("cloud", m.cloud).put("fallback_note", m.fallbackNote ?: JSONObject.NULL).put("prompt_tokens", m.promptTokens))
     }
     // Retry (v0.3.1): the last answer written again, or the text read again; it takes the old message's place.
     path == "/chat/retry" && method == "POST" -> {
@@ -184,6 +184,12 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
             app.cloud.providerId = it
         }
         body?.optString("model")?.takeIf { it.isNotBlank() }?.let { app.cloud.selectModel(app.cloud.provider, it) }
+        if (body?.has("answer_tokens") == true) {
+            val n = body.optInt("answer_tokens", -1)
+            if (n !in io.github.jalam1001.lsb.cloud.CloudLanguageModel.MIN_ANSWER_TOKENS..io.github.jalam1001.lsb.cloud.CloudLanguageModel.MAX_ANSWER_TOKENS)
+                throw ApiServer.ApiError(400, "bad_answer_tokens", "answer_tokens is from 1000 to 32000")
+            app.cloud.answerTokens = n
+        }
         if (body?.has("enabled") == true) {
             val on = body.getBoolean("enabled")
             if (on && (!app.cloud.hasKey(app.cloud.provider) || app.cloud.modelId(app.cloud.provider) == null))

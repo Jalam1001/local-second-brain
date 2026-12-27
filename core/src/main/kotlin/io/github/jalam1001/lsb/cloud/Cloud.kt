@@ -264,6 +264,8 @@ class CloudLanguageModel(
     val model: CloudModel,
     private val client: CloudClient,
     override val contextTokens: Int = 4096,
+    /** Longest answer (v0.4.1): the most tokens the model may write for one answer, its thinking included. */
+    val answerTokens: Int = ANSWER_TOKENS,
 ) : LanguageModel {
     override val id: String = "cloud:${provider.id}:${model.id}"
     /** About three characters a token: more tokens than most tokenizers count, so a prompt sized with it fits. */
@@ -271,7 +273,13 @@ class CloudLanguageModel(
     override fun generate(system: String, user: String, maxTokens: Int, onText: ((String) -> Boolean)?): Generation {
         // Thinking models count their thinking against max_tokens: with the phone's 512 they could spend it all thinking
         // and write no answer (the tester's phone, Dec 26: an empty Chat answer at 129 tokens/s). They get room to think.
-        val r = client.chat(model.id, system, user, maxOf(maxTokens, ANSWER_TOKENS), onText)
+        val r = try { client.chat(model.id, system, user, answerLimit(system, user, maxTokens), onText) }
+        catch (e: CloudException) {
+            // A model that allows fewer tokens than the Longest answer refuses the request before it writes anything:
+            // ask once more within the default, which every listed model took in the checks.
+            if (e.httpCode !in setOf(400, 422) || !mentionsTokenLimit(e.message) || answerLimit(system, user, maxTokens) <= ANSWER_TOKENS) throw e
+            client.chat(model.id, system, user, maxOf(maxTokens, ANSWER_TOKENS), onText)
+        }
         // An answer that is only thinking is no answer: the phone model writes it instead, and the note says why.
         if (io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(r.text).isBlank())
             throw CloudException("empty", if (r.stoppedByLimit) "the model wrote only its thinking and ran out of room before the answer" else "the model wrote only its thinking, no answer")
@@ -280,8 +288,19 @@ class CloudLanguageModel(
         return Generation(r.text, GenerationStats(if (r.promptTokens > 0) r.promptTokens else countTokens(system + user), outTokens, r.firstTextMillis, gen), r.stoppedByLimit)
     }
 
+    /** The max_tokens sent: the Longest answer (or more when the caller asks for more), within the model's own context when the list gives it. */
+    fun answerLimit(system: String, user: String, maxTokens: Int): Int {
+        val want = maxOf(maxTokens, answerTokens)
+        val ctx = model.contextTokens ?: return want
+        return want.coerceAtMost((ctx - countTokens(system + user) - 64).coerceAtLeast(maxTokens))
+    }
+
     companion object {
-        /** The longest cloud answer, thinking included: room for a thinking model (Kimi K3 on the tester's phone) to think and then answer. */
+        const val MIN_ANSWER_TOKENS = 1000
+        const val MAX_ANSWER_TOKENS = 32000
+        val ANSWER_CHOICES = listOf(2048, 4096, 8192, 16384)
+        fun mentionsTokenLimit(m: String?) = m != null && Regex("max[_ ]?(completion[_ ])?tokens|maximum (context|number of tokens)|too (many|large)", RegexOption.IGNORE_CASE).containsMatchIn(m)
+        /** The default longest cloud answer, thinking included: room for a thinking model (Kimi K3 on the tester's phone) to think and then answer. */
         const val ANSWER_TOKENS = 4096
         fun isCloud(id: String?) = id?.startsWith("cloud:") == true
         /** "NVIDIA · deepseek-v3.2" for "cloud:nvidia:deepseek-ai/deepseek-v3.2". */

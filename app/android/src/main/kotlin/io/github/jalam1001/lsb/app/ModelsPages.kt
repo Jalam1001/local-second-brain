@@ -379,6 +379,8 @@ private fun ModelsHome(app: LsbApp, tick: Int, loadState: MutableMap<String, Str
             }
         }
         loadState[selected]?.takeIf { it != "loading" && it != "ready" }?.let { Notice(it, error = true, modifier = Modifier.padding(top = 6.dp).testTag("llm_load_error_$selected")) }
+        // v0.4.1 (the tester's drawing of Dec 26, "build both" on Dec 27): context size of the model in use.
+        current?.let { ContextSizeField(app, it, phone.ramBytes) }
 
         // On this phone: every downloaded model, Hugging Face ones and the translators too.
         val total = onPhone.sumOf { it.bytes } + leftovers.sumOf { it.length() }
@@ -1112,3 +1114,84 @@ private fun WemmSheet(app: LsbApp, pictures: Int, videos: Int, sounds: Int, onDo
     }
 }
 
+
+
+// ---------------------------------------------------------------- v0.4.1: context size
+
+private fun tokensText(n: Int) = String.format(Locale.US, "%,d tokens", n)
+
+private fun fitShort(f: PhoneAdvisor.Fit) = when (f) {
+    PhoneAdvisor.Fit.FITS -> "Fits"
+    PhoneAdvisor.Fit.TIGHT -> "Tight"
+    PhoneAdvisor.Fit.TOO_LARGE -> "Too large"
+}
+
+/** Context size, as drawn: a drop-down under the model in use with the memory each size takes with this model. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ContextSizeField(app: LsbApp, m: LlmCatalog.LlmModel, ramBytes: Long) {
+    val cs = io.github.jalam1001.lsb.advice.ContextSize
+    var now by remember { mutableStateOf(app.llm.contextTokens) }
+    var open by remember { mutableStateOf(false) }
+    var own by remember { mutableStateOf(false) }
+    var tooLarge by remember { mutableStateOf<Int?>(null) }
+    fun sub(n: Int, long: Boolean): String {
+        val parts = listOfNotNull(if (n == cs.DEFAULT) "Default" else null, gb(cs.memoryNeed(m, n)) + if (long) " with this model" else "",
+            if (long) fitWord(cs.fit(m, n, ramBytes)) else fitShort(cs.fit(m, n, ramBytes)))
+        return parts.joinToString(" · ")
+    }
+    fun pick(n: Int) {
+        if (n == now) return
+        if (!cs.fitsNow(m, n, app.llm.freeBytes(), app.llm.heldBytes())) { tooLarge = n; return }
+        app.llm.contextTokens = n; now = app.llm.contextTokens
+    }
+    Spacer(Modifier.height(14.dp))
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+        TwoLineField("Context size", tokensText(now), sub(now, true), open, "context_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            (cs.CHOICES + listOf(now).filter { it !in cs.CHOICES }).sorted().forEach { n ->
+                DropdownMenuItem(text = {
+                    Column { Text(tokensText(n), style = MaterialTheme.typography.bodyLarge)
+                        Text(sub(n, false), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                }, trailingIcon = { if (n == now) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                    onClick = { open = false; pick(n) }, modifier = Modifier.testTag("context_item_$n"))
+            }
+            DropdownMenuItem(text = {
+                Column { Text("Your own number…", style = MaterialTheme.typography.bodyLarge)
+                    Text(String.format(Locale.US, "From %,d to %,d tokens", cs.MIN, cs.MAX), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }, onClick = { open = false; own = true }, modifier = Modifier.testTag("context_item_own"))
+        }
+    }
+    Help("How much the model can read at once: your question, the passages from your files and its answer. Larger sizes take more memory and the model reads longer before it answers.", "context_help")
+    if (own) {
+        var text by remember { mutableStateOf(now.toString()) }
+        val n = text.filter { it.isDigit() }.toIntOrNull()
+        val ok = n != null && n in cs.MIN..cs.MAX
+        AlertDialog(onDismissRequest = { own = false },
+            title = { Text("Context size") },
+            text = { Column {
+                Text("How many tokens the model reads at once. About 4 tokens make 3 words.", style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(value = text, onValueChange = { v -> text = v.filter { it.isDigit() }.take(5) }, label = { Text("Tokens") }, singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
+                    isError = !ok, modifier = Modifier.fillMaxWidth().testTag("context_own_field"))
+                Text(String.format(Locale.US, "From %,d to %,d.", cs.MIN, cs.MAX) + (if (ok) " ${sub(n!!, true)}." else ""), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp).testTag("context_own_help"))
+            } },
+            confirmButton = { TextButton(enabled = ok, onClick = { own = false; pick(n!!) }, modifier = Modifier.testTag("context_own_save")) { Text("Save") } },
+            dismissButton = { TextButton(onClick = { own = false }, modifier = Modifier.testTag("context_own_cancel")) { Text("Cancel") } },
+            modifier = Modifier.semantics { testTagsAsResourceId = true })
+    }
+    tooLarge?.let { n ->
+        AlertDialog(onDismissRequest = { tooLarge = null },
+            title = { Text("${tokensText(n)} won't fit now") },
+            text = { Column {
+                Text("${m.displayName} needs about ${gb(cs.memoryNeed(m, n))} at this size, and this phone has about ${gb(app.llm.freeBytes() + app.llm.heldBytes())} free right now. " +
+                    "The model stays at ${tokensText(now)}.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("context_too_large_text"))
+                Spacer(Modifier.height(10.dp))
+                Text("Pick a smaller size, or close other apps and try again.", style = MaterialTheme.typography.bodyMedium)
+            } },
+            confirmButton = { TextButton(onClick = { tooLarge = null }, modifier = Modifier.testTag("context_too_large_ok")) { Text("OK") } },
+            modifier = Modifier.semantics { testTagsAsResourceId = true })
+    }
+}

@@ -145,7 +145,8 @@ MODELS_AREAS = (("hf_", "hf"), ("tab_hf", "hf"), ("advice_", "add"), ("sug_", "a
                 ("tab_suggested", "add"), ("cloud_", "cloud"), ("llm_enabled", "menu"), ("llm_describe", "menu"), ("describe_status", "menu"),
                 ("menu_", "menu"), ("model_text", "search"), ("model_visual", "search"), ("model_ocr", "search"), ("llm_", "home"),
                 ("download_models", "home"), ("models_", "home"), ("search_", "home"), ("leftover_", "home"), ("add_model", "home"),
-                ("picture_", "home"), ("wemm_", "home"), ("storage_", "home"))
+                ("picture_", "home"), ("wemm_", "home"), ("storage_", "home"), ("context_", "home"), ("answer_length", "cloud"),
+                ("answer_item_", "cloud"), ("answer_own_", "cloud"))
 
 
 def models_area(rid):
@@ -1861,6 +1862,7 @@ def main():
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         adb("reverse", f"tcp:{PORT}", f"tcp:{PORT}")
         out, ev = {}, []
+        v64 = {}
         def text_of(xml, rid):
             m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
             return m.group(1) if m else None
@@ -1923,6 +1925,31 @@ def main():
             # A model that thinks before answering gets room to think, and its answer shows (Dec 26 phone test).
             st, th = api("POST", "/chat", {"message": "Tell me about the chemi agents, the agents swarm.", "new": True}, timeout=300)
             out["thinker_answers"] = st == 200 and "agent swarm" in th.get("reply", "") and th.get("cloud") is True
+            # v0.4.1, Longest answer (the tester's drawing of Dec 26): the default, the list, a choice sent as max_tokens, your own number.
+            try:
+                tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
+                xml = seek("answer_length_menu", 8); ev.append(shot("64_longest_answer"))
+                v64["default_shown"] = text_of(xml, "answer_length_chosen") == "4,096 tokens" and "About 3,000 words · Default" in xml and 'resource-id="answer_length_help"' in xml
+                _, c = api("GET", "/cloud"); v64["default_api"] = c.get("answer_tokens") == 4096
+                tap_id(xml, "answer_length_menu"); time.sleep(1.2); xml = seek("answer_item_own", 4); ev.append(shot("64_longest_answer_list"))
+                v64["list"] = all(f'resource-id="answer_item_{n}"' in xml for n in (2048, 4096, 8192, 16384, "own")) and "About 12,000 words · slower" in xml and "From 1,000 to 32,000 tokens" in xml
+                tap_id(xml, "answer_item_8192"); time.sleep(1.2)
+                _, c = api("GET", "/cloud"); v64["picked"] = c.get("answer_tokens") == 8192 and text_of(ui_dump(), "answer_length_chosen") == "8,192 tokens"
+                n0 = len(seen["prompts"])
+                st, r8 = api("POST", "/chat", {"message": "What is two plus two?", "new": True}, timeout=300)
+                v64["sent"] = st == 200 and r8.get("cloud") is True and len(seen["prompts"]) > n0 and seen["prompts"][-1].get("max_tokens") == 8192
+                v64["sent_max_tokens"] = seen["prompts"][-1].get("max_tokens") if len(seen["prompts"]) > n0 else None
+                xml = seek("answer_length_menu", 4); tap_id(xml, "answer_length_menu"); time.sleep(1.2)
+                tap_id(seek("answer_item_own", 4), "answer_item_own"); time.sleep(1.2)
+                ui_type("answer_own_field", "6000"); time.sleep(0.8); ev.append(shot("64_longest_answer_own"))
+                xml = ui_dump(); v64["own_dialog"] = "A model that allows fewer stops at its own limit." in xml and 'resource-id="answer_own_save"' in xml
+                if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""): sh("input keyevent 4", check=False); time.sleep(1)
+                tap_id(seek("answer_own_save", 3), "answer_own_save"); time.sleep(1.2)
+                _, c = api("GET", "/cloud"); v64["own_saved"] = c.get("answer_tokens") == 6000 and text_of(seek("answer_length_menu", 3), "answer_length_chosen") == "6,000 tokens"
+                st_bad, _ = api("POST", "/cloud/settings", {"answer_tokens": 500}); v64["out_of_range_refused"] = st_bad == 400
+                st_back, c = api("POST", "/cloud/settings", {"answer_tokens": 4096}); v64["back_to_default"] = st_back == 200 and c.get("answer_tokens") == 4096
+            except Exception as e:
+                v64["error"] = f"{type(e).__name__}: {e}"
             # The cloud stops answering: the phone's answer model writes the answer, and says why.
             srv.shutdown(); srv.server_close(); adb("reverse", "--remove", f"tcp:{PORT}", check=False)
             st, fb = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 80}, timeout=1800)
@@ -1954,6 +1981,12 @@ def main():
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; chat model {out.get('chat_model')}; fallback by {out.get('fallback_model')}: {out.get('fallback_note')!r}; "
                f"connection seen as online={out.get('offline_seen')} (device offline since V16); stand-in server on the runner, no real provider or key used",
                all(out.get(k) for k in keys), ev)
+        k64 = ["default_shown", "default_api", "list", "picked", "sent", "own_dialog", "own_saved", "out_of_range_refused", "back_to_default"]
+        metrics["longest_answer"] = v64
+        record("V64", "Longest answer for cloud models (v0.4.1, the tester's drawing of Dec 26)",
+               "4,096 tokens by default; 2,048, 4,096, 8,192, 16,384 and your own number in the list; the choice is sent as max_tokens; your own number from 1,000 to 32,000",
+               ", ".join(f"{k}={v64.get(k)}" for k in k64) + f"; max_tokens sent {v64.get('sent_max_tokens')}" + (f"; error {v64['error']}" if v64.get("error") else ""),
+               all(v64.get(k) for k in k64), [e for e in ev if "/64_" in e])
     check("V53", "Cloud answer models with the person's own key", "cloud answers marked, fallback, key kept hidden", v53)
 
     # ---------------------------------------------------------------- V54 the tester's Galaxy S26 findings (v0.3.3)
@@ -2431,6 +2464,71 @@ def main():
                "files, documents, pictures, audio and videos tiles (apps and other when there are some), adding up to the file count, 1 in the singular",
                f"tiles {tiles}; words {words}; files in the index {st.get('files')}", ok, ev)
     check("V62", "In the index tiles add up", "a tile for each kind", v62)
+
+    # ---------------------------------------------------------------- V63 Context size for the model in use (v0.4.1, the tester's drawing of Dec 26)
+    def v63():
+        """He asked for a bigger context than 4,096 ("pushed to like 24,000"), as a setting of his own. The size takes effect
+        when the model loads again; a size larger than the memory free right now is refused with a plain message."""
+        out, ev = {}, []
+        def text_of(xml, rid):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return m.group(1) if m else None
+        _, l0 = api("GET", "/llm")
+        out["model"] = l0.get("selected")
+        out["default_api"] = l0.get("context_tokens") == 4096 and l0.get("context_choices") == [4096, 8192, 16384, 24576, 32768]
+        try:
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            xml = seek("context_menu", 6); ev.append(shot("63_context_size"))
+            field = re.search(r'resource-id="context_menu"', xml) is not None
+            out["default_shown"] = field and "4,096 tokens" in xml and re.search(r"Default · [\d.]+ (GB|MB) with this model · Fits this phone", xml) is not None \
+                and 'resource-id="context_help"' in xml and "How much the model can read at once" in xml
+            tap_id(xml, "context_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("63_context_list"))
+            out["list"] = all(f'resource-id="context_item_{n}"' in xml for n in (4096, 8192, 16384, 24576, 32768, "own")) and "From 2,048 to 32,768 tokens" in xml
+            mem = [b["bytes"] for _, b in sorted((l0.get("context_memory") or {}).items(), key=lambda kv: int(kv[0]))]
+            out["memory_grows"] = len(mem) == 5 and all(b > a for a, b in zip(mem, mem[1:]))
+            tap_id(xml, "context_item_8192"); time.sleep(1.5)
+            _, l1 = api("GET", "/llm")
+            out["picked"] = l1.get("context_tokens") == 8192 and "8,192 tokens" in seek("context_menu", 3)
+            # A message longer than 4,096 tokens: the model reads it whole at 8,192 (at 4,096 it could not).
+            filler = " ".join(f"Line {i}: the greenhouse log notes the temperature and the humidity for this hour." for i in range(1, 300))
+            st, r = api("POST", "/chat", {"message": filler + " In one word, what does this log keep track of?", "new": True, "max_tokens": 40}, timeout=2400)
+            _, l2 = api("GET", "/llm")
+            out["loaded_at_8192"] = (l2.get("loaded") or {}).get("context_tokens") == 8192
+            out["long_message_read"] = st == 200 and len(r.get("reply", "")) > 0 and int(r.get("prompt_tokens") or 0) > 4096 \
+                if isinstance(r, dict) else False
+            out["long_reply"] = (r.get("reply") or "")[:80] if isinstance(r, dict) else str(r)[:80]
+            out["long_prompt_tokens"] = r.get("prompt_tokens") if isinstance(r, dict) else None
+            # Your own number.
+            xml = seek("context_menu", 3); tap_id(xml, "context_menu"); time.sleep(1.2)
+            tap_id(ui_dump(), "context_item_own"); time.sleep(1.2)
+            ui_type("context_own_field", "12000"); time.sleep(0.8); ev.append(shot("63_context_own"))
+            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""): sh("input keyevent 4", check=False); time.sleep(1)
+            tap_id(seek("context_own_save", 2), "context_own_save"); time.sleep(1.5)
+            _, l3 = api("GET", "/llm"); out["own_saved"] = l3.get("context_tokens") == 12000 and "12,000 tokens" in seek("context_menu", 3)
+            # Too large for the memory free now (the run says only 1 GB is free): the plain message, and the size stays.
+            api("POST", "/llm/settings", {"test_free_bytes": 1_000_000_000})
+            xml = seek("context_menu", 3); tap_id(xml, "context_menu"); time.sleep(1.2)
+            tap_id(ui_dump(), "context_item_32768"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("63_context_wont_fit"))
+            out["wont_fit_shown"] = "32,768 tokens won't fit now" in xml and "free right now" in (text_of(xml, "context_too_large_text") or "") \
+                and "The model stays at 12,000 tokens." in (text_of(xml, "context_too_large_text") or "") and "Pick a smaller size, or close other apps and try again." in xml
+            tap_id(xml, "context_too_large_ok"); time.sleep(1)
+            _, l4 = api("GET", "/llm"); out["stayed"] = l4.get("context_tokens") == 12000
+            st409, _ = api("POST", "/llm/settings", {"context_tokens": 32768}); out["api_refuses_too_large"] = st409 == 409
+            api("POST", "/llm/settings", {"test_free_bytes": 0})
+            st400, _ = api("POST", "/llm/settings", {"context_tokens": 100}); out["api_refuses_out_of_range"] = st400 == 400
+            st, l5 = api("POST", "/llm/settings", {"context_tokens": 4096}); out["back_to_default"] = st == 200 and l5.get("context_tokens") == 4096
+        finally:
+            api("POST", "/llm/settings", {"test_free_bytes": 0})
+            api("POST", "/llm/settings", {"context_tokens": 4096})
+        metrics["context_size"] = out
+        keys = ["default_api", "default_shown", "list", "memory_grows", "picked", "loaded_at_8192", "long_message_read", "own_saved", "wont_fit_shown", "stayed",
+                "api_refuses_too_large", "api_refuses_out_of_range", "back_to_default"]
+        record("V63", "Context size for the model in use (v0.4.1, the tester's drawing of Dec 26)",
+               "4,096 by default with its memory and fit; 4,096 to 32,768 and your own number in the list; at 8,192 the model loads again at 8,192 and reads a message over 4,096 tokens; "
+               "a size larger than the free memory is refused with the drawn message and the size stays",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; model {out.get('model')}; long message: {out.get('long_prompt_tokens')} prompt tokens, reply {out.get('long_reply')!r}",
+               all(out.get(k) for k in keys), ev)
+    check("V63", "Context size for the model in use", "works as drawn", v63)
 
     # ---------------------------------------------------------------- V60 search storage: Standard built in, sqlite-vector optional (v0.4.0)
     def v60():

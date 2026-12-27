@@ -127,6 +127,17 @@ class BrainService : Service() {
         path == "/llm/settings" && method == "POST" -> {
             if (body?.has("describe_pictures") == true) app.llm.describePictures = body.getBoolean("describe_pictures")
             if (body?.has("max_image_tokens") == true) app.llm.maxImageTokens = body.getInt("max_image_tokens")
+            if (body?.has("context_tokens") == true) {
+                val n = body.optInt("context_tokens", -1)
+                val cs = io.github.jalam1001.lsb.advice.ContextSize
+                if (n !in cs.MIN..cs.MAX) throw ApiServer.ApiError(400, "bad_context_tokens", "context_tokens is from ${cs.MIN} to ${cs.MAX}")
+                val m = io.github.jalam1001.lsb.rag.LlmCatalog.byId(app.llm.selectedId)?.takeIf { app.llm.isInstalled(it) && !it.translationOnly }
+                if (m != null && !cs.fitsNow(m, n, app.llm.freeBytes(), app.llm.heldBytes()))
+                    throw ApiServer.ApiError(409, "context_too_large", "${m.displayName} needs about ${String.format(java.util.Locale.US, "%.1f", cs.memoryNeed(m, n) / 1e9)} GB at $n tokens; about ${String.format(java.util.Locale.US, "%.1f", app.llm.freeBytes() / 1e9)} GB is free now")
+                app.llm.contextTokens = n
+            }
+            // For the verification run only: assume this much free memory (kept in memory, never saved); null or 0 goes back to the phone's.
+            if (body?.has("test_free_bytes") == true) app.llm.testFreeBytes = body.optLong("test_free_bytes", 0L).takeIf { it > 0 }
             ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.llm.describe()))
         }
         path == "/llm/unload" && method == "POST" -> { app.llm.unload(); ApiServer.ApiResponse(200, JSONObject().put("unloaded", true)) }

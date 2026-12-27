@@ -3,6 +3,7 @@ package io.github.jalam1001.lsb.app
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -127,6 +130,8 @@ fun CloudSection(app: LsbApp, tick: Int) {
             }, modifier = Modifier.testTag("cloud_key_remove")) { Text("Remove key") }
         }
         CloudModelMenu(app, p, models, chosen, busy, onPick = { id -> c.selectModel(p, id); chosen = id }, onRefresh = { refresh() })
+        // v0.4.1 (the tester's drawing of Dec 26, "build both" on Dec 27): the longest cloud answer.
+        LongestAnswerMenu(app)
         Text(p.freeNote, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     if (busy) Text("Asking ${p.name}…", style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("cloud_busy"))
@@ -178,5 +183,77 @@ private fun CloudModelMenu(app: LsbApp, p: CloudProviders.Provider, models: List
             }
             if (shown.size > 150) Text("${shown.size - 150} more: type a few letters of the name above.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(16.dp))
         }
+    }
+}
+
+
+/** "About 3,000 words" for 4,096 tokens: about 4 tokens make 3 words, rounded as drawn. */
+private fun wordsFor(tokens: Int): String {
+    val w = tokens * 3 / 4
+    val r = when { w >= 10000 -> (w + 500) / 1000 * 1000; w >= 1000 -> (w + 250) / 500 * 500; else -> (w + 50) / 100 * 100 }
+    return String.format(java.util.Locale.US, "About %,d words", r)
+}
+
+private fun answerTokensText(n: Int) = String.format(java.util.Locale.US, "%,d tokens", n)
+
+private fun answerSub(n: Int) = listOfNotNull(wordsFor(n), when (n) {
+    CloudLanguageModel.ANSWER_TOKENS -> "Default"; 2048 -> "faster"; 16384 -> "slower"; else -> null }).joinToString(" · ")
+
+/** Longest answer, as drawn: a drop-down that opens in place, with your own number in a small dialog. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+@Composable
+private fun LongestAnswerMenu(app: LsbApp) {
+    val c = app.cloud
+    var now by remember { mutableStateOf(c.answerTokens) }
+    var open by remember { mutableStateOf(false) }
+    var own by remember { mutableStateOf(false) }
+    OutlinedCard(onClick = { open = !open }, modifier = Modifier.fillMaxWidth().testTag("answer_length_menu")) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Longest answer", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text(answerTokensText(now), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("answer_length_chosen"))
+                Text(answerSub(now), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(if (open) "\u25B2" else "\u25BC", style = MaterialTheme.typography.titleMedium)
+        }
+    }
+    if (open) Card(Modifier.fillMaxWidth().testTag("answer_length_list"), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+        Column(Modifier.padding(vertical = 6.dp)) {
+            (CloudLanguageModel.ANSWER_CHOICES + listOf(now).filter { it !in CloudLanguageModel.ANSWER_CHOICES }).sorted().forEach { n ->
+                Row(Modifier.fillMaxWidth().clickable { c.answerTokens = n; now = c.answerTokens; open = false }.padding(horizontal = 16.dp, vertical = 8.dp).testTag("answer_item_$n"),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(answerTokensText(n), style = MaterialTheme.typography.bodyLarge, fontWeight = if (n == now) FontWeight.Bold else FontWeight.Normal)
+                        Text(answerSub(n), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (n == now) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary)
+                }
+            }
+            Column(Modifier.fillMaxWidth().clickable { open = false; own = true }.padding(horizontal = 16.dp, vertical = 8.dp).testTag("answer_item_own")) {
+                Text("Your own number…", style = MaterialTheme.typography.bodyLarge)
+                Text("From 1,000 to 32,000 tokens", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+    Text("Thinking models, like Kimi K3, use part of this to think before they write. If an answer stops short, pick a longer one.",
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("answer_length_help"))
+    if (own) {
+        var text by remember { mutableStateOf(now.toString()) }
+        val n = text.toIntOrNull()
+        val ok = n != null && n in CloudLanguageModel.MIN_ANSWER_TOKENS..CloudLanguageModel.MAX_ANSWER_TOKENS
+        androidx.compose.material3.AlertDialog(onDismissRequest = { own = false },
+            title = { Text("Longest answer") },
+            text = { Column {
+                Text("The most tokens the cloud model may write for one answer, its thinking included. About 4 tokens make 3 words.", style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(value = text, onValueChange = { v -> text = v.filter { it.isDigit() }.take(5) }, label = { Text("Tokens") }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), isError = !ok,
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("answer_own_field"))
+                Text("From 1,000 to 32,000. A model that allows fewer stops at its own limit.", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+            } },
+            confirmButton = { androidx.compose.material3.TextButton(enabled = ok, onClick = { c.answerTokens = n!!; now = c.answerTokens; own = false },
+                modifier = Modifier.testTag("answer_own_save")) { Text("Save") } },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { own = false }, modifier = Modifier.testTag("answer_own_cancel")) { Text("Cancel") } },
+            modifier = Modifier.semantics { testTagsAsResourceId = true })
     }
 }

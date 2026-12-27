@@ -56,7 +56,27 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
         get() = prefs.getInt("max_image_tokens", 256)
         set(v) { prefs.edit().putInt("max_image_tokens", v.coerceIn(64, 1024)).apply(); unload() }
 
-    val deviceRamBytes: Long = runCatching {
+    /**
+     * Context size of the answer model (v0.4.1, the tester's drawing of Dec 26): how many tokens it reads at once.
+     * The translator keeps the default. Changing it loads the model again at the new size on its next use.
+     */
+    var contextTokens: Int
+        get() = io.github.jalam1001.lsb.advice.ContextSize.clamp(prefs.getInt("context_tokens", io.github.jalam1001.lsb.advice.ContextSize.DEFAULT))
+        set(v) { val n = io.github.jalam1001.lsb.advice.ContextSize.clamp(v); if (n != contextTokens) { prefs.edit().putInt("context_tokens", n).apply(); unload() } }
+
+    /** For the verification run only: free memory to assume instead of the phone's, kept in memory (never saved). */
+    @Volatile var testFreeBytes: Long? = null
+
+    /** Memory free right now for a model, as Android reports it. */
+    fun freeBytes(): Long = testFreeBytes ?: runCatching {
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+        android.app.ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.availMem
+    }.getOrDefault(0L)
+
+    /** Memory the loaded model gives back when it is loaded again at another size. */
+    fun heldBytes(): Long = loaded?.let { l -> LlmCatalog.byId(l.id)?.let { io.github.jalam1001.lsb.advice.ContextSize.memoryNeed(it, l.contextTokens) } } ?: 0L
+
+        val deviceRamBytes: Long = runCatching {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
         android.app.ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }.totalMem
     }.getOrDefault(0L)
@@ -197,9 +217,11 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
     /** Loads [m] (one model is kept in memory at a time); null when it is not installed or does not load. */
     @Synchronized fun loadModel(m: LlmCatalog.LlmModel): LlamaModel? {
         if (!isInstalled(m)) return null
-        loaded?.let { if (it.id == m.id) return it; it.close(); loaded = null }
+        val want = if (m.translationOnly) io.github.jalam1001.lsb.advice.ContextSize.DEFAULT else contextTokens
+        loaded?.let { if (it.id == m.id && it.contextTokens == want) return it; it.close(); loaded = null }
         return try {
-            LlamaModel.load(fileOf(m), m.id, noThink = m.noThink).also { loaded = it; lastLoadError = null }
+            LlamaModel.load(fileOf(m), m.id, contextTokens = if (m.translationOnly) io.github.jalam1001.lsb.advice.ContextSize.DEFAULT else contextTokens,
+                noThink = m.noThink).also { loaded = it; lastLoadError = null }
         } catch (e: Throwable) {
             lastLoadError = e.message ?: e.toString(); null
         }
@@ -384,6 +406,12 @@ class LlmManager(private val context: Context, private val cache: ModelCache) {
         "describe_pictures" to describePictures,
         "describe_status" to describeStatus(),
         "max_image_tokens" to maxImageTokens,
+        "context_tokens" to contextTokens,
+        "context_choices" to io.github.jalam1001.lsb.advice.ContextSize.CHOICES,
+        "context_memory" to LlmCatalog.byId(selectedId)?.takeIf { !it.translationOnly }?.let { m ->
+            io.github.jalam1001.lsb.advice.ContextSize.CHOICES.associate { n -> n.toString() to mapOf("bytes" to io.github.jalam1001.lsb.advice.ContextSize.memoryNeed(m, n),
+                "fit" to io.github.jalam1001.lsb.advice.ContextSize.fit(m, n, deviceRamBytes).name.lowercase()) } },
+        "free_bytes" to freeBytes(),
         "device_ram_bytes" to deviceRamBytes,
         "recommended" to recommended.id,
         "runtime" to "llama.cpp b13468 (CPU)",

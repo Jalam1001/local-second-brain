@@ -94,7 +94,11 @@ class CloudManager(private val context: Context, private val local: () -> Langua
         set(v) { require(CloudProviders.byId(v) != null); prefs.edit().putString("provider", v).apply() }
     val provider get() = CloudProviders.byId(providerId)!!
 
-    fun modelId(p: CloudProviders.Provider): String? = prefs.getString("model_${p.id}", null)
+    /** Longest answer (v0.4.1): the most tokens a cloud answer may use, its thinking included. */
+    var answerTokens: Int
+        get() = prefs.getInt("answer_tokens", CloudLanguageModel.ANSWER_TOKENS).coerceIn(CloudLanguageModel.MIN_ANSWER_TOKENS, CloudLanguageModel.MAX_ANSWER_TOKENS)
+        set(v) { prefs.edit().putInt("answer_tokens", v.coerceIn(CloudLanguageModel.MIN_ANSWER_TOKENS, CloudLanguageModel.MAX_ANSWER_TOKENS)).apply() }
+        fun modelId(p: CloudProviders.Provider): String? = prefs.getString("model_${p.id}", null)
     fun selectModel(p: CloudProviders.Provider, id: String) { prefs.edit().putString("model_${p.id}", id).apply() }
 
     /**
@@ -165,7 +169,7 @@ class CloudManager(private val context: Context, private val local: () -> Langua
         val p = provider
         val id = modelId(p)!!
         val m = models(p).firstOrNull { it.id == id } ?: CloudModel(id, id, null, p.id == CloudProviders.NVIDIA.id)
-        return CloudLanguageModel(p, m, client(p))
+        return CloudLanguageModel(p, m, client(p), answerTokens = answerTokens)
     }
 
     /** The cloud model with the phone model ([fallback]) behind it, or null when cloud answers are off. */
@@ -199,6 +203,8 @@ class CloudManager(private val context: Context, private val local: () -> Langua
         "online" to online(),
         "last_error" to lastError,
         "last_used_ms" to lastUsedMillis.takeIf { it > 0 },
+        "answer_tokens" to answerTokens,
+        "answer_tokens_default" to CloudLanguageModel.ANSWER_TOKENS,
         "used_for" to listOf("ask", "chat"),
         "stays_on_phone" to listOf("pictures", "translation", "ocr", "voice", "indexing"),
         "providers" to CloudProviders.all.map { p ->

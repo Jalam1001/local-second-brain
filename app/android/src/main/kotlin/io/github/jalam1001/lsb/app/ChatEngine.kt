@@ -30,7 +30,9 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
                        /** "answer" from the model, or "text" read from the attachment (OCR or its text layer), not written by a model. */
                        val kind: String = "answer", val attachmentPath: String? = null,
                        /** Why the phone wrote an answer meant for the cloud model (no internet, the key refused, the free limit). */
-                       val fallbackNote: String? = null) {
+                       val fallbackNote: String? = null,
+                       /** Tokens the model read for this answer (v0.4.1, to show what the context size holds); 0 when not known. */
+                       val promptTokens: Int = 0) {
         /** Written by a cloud model on the provider's servers (v0.3.3). */
         val cloud get() = io.github.jalam1001.lsb.cloud.CloudLanguageModel.isCloud(model)
     }
@@ -113,6 +115,7 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         var tps = 0.0
         var writer = lm.id
         var fallback: String? = null
+        var promptTokens = 0
         if (picture) {
             val vl = localLm!!
             val img = AndroidImagePlatform.decode(attachment!!.file.absolutePath, 448) ?: throw IllegalArgumentException("${attachment.name} could not be opened as a picture")
@@ -121,6 +124,7 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
             val p = Chat.prompt(question, history, null, vl::countTokens, vl.contextTokens - 400, maxTokens, picture = true)
             text = vl.ask(small, p.system, p.user, maxTokens) { so -> if (!stop) onText?.invoke(so); !stop } ?: ""
             val s = vl.lastStats(); if (s[3] > 0) tps = s[1] * 1e6 / s[3]
+            promptTokens = (s[0] + s[5]).toInt()
         } else {
             val doc = attachment?.let { read(it) } ?: readBefore?.let { m ->
                 val words = m.reply.split(Regex("\\s+")).filter { it.isNotEmpty() }
@@ -134,12 +138,13 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
                         attachmentPath = attachment?.file?.absolutePath).also { messages = messages + it }
                 }
             text = g.text; tps = g.stats.outputTokensPerSecond
+            promptTokens = g.stats.promptTokens
             writer = g.modelId ?: lm.id; fallback = g.note
         }
         // Never an empty answer with no word on why (the tester's phone, Dec 26).
         val note = if (stop) "Stopped" else "The model wrote no answer. Retry, or pick another model."
         return Message(question, LlmCatalog.withoutThinking(text), attachment?.name, writer, tps, System.currentTimeMillis() - t0, note.takeIf { LlmCatalog.withoutThinking(text).isBlank() },
-            attachmentPath = attachment?.file?.absolutePath, fallbackNote = fallback)
+            attachmentPath = attachment?.file?.absolutePath, fallbackNote = fallback, promptTokens = promptTokens)
             .also { messages = messages + it }
     }
 
