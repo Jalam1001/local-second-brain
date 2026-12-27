@@ -1,5 +1,14 @@
 # Real-device results
 
+## v0.4.1 (test build, in progress)
+
+Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-27. Hardware results, not emulator results.
+
+With the test build of commit c4c1c0c (78,235,120 bytes, SHA-256 065f3520af6f940e5c2c635b830728e2f9ea8b64a599dbf348ab238ecbc896d0), installed over v0.4.0:
+PASS, Context size: changed in the drop-down, and Chat still answers. The tester's words: "Yes I got ctx to change. Chat still works". Which size and model he used is not recorded.
+
+NOT TESTED on hardware yet in v0.4.1: Longest answer for cloud models, your own number, the won't-fit message.
+
 ## v0.4.0
 
 Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-26 and 2026-12-27. Hardware results, not emulator results.
