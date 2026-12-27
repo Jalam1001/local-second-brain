@@ -1186,7 +1186,7 @@ private fun ContextSizeField(app: LsbApp, m: LlmCatalog.LlmModel, ramBytes: Long
         AlertDialog(onDismissRequest = { tooLarge = null },
             title = { Text("${tokensText(n)} won't fit now") },
             text = { Column {
-                Text("${m.displayName} needs about ${gb(cs.memoryNeed(m, n))} at this size, and this phone has about ${gb(app.llm.freeBytes() + app.llm.heldBytes())} free right now. " +
+                Text("${shortName(m)} needs about ${gb(cs.memoryNeed(m, n))} at this size, and this phone has about ${gb(app.llm.freeBytes() + app.llm.heldBytes())} free right now. " +
                     "The model stays at ${tokensText(now)}.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("context_too_large_text"))
                 Spacer(Modifier.height(10.dp))
                 Text("Pick a smaller size, or close other apps and try again.", style = MaterialTheme.typography.bodyMedium)

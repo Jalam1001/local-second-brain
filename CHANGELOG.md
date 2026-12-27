@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 (not released yet)
+
+Context size for the model in use (the tester, Dec 26: "is there any way you could increase that number… Or better, if you give me a choice… I could assign my own number"; his OK on the drawings, Dec 27: "build both"). On the Models page, under Model in use, a Context size drop-down: 4,096 tokens (the default, as before), 8,192, 16,384, 24,576 or 32,768, or your own number from 2,048 to 32,768. Each size shows the memory it takes with the model in use and whether it fits the phone. The memory at 4,096 is the Models page's own figure; the extra for a larger size is what a larger cache took with the same model on a GitHub server (tools/ctx-probe, Dec 26). A size larger than the memory free right now is refused with a plain message, and the model stays at its size. The model loads again at the new size on its next answer; the translator stays at 4,096. A larger context lets Chat read a longer message, a longer document and more of the conversation; Ask gives the passages from your files the room the answer leaves (2,600 tokens at 4,096, as before).
+
+Longest answer for cloud models (the tester, Dec 26, on Kimi K3's short answers). On the Cloud models page, under the model, a Longest answer drop-down: 2,048 tokens, 4,096 (the default, as in 0.4.0), 8,192 or 16,384, or your own number from 1,000 to 32,000. It is the most tokens the model may write for one answer, its thinking included. A model whose list gives its context is asked for no more than fits in it, and a model that refuses the number is asked again within 4,096.
+
+REST API: POST /llm/settings {"context_tokens": 8192}; GET /llm gives context_tokens and the memory at each size. POST /cloud/settings {"answer_tokens": 8192}; GET /cloud gives answer_tokens. POST /chat gives prompt_tokens. New unit tests (SettingsV041Test) and emulator checks V63 and V64.
+
 ## 0.4.0 (2026-12-27)
 
 A choice of picture search model (the tester, Dec 26: "It's not a replacement, it's an option"; his OK on the drawings: "Yes, build it"). The Models page has a Picture search drop-down: CLIP, built in, stays the default; WeMM-Embedding-Omni 0.9B (Tencent, Apache 2.0) is optional and is downloaded (1.57 GB) only when you pick it, after the app says its size and asks. WeMM then indexes your pictures in the background, with Stop and Continue and the time left; until its index covers what is indexed, search keeps using CLIP. Both indexes are kept, so switching back to CLIP indexes nothing again, and Remove deletes WeMM and its index. On the emulator's 33 test pictures, the right picture came first 27 times with CLIP and 30 times with WeMM; WeMM indexes much more slowly (on the emulator about 81 s a picture, CLIP under 1 s).

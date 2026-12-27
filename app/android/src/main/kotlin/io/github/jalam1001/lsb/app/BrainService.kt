@@ -133,7 +133,7 @@ class BrainService : Service() {
                 if (n !in cs.MIN..cs.MAX) throw ApiServer.ApiError(400, "bad_context_tokens", "context_tokens is from ${cs.MIN} to ${cs.MAX}")
                 val m = io.github.jalam1001.lsb.rag.LlmCatalog.byId(app.llm.selectedId)?.takeIf { app.llm.isInstalled(it) && !it.translationOnly }
                 if (m != null && !cs.fitsNow(m, n, app.llm.freeBytes(), app.llm.heldBytes()))
-                    throw ApiServer.ApiError(409, "context_too_large", "${m.displayName} needs about ${String.format(java.util.Locale.US, "%.1f", cs.memoryNeed(m, n) / 1e9)} GB at $n tokens; about ${String.format(java.util.Locale.US, "%.1f", app.llm.freeBytes() / 1e9)} GB is free now")
+                    throw ApiServer.ApiError(409, "context_too_large", "${m.displayName.substringBefore(" (")} needs about ${String.format(java.util.Locale.US, "%.1f", cs.memoryNeed(m, n) / 1e9)} GB at $n tokens; about ${String.format(java.util.Locale.US, "%.1f", app.llm.freeBytes() / 1e9)} GB is free now")
                 app.llm.contextTokens = n
             }
             // For the verification run only: assume this much free memory (kept in memory, never saved); null or 0 goes back to the phone's.
