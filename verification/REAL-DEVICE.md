@@ -14,7 +14,11 @@ How he will use it, his words: "I will only use it for images that where it seem
 FAIL, cloud answers in Chat: with Kimi K3 in the cloud, longer questions ("Tell me about the chemi agents, the agents swarm.") gave an empty answer with "129.4 tokens/s, 4 s". Short ones (a joke, a story) worked. His local LFM3 2B answered fine. Cause: the 512-token answer length was spent on the model's thinking (the same in v0.3.3). Fixed in the next build and checked with a stand-in server only.
 Cloud models was where it was in v0.3.3 (Models, the three dots, Cloud models).
 
-NOT TESTED on hardware yet in v0.4.0: switching back to CLIP and Remove, sqlite-vector storage, the rest of the regression steps.
+
+With the second test build (commit 7452044, 78,167,672 bytes, SHA-256 bb1ad381d8dc2875fba8658c308b04c1d41fede49a049c5a646e187461976268), on 2026-12-27:
+PASS, WeMM indexing and search of all three kinds, one example each. The tester's words: "All three image, audio, video index with webmm, one example each passed". Which searches were tried and how long indexing took are not recorded.
+
+NOT TESTED on hardware yet in v0.4.0: in the second build: the empty cloud answer fix with Kimi K3, the Folders tiles, the Pictures filter by printed words; switching back to CLIP and Remove, sqlite-vector storage, the rest of the regression steps.
 
 ## v0.3.3
 
