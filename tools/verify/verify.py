@@ -990,9 +990,11 @@ def main():
         big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 96)
         dc.text((90, 150), "Happy birthday", fill="white", font=big); dc.text((300, 330), "Rose", fill="white", font=big)
         card.save(f"{d}/IMG_20240611_090000.jpg", quality=92)
+        # The tester's S26, Dec 26: a lone tree at sunset under the printed words "On-Device AI Test".
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_tree.py"), f"{d}/IMG_20241226_180000.png"], check=False)
         open(f"{d}/rose_notes.txt", "w").write("Notes on pruning rose bushes in early spring, before the buds open.\n")
         sh("mkdir -p /sdcard/LSBRoseTest", check=False)
-        for n in ("IMG_20240610_120000.png", "IMG_20240611_090000.jpg", "rose_notes.txt"):
+        for n in ("IMG_20240610_120000.png", "IMG_20240611_090000.jpg", "rose_notes.txt", "IMG_20241226_180000.png"):
             adb("push", f"{d}/{n}", f"/sdcard/LSBRoseTest/{n}", check=False)
         st, r = api("POST", "/roots", {"path": "/storage/emulated/0/LSBRoseTest", "label": "Rose test"})
         rid = r.get("id")
@@ -1011,17 +1013,22 @@ def main():
         plain = locs({"query": "rose"})
         rose = "DCIM/Camera/IMG_20240307_101500.jpg"
         page_indexed = any("LSBRoseTest/IMG_20240610_120000.png" in l for l in page[:5])
-        photo_ok = any(l.endswith(rose) for l in photos[:3]) and not any("LSBRoseTest" in l for l in photos)
-        chip_ok = any(l.endswith(rose) for l in chip[:3]) and not any("LSBRoseTest" in l for l in chip)
+        # The page, the card and the note are what must stay out (the tree picture with printed words may show by its look).
+        wordy = ("IMG_20240610_120000", "IMG_20240611_090000", "rose_notes")
+        photo_ok = any(l.endswith(rose) for l in photos[:3]) and not any(w in l for l in photos for w in wordy)
+        chip_ok = any(l.endswith(rose) for l in chip[:3]) and not any(w in l for l in chip for w in wordy)
         plain_ok = any("LSBRoseTest" in l for l in plain)
         # Asked while the test folder is still there (run 51950544947 asked after removing it, so nothing could come back).
         card_found = any("IMG_20240611_090000" in l for l in locs({"query": "birthday card", "categories": ["image"]})[:3])
+        # Asked by the words printed on it, with the Pictures filter: found (the rose fix had left it out).
+        words_found = any("IMG_20241226_180000" in l for l in locs({"query": "on-device AI test", "categories": ["image"]})[:3])
         if rid is not None: api("DELETE", f"/roots/{rid}")
         metrics["pictures_by_look"] = {"page": page[:5], "photo_of_a_red_rose": photos[:5], "rose_pictures_filter": chip[:5], "rose_plain": plain[:5], "evidence": seen}
         record("V40", "A request for pictures finds pictures that show the thing, not pages, cards or notes with its name (v0.4.0: also a card with a few words)",
-               "the rose photo first; the photo of a page about a rose, a red birthday card saying 'Happy birthday Rose' and the note about roses left out; a plain question still finds them; the card is found as a birthday card",
-               f"page found by its words={page_indexed}; 'photo of a red rose': rose photo in top 3 and no page, card or note={photo_ok}; 'rose' with Pictures: {chip_ok}; plain 'rose' finds the page or note={plain_ok}; card found as a birthday card={card_found}",
-               st == 201 and page_indexed and photo_ok and chip_ok and plain_ok and card_found)
+               "the rose photo first; the photo of a page about a rose, a red birthday card saying 'Happy birthday Rose' and the note about roses left out; a plain question still finds them; the card is found as a birthday card; a picture is found by the words printed on it",
+               f"page found by its words={page_indexed}; 'photo of a red rose': rose photo in top 3 and no page, card or note={photo_ok}; 'rose' with Pictures: {chip_ok}; plain 'rose' finds the page or note={plain_ok}; card found as a birthday card={card_found}; "
+               f"the picture saying 'On-Device AI Test' found by those words with Pictures={words_found}",
+               st == 201 and page_indexed and photo_ok and chip_ok and plain_ok and card_found and words_found)
     check("V40", "Pictures by what they show", "rose only", v40)
 
     # ---------------------------------------------------------------- V39 folder mode (phone test of v0.2.0)
@@ -2401,6 +2408,24 @@ def main():
                f"{metrics.get('wemm_seconds_per_video')} s a video, {metrics.get('wemm_seconds_per_audio')} s a sound file on this emulator",
                bool(av) and all(av.get(k) for k in keys), [e for e in ("screenshots/59_sheet.png", "screenshots/59_done_note.png")])
     check("V61", "Audio and video inside WeMM", "works as drawn", v61)
+
+    # ---------------------------------------------------------------- V62 Folders, In the index: the tiles add up (the tester's S26, Dec 26)
+    def v62():
+        """His Folders page showed tiles for files, documents and pictures only, so with audio and video they did not add up."""
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        tap_id(wait_ui("tab_folders", 60), "tab_folders"); time.sleep(2)
+        xml = seek("stats_details", 8); ev = [shot("62_in_the_index")]
+        tiles = {}
+        for label in ("files", "documents", "pictures", "audio", "videos", "apps", "other"):
+            m = re.search(r'resource-id="stat_' + label + r'".*?text="(\d+)"', xml, re.S)
+            if m: tiles[label] = int(m.group(1))
+        _, st = api("GET", "/stats")
+        parts = sum(v for k, v in tiles.items() if k != "files")
+        ok = tiles.get("files") == parts == st.get("files") and "audio" in tiles and "videos" in tiles
+        record("V62", "Folders, In the index: a tile for each kind of file, adding up to the files (the tester's S26, Dec 26)",
+               "files, documents, pictures, audio and videos tiles (apps and other when there are some), adding up to the file count",
+               f"tiles {tiles}; files in the index {st.get('files')}", ok, ev)
+    check("V62", "In the index tiles add up", "a tile for each kind", v62)
 
     # ---------------------------------------------------------------- V60 search storage: Standard built in, sqlite-vector optional (v0.4.0)
     def v60():

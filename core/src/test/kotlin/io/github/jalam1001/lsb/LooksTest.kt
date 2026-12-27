@@ -32,10 +32,12 @@ class LooksTest {
     private val ROSE = 0xffff0000.toInt(); private val PAGE = 0xfffe0000.toInt(); private val NOTES = 0xff00ff00.toInt(); private val SKY = 0xff0000ff.toInt()
     /** A greeting card with the name Rose written on it: a few words only, and red-ish, so the picture model is pulled to it (v0.4.0). */
     private val CARD = 0xfff01400.toInt()
+    /** A test picture with printed words: a lone tree at sunset under "On-Device AI Test" (the tester's S26, Dec 26). */
+    private val AITEST = 0xff0000fe.toInt()
 
     /** Pictures by name of what they show; the page about a rose is red-ish too, so it looks like the rose to the picture model. */
     private val platform = object : io.github.jalam1001.lsb.extraction.image.ImagePlatform {
-        private fun c(l: String) = when (File(l).readText().trim()) { "rose" -> ROSE; "page" -> PAGE; "notes" -> NOTES; "sky" -> SKY; "card" -> CARD; else -> null }
+        private fun c(l: String) = when (File(l).readText().trim()) { "rose" -> ROSE; "page" -> PAGE; "notes" -> NOTES; "sky" -> SKY; "card" -> CARD; "aitest" -> AITEST; else -> null }
         override fun metadata(location: String) = if (c(location) != null) mapOf("width" to "8", "height" to "8") else emptyMap()
         override fun decode(location: String, minShortSide: Int) = c(location)?.let { v -> Rgb(8, 8, IntArray(64) { v }) }
     }
@@ -44,6 +46,8 @@ class LooksTest {
             PAGE -> OcrResult(listOf(OcrLine("The Rose Garden, a short poem about a rose by the river", 0.97f, 0, 0, 10, 2)))
             NOTES -> OcrResult(listOf(OcrLine("Weekly notes for the spring market and the price list", 0.97f, 0, 0, 10, 2)))
             CARD -> OcrResult(listOf(OcrLine("Happy birthday Rose", 0.97f, 0, 0, 10, 2)))
+            AITEST -> OcrResult(listOf(OcrLine("On-Device AI Test", 0.97f, 0, 0, 10, 2), OcrLine("Image to Text (OCR) Text to Summary Image to Description", 0.97f, 0, 2, 10, 2),
+                OcrLine("Sample Image. This is a test for on-device AI.", 0.97f, 0, 4, 10, 2)))
             else -> OcrResult(emptyList())
         }
         override fun close() {}
@@ -57,6 +61,7 @@ class LooksTest {
             PAGE -> Description("A page of printed text titled The Rose Garden.", 10, 200, 10)
             NOTES -> Description("A printed page of notes with a small drawing of a rose.", 10, 200, 10)
             CARD -> Description(cardDescription, 10, 200, 10)
+            AITEST -> Description("A lone tree on a grassy hill at sunset, with mountains behind it.", 10, 200, 10)
             else -> Description("A clear blue sky over an empty field.", 10, 200, 10)
         }
     }
@@ -70,6 +75,7 @@ class LooksTest {
         File(dir, "rose_card.jpg").writeText("sky")     // named rose, shows the sky
         File(dir, "IMG_0004.jpg").writeText("card")     // a birthday card saying "Happy birthday Rose" (v0.4.0, the rose fix)
         File(dir, "pruning.txt").writeText("Notes on pruning rose bushes in early spring.")
+        File(dir, "IMG_0005.png").writeText("aitest")   // the tester's test picture with printed words
         store.addRoot(dir.absolutePath, "t")
         val te = HashTextEncoder(); val ve = ColourVisualEncoder()
         val indexer = Indexer(store, listOf(TextExtractor(null), ImageExtractor(platform) { reader }), { te }, { ve }, LocalAccess,
@@ -131,6 +137,20 @@ class LooksTest {
         assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))
         assertTrue("IMG_0004.jpg" in names("rose"), "a plain search still finds the card by its words")
         assertTrue("IMG_0004.jpg" in names("birthday card", setOf(Category.IMAGE)), "the card is found for what it is")
+    }
+
+    /**
+     * The tester's S26, Dec 26: "on-device AI test" with the Pictures filter found nothing, though his picture says
+     * "On-Device AI Test" (the rose fix left out pictures whose words name what was asked for). Asking for a picture by the
+     * words printed on it, in their order, is asking for that picture. One word still is not: "rose" leaves out the page.
+     */
+    @Test fun aPictureIsFoundByTheWordsPrintedOnIt() {
+        val b = brain()
+        fun names(text: String, cats: Set<Category>? = null) = b.search(text, cats).map { it.file.name }
+        assertEquals("IMG_0005.png", names("on-device AI test", setOf(Category.IMAGE)).firstOrNull())
+        assertEquals("IMG_0002.jpg", names("the rose garden", setOf(Category.IMAGE)).firstOrNull())
+        assertEquals(listOf("IMG_0001.jpg"), names("rose", setOf(Category.IMAGE)))
+        assertEquals(listOf("IMG_0001.jpg"), names("photos of a red rose"))
     }
 
     @Test fun parser() {

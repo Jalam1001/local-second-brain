@@ -155,6 +155,13 @@ object Keywords {
 
     fun queryTerms(text: String): List<String> = tokens(text).filter { it !in stop }.map { stem(it) }.distinct()
 
+    /** Whether [terms] (two or more, from [queryTerms]) are read one after another in [text], as a quoted phrase is. */
+    fun hasPhrase(text: String, terms: List<String>): Boolean {
+        if (terms.size < 2) return false
+        val words = tokens(text).filter { it !in stop }.map { stem(it) }
+        return (0..words.size - terms.size).any { i -> terms.indices.all { j -> words[i + j].startsWith(terms[j]) } }
+    }
+
     /** A light suffix-stripping stem so "networks" matches "network" as a prefix. */
     fun stem(t: String): String = when {
         t.length > 5 && t.endsWith("ies") -> t.dropLast(3)

@@ -221,8 +221,15 @@ class Retriever(
         // Pictures with the asked-for word read in them (v0.4.0, the rose fix: a birthday card saying "Rose" came up for
         // "photo of a rose"). Mostly text: left out. A few words: they match only by their look, and only when it beats
         // every picture without the word, since the picture model reads the word too and the description quotes it.
+        // Pictures whose own words are the request, read in the same order (the tester's S26, Dec 26: "on-device AI test"
+        // with the Pictures filter found nothing, though a picture of his says "On-Device AI Test"). Asking for a picture by
+        // the words printed on it is asking for that picture, so it is found by those words. One word is not enough:
+        // "rose" still leaves out a page or a card that says Rose.
+        val quoted = if (looks && terms.size >= 2) sc.text.keys.union(sc.keyword.keys).union(sc.visual.keys).filter { fid ->
+            store.file(fid)?.category == Category.IMAGE && Keywords.hasPhrase(pictureText(fid), terms)
+        }.toSet() else emptySet()
         val worded = if (looks) sc.visual.keys.union(sc.text.keys).mapNotNull { fid ->
-            if (store.file(fid)?.category != Category.IMAGE) return@mapNotNull null
+            if (store.file(fid)?.category != Category.IMAGE || fid in quoted) return@mapNotNull null
             val t = pictureText(fid)
             val read = Keywords.tokens(t)
             val inText = terms.filter { term -> read.any { it.startsWith(term) } }
@@ -258,7 +265,7 @@ class Retriever(
             val picText = if (looks && file.category == Category.IMAGE) pictureText(fid) else ""
             if (fid in named) continue
             if (fid in fewWords && (sc.visual[fid]?.second ?: -2f) <= bestVisual) continue
-            val textPicture = (picText.isNotEmpty() && mostlyText(picText)) || fid in fewWords
+            val textPicture = ((picText.isNotEmpty() && mostlyText(picText)) || fid in fewWords) && fid !in quoted
             val ev = ArrayList<Evidence>()
             var score = 0f
             sc.text[fid]?.takeUnless { textPicture }?.let { (cid, s) ->
