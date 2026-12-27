@@ -6,8 +6,9 @@ Tested by the tester on a Samsung Galaxy S26, by hand, on 2026-12-27. Hardware r
 
 With the test build of commit c4c1c0c (78,235,120 bytes, SHA-256 065f3520af6f940e5c2c635b830728e2f9ea8b64a599dbf348ab238ecbc896d0), installed over v0.4.0:
 PASS, Context size: changed in the drop-down, and Chat still answers. The tester's words: "Yes I got ctx to change. Chat still works". Which size and model he used is not recorded.
+PASS, Longest answer for cloud models: with Kimi K3, 8,192 picked and a long Chat answer asked for. His reply: "Yes, it works". The answer's length is not recorded.
 
-NOT TESTED on hardware yet in v0.4.1: Longest answer for cloud models, your own number, the won't-fit message.
+NOT TESTED on hardware yet in v0.4.1: your own number in either setting, the won't-fit message (checked on the emulator only, V63 and V64).
 
 ## v0.4.0
 
