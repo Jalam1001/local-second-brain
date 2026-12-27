@@ -1148,6 +1148,14 @@ def main():
         sh("input keyevent " + " ".join(["67"] * 120 + ["112"] * 120), check=False)
         sh("input text '" + "%s".join(text.replace("'", "").split()) + "'"); sh("input keyevent 111", check=False); time.sleep(0.5)
 
+    def dialog_type(rid, text):
+        """Types into a field of a dialog: Escape (as ui_type ends) would close the dialog (V63, V64 in run 52120499387),
+        so the keyboard is closed with Back only while it is up."""
+        tap_id(ui_dump(), rid); time.sleep(0.5)
+        sh("input keyevent " + " ".join(["67"] * 12 + ["112"] * 12), check=False)
+        sh("input text '" + text + "'"); time.sleep(0.8)
+        hide_keyboard()
+
     def v41():
         st, a = api("POST", "/chat", {"message": "In one sentence, what is a greenhouse used for?", "new": True, "max_tokens": 120}, timeout=1800)
         st2, b = api("POST", "/chat", {"message": "And why does it stay warm inside?", "max_tokens": 120}, timeout=1800)
@@ -1941,10 +1949,9 @@ def main():
                 v64["sent_max_tokens"] = seen["prompts"][-1].get("max_tokens") if len(seen["prompts"]) > n0 else None
                 xml = seek("answer_length_menu", 4); tap_id(xml, "answer_length_menu"); time.sleep(1.2)
                 tap_id(seek("answer_item_own", 4), "answer_item_own"); time.sleep(1.2)
-                ui_type("answer_own_field", "6000"); time.sleep(0.8); ev.append(shot("64_longest_answer_own"))
+                dialog_type("answer_own_field", "6000"); time.sleep(0.8); ev.append(shot("64_longest_answer_own"))
                 xml = ui_dump(); v64["own_dialog"] = "A model that allows fewer stops at its own limit." in xml and 'resource-id="answer_own_save"' in xml
-                if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""): sh("input keyevent 4", check=False); time.sleep(1)
-                tap_id(seek("answer_own_save", 3), "answer_own_save"); time.sleep(1.2)
+                tap_id(xml, "answer_own_save"); time.sleep(1.2)
                 _, c = api("GET", "/cloud"); v64["own_saved"] = c.get("answer_tokens") == 6000 and text_of(seek("answer_length_menu", 3), "answer_length_chosen") == "6,000 tokens"
                 st_bad, _ = api("POST", "/cloud/settings", {"answer_tokens": 500}); v64["out_of_range_refused"] = st_bad == 400
                 st_back, c = api("POST", "/cloud/settings", {"answer_tokens": 4096}); v64["back_to_default"] = st_back == 200 and c.get("answer_tokens") == 4096
@@ -2501,9 +2508,8 @@ def main():
             # Your own number.
             xml = seek("context_menu", 3); tap_id(xml, "context_menu"); time.sleep(1.2)
             tap_id(ui_dump(), "context_item_own"); time.sleep(1.2)
-            ui_type("context_own_field", "12000"); time.sleep(0.8); ev.append(shot("63_context_own"))
-            if "mInputShown=true" in (sh("dumpsys input_method", check=False) or ""): sh("input keyevent 4", check=False); time.sleep(1)
-            tap_id(seek("context_own_save", 2), "context_own_save"); time.sleep(1.5)
+            dialog_type("context_own_field", "12000"); time.sleep(0.8); ev.append(shot("63_context_own"))
+            tap_id(ui_dump(), "context_own_save"); time.sleep(1.5)
             _, l3 = api("GET", "/llm"); out["own_saved"] = l3.get("context_tokens") == 12000 and "12,000 tokens" in seek("context_menu", 3)
             # Too large for the memory free now (the run says only 1 GB is free): the plain message, and the size stays.
             api("POST", "/llm/settings", {"test_free_bytes": 1_000_000_000})
