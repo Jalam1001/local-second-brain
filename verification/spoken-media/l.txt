@@ -1,0 +1,2 @@
+file 'verification/spoken-media/quiet.wav'
+file 'verification/spoken-media/a.wav'
