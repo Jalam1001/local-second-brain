@@ -190,12 +190,14 @@ try:
     host("espeak-ng", "-v", "en-us", "-s", "150", "-w", f"{d}/v.wav", "The quarterly budget meeting moves to the fourth floor conference room next Wednesday.")
     host("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=navy:s=640x360:d=8", "-i", f"{d}/v.wav", "-shortest",
          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", f"{d}/VID_budget.mp4")
-    host("espeak-ng", "-v", "es", "-s", "150", "-w", f"{d}/nota_es.wav",
-         "Hola, esta es una nota de voz para recordar la cita con el dentista el martes por la tarde. No olvides llevar los papeles del seguro.")
+    wav = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice-probe", "results", "wav")
+    host("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=teal:s=640x360:d=8", "-i", f"{wav}/pocket-en.wav", "-shortest",
+         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", f"{d}/VID_library.mp4")
+    import shutil; shutil.copy(f"{wav}/supertonic-es.wav", f"{d}/nota_es.wav")
     host("espeak-ng", "-v", "en-us", "-s", "150", "-w", f"{d}/rec_0005.wav", "Remember to buy groceries and call the plumber on Tuesday.")
     root = "/storage/emulated/0/LSBSpoken"
     sh(f"mkdir -p {root}")
-    for n in ("garden_club.m4a", "VID_budget.mp4", "nota_es.wav", "rec_0005.wav"): adb("push", f"{d}/{n}", f"{root}/{n}")
+    for n in ("garden_club.m4a", "VID_budget.mp4", "VID_library.mp4", "nota_es.wav", "rec_0005.wav"): adb("push", f"{d}/{n}", f"{root}/{n}")
     say("root", api("POST", "/roots", {"path": root, "label": "Spoken test"}))
     api("POST", "/index")
     for _ in range(600):
@@ -258,7 +260,8 @@ try:
     result["garden"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a")
     result["budget"] = said("which floor is the quarterly budget meeting on", "VID_budget.mp4")
     result["plumber"] = said("call the plumber on Tuesday", "rec_0005.wav")
-    result["spanish"] = said("cita con el dentista el martes", "nota_es.wav")
+    result["library"] = said("when does the library open tomorrow", "VID_library.mp4")
+    result["spanish"] = said("biblioteca", "nota_es.wav")
     # 4. Ask: Said at and Play from, then the player.
     start_app(); x = ui()
     if 'resource-id="query"' not in x: tap(x, "tab_ask")

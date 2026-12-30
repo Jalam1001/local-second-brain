@@ -8,7 +8,7 @@ writes a JSON and a Markdown report with screenshots and logs.
 
 Only the Python standard library is used.
 """
-import hashlib, json, os, platform, re, statistics, subprocess, sys, time, urllib.error, urllib.request
+import hashlib, json, os, shutil, platform, re, statistics, subprocess, sys, time, urllib.error, urllib.request
 
 APK, DATASET, QUERIES, OUT = sys.argv[1:5]
 PKG = "io.github.jalam1001.localsecondbrain"
@@ -2670,10 +2670,14 @@ def main():
         run_host("espeak-ng", "-v", "en-us", "-s", "150", "-w", f"{d}/v.wav", "The quarterly budget meeting moves to the fourth floor conference room next Wednesday.")
         run_host("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=navy:s=640x360:d=8", "-i", f"{d}/v.wav", "-shortest",
                  "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", f"{d}/VID_budget.mp4")
-        run_host("espeak-ng", "-v", "es", "-s", "150", "-w", f"{d}/nota_es.wav",
-                 "Hola, esta es una nota de voz para recordar la cita con el dentista el martes por la tarde. No olvides llevar los papeles del seguro.")
+        # A video and a Spanish note in natural voices (Pocket TTS and Supertonic, from the voice probe): the language check
+        # is sure of them, where the robotic espeak voice reads as Slovak or Norwegian at 30 %.
+        wav = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice-probe", "results", "wav")
+        run_host("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=teal:s=640x360:d=8", "-i", f"{wav}/pocket-en.wav", "-shortest",
+                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", f"{d}/VID_library.mp4")
+        shutil.copy(f"{wav}/supertonic-es.wav", f"{d}/nota_es.wav")
         sh(f"mkdir -p {root}", check=False)
-        for n in ("garden_club.m4a", "VID_budget.mp4", "nota_es.wav"): adb("push", f"{d}/{n}", f"{root}/{n}", check=False)
+        for n in ("garden_club.m4a", "VID_budget.mp4", "VID_library.mp4", "nota_es.wav"): adb("push", f"{d}/{n}", f"{root}/{n}", check=False)
         st, r = api("POST", "/roots", {"path": root, "label": "Spoken words test"}); rid = r.get("id")
         api("POST", "/index"); poll_index(timeout=3600)
         def text_of(xml, rid_):
@@ -2717,13 +2721,14 @@ def main():
                         return ev_[0]["locator"] if ev_ else "found, no spoken passage"
                 return None
             out["garden"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a")
-            out["budget"] = said("which floor is the quarterly budget meeting on", "VID_budget.mp4")
+            out["library"] = said("when does the library open tomorrow", "VID_library.mp4")
+            out["budget"] = said("which floor is the quarterly budget meeting on", "VID_budget.mp4")   # robotic voice: reported, not required
             out["plumber"] = said("call the plumber on Tuesday", "rec_0005.wav")
             def minute(loc):
                 try: mm, ss = str(loc).removeprefix("said at ").split(":")[-2:]; return int(mm) * 60 + int(ss)
                 except Exception: return -1
-            out["search_finds"] = all(str(out[k] or "").startswith("said at ") for k in ("garden", "budget", "plumber")) and minute(out["garden"]) >= 55
-            out["spanish_left_out"] = said("cita con el dentista el martes", "nota_es.wav") in (None, "found, no spoken passage")
+            out["search_finds"] = all(str(out[k] or "").startswith("said at ") for k in ("garden", "library", "plumber")) and minute(out["garden"]) >= 55
+            out["spanish_left_out"] = said("biblioteca", "nota_es.wav") in (None, "found, no spoken passage")
             # In Ask: "Said at" and Play from, then the small player (drawings 11 and 12).
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
             xml = ui_dump()
