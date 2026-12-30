@@ -2596,6 +2596,8 @@ def main():
             m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
             return m.group(1) if m else None
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        # The app opens on Ask; Voice is on Setup (the first full run stayed on Ask: run 52760100857).
+        tap_id(wait_ui("tab_setup", 60), "tab_setup"); time.sleep(2)
         xml = seek("voice_menu", 8); tap_id(xml, "voice_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("65_listening_menu"))
         out["menu_lists_both"] = 'resource-id="voice_item_whisper-small"' in xml and 'resource-id="voice_item_tinyasr-en"' in xml and "Listening" in xml \
             and "Download, 39 MB" in xml
@@ -2734,8 +2736,18 @@ def main():
             xml = ui_dump()
             if 'resource-id="query"' not in xml and 'resource-id="tab_ask"' in xml: tap_id(xml, "tab_ask"); time.sleep(1.5)
             ui_type("query", "greenhouse tomatoes watering"); time.sleep(0.5); tap_id(ui_dump(), "ask"); time.sleep(10)
-            xml = ui_dump(); w_, h_ = screen_size()
-            for _ in range(6):
+            # With an answer model on the phone an answer is written under the results: Stop it (V-checks before test the
+            # answers), then go back to the top, where the results start (the first full run, 52760100857, scrolled past
+            # the first result while the answer was being written).
+            for _ in range(24):
+                x_ = ui_dump()
+                if 'resource-id="stop_answer"' in x_: tap_id(x_, "stop_answer"); time.sleep(3)
+                if "Writing answer" not in x_ and "Stopping" not in x_: break
+                time.sleep(5)
+            w_, h_ = screen_size()
+            for _ in range(8): sh(f"input swipe {w_ // 2} {int(h_ * 0.4)} {w_ // 2} {int(h_ * 0.8)} 300", check=False)
+            time.sleep(1); xml = ui_dump()
+            for _ in range(10):
                 if re.search(r'resource-id="play_from_\d+"', xml): break
                 sh(f"input swipe {w_ // 2} {int(h_ * 0.7)} {w_ // 2} {int(h_ * 0.4)} 400", check=False); time.sleep(1); xml = ui_dump()
             ev.append(shot("66_ask_said_at"))
