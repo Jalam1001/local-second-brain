@@ -2639,7 +2639,8 @@ def main():
         tap_id(xml, "ask_mic"); time.sleep(2.5); xml = ui_dump(); ev.append(shot("65_mic_row"))
         out["mic_row_names_tinyasr"] = text_of(xml, "ask_mic_listener") == "TinyASR English"
         tap_id(xml, "ask_mic_cancel"); time.sleep(1)
-        # Whisper small again for everything, from the same menu.
+        # Whisper small again for everything, from the same menu (on Setup: the mic row above is on Ask).
+        tap_id(wait_ui("tab_setup", 30), "tab_setup"); time.sleep(2)
         xml = seek("voice_menu", 8); tap_id(xml, "voice_menu"); time.sleep(1.2); tap_id(ui_dump(), "voice_item_whisper-small"); time.sleep(1.2)
         _, v2 = api("GET", "/voice"); out["back_to_whisper"] = v2.get("listener") == "whisper-small"
         api("POST", "/voice/select", {"id": "tinyasr-en"})
@@ -2735,6 +2736,9 @@ def main():
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
             xml = ui_dump()
             if 'resource-id="query"' not in xml and 'resource-id="tab_ask"' in xml: tap_id(xml, "tab_ask"); time.sleep(1.5)
+            # Audio only, so the recording is the first result (on the full test set the documents about the greenhouse come
+            # first, and the first result had scrolled away: runs 52760100857 and 52819534250); All again afterwards.
+            tap_id(wait_ui("filter_audio", 30), "filter_audio"); time.sleep(1)
             ui_type("query", "greenhouse tomatoes watering"); time.sleep(0.5); tap_id(ui_dump(), "ask"); time.sleep(10)
             # With an answer model on the phone an answer is written under the results: Stop it (V-checks before test the
             # answers), then go back to the top, where the results start (the first full run, 52760100857, scrolled past
@@ -2745,7 +2749,7 @@ def main():
                 if "Writing answer" not in x_ and "Stopping" not in x_: break
                 time.sleep(5)
             w_, h_ = screen_size()
-            for _ in range(8): sh(f"input swipe {w_ // 2} {int(h_ * 0.4)} {w_ // 2} {int(h_ * 0.8)} 300", check=False)
+            for _ in range(8): sh(f"input swipe {w_ // 2} {int(h_ * 0.5)} {w_ // 2} {int(h_ * 0.84)} 300", check=False)
             time.sleep(1); xml = ui_dump()
             for _ in range(10):
                 if re.search(r'resource-id="play_from_\d+"', xml): break
@@ -2761,7 +2765,8 @@ def main():
                 and minute(f"said at {t1}") >= 55 and minute(f"said at {t2}") > minute(f"said at {t1}")
             out["player_times"] = [t1, t2]
             tap_id(xml2, "spoken_player_close"); time.sleep(1.5)
-            out["player_closed"] = 'resource-id="spoken_player"' not in ui_dump()
+            xml = ui_dump(); out["player_closed"] = 'resource-id="spoken_player"' not in xml
+            if 'resource-id="filter_all"' in xml: tap_id(xml, "filter_all"); time.sleep(1)
             # Off: search leaves the words out; on again: they come back at once, nothing written down again.
             api("POST", "/spoken-words/pick", {"choice": "off"})
             out["off_hides"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a") is None

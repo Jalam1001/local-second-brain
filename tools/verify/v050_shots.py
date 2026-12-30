@@ -265,6 +265,7 @@ try:
     # 4. Ask: Said at and Play from, then the player.
     start_app(); x = ui()
     if 'resource-id="query"' not in x: tap(x, "tab_ask")
+    tap(ui(), "filter_audio"); time.sleep(1)
     type_into("query", "greenhouse tomatoes watering"); tap(ui(), "ask"); time.sleep(10)
     x = ui()
     for _ in range(6):
