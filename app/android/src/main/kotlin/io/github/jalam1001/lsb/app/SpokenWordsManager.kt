@@ -125,6 +125,11 @@ class SpokenWordsManager(context: Context, private val store: IndexStore, privat
             }
             if (cancelled()) { rec?.abandon(); throw InterruptedException("stopped") }
             if (!had) return SpokenWords.Result.LeftOut(SpokenWords.NO_SPEECH, read)
+            // The resampler's last samples.
+            resample?.finish()?.takeIf { it.isNotEmpty() && leftOut == null }?.let { tail ->
+                if (!checked) { val k = minOf(tail.size, head.size - headN); tail.copyInto(head, headN, 0, k); headN += k }
+                else rec?.push(tail)
+            }
             if (!checked && !check()) return SpokenWords.Result.LeftOut(leftOut!!, read)
             leftOut?.let { return SpokenWords.Result.LeftOut(it, read) }
             return SpokenWords.Result.Words(rec!!.finish(), read)

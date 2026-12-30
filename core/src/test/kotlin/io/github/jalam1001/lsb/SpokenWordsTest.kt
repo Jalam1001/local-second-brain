@@ -149,12 +149,21 @@ class SpokenWordsTest {
             val out = ArrayList<Float>()
             var i = 0; var k = 0
             while (i < tone.size) { val n = minOf(tone.size - i, 1000 + (k++ % 7) * 333); rs.push(tone.copyOfRange(i, i + n)).forEach { out += it }; i += n }
+            rs.finish().forEach { out += it }
+            // The same as all at once.
+            val whole = Resample16k.all(tone, rate)
+            assertEquals(whole.size, out.size, "$rate")
+            assertTrue(whole.indices.all { abs(whole[it] - out[it]) < 1e-4f }, "$rate: blocks differ from all at once")
             assertTrue(abs(out.size - 32000) <= 4, "$rate: ${out.size}")
             // The tone comes out at the same pitch: count rising zero crossings (440 a second).
             val crossings = (1 until out.size).count { out[it - 1] < 0 && out[it] >= 0 }
             assertTrue(abs(crossings - 880) <= 3, "$rate: $crossings")
-            assertTrue(out.maxOrNull()!! in 0.4f..0.51f, "$rate: ${out.maxOrNull()}")
+            assertTrue(out.drop(200).dropLast(200).maxOrNull()!! in 0.45f..0.53f, "$rate: ${out.maxOrNull()}")
         }
+        // Above 8 kHz is cut: a 10 kHz tone at 44.1 kHz comes out almost silent instead of folding back into speech as 6 kHz.
+        val high = FloatArray(44100) { sin(2 * PI * 10000 * it / 44100).toFloat() * 0.5f }
+        val o = Resample16k.all(high, 44100).drop(200).dropLast(200)
+        assertTrue(o.maxOf { abs(it) } < 0.05f, "${o.maxOf { abs(it) }}")
     }
 
     @Test fun theMicUsesTinyAsrForEnglishAndWhisperForTheRest() {

@@ -31,15 +31,27 @@ class TinyAsr private constructor(private var handle: Long) {
 
     val bigCores: Int get() = TinyAsrNative.nativeBigCores(handle)
 
-    /** One recording written down piece by piece: push 16 kHz sound, then finish. */
+    /**
+     * One recording written down piece by piece: push 16 kHz sound, then finish. A second of quiet goes before and after
+     * it: without it TinyASR missed a sentence that starts or ends right at the edge (Dec 30, the budget sentence of the
+     * emulator test); the times it returns are then moved back by that second.
+     */
     inner class Recording internal constructor(private var f: Long) {
         private val pieces = ArrayList<SpokenWords.Piece>()
+        init { add(TinyAsrNative.nativeFilePush(handle, f, QUIET, QUIET.size)) }
+        private fun add(json: String?) {
+            for (p in SpokenWords.parsePieces(json)) pieces += p.copy(start = (p.start - PAD_S).coerceAtLeast(0.0), end = (p.end - PAD_S).coerceAtLeast(0.0))
+        }
         fun push(pcm16k: FloatArray, n: Int = pcm16k.size) {
             check(f != 0L) { "finished" }
-            synchronized(this@TinyAsr) { pieces += SpokenWords.parsePieces(TinyAsrNative.nativeFilePush(handle, f, pcm16k, n)) }
+            if (n <= 0) return
+            synchronized(this@TinyAsr) { add(TinyAsrNative.nativeFilePush(handle, f, pcm16k, n)) }
         }
         fun finish(): List<SpokenWords.Piece> {
-            if (f != 0L) synchronized(this@TinyAsr) { pieces += SpokenWords.parsePieces(TinyAsrNative.nativeFileFinish(handle, f)); f = 0L }
+            if (f != 0L) synchronized(this@TinyAsr) {
+                add(TinyAsrNative.nativeFilePush(handle, f, QUIET, QUIET.size))
+                add(TinyAsrNative.nativeFileFinish(handle, f)); f = 0L
+            }
             return pieces
         }
         fun abandon() { if (f != 0L) { TinyAsrNative.nativeFileFree(f); f = 0L } }
@@ -77,6 +89,9 @@ class TinyAsr private constructor(private var handle: Long) {
     @Synchronized fun close() { if (handle != 0L) { TinyAsrNative.nativeFree(handle); handle = 0L } }
 
     companion object {
+        private const val PAD_S = 1.0
+        private val QUIET = FloatArray(16000)
+
         /** Unpacks a downloaded .gz file once, beside it; returns the unpacked file. */
         fun unpacked(gz: File, expectedBytes: Long?): File {
             val out = File(gz.parentFile, gz.name.removeSuffix(".gz"))
