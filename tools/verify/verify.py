@@ -146,7 +146,7 @@ MODELS_AREAS = (("hf_", "hf"), ("tab_hf", "hf"), ("advice_", "add"), ("sug_", "a
                 ("menu_", "menu"), ("model_text", "search"), ("model_visual", "search"), ("model_ocr", "search"), ("llm_", "home"),
                 ("download_models", "home"), ("models_", "home"), ("search_", "home"), ("leftover_", "home"), ("add_model", "home"),
                 ("picture_", "home"), ("wemm_", "home"), ("storage_", "home"), ("context_", "home"), ("answer_length", "cloud"),
-                ("answer_item_", "cloud"), ("answer_own_", "cloud"))
+                ("answer_item_", "cloud"), ("answer_own_", "cloud"), ("spoken_", "home"))
 
 
 def models_area(rid):
@@ -1565,7 +1565,8 @@ def main():
         models = {m["id"]: m for m in v.get("models", [])}
         dl = {}
         for mid, m in models.items():
-            if m.get("engine") == "android" or m.get("installed"): continue
+            # TinyASR English (v0.5.0) is downloaded and checked in V65, so V50 stays the check of v0.3.2's voices and Whisper.
+            if m.get("engine") in ("android", "tinyasr") or m.get("installed"): continue
             t0 = time.time(); c, r = api("POST", "/voice/download", {"id": mid})
             ok = False
             while c == 202 and time.time() - t0 < 1800:
@@ -2578,6 +2579,202 @@ def main():
                f"sqlite-vector gets ready in the background and gives the same files in the same order for all {len(qs)} test questions; Standard again drops its copy",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; differing questions {out['diff']}; copy {out['ready_detail']}", all(out.get(k) for k in keys), ev)
     check("V60", "Search storage choice", "same results, works as drawn", v60)
+
+    # ---------------------------------------------------------------- V65 TinyASR English at the mic (v0.5.0, the tester's drawings of Dec 30)
+    def v65():
+        """His words: "Can we try this as an additional option", "Both uses". TinyASR English sits under Listening beside
+        Whisper small; once downloaded it is the mic's listener; English goes to TinyASR, other languages to Whisper small."""
+        out, ev = {}, []
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        time.sleep(15)
+        _, v0 = api("GET", "/voice")
+        lis = {x["id"]: x for x in v0.get("listeners", [])}
+        out["two_listeners"] = list(lis) == ["whisper-small", "tinyasr-en"]
+        tiny = next((m for m in v0["models"] if m["id"] == "tinyasr-en"), {})
+        out["size"] = tiny.get("bytes")
+        def text_of(xml, rid):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid) + '"', xml)
+            return m.group(1) if m else None
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        xml = seek("voice_menu", 8); tap_id(xml, "voice_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("65_listening_menu"))
+        out["menu_lists_both"] = 'resource-id="voice_item_whisper-small"' in xml and 'resource-id="voice_item_tinyasr-en"' in xml and "Listening" in xml \
+            and "Download, 39 MB" in xml
+        tap_id(xml, "voice_item_tinyasr-en"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("65_tinyasr_picked"))
+        out["picked_shows_download"] = 'resource-id="voice_download_tinyasr-en"' in xml and "Telegram's speech-to-text" in xml and "Hears English" in xml
+        t0 = time.time(); tap_id(xml, "voice_download_tinyasr-en")
+        ok_dl = False
+        while time.time() - t0 < 1800:
+            time.sleep(5); _, v = api("GET", "/voice")
+            if any(x["id"] == "tinyasr-en" and x["installed"] for x in v.get("listeners", [])) and not v["install"]["running"]: ok_dl = True; break
+            if not v["install"]["running"] and v["install"].get("error"): break
+        out["download_s"] = round(time.time() - t0); out["downloaded"] = ok_dl
+        _, v1 = api("GET", "/voice")
+        out["mic_listener_after_download"] = v1.get("listener") == "tinyasr-en"
+        wake(); xml = seek("voice_menu", 6); xml = seek("voice_state_tinyasr-en", 4); ev.append(shot("65_tinyasr_in_use"))
+        out["in_use_shown"] = "In use for the mic" in xml and "For other languages, the mic uses Whisper small" in (text_of(xml, "voice_listen_note") or "")
+        out["summary_line"] = "TinyASR listens" in xml or "TinyASR listens" in seek("folded_voice", 2)
+        # English goes to TinyASR, Spanish to Whisper small (Supertonic 3 reads both, V50 downloaded it).
+        rows = {}
+        for lang, want in (("en", "tinyasr-en"), ("es", "whisper-small")):
+            c, s1 = api("POST", "/voice/speak", {"text": VOICE_SENT[lang], "voice": "supertonic-3", "lang": lang, "play": False}, timeout=600)
+            for ask in ("", lang):
+                c2, h = api("POST", "/voice/listen", {"path": s1.get("file", ""), "lang": ask}, timeout=600)
+                rows[f"{lang}/{ask or 'auto'}"] = {"by": h.get("by"), "ms": h.get("ms"), "text": h.get("text"),
+                    "cer": round(vcer(vnorm(VOICE_SENT[lang], lang), vnorm(h.get("text", ""), lang)), 3) if c2 == 200 else None, "want": want}
+            if lang == "en":
+                c3, hw = api("POST", "/voice/listen", {"path": s1.get("file", ""), "lang": "en", "listener": "whisper-small"}, timeout=600)
+                rows["en/whisper"] = {"by": hw.get("by"), "ms": hw.get("ms"), "text": hw.get("text"),
+                    "cer": round(vcer(vnorm(VOICE_SENT["en"], "en"), vnorm(hw.get("text", ""), "en")), 3) if c3 == 200 else None, "want": "whisper-small"}
+        out["routes"] = all(r["by"] == r["want"] for r in rows.values())
+        out["heard_well"] = all(r["cer"] is not None and r["cer"] <= 0.35 for r in rows.values())
+        out["faster_than_whisper"] = (rows["en/en"].get("ms") or 1e9) < (rows["en/whisper"].get("ms") or 0)
+        metrics["tinyasr_mic"] = rows
+        # The mic row names the listener (drawing 5).
+        sh(f"pm grant {PKG} android.permission.RECORD_AUDIO", check=False)
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        xml = ui_dump()
+        if 'resource-id="ask_mic"' not in xml and 'resource-id="tab_ask"' in xml: tap_id(xml, "tab_ask"); time.sleep(1.5); xml = ui_dump()
+        tap_id(xml, "ask_mic"); time.sleep(2.5); xml = ui_dump(); ev.append(shot("65_mic_row"))
+        out["mic_row_names_tinyasr"] = text_of(xml, "ask_mic_listener") == "TinyASR English"
+        tap_id(xml, "ask_mic_cancel"); time.sleep(1)
+        # Whisper small again for everything, from the same menu.
+        xml = seek("voice_menu", 8); tap_id(xml, "voice_menu"); time.sleep(1.2); tap_id(ui_dump(), "voice_item_whisper-small"); time.sleep(1.2)
+        _, v2 = api("GET", "/voice"); out["back_to_whisper"] = v2.get("listener") == "whisper-small"
+        api("POST", "/voice/select", {"id": "tinyasr-en"})
+        keys = ["two_listeners", "menu_lists_both", "picked_shows_download", "downloaded", "mic_listener_after_download", "in_use_shown",
+                "routes", "heard_well", "faster_than_whisper", "mic_row_names_tinyasr", "back_to_whisper"]
+        record("V65", "TinyASR English at the mic, beside Whisper small (v0.5.0, the tester's drawings of Dec 30)",
+               "Listening lists Whisper small and TinyASR English (39 MB); after its download TinyASR is the mic's listener and the screen says so; English is written by TinyASR, "
+               "Spanish by Whisper small, each with a character error rate of 0.35 or less; TinyASR is faster than Whisper; the mic row names it; Whisper small can be picked again",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; download {out.get('download_s')} s, {out.get('size')} bytes; " +
+               "; ".join(f"{k}: {r['by']} {r['ms']} ms CER {r['cer']}" for k, r in rows.items()),
+               all(out.get(k) for k in keys), ev)
+    check("V65", "TinyASR English at the mic", "works as drawn", v65)
+
+    # ---------------------------------------------------------------- V66 Spoken words in search (v0.5.0, the tester's drawings of Dec 30)
+    def v66():
+        """Spoken words writes down whole recordings and the sound of videos with TinyASR English, in the background; search
+        finds the words with the minute; Play from opens a small player there; recordings in other languages are left out;
+        Off leaves the words out of search; Remove deletes the download and the words."""
+        out, ev = {}, []
+        root = "/storage/emulated/0/LSBSpokenTest"
+        d = os.path.join(OUT, "spoken-media"); os.makedirs(d, exist_ok=True)
+        talk = ("Welcome back to the garden club. This week we planted three rows of beans by the shed. "
+                "Before we finish, a reminder: the greenhouse tomatoes need watering every Thursday morning, and the compost goes on the north bed.")
+        def run_host(*c): return subprocess.run(list(c), capture_output=True, timeout=600)
+        run_host("espeak-ng", "-v", "en-us", "-s", "150", "-w", f"{d}/a.wav", talk)
+        # About two minutes of sound: a minute of quiet, then the talk, so the words are said after 1:00.
+        run_host("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono", "-t", "60", f"{d}/quiet.wav")
+        open(f"{d}/l.txt", "w").write(f"file '{d}/quiet.wav'\nfile '{d}/a.wav'\n")
+        run_host("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-c:a", "aac", "-b:a", "64k", f"{d}/garden_club.m4a")
+        run_host("espeak-ng", "-v", "en-us", "-s", "150", "-w", f"{d}/v.wav", "The quarterly budget meeting moves to the fourth floor conference room next Wednesday.")
+        run_host("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=navy:s=640x360:d=8", "-i", f"{d}/v.wav", "-shortest",
+                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", f"{d}/VID_budget.mp4")
+        run_host("espeak-ng", "-v", "es", "-s", "150", "-w", f"{d}/nota_es.wav",
+                 "Hola, esta es una nota de voz para recordar la cita con el dentista el martes por la tarde. No olvides llevar los papeles del seguro.")
+        sh(f"mkdir -p {root}", check=False)
+        for n in ("garden_club.m4a", "VID_budget.mp4", "nota_es.wav"): adb("push", f"{d}/{n}", f"{root}/{n}", check=False)
+        st, r = api("POST", "/roots", {"path": root, "label": "Spoken words test"}); rid = r.get("id")
+        api("POST", "/index"); poll_index(timeout=3600)
+        def text_of(xml, rid_):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid_) + '"', xml)
+            return m.group(1) if m else None
+        try:
+            _, s0 = api("GET", "/spoken-words")
+            out["off_by_default"] = s0.get("picked") == "off" and s0.get("files_ready") is True   # V65 downloaded TinyASR for the mic
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            xml = seek("spoken_menu", 10); ev.append(shot("66_spoken_off"))
+            out["field_shown"] = "Spoken words" in xml and "Off" in xml and "so search finds the words and the minute" in (text_of(xml, "spoken_help") or "")
+            tap_id(xml, "spoken_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("66_spoken_menu"))
+            out["menu_items"] = 'resource-id="spoken_item_off"' in xml and 'resource-id="spoken_item_tinyasr"' in xml and "writes down whole recordings" in xml
+            tap_id(xml, "spoken_item_tinyasr"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("66_spoken_sheet"))
+            out["sheet"] = 'resource-id="spoken_sheet"' in xml and "Write down spoken words?" in xml and "The whole recording" in xml \
+                and "Recordings in other languages are left out" in xml and "About 130 MB" in xml
+            tap_id(xml, "spoken_sheet_go"); time.sleep(3)
+            t0 = time.time(); seen_progress = False; sw = {}
+            while time.time() - t0 < 5400:
+                _, sw = api("GET", "/spoken-words")
+                if (sw.get("pass") or {}).get("running") and not seen_progress:
+                    wake(); xml = seek("spoken_row", 6)
+                    if "Writing down" in xml: seen_progress = True; ev.append(shot("66_spoken_progress"))
+                if sw.get("on") and not (sw.get("pass") or {}).get("running") and sw.get("to_do") == 0: break
+                time.sleep(5)
+            out["pass_s"] = round(time.time() - t0)
+            out["finished"] = sw.get("to_do") == 0 and not (sw.get("pass") or {}).get("error")
+            out["progress_shown"] = seen_progress
+            w = sw.get("written") or {}
+            out["written"] = w
+            out["counts"] = (w.get("audio") or 0) >= 3 and (w.get("videos") or 0) >= 1 and (w.get("other_language") or 0) >= 1
+            wake(); xml = seek("spoken_row", 6); ev.append(shot("66_spoken_done"))
+            out["done_row"] = "audio files" in (xml or "") and "of speech" in xml and 'resource-id="spoken_in_use"' in xml
+            out["left_out_note"] = "in other languages" in (text_of(xml, "spoken_note") or "")
+            # Search finds the spoken words, with the minute.
+            def said(q, name):
+                _, rr = api("POST", "/search", {"query": q, "limit": 5}, timeout=300)
+                for h in (rr.get("results") or []) if isinstance(rr, dict) else []:
+                    if h["file"]["name"] == name:
+                        ev_ = [e for e in h.get("evidence", []) if str(e.get("locator") or "").startswith("said at ")]
+                        return ev_[0]["locator"] if ev_ else "found, no spoken passage"
+                return None
+            out["garden"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a")
+            out["budget"] = said("which floor is the quarterly budget meeting on", "VID_budget.mp4")
+            out["plumber"] = said("call the plumber on Tuesday", "rec_0005.wav")
+            def minute(loc):
+                try: mm, ss = str(loc).removeprefix("said at ").split(":")[-2:]; return int(mm) * 60 + int(ss)
+                except Exception: return -1
+            out["search_finds"] = all(str(out[k] or "").startswith("said at ") for k in ("garden", "budget", "plumber")) and minute(out["garden"]) >= 55
+            out["spanish_left_out"] = said("cita con el dentista el martes", "nota_es.wav") in (None, "found, no spoken passage")
+            # In Ask: "Said at" and Play from, then the small player (drawings 11 and 12).
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            xml = ui_dump()
+            if 'resource-id="query"' not in xml and 'resource-id="tab_ask"' in xml: tap_id(xml, "tab_ask"); time.sleep(1.5)
+            ui_type("query", "greenhouse tomatoes watering"); time.sleep(0.5); tap_id(ui_dump(), "ask"); time.sleep(10)
+            xml = ui_dump(); w_, h_ = screen_size()
+            for _ in range(6):
+                if re.search(r'resource-id="play_from_\d+"', xml): break
+                sh(f"input swipe {w_ // 2} {int(h_ * 0.7)} {w_ // 2} {int(h_ * 0.4)} 400", check=False); time.sleep(1); xml = ui_dump()
+            ev.append(shot("66_ask_said_at"))
+            pf = re.search(r'resource-id="(play_from_\d+)"', xml)
+            out["said_at_shown"] = "Said at 1:0" in xml and pf is not None
+            if pf: tap_id(xml, pf.group(1))
+            time.sleep(4); xml = ui_dump(); ev.append(shot("66_player"))
+            t1 = text_of(xml, "spoken_player_time")
+            time.sleep(3); xml2 = ui_dump(); t2 = text_of(xml2, "spoken_player_time")
+            out["player"] = 'resource-id="spoken_player"' in xml and "greenhouse" in (text_of(xml, "spoken_player_words") or "").lower() \
+                and minute(f"said at {t1}") >= 55 and minute(f"said at {t2}") > minute(f"said at {t1}")
+            out["player_times"] = [t1, t2]
+            tap_id(xml2, "spoken_player_close"); time.sleep(1.5)
+            out["player_closed"] = 'resource-id="spoken_player"' not in ui_dump()
+            # Off: search leaves the words out; on again: they come back at once, nothing written down again.
+            api("POST", "/spoken-words/pick", {"choice": "off"})
+            out["off_hides"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a") is None
+            _, s3 = api("POST", "/spoken-words/pick", {"choice": "tinyasr"})
+            out["on_again_instant"] = s3.get("to_do") == 0 and str(said("when do the greenhouse tomatoes need watering", "garden_club.m4a") or "").startswith("said at ")
+            # Remove from the Models page: the download and the words go; the mic goes back to Whisper small.
+            wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+            xml = seek("spoken_more", 10); tap_id(xml, "spoken_more"); time.sleep(1); tap_id(ui_dump(), "spoken_remove"); time.sleep(1.2)
+            xml = ui_dump(); ev.append(shot("66_remove_dialog"))
+            out["remove_dialog"] = "Remove TinyASR English?" in xml and "The mic uses it too" in xml
+            tap_id(xml, "spoken_remove_confirm"); time.sleep(6)
+            _, s4 = api("GET", "/spoken-words"); _, v4 = api("GET", "/voice")
+            out["removed"] = s4.get("picked") == "off" and not s4.get("files_ready") and ((s4.get("written") or {}).get("audio") or 0) == 0 \
+                and v4.get("listener") == "whisper-small" and said("when do the greenhouse tomatoes need watering", "garden_club.m4a") is None
+        finally:
+            if rid: api("DELETE", f"/roots/{rid}")
+            sh(f"rm -rf {root}", check=False)
+            api("POST", "/index"); poll_index(timeout=3600)
+            sh("svc wifi disable", check=False); sh("svc data disable", check=False); sh("cmd connectivity airplane-mode enable", check=False)
+        metrics["spoken_words"] = out
+        keys = ["off_by_default", "field_shown", "menu_items", "sheet", "finished", "progress_shown", "counts", "done_row", "left_out_note", "search_finds",
+                "spanish_left_out", "said_at_shown", "player", "player_closed", "off_hides", "on_again_instant", "remove_dialog", "removed"]
+        record("V66", "Spoken words in search (v0.5.0, the tester's drawings of Dec 30)",
+               "Off by default; picking TinyASR English asks first, then writes down audio files and video sound in the background with progress; search finds what was said "
+               "with the minute (a talk after a minute of quiet, a video's sound, the dataset's voice memo); a Spanish note is left out; Ask shows Said at and Play from, which "
+               "opens a small player at that minute; Off leaves the words out of search and on again brings them back at once; Remove deletes the download and the words",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; written {out.get('written')}; pass {out.get('pass_s')} s; garden {out.get('garden')}, budget {out.get('budget')}, "
+               f"plumber {out.get('plumber')}; player {out.get('player_times')}",
+               all(out.get(k) for k in keys), ev)
+    check("V66", "Spoken words in search", "works as drawn", v66)
 
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():

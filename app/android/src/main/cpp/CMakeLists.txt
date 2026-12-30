@@ -75,7 +75,7 @@ endif()
 file(GLOB_RECURSE TINYASR_RS "${TINYASR_SRC}/src/*.rs")
 add_custom_command(
     OUTPUT ${TINYASR_LIB}
-    COMMAND ${CMAKE_COMMAND} -E env --unset=RUSTFLAGS ${CARGO_EXE} build --release --locked --features c-api
+    COMMAND ${CMAKE_COMMAND} -E env --unset=RUSTFLAGS ${CARGO_EXE} build --release --features c-api
             --target ${TINYASR_RUST_TARGET} --manifest-path ${TINYASR_SRC}/Cargo.toml --target-dir ${TINYASR_TARGET_DIR}
     DEPENDS ${TINYASR_RS} ${TINYASR_SRC}/Cargo.toml
     COMMENT "cargo build tinyasr for ${TINYASR_RUST_TARGET}"

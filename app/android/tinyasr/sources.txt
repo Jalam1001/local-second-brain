@@ -1,7 +1,6 @@
 # TinyASR (Telegram, Apache-2.0) sources at commit c2e03f26442ab2e4b9e14c3919a85eede2f86d84 of github.com/dkaraush/tinyasr,
 # fetched file by file by the app's Gradle build (fetchTinyasr) and checked. Columns: sha256 bytes path.
 5dab821465c3c5bdbdbc9ec7b6738b77385054771b2f769d0b907feeba013507 789 Cargo.toml
-ab2c0471eca5c8a0f2d7014206f0c606c9002511e6e3143c002626ada0176803 151 Cargo.lock
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 11358 LICENSE
 56637eb7785bbe79e38f97dc445ff47773f4f24ae1aa18bf379d1aec177962d5 12693 include/tinyasr.h
 ec9f63396528f6cdd334b81620dc48c1bb9c0f6d0d1329cf3667b066a64d719b 6956 include/tinylid.h
