@@ -8,8 +8,15 @@ package io.github.jalam1001.lsb.voice
  * (tools/voice-probe/results/pins.json, where the files were also compared with the GitHub release archives).
  */
 object VoiceCatalog {
-    data class VoiceFile(val repo: String, val revision: String, val file: String, val bytes: Long, val sha256: String) {
-        val url get() = "https://huggingface.co/$repo/resolve/$revision/$file"
+    data class VoiceFile(val repo: String, val revision: String, val file: String, val bytes: Long, val sha256: String,
+                         /** Where the file comes from when it is not on Hugging Face (TinyASR's files are on GitHub). */
+                         val source: String? = null,
+                         /** The size of the file unpacked, for a .gz file the app unpacks once after the download. */
+                         val unpackedBytes: Long? = null) {
+        val url get() = source ?: "https://huggingface.co/$repo/resolve/$revision/$file"
+        val packed get() = file.endsWith(".gz")
+        /** The name of the unpacked file (the .gz name without .gz). */
+        val unpackedName get() = if (packed) file.removeSuffix(".gz") else file
     }
 
     data class VoiceModel(
@@ -17,7 +24,7 @@ object VoiceCatalog {
         val displayName: String,
         /** "speak" for a voice, "listen" for speech to text. */
         val kind: String,
-        /** supertonic, kokoro, pocket or whisper: how sherpa-onnx loads it. */
+        /** supertonic, kokoro, pocket or whisper: how sherpa-onnx loads it; tinyasr: TinyASR (v0.5.0). */
         val engine: String,
         /** Language codes as the translator uses them (Translator.languages). */
         val languages: List<String>,
@@ -38,7 +45,32 @@ object VoiceCatalog {
 
     fun byId(id: String) = models.firstOrNull { it.id == id }
     val voices: List<VoiceModel> get() = models.filter { it.kind == "speak" }
-    val listener: VoiceModel get() = models.first { it.kind == "listen" }
+    /** Whisper small, the listener since v0.3.2 and the default. */
+    val listener: VoiceModel get() = models.first { it.id == WHISPER }
+    /** The listeners in the order the Voice menu shows them: Whisper small, then TinyASR English (v0.5.0). */
+    val listeners: List<VoiceModel> get() = models.filter { it.kind == "listen" }
+    val tinyasr: VoiceModel get() = models.first { it.id == TINYASR }
+
+    const val WHISPER = "whisper-small"
+    const val TINYASR = "tinyasr-en"
+
+    /**
+     * Which listener writes down a recording (v0.5.0, the drawing of Dec 30: "For other languages, the mic uses Whisper
+     * small, which is on this phone"). [chosen] is the listener picked for the mic, [lang] the language the screen asks
+     * for ("" when it lets the listener work it out), [heard] the language TinyASR's check heard (null when not checked
+     * or no speech), [installed] the listeners on the phone. Null when none can.
+     */
+    fun listenRoute(chosen: String, lang: String, heard: String?, installed: Set<String>): String? {
+        val tiny = TINYASR in installed
+        val whisper = WHISPER in installed
+        if (chosen != TINYASR || !tiny) return if (whisper) WHISPER else if (tiny) TINYASR else null
+        val want = lang.ifBlank { heard ?: "en" }
+        return when {
+            tinyasr.languages.contains(want) -> TINYASR
+            whisper -> WHISPER
+            else -> TINYASR
+        }
+    }
 
     fun displayName(id: String) = if (id == ANDROID) ANDROID_NAME else byId(id)?.displayName ?: id
 

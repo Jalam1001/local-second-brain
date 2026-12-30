@@ -378,6 +378,8 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
     // over a book-length PDF had no way to be interrupted). The search results stay.
     val stop = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     var stopped by remember { mutableStateOf(false) }
+    // Play from the minute (v0.5.0): the recording and the second a spoken-words result starts at.
+    var playing by remember { mutableStateOf<Pair<io.github.jalam1001.lsb.model.FileRecord, Double>?>(null) }
     var stopping by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val focus = LocalFocusManager.current
@@ -537,9 +539,11 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                             Text(hit.file.location.substringBeforeLast('/'), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                             // What the passage says; for a picture, its description and the text read from it.
                             hit.evidence.filter { it.chunk.text.isNotBlank() }.take(2).forEach { ev ->
-                                val label = when (ev.chunk.locator) {
-                                    io.github.jalam1001.lsb.indexing.Indexer.DESCRIPTION -> "Description: "
-                                    io.github.jalam1001.lsb.extraction.image.ImageExtractor.TEXT_IN_PICTURE -> "Text in the picture: "
+                                val said = io.github.jalam1001.lsb.indexing.SpokenWords.seconds(ev.chunk.locator)
+                                val label = when {
+                                    said != null -> "Said at ${io.github.jalam1001.lsb.indexing.SpokenWords.clock(said)}: "
+                                    ev.chunk.locator == io.github.jalam1001.lsb.indexing.Indexer.DESCRIPTION -> "Description: "
+                                    ev.chunk.locator == io.github.jalam1001.lsb.extraction.image.ImageExtractor.TEXT_IN_PICTURE -> "Text in the picture: "
                                     else -> ""
                                 }
                                 Text(label + ev.chunk.text.take(240), style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis,
@@ -552,6 +556,14 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
                                     Text(if (details) "Hide details" else "Details", style = MaterialTheme.typography.labelLarge)
                                 }
                                 Spacer(Modifier.weight(1f))
+                                // Spoken words: play from the minute in a small player (drawing 11 of Dec 30), since the usual player starts at 0:00.
+                                hit.evidence.firstNotNullOfOrNull { io.github.jalam1001.lsb.indexing.SpokenWords.seconds(it.chunk.locator) }?.let { at ->
+                                    OutlinedButton(onClick = { playing = hit.file to at }, contentPadding = PaddingValues(horizontal = 12.dp), modifier = Modifier.testTag("play_from_$i")) {
+                                        Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_play), null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp))
+                                        Text("Play from ${io.github.jalam1001.lsb.indexing.SpokenWords.clock(at)}")
+                                    }
+                                    Spacer(Modifier.width(8.dp))
+                                }
                                 FilledTonalButton(onClick = { openFile(context, hit.file.location) }) { Text("Open") }
                             }
                             if (details) {
@@ -566,6 +578,7 @@ private fun AskScreen(onOpen: (tab: Int, chatMode: Int) -> Unit = { _, _ -> }) {
             }
         }
     }
+    playing?.let { (f, at) -> SpokenPlayer(app, f, at) { playing = null } }
 }
 
 /** One thing the app can do, as a tile on the Ask tab: a tap opens it. New functions get a tile here. */

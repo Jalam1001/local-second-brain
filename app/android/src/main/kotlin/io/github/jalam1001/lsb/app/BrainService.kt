@@ -202,8 +202,10 @@ class BrainService : Service() {
             val app = LsbApp.of(this)
             val p = app.brain.progress()
             runCatching { app.pictures.tick() }
+            runCatching { app.spoken.tick() }
             val wp = app.pictures.pass.progress
             val wd = app.pictures.install
+            val sp = app.spoken.pass.progress
             val text = when {
                 p.running && p.phase == "describing" -> "Describing pictures: ${p.described + p.describeFailed} of ${p.toDescribe}"
                 p.running -> "Indexing: ${p.processed} of ${p.toProcess} files" + (p.current?.let { " - " + it.substringAfterLast('/') } ?: "")
@@ -213,9 +215,10 @@ class BrainService : Service() {
                 wp.running && wp.totals.isNotEmpty() -> (wp.kind ?: io.github.jalam1001.lsb.indexing.MediaKind.PICTURE).let { k ->
                     "Indexing ${k.name.lowercase().let { if (it == "audio") it else it + "s" }} with WeMM: ${wp.indexed[k] ?: 0} of ${wp.totals[k] ?: 0}" }
                 wp.running -> "Indexing pictures with WeMM: ${wp.alreadyIndexed + wp.done} of ${wp.alreadyIndexed + wp.total}"
+                sp.running -> "Writing down spoken words: ${minOf(sp.done + 1, sp.total)} of ${sp.total}"
                 else -> "Ready" + if (api != null) " - API on 127.0.0.1:${app.settings.apiPort}" else ""
             }
-            if (p.running || app.models.state.running || app.llm.state.running || wd.running || wp.running) acquire() else release()
+            if (p.running || app.models.state.running || app.llm.state.running || wd.running || wp.running || sp.running) acquire() else release()
             if (text != last) { nm.notify(NOTE_ID, note(text)); last = text }
             try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
         }

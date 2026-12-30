@@ -28,7 +28,7 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         externalNativeBuild {
             cmake {
-                arguments += listOf("-DCMAKE_BUILD_TYPE=Release")
+                arguments += listOf("-DCMAKE_BUILD_TYPE=Release", "-DTINYASR_SRC=" + layout.buildDirectory.dir("tinyasr/src").get().asFile.absolutePath)
                 cppFlags += listOf("-O3")
             }
         }
@@ -159,4 +159,34 @@ val fetchSqliteVector = tasks.register("fetchSqliteVector") {
     }
 }
 android.sourceSets.getByName("main").jniLibs.srcDir(sqliteVectorLibs)
+
+// TinyASR (Telegram's speech-to-text, Apache-2.0; v0.5.0, the tester's "additional option" of Dec 30): its Rust sources at
+// a pinned commit, fetched file by file and checked against tinyasr/sources.txt (the repository also holds 1.3 GB of
+// models, which the build does not need). CMake builds the library with cargo for each phone type (src/main/cpp).
+val tinyasrCommit = "c2e03f26442ab2e4b9e14c3919a85eede2f86d84"
+val tinyasrSrc = layout.buildDirectory.dir("tinyasr/src")
+val fetchTinyasr = tasks.register("fetchTinyasr") {
+    val out = tinyasrSrc
+    val list = file("tinyasr/sources.txt")
+    inputs.file(list)
+    outputs.dir(out)
+    doLast {
+        val dir = out.get().asFile
+        fun sha(x: File) = MessageDigest.getInstance("SHA-256").let { md ->
+            x.inputStream().use { i -> val b = ByteArray(1 shl 16); while (true) { val n = i.read(b); if (n < 0) break; md.update(b, 0, n) } }
+            md.digest().joinToString("") { "%02x".format(it) }
+        }
+        for (line in list.readLines()) {
+            if (line.isBlank() || line.startsWith("#")) continue
+            val (want, size, path) = line.trim().split(" ", limit = 3)
+            val f = File(dir, path)
+            if (f.isFile && f.length() == size.toLong() && sha(f) == want) continue
+            f.parentFile.mkdirs()
+            URI("https://raw.githubusercontent.com/dkaraush/tinyasr/$tinyasrCommit/$path").toURL().openStream().use { i -> f.outputStream().use { o -> i.copyTo(o) } }
+            val got = sha(f)
+            if (got != want) { f.delete(); throw GradleException("TinyASR $path checksum $got, expected $want") }
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(fetchTinyasr) }
 tasks.named("preBuild") { dependsOn(fetchSqliteVector) }

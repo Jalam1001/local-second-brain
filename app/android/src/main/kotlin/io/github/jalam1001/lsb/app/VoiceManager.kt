@@ -52,7 +52,8 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
         val rtf: Double get() = if (audioSeconds > 0) millis / 1000.0 / audioSeconds else 0.0
     }
 
-    data class Heard(val text: String, val millis: Long, val audioSeconds: Double, val lang: String?)
+    /** What a listener wrote down; [by] is the listener that did (v0.5.0: Whisper small or TinyASR English). */
+    data class Heard(val text: String, val millis: Long, val audioSeconds: Double, val lang: String?, val by: String = VoiceCatalog.WHISPER)
 
     private val prefs = context.getSharedPreferences("voice", Context.MODE_PRIVATE)
     @Volatile var state = InstallState(); private set
@@ -69,6 +70,18 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
             ?: VoiceCatalog.ANDROID
         set(v) { require(v == VoiceCatalog.ANDROID || VoiceCatalog.byId(v)?.kind == "speak"); prefs.edit().putString("selected", v).apply() }
 
+    /**
+     * The listener picked for the mic (v0.5.0): Whisper small, as before, or TinyASR English. A listener that is not on
+     * the phone is never in use; then the one that is, Whisper first.
+     */
+    var listenerId: String
+        get() {
+            val want = prefs.getString("listener", null)
+            val on = VoiceCatalog.listeners.filter { isInstalled(it) }.map { it.id }
+            return want?.takeIf { it in on } ?: on.firstOrNull() ?: VoiceCatalog.WHISPER
+        }
+        set(v) { require(VoiceCatalog.byId(v)?.kind == "listen"); prefs.edit().putString("listener", v).apply() }
+
     private fun pin(m: VoiceCatalog.VoiceModel, f: VoiceCatalog.VoiceFile) = ModelCache.Pinned(m.localName(f), f.bytes, f.sha256)
     private fun present(m: VoiceCatalog.VoiceModel, f: VoiceCatalog.VoiceFile) = cache.locate(pin(m, f)) != null
     fun isInstalled(m: VoiceCatalog.VoiceModel) = m.files.all { present(m, it) }
@@ -79,14 +92,20 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
     }
     private fun pathOf(m: VoiceCatalog.VoiceModel, re: Regex) = m.files.firstOrNull { re.matches(it.file) }?.let { path(m, it.file) } ?: ""
 
-    fun listenerReady() = isInstalled(VoiceCatalog.listener)
+    /** Whether a listener is on the phone, so the mic can be used. */
+    fun listenerReady() = VoiceCatalog.listeners.any { isInstalled(it) }
+    fun listenerName() = VoiceCatalog.displayName(listenerId)
 
     // ---------------------------------------------------------------- install and remove
 
     fun cancelInstall() { cancel = true }
 
-    @Synchronized fun startDownload(m: VoiceCatalog.VoiceModel): Boolean {
+    /** Whether TinyASR, once downloaded, becomes the mic's listener (true from Setup, Voice; Spoken words sets false). */
+    @Volatile private var pickListenerOnDownload = true
+
+    @Synchronized fun startDownload(m: VoiceCatalog.VoiceModel, pickForMic: Boolean = true): Boolean {
         if (state.running) return false
+        pickListenerOnDownload = pickForMic
         cancel = false
         state = InstallState(running = true, model = m.id, bytesTotal = m.bytes, phase = "downloading")
         thread(name = "lsb-voice-install", isDaemon = true) {
@@ -112,6 +131,12 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
                 }
                 // A voice just downloaded is the one to use, as with the answer models.
                 if (m.kind == "speak") prefs.edit().putString("selected", m.id).apply()
+                // TinyASR English, downloaded from Setup, Voice, is then the mic's listener (drawing 4 of Dec 30).
+                if (m.id == VoiceCatalog.TINYASR) {
+                    state = state.copy(phase = "unpacking")
+                    for (f in m.files) if (f.packed) TinyAsr.unpacked(cache.locate(pin(m, f))!!, f.unpackedBytes)
+                    if (pickListenerOnDownload) prefs.edit().putString("listener", m.id).apply()
+                }
                 state = state.copy(running = false, phase = "done", bytesDone = m.bytes, finishedAtMillis = System.currentTimeMillis())
             } catch (e: Throwable) {
                 if (cancel) {
@@ -127,9 +152,14 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
     @Synchronized fun remove(m: VoiceCatalog.VoiceModel): Boolean {
         if (state.running && state.model == m.id) return false
         if (tts?.first == m.id) { tts?.second?.release(); tts = null }
-        if (asr?.first == m.id) { asr?.second?.release(); asr = null }
+        if (asr?.first?.startsWith(m.id) == true) { asr?.second?.release(); asr = null }
+        if (m.id == VoiceCatalog.TINYASR) closeTiny()
         var removed = false
-        for (f in m.files) if (cache.remove(pin(m, f))) removed = true
+        for (f in m.files) {
+            if (f.packed) cache.locate(pin(m, f))?.let { gz -> File(gz.parentFile, f.unpackedName).delete() }
+            if (cache.remove(pin(m, f))) removed = true
+        }
+        if (prefs.getString("listener", null) == m.id) prefs.edit().remove("listener").apply()
         if (prefs.getString("selected", null) == m.id) prefs.edit().remove("selected").apply()
         return removed
     }
@@ -351,16 +381,48 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
         return OfflineRecognizer(config = cfg).also { asr = key to it }
     }
 
-    /** Writes down what is said in [samples] (16 kHz mono); [lang] empty lets Whisper find the language. */
-    fun listen(samples: FloatArray, rate: Int, lang: String = ""): Heard {
+    // ---- TinyASR English (v0.5.0): one engine for the mic and for Spoken words.
+    private var tiny: TinyAsr? = null
+
+    /** TinyASR, loaded once; null when it is not on the phone. */
+    @Synchronized fun tinyAsr(): TinyAsr? {
+        tiny?.let { return it }
+        val m = VoiceCatalog.tinyasr
+        if (!isInstalled(m)) return null
+        val files = m.files.map { f -> TinyAsr.unpacked(cache.locate(pin(m, f))!!, f.unpackedBytes) }
+        return TinyAsr.load(files[0], files[1], files[2]).also { tiny = it }
+    }
+
+    @Synchronized private fun closeTiny() { tiny?.close(); tiny = null }
+
+    /**
+     * Writes down what is said in [samples]; [lang] empty lets the listener find the language. The listener is the one
+     * picked for the mic, or [listener] when given (REST API). TinyASR English hears English: for another language the
+     * mic uses Whisper small when it is on the phone (drawing of Dec 30).
+     */
+    fun listen(samples: FloatArray, rate: Int, lang: String = "", listener: String? = null): Heard {
         val t0 = System.currentTimeMillis()
+        val installed = VoiceCatalog.listeners.filter { isInstalled(it) }.map { it.id }.toSet()
+        val chosen = listener ?: listenerId
+        var heard: String? = null
+        if (chosen == VoiceCatalog.TINYASR && VoiceCatalog.TINYASR in installed && lang.isBlank()) {
+            val t = tinyAsr()
+            heard = t?.detect(io.github.jalam1001.lsb.voice.Resample16k.all(samples, rate))?.takeIf { it.p >= 0.5f }?.lang
+        }
+        val by = VoiceCatalog.listenRoute(chosen, lang, heard, installed)
+            ?: throw IllegalStateException("${VoiceCatalog.listener.displayName} is not downloaded yet. Download it in Setup, Voice.")
+        if (by == VoiceCatalog.TINYASR) {
+            val pieces = tinyAsr()!!.transcribe(samples, rate, "en")
+            val text = pieces.joinToString(" ") { it.text.trim() }.replace(Regex("\\s+"), " ").trim()
+            return Heard(text, System.currentTimeMillis() - t0, samples.size.toDouble() / rate, "en", by)
+        }
         val r = recognizer(lang)
         val s = r.createStream()
         s.acceptWaveform(samples, rate)
         r.decode(s)
         val res = r.getResult(s)
         s.release()
-        return Heard(res.text.trim(), System.currentTimeMillis() - t0, samples.size.toDouble() / rate, res.lang.ifBlank { null })
+        return Heard(res.text.trim(), System.currentTimeMillis() - t0, samples.size.toDouble() / rate, res.lang.ifBlank { null }, VoiceCatalog.WHISPER)
     }
 
     // The microphone: recording runs until stopRecording(), then Whisper writes it down.
@@ -405,8 +467,9 @@ class VoiceManager(private val context: Context, private val cache: ModelCache) 
         "selected" to selectedId,
         "speaking" to speaking,
         "recording" to recording,
-        "listener" to VoiceCatalog.listener.id,
+        "listener" to listenerId,
         "listener_ready" to listenerReady(),
+        "listeners" to VoiceCatalog.listeners.map { mapOf("id" to it.id, "name" to it.displayName, "installed" to isInstalled(it), "languages" to it.languages) },
         "last_error" to lastError,
         "no_speaker" to noSpeaker,
         "runtime" to "sherpa-onnx 2.0.4 (CPU)",

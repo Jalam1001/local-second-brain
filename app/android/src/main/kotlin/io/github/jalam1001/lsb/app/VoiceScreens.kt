@@ -40,11 +40,12 @@ internal val voiceSamples = mapOf(
     "ko" to "파일에서 찾은 내용과 각 파일이 있는 곳입니다.",
 )
 
-/** The Voice card's folded line: who reads, whether Whisper listens, and the space the voices use. */
+/** The Voice card's folded line: who reads, who listens (Whisper or TinyASR, v0.5.0), and the space the voices use. */
 internal fun voiceSummary(app: LsbApp): String {
     val listens = app.voice.listenerReady()
     val mb = app.voice.usedBytes() / 1_000_000
-    return VoiceCatalog.displayName(app.voice.selectedId) + " reads" + (if (listens) ", Whisper listens" else "") + (if (mb > 0) " \u00B7 $mb MB" else "")
+    val who = if (app.voice.listenerId == VoiceCatalog.TINYASR) "TinyASR" else "Whisper"
+    return VoiceCatalog.displayName(app.voice.selectedId) + " reads" + (if (listens) ", $who listens" else "") + (if (mb > 0) " \u00B7 $mb MB" else "")
 }
 
 internal fun languageNames(codes: List<String>) = codes.joinToString(", ") { Translator.byCode(it)?.english ?: it }
@@ -65,10 +66,16 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
     var shown by rememberSaveable { mutableStateOf(app.voice.selectedId) }
     var trying by remember { mutableStateOf<String?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
-    val entries = VoiceCatalog.voices.map { it.id } + VoiceCatalog.ANDROID + VoiceCatalog.listener.id
+    // v0.5.0: two listeners under Listening, Whisper small and TinyASR English (drawing 2 of Dec 30).
+    val listenerIds = VoiceCatalog.listeners.map { it.id }
+    val entries = VoiceCatalog.voices.map { it.id } + VoiceCatalog.ANDROID + listenerIds
+    var micListener by remember { mutableStateOf(app.voice.listenerId) }
+    LaunchedEffect(tick) { micListener = app.voice.listenerId }
+    var confirmRemove by remember { mutableStateOf(false) }
     fun has(id: String) = id == VoiceCatalog.ANDROID || id in installed
     fun standing(id: String) = when {
-        id == VoiceCatalog.listener.id && has(id) -> "Ready to listen"
+        id in listenerIds && has(id) && id == micListener -> "In use for the mic"
+        id in listenerIds && has(id) -> "On this phone"
         has(id) && id == selected -> "In use"
         has(id) -> "Available"
         st.running && st.model == id -> "Downloading"
@@ -87,13 +94,15 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
         Card(Modifier.fillMaxWidth().testTag("voice_list"), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
             Column(Modifier.padding(vertical = 6.dp)) {
                 entries.forEach { id ->
-                    if (id == VoiceCatalog.voices.first().id || id == VoiceCatalog.listener.id)
-                        Text(if (id == VoiceCatalog.listener.id) "Listening" else "Reading aloud", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
+                    if (id == VoiceCatalog.voices.first().id || id == listenerIds.first())
+                        Text(if (id == listenerIds.first()) "Listening" else "Reading aloud", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp))
                     Column(Modifier.fillMaxWidth().clickable {
                         expanded = false; shown = id
                         // Picking a voice that is on the phone puts it in use; one to download shows below with its Download button.
-                        if (has(id) && id != VoiceCatalog.listener.id && id != selected) { app.voice.selectedId = id; selected = id }
+                        if (has(id) && id !in listenerIds && id != selected) { app.voice.selectedId = id; selected = id }
+                        // A listener on the phone becomes the mic's (drawing 4 of Dec 30).
+                        if (has(id) && id in listenerIds && id != micListener) { app.voice.listenerId = id; micListener = id }
                     }.padding(horizontal = 16.dp, vertical = 8.dp).testTag("voice_item_$id")) {
                         Text(VoiceCatalog.displayName(id), style = MaterialTheme.typography.bodyLarge, fontWeight = if (id == shown) FontWeight.Bold else FontWeight.Normal)
                         Text(standing(id), style = MaterialTheme.typography.bodySmall, color = if (has(id)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -127,12 +136,28 @@ internal fun VoiceSection(app: LsbApp, tick: Int) {
                             trying = null
                         }
                     }, modifier = Modifier.testTag("voice_try_$shown")) { Text(if (trying == shown) "Speaking..." else "Try") }
-                    if (m != null && has(shown)) OutlinedButton(onClick = { app.voice.remove(m); if (selected == shown) selected = app.voice.selectedId },
+                    if (m != null && has(shown)) OutlinedButton(onClick = {
+                        // TinyASR is also Spoken words' download: Remove says so first (drawing map of Dec 30).
+                        if (m.id == VoiceCatalog.TINYASR && (app.spoken.on() || app.spoken.hasWords())) confirmRemove = true
+                        else { app.voice.remove(m); if (selected == shown) selected = app.voice.selectedId; micListener = app.voice.listenerId }
+                    },
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("voice_remove_$shown")) { Text("Remove") }
                 }
             }
             note?.let { Text(it, style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("voice_note")) }
+            if (shown == VoiceCatalog.TINYASR && has(shown) && micListener == VoiceCatalog.TINYASR) {
+                val whisperHere = has(VoiceCatalog.WHISPER)
+                Text(if (whisperHere) "For other languages, the mic uses Whisper small, which is on this phone. Pick Whisper small above to use it for everything."
+                    else "TinyASR English hears English only. For other languages, download Whisper small above.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("voice_listen_note"))
+            }
     }
+    if (confirmRemove) AlertDialog(onDismissRequest = { confirmRemove = false }, modifier = Modifier.testTag("voice_remove_tinyasr_dialog"),
+        title = { Text("Remove TinyASR English?") },
+        text = { Text("Spoken words in search uses it too. Removing it turns Spoken words off and deletes the words written down from your recordings.") },
+        confirmButton = { TextButton(onClick = { confirmRemove = false; app.spoken.remove(); micListener = app.voice.listenerId },
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error), modifier = Modifier.testTag("voice_remove_tinyasr_ok")) { Text("Remove") } },
+        dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Cancel") } })
     if (!st.running) st.error?.let { Notice("Last download failed: $it", error = true) }
 }
 
@@ -187,7 +212,7 @@ internal class MicState(private val app: LsbApp, private val onHeard: (String) -
     var tick by mutableIntStateOf(0)
     internal var askPermission: () -> Unit = {}
     fun start() {
-        if (!app.voice.listenerReady()) { onProblem("To speak here, download ${VoiceCatalog.listener.displayName} in Setup, Voice."); return }
+        if (!app.voice.listenerReady()) { onProblem("To speak here, download ${VoiceCatalog.listener.displayName} or ${VoiceCatalog.tinyasr.displayName} in Setup, Voice."); return }
         runCatching { handle = app.voice.record(); state = "recording"; onProblem(null) }.onFailure { onProblem(it.message ?: it.toString()) }
     }
     fun cancel() { app.voice.stopRecording(); state = "off"; handle = null }
@@ -236,8 +261,13 @@ internal fun MicBar(app: LsbApp, mic: MicState, prefix: String, lang: () -> Stri
         if (mic.state == "recording") {
             Box(Modifier.size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.error))
             val secs = (mic.handle?.seconds ?: 0.0).also { mic.tick }
-            Text(String.format(Locale.US, "Listening %d:%02d", secs.toInt() / 60, secs.toInt() % 60), style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer)
+            // The mic row names the listener (drawing 5 of Dec 30), so it is clear which one writes.
+            Column {
+                Text(String.format(Locale.US, "Listening %d:%02d", secs.toInt() / 60, secs.toInt() % 60), style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer)
+                Text(app.voice.listenerName(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.testTag("${prefix}_mic_listener"))
+            }
             LinearProgressIndicator(progress = { (app.voice.level * 3f).coerceIn(0f, 1f).also { mic.tick } }, modifier = Modifier.weight(1f))
             TextButton(onClick = { mic.cancel() }, modifier = Modifier.testTag("${prefix}_mic_cancel")) { Text("Cancel") }
             FilledTonalButton(onClick = { scope.launch { mic.finish(lang()) } }, modifier = Modifier.testTag("${prefix}_mic_stop")) { Text("Done") }

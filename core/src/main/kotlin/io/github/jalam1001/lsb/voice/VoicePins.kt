@@ -5,9 +5,10 @@ import io.github.jalam1001.lsb.voice.VoiceCatalog.VoiceModel
 
 /**
  * Pinned voice model files, written from tools/voice-probe/results (pins.json and hf-mirrors.json): each file's
- * size and SHA-256 were checked against the sherpa-onnx GitHub release archive of the same model. Do not edit by hand.
+ * size and SHA-256 were checked against the sherpa-onnx GitHub release archive of the same model. Do not edit by hand (TinyASR, added in v0.5.0, was pinned from its GitHub commit by hand and checked the same way).
  */
 object VoicePins {
+    private const val TINYLID_UNPACKED = 4443098L
     val models: List<VoiceModel> = listOf(
         VoiceModel("supertonic-3", "Supertonic 3", "speak", "supertonic", listOf("en", "es", "hi", "ar", "fr", "pt", "ru", "ja", "de", "ko"), "OpenRAIL-M (Supertone)", "Fastest. Ten languages; its Hindi is weaker than the rest.", listOf(
             VoiceFile("csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11", "cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4", "duration_predictor.int8.onnx", 3700147L, "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"),
@@ -45,6 +46,17 @@ object VoicePins {
             VoiceFile("csukuangfj/sherpa-onnx-whisper-small", "8f3c18b358db4d1f2fc1eae49d75cd20989e4309", "small-encoder.int8.onnx", 112442483L, "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9"),
             VoiceFile("csukuangfj/sherpa-onnx-whisper-small", "8f3c18b358db4d1f2fc1eae49d75cd20989e4309", "small-decoder.int8.onnx", 262226114L, "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee"),
             VoiceFile("csukuangfj/sherpa-onnx-whisper-small", "8f3c18b358db4d1f2fc1eae49d75cd20989e4309", "small-tokens.txt", 816730L, "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"),
+        )),
+        // TinyASR English (v0.5.0): Telegram's model for English (with Russian and Ukrainian, which the app does not use),
+        // Silero VAD and the language check, from the GitHub repository at the commit the app's library is built from
+        // (Apache-2.0; checked on Dec 30, tools/asr-probe/results).
+        VoiceModel("tinyasr-en", "TinyASR English", "listen", "tinyasr", listOf("en"), "Apache-2.0 (Telegram)", "Telegram's speech-to-text, Apache 2.0. About 10 times faster than Whisper small and a little less exact: on our test recordings, 5 words in 100 wrong against Whisper's 3.", listOf(
+            VoiceFile("dkaraush/tinyasr", "c2e03f26442ab2e4b9e14c3919a85eede2f86d84", "en-ru-uk.tzf.gz", 33400935L, "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",
+                "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/en-ru-uk.tzf.gz", 38257705L),
+            VoiceFile("dkaraush/tinyasr", "c2e03f26442ab2e4b9e14c3919a85eede2f86d84", "silero_vad.onnx.gz", 1936861L, "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+                "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/silero_vad.onnx.gz", 2204103L),
+            VoiceFile("dkaraush/tinyasr", "c2e03f26442ab2e4b9e14c3919a85eede2f86d84", "tinylid.bin.gz", 3878012L, "3c5a84e8ef21c8245f07a9fe1f3ea2c0bf1366b2a2db7ecc26668d491ecf8e79",
+                "https://raw.githubusercontent.com/dkaraush/tinyasr/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models/tinylid.bin.gz", TINYLID_UNPACKED),
         )),
     )
 }

@@ -150,8 +150,12 @@ object Rag {
             sb.append(if (visual) "Matched by what it shows: the app compared $what with the words \"${clean(topic ?: "the question")}\" and found them similar. It has no readable text.\n" else "No text available.\n")
         }
         for (e in passages) {
+            val spokenAt = io.github.jalam1001.lsb.indexing.SpokenWords.seconds(e.chunk.locator)
             val where = e.chunk.locator?.let { " at $it" } ?: ""
-            sb.append("Passage (${origin(e.chunk.sourceType)}$where): ").append(clean(e.chunk.text).take(l.maxCharsPerPassage)).append('\n')
+            // Spoken words (v0.5.0): the answer can say where in the recording it was said.
+            if (spokenAt != null) sb.append("Passage (said in the recording at ${io.github.jalam1001.lsb.indexing.SpokenWords.clock(spokenAt)}): ")
+            else sb.append("Passage (${origin(e.chunk.sourceType)}$where): ")
+            sb.append(clean(e.chunk.text).take(l.maxCharsPerPassage)).append('\n')
         }
         val meta = f.metadata.filterKeys { it in setOf("title", "author", "artist", "album", "genre", "package", "app_name", "version_name", "date_taken", "width", "height", "pages") }
         if (meta.isNotEmpty()) sb.append("Details: ").append(meta.entries.joinToString("; ") { "${it.key} ${clean(it.value).take(80)}" }).append('\n')

@@ -94,6 +94,8 @@ class Retriever(
     private val pictureModel: () -> PictureModel? = { null },
     /** The picked search storage when it is not the built-in one; null searches in memory, as before v0.4.0. */
     private val vectorSearch: () -> VectorSearch? = { null },
+    /** Chunks search may use; v0.5.0 leaves out spoken words while Spoken words is Off (they are kept, as WeMM's index is). */
+    private val usable: () -> (Chunk) -> Boolean = { { true } },
 ) {
     /** The picture model the last search used for how pictures look ("clip" or the picked model's id). */
     @Volatile var lastPictureModel: String = "clip"; private set
@@ -157,7 +159,8 @@ class Retriever(
         }
         // A request about looks matches pictures by their description, and by the words read in them only when there are a
         // few (a card saying "Happy birthday" is a birthday card); search() leaves those out when they name the thing asked for.
-        val allow: (Chunk) -> Boolean = if (looks) { c -> c.locator == Indexer.DESCRIPTION || c.locator == ImageExtractor.TEXT_IN_PICTURE } else { _ -> true }
+        val ok = usable()
+        val allow: (Chunk) -> Boolean = if (looks) { c -> c.locator == Indexer.DESCRIPTION || c.locator == ImageExtractor.TEXT_IN_PICTURE } else { c -> ok(c) }
         val text = if (qText != null) bestPerFile(nearest(Spaces.TEXT, te.dim, qText, if (looks) 3000 else 300), allow) else emptyMap()
         val visual = when {
             qPm != null -> bestPerFile(nearest(pm!!.space, pm.dim, qPm, 300))

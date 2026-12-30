@@ -137,10 +137,18 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
     }
     path == "/voice/select" && method == "POST" -> {
         val id = body?.optString("id").orEmpty()
-        val ok = id == io.github.jalam1001.lsb.voice.VoiceCatalog.ANDROID || io.github.jalam1001.lsb.voice.VoiceCatalog.byId(id)?.let { it.kind == "speak" && app.voice.isInstalled(it) } == true
-        if (!ok) throw ApiServer.ApiError(400, "not_available", "$id is not a downloaded voice")
-        app.voice.selectedId = id
-        ApiServer.ApiResponse(200, JSONObject().put("selected", app.voice.selectedId))
+        val vm = io.github.jalam1001.lsb.voice.VoiceCatalog.byId(id)
+        // A listener (v0.5.0): Whisper small or TinyASR English becomes the mic's.
+        if (vm?.kind == "listen") {
+            if (!app.voice.isInstalled(vm)) throw ApiServer.ApiError(400, "not_available", "$id is not downloaded")
+            app.voice.listenerId = id
+            ApiServer.ApiResponse(200, JSONObject().put("listener", app.voice.listenerId).put("selected", app.voice.selectedId))
+        } else {
+            val ok = id == io.github.jalam1001.lsb.voice.VoiceCatalog.ANDROID || vm?.let { it.kind == "speak" && app.voice.isInstalled(it) } == true
+            if (!ok) throw ApiServer.ApiError(400, "not_available", "$id is not a downloaded voice")
+            app.voice.selectedId = id
+            ApiServer.ApiResponse(200, JSONObject().put("selected", app.voice.selectedId))
+        }
     }
     path == "/voice/speak" && method == "POST" -> {
         val text = body?.optString("text")?.takeIf { it.isNotBlank() } ?: throw ApiServer.ApiError(400, "missing_text", "give {\"text\": ...}")
@@ -157,8 +165,25 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         val allowed = f.isFile && (app.storageRoots().any { p.startsWith("$it/") } || f.canonicalPath.startsWith(app.cacheDir.canonicalPath + "/"))
         if (!allowed) throw ApiServer.ApiError(400, "bad_path", "WAV file not found in shared storage or the app's voice tests")
         val (samples, rate) = Wav.read(f)
-        val h = try { app.voice.listen(samples, rate, body.optString("lang")) } catch (e: IllegalStateException) { throw ApiServer.ApiError(409, "not_heard", e.message ?: "not heard") }
-        ApiServer.ApiResponse(200, JSONObject().put("text", h.text).put("ms", h.millis).put("audio_s", h.audioSeconds).put("lang", h.lang ?: JSONObject.NULL))
+        val listener = body.optString("listener").takeIf { it.isNotBlank() }?.also { id ->
+            if (io.github.jalam1001.lsb.voice.VoiceCatalog.byId(id)?.kind != "listen") throw ApiServer.ApiError(400, "unknown_listener", "$id is not a listener")
+        }
+        val h = try { app.voice.listen(samples, rate, body.optString("lang"), listener) } catch (e: IllegalStateException) { throw ApiServer.ApiError(409, "not_heard", e.message ?: "not heard") }
+        ApiServer.ApiResponse(200, JSONObject().put("text", h.text).put("ms", h.millis).put("audio_s", h.audioSeconds).put("lang", h.lang ?: JSONObject.NULL).put("by", h.by))
+    }
+    // Spoken words in search (v0.5.0).
+    path == "/spoken-words" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.spoken.describe()) as JSONObject)
+    path == "/spoken-words/pick" && method == "POST" -> {
+        val c = body?.optString("choice").orEmpty()
+        if (c != SpokenWordsManager.OFF && c != SpokenWordsManager.TINYASR) throw ApiServer.ApiError(400, "bad_choice", "give {\"choice\": \"off\" or \"tinyasr\"}")
+        app.spoken.pick(c)
+        ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.spoken.describe()) as JSONObject)
+    }
+    path == "/spoken-words/stop" && method == "POST" -> { app.spoken.stop(); ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.spoken.describe()) as JSONObject) }
+    path == "/spoken-words/continue" && method == "POST" -> { app.spoken.continuePass(); ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.spoken.describe()) as JSONObject) }
+    path == "/spoken-words/remove" && method == "POST" -> {
+        val removed = app.spoken.remove()
+        ApiServer.ApiResponse(200, (io.github.jalam1001.lsb.api.Json.any(app.spoken.describe()) as JSONObject).put("removed", removed))
     }
     path == "/translate" && method == "POST" -> {
         val to = Translator.byCode(body?.optString("to")) ?: throw ApiServer.ApiError(400, "bad_to", "give {\"to\": one of " + Translator.languages.joinToString { it.code } + "}")

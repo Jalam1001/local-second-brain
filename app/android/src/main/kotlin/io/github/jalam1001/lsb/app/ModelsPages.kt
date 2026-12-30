@@ -1025,6 +1025,9 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
              else "Search uses CLIP until WeMM is ready. It runs in the background like today's indexing.", "picture_help")
     }
 
+    // Spoken words (v0.5.0)
+    SpokenWordsChoice(app, tick, sounds, videos)
+
     // Search storage
     Spacer(Modifier.height(18.dp))
     var openS by remember { mutableStateOf(false) }
@@ -1114,6 +1117,176 @@ private fun WemmSheet(app: LsbApp, pictures: Int, videos: Int, sounds: Int, onDo
     }
 }
 
+
+
+// ---------------------------------------------------------------- v0.5.0: spoken words
+
+private fun mb(b: Long) = String.format(Locale.US, "%d MB", Math.round(b / 1e6))
+
+/** Hours and minutes of speech, as the row shows them ("37 h of speech", "12 min of speech"). */
+private fun speechTime(seconds: Double): String {
+    val m = Math.round(seconds / 60).toInt()
+    return if (m >= 60) "${m / 60} h" + (if (m % 60 >= 10 && m < 600) " ${m % 60} min" else "") else if (m >= 1) "$m min" else "${Math.round(seconds)} s"
+}
+
+/**
+ * Spoken words under Picture search (drawings 6 to 10 of Dec 30): Off, as before, or TinyASR English, which asks first,
+ * then writes down audio files and videos in the background with Stop, and shows what was written down.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SpokenWordsChoice(app: LsbApp, tick: Int, sounds: Int, videos: Int) {
+    val sw = app.spoken
+    val tiny = io.github.jalam1001.lsb.voice.VoiceCatalog.tinyasr
+    val d = remember(tick) { sw.describe() }
+    @Suppress("UNCHECKED_CAST") val pass = d["pass"] as Map<String, Any?>
+    @Suppress("UNCHECKED_CAST") val written = d["written"] as Map<String, Any?>
+    val on = sw.on()
+    val ready = sw.filesReady()
+    val vs = app.voice.state
+    val downloading = vs.running && vs.model == tiny.id
+    var sheet by remember { mutableStateOf(false) }
+    var removing by remember { mutableStateOf(false) }
+    Spacer(Modifier.height(18.dp))
+    var open by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+        if (on) TwoLineField("Spoken words", tiny.displayName, if (ready) "Optional · on this phone" else "Optional · downloading", open, "spoken_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        else TwoLineField("Spoken words", "Off", "Searches file names, tags and transcripts saved beside the file", open, "spoken_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            DropdownMenuItem(text = {
+                Column { Text("Off", style = MaterialTheme.typography.bodyLarge)
+                    Text("As today: file names, tags and transcripts saved beside the file", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }, leadingIcon = { Icon(painterResource(R.drawable.ic_text_lines), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                trailingIcon = { if (!on) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { open = false; sw.pick(SpokenWordsManager.OFF) }, modifier = Modifier.testTag("spoken_item_off"))
+            DropdownMenuItem(text = {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) { Text(tiny.displayName, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false)); Spacer(Modifier.width(8.dp)); OptionalTag() }
+                    Text((if (ready) "On this phone" else "${mb(tiny.bytes)} download") + " · writes down whole recordings · English · the same download as the mic's",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }, leadingIcon = { Icon(painterResource(if (ready) R.drawable.ic_note else R.drawable.ic_download), null, tint = MaterialTheme.colorScheme.primary) },
+                trailingIcon = { if (on) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { open = false; if (on) Unit else sheet = true }, modifier = Modifier.testTag("spoken_item_tinyasr"))
+        }
+    }
+    val audioN = (written["audio"] as? Number)?.toInt() ?: 0
+    val videoN = (written["videos"] as? Number)?.toInt() ?: 0
+    val other = (written["other_language"] as? Number)?.toInt() ?: 0
+    val none = (written["no_speech"] as? Number)?.toInt() ?: 0
+    val speech = (written["speech_s"] as? Number)?.toDouble() ?: 0.0
+    val running = pass["running"] == true
+    if (!on) Help("Write down what's said in your audio files and videos, so search finds the words and the minute." +
+        (if (audioN + videoN > 0) " The words already written down are kept, and search leaves them out while this is Off." else ""), "spoken_help")
+    else {
+        Spacer(Modifier.height(12.dp))
+        Group {
+            when {
+                downloading -> ModelRowUi(tiny.displayName, "Downloading", R.drawable.ic_note, tag = "spoken_row", onClick = null,
+                    progress = vs.bytesDone to vs.bytesTotal, progressTag = "spoken_dl_progress",
+                    action = { StopButton("spoken_dl_stop") { app.voice.cancelInstall() } })
+                !ready -> ModelRowUi(tiny.displayName, "Download stopped", R.drawable.ic_note, tag = "spoken_row", onClick = null,
+                    why = vs.error?.takeIf { vs.model == tiny.id }?.let { "Last attempt failed: $it" },
+                    action = { OutlinedButton(onClick = { sw.pick(SpokenWordsManager.TINYASR) }, modifier = Modifier.testTag("spoken_download")) { Text("Download") } })
+                running -> {
+                    val total = (pass["total"] as? Number)?.toInt() ?: 0
+                    val done = (pass["done"] as? Number)?.toInt() ?: 0
+                    val soundLeft = ((pass["sound_s_total"] as? Number)?.toDouble() ?: 0.0) - ((pass["sound_s_done"] as? Number)?.toDouble() ?: 0.0)
+                    val left = (pass["ms_left"] as? Number)?.toLong()
+                    ModelRowUi("Writing down ${count(minOf(done + 1, total))} of ${count(total)}", "", R.drawable.ic_note, tag = "spoken_row", onClick = null,
+                        action = { StopButton("spoken_stop") { sw.stop() } }, body = {
+                            Text(listOfNotNull((pass["current"] as? String)?.substringAfterLast('/'), if (soundLeft > 1) "${speechTime(soundLeft)} of sound left" else null).joinToString(" · "),
+                                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.testTag("spoken_progress"))
+                            Spacer(Modifier.height(6.dp))
+                            LinearProgressIndicator(progress = { if (total > 0) done.toFloat() / total else 0f }, modifier = Modifier.fillMaxWidth().height(4.dp).clip(CircleShape))
+                            Spacer(Modifier.height(4.dp))
+                            Text(left?.let { "About ${duration(it)} left at this phone's speed" } ?: "Working out the time left…", style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("spoken_time_left"))
+                        })
+                }
+                (d["to_do"] as? Number)?.toInt()?.let { it > 0 } == true && (sw.stopped || pass["cancelled"] == true) ->
+                    ModelRowUi(tiny.displayName, "Writing down stopped · ${count(audioN + videoN + other + none)} of ${count((d["recordings"] as? Number)?.toInt() ?: 0)} recordings",
+                        R.drawable.ic_note, tag = "spoken_row", onClick = null,
+                        action = { OutlinedButton(onClick = { sw.continuePass() }, modifier = Modifier.testTag("spoken_continue")) { Text("Continue") } },
+                        menu = { SpokenMenu { removing = true } })
+                else -> ModelRowUi(tiny.displayName, "${mb(tiny.bytes)} · ${count(audioN)} audio files, ${count(videoN)} videos · ${speechTime(speech)} of speech",
+                    R.drawable.ic_note, tag = "spoken_row", onClick = null,
+                    action = { Tick("spoken_in_use") }, menu = { SpokenMenu { removing = true } })
+            }
+        }
+        val leftOut = other + none
+        Help(when {
+            running -> "You can use the app meanwhile. Stop keeps what's done; start again later and it goes on from there."
+            !ready -> "Search uses file names, tags and saved transcripts until TinyASR English is on this phone."
+            leftOut > 0 -> "${count(leftOut)} recording${if (leftOut == 1) " was" else "s were"} left out: " +
+                listOfNotNull(if (other > 0) "${count(other)} in other languages" else null, if (none > 0) "${count(none)} with no speech" else null).joinToString(", ") +
+                ". New recordings are written down when they're indexed."
+            else -> "Search finds words said in your recordings, with the minute. New recordings are written down when they're indexed."
+        }, "spoken_note")
+    }
+    if (sheet) SpokenSheet(app, sounds, videos) { go -> sheet = false; if (go) sw.pick(SpokenWordsManager.TINYASR) }
+    if (removing) AlertDialog(onDismissRequest = { removing = false },
+        title = { Text("Remove TinyASR English?") },
+        text = { Text("Its ${mb(tiny.bytes)} and the words written down from your recordings are deleted from this phone. The mic uses it too, so the mic goes back to Whisper small if it's on the phone.") },
+        confirmButton = { TextButton(onClick = { removing = false; kotlin.concurrent.thread(isDaemon = true) { sw.remove() } }, modifier = Modifier.testTag("spoken_remove_confirm"),
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
+        dismissButton = { TextButton(onClick = { removing = false }, modifier = Modifier.testTag("spoken_remove_cancel")) { Text("Cancel") } },
+        modifier = Modifier.semantics { testTagsAsResourceId = true })
+}
+
+@Composable
+private fun SpokenMenu(onRemove: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { menu = true }, modifier = Modifier.testTag("spoken_more")) { Icon(Icons.Filled.MoreVert, contentDescription = "More") }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            DropdownMenuItem(text = { Text("Remove", color = MaterialTheme.colorScheme.error) }, leadingIcon = { Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.error) },
+                onClick = { menu = false; onRemove() }, modifier = Modifier.testTag("spoken_remove"))
+        }
+    }
+}
+
+/** The panel shown when TinyASR English is picked for Spoken words (drawing 8 of Dec 30). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SpokenSheet(app: LsbApp, sounds: Int, videos: Int, onDone: (Boolean) -> Unit) {
+    val tiny = io.github.jalam1001.lsb.voice.VoiceCatalog.tinyasr
+    val ready = app.spoken.filesReady()
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val fit = PhoneAdvisor.fit(SPOKEN_MEMORY_BYTES, app.llm.deviceRamBytes)
+    ModalBottomSheet(onDismissRequest = { onDone(false) }, sheetState = sheet, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp).testTag("spoken_sheet")) {
+            Text("Write down spoken words?", style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(10.dp))
+            Text((if (ready) "The app" else "The app downloads TinyASR English and") + " writes down what's said in your audio files and videos, in the background. Search finds those words, with the minute they were said.",
+                style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(12.dp))
+            @Composable fun kv(k: String, v: String, tag: String) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).testTag(tag)) {
+                    Text(k, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.45f))
+                    Text(v, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(0.55f))
+                }
+            }
+            kv("Download", if (ready) "On this phone already (the mic's)" else "${mb(tiny.bytes)}, once (shared with the mic)", "spoken_sheet_download")
+            kv("Memory while writing", "About ${mb(SPOKEN_MEMORY_BYTES)} · ${fitWord(fit)}", "spoken_sheet_memory")
+            kv("To write down", "${count(sounds)} audio files, ${count(videos)} videos", "spoken_sheet_count")
+            kv("How much", "The whole recording", "spoken_sheet_length")
+            kv("Language", "English. Recordings in other languages are left out", "spoken_sheet_language")
+            kv("Time", "Measured on your phone after the first files", "spoken_sheet_time")
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onDone(false) }, modifier = Modifier.testTag("spoken_sheet_cancel")) { Text("Cancel") }
+                Spacer(Modifier.width(12.dp))
+                Button(onClick = { onDone(true) }, modifier = Modifier.height(48.dp).testTag("spoken_sheet_go")) { Text(if (ready) "Start" else "Download and start") }
+            }
+        }
+    }
+}
+
+/** TinyASR's memory while writing down: about 130 MB on the emulator (tools/asr-probe/results, Dec 30). */
+private const val SPOKEN_MEMORY_BYTES = 130_000_000L
 
 
 // ---------------------------------------------------------------- v0.4.1: context size

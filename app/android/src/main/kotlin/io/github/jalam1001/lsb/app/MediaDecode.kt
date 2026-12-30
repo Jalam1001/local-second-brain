@@ -79,6 +79,78 @@ object AndroidMediaDecode {
         }
     }
 
+    /**
+     * The whole first sound track, a block at a time (v0.5.0, Spoken words: recordings of any length are read without
+     * holding them): [block] gets mono samples at the file's rate and returns false to stop. False when the file has no
+     * sound track or it cannot be decoded.
+     */
+    fun stream(location: String, block: (samples: FloatArray, n: Int, rate: Int) -> Boolean): Boolean {
+        val ex = MediaExtractor()
+        var codec: MediaCodec? = null
+        try {
+            ex.setDataSource(location)
+            val track = (0 until ex.trackCount).firstOrNull { ex.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true } ?: return false
+            ex.selectTrack(track)
+            val fmt = ex.getTrackFormat(track)
+            var rate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+            var channels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+            var floatPcm = fmt.containsKey(MediaFormat.KEY_PCM_ENCODING) && fmt.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
+            val c = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!).also { codec = it }
+            c.configure(fmt, null, null, 0)
+            c.start()
+            var out = FloatArray(1 shl 14)
+            var inputDone = false
+            var any = false
+            val info = MediaCodec.BufferInfo()
+            while (true) {
+                if (!inputDone) {
+                    val i = c.dequeueInputBuffer(10_000)
+                    if (i >= 0) {
+                        val buf = c.getInputBuffer(i)!!
+                        val size = ex.readSampleData(buf, 0)
+                        if (size < 0) { c.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inputDone = true }
+                        else { c.queueInputBuffer(i, 0, size, ex.sampleTime, 0); ex.advance() }
+                    }
+                }
+                val o = c.dequeueOutputBuffer(info, 10_000)
+                if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    val f = c.outputFormat
+                    rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE); channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                    floatPcm = f.containsKey(MediaFormat.KEY_PCM_ENCODING) && f.getInteger(MediaFormat.KEY_PCM_ENCODING) == AudioFormat.ENCODING_PCM_FLOAT
+                } else if (o >= 0) {
+                    val buf = c.getOutputBuffer(o)!!.order(ByteOrder.nativeOrder())
+                    buf.position(info.offset); buf.limit(info.offset + info.size)
+                    val frames = if (floatPcm) info.size / 4 / channels else info.size / 2 / channels
+                    if (frames > out.size) out = FloatArray(frames)
+                    var n = 0
+                    if (floatPcm) {
+                        val fb = buf.asFloatBuffer()
+                        for (k in 0 until frames) { var s = 0f; for (ch in 0 until channels) s += fb.get(); out[n++] = s / channels }
+                    } else {
+                        val sb = buf.asShortBuffer()
+                        for (k in 0 until frames) { var s = 0f; for (ch in 0 until channels) s += sb.get() / 32768f; out[n++] = s / channels }
+                    }
+                    c.releaseOutputBuffer(o, false)
+                    if (n > 0 && rate > 0) { any = true; if (!block(out, n, rate)) return true }
+                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) break
+                }
+            }
+            return any
+        } catch (e: Exception) {
+            return false
+        } finally {
+            runCatching { codec?.stop() }; runCatching { codec?.release() }
+            ex.release()
+        }
+    }
+
+    /** How long a recording is, in seconds (null when unknown). */
+    fun seconds(location: String): Double? {
+        val r = MediaMetadataRetriever()
+        return try { r.setDataSource(location); r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.takeIf { it > 0 }?.let { it / 1000.0 } }
+        catch (e: Exception) { null } finally { r.release() }
+    }
+
     /** The frames [pick] chooses from the frame count and rate; null when the video cannot be read. */
     /** Frames a second assumed for a video whose container gives no frame count (MKV and WebM; frames are then read by time). */
     private const val NOMINAL_FPS = 30.0

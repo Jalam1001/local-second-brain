@@ -70,6 +70,8 @@ interface IndexStore {
     fun chunkIdsWithVector(space: String): Set<Long>
     /** The vectors of [space] for the given chunk ids (missing ids are left out), read without loading the whole space. */
     fun vectorsOf(space: String, chunkIds: Collection<Long>): Map<Long, FloatArray>
+    /** Deletes every chunk (with its vectors and words) whose locator starts with one of [prefixes] (v0.5.0: spoken words). Returns how many. */
+    fun deleteChunksWithLocator(prefixes: List<String>): Int
     /** Deletes every vector of [space] (the other spaces stay). */
     fun deleteSpace(space: String)
     /** Keyword (BM25-style) search over chunk text. Returns chunk id to score, best first. */

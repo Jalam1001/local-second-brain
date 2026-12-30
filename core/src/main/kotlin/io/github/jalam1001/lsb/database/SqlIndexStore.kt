@@ -235,6 +235,21 @@ class SqlIndexStore(private val db: SqlDb) : IndexStore {
         return out
     }
 
+    @Synchronized override fun deleteChunksWithLocator(prefixes: List<String>): Int {
+        if (prefixes.isEmpty()) return 0
+        val where = prefixes.joinToString(" OR ") { "locator LIKE ? ESCAPE '\\'" }
+        val args = prefixes.map { p -> p.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%" }
+        var n = 0
+        db.transaction {
+            n = db.query("SELECT COUNT(*) FROM chunks WHERE $where", args) { it.long(0) }.firstOrNull()?.toInt() ?: 0
+            db.exec("DELETE FROM chunk_fts WHERE docid IN (SELECT id FROM chunks WHERE $where)", args)
+            db.exec("DELETE FROM vectors WHERE chunk_id IN (SELECT id FROM chunks WHERE $where)", args)
+            db.exec("DELETE FROM chunks WHERE $where", args)
+        }
+        if (n > 0) bump()
+        return n
+    }
+
     @Synchronized override fun deleteSpace(space: String) { db.exec("DELETE FROM vectors WHERE space = ?", listOf(space)); bump() }
 
     /**

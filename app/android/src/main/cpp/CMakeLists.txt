@@ -52,3 +52,40 @@ add_library(lsb_llm SHARED lsb_llm.cpp lsb_core.cpp lsb_av.cpp)
 target_include_directories(lsb_llm PRIVATE ${llama_cpp_SOURCE_DIR}/tools/mtmd ${CMAKE_CURRENT_SOURCE_DIR}/wemm ${llama_cpp_SOURCE_DIR}/vendor)
 target_link_libraries(lsb_llm PRIVATE mtmd llama ggml android log)
 target_compile_options(lsb_llm PRIVATE -Wno-deprecated-declarations)
+
+# TinyASR (v0.5.0): Telegram's speech-to-text library (Rust, Apache-2.0), built with cargo for this phone type from the
+# sources Gradle fetched and checked (app/android/tinyasr/sources.txt), and linked into its own small library.
+if(ANDROID_ABI STREQUAL "arm64-v8a")
+    set(TINYASR_RUST_TARGET "aarch64-linux-android")
+elseif(ANDROID_ABI STREQUAL "x86_64")
+    set(TINYASR_RUST_TARGET "x86_64-linux-android")
+else()
+    message(FATAL_ERROR "TinyASR: no Rust target for ${ANDROID_ABI}")
+endif()
+if(NOT TINYASR_SRC OR NOT EXISTS "${TINYASR_SRC}/Cargo.toml")
+    message(FATAL_ERROR "TinyASR sources not found at '${TINYASR_SRC}' (Gradle's fetchTinyasr task puts them there)")
+endif()
+find_program(CARGO_EXE cargo HINTS "$ENV{CARGO_HOME}/bin" "$ENV{HOME}/.cargo/bin" REQUIRED)
+find_program(RUSTUP_EXE rustup HINTS "$ENV{CARGO_HOME}/bin" "$ENV{HOME}/.cargo/bin")
+set(TINYASR_TARGET_DIR "${CMAKE_BINARY_DIR}/tinyasr-cargo")
+set(TINYASR_LIB "${TINYASR_TARGET_DIR}/${TINYASR_RUST_TARGET}/release/libtinyasr.a")
+if(RUSTUP_EXE)
+    execute_process(COMMAND ${RUSTUP_EXE} target add ${TINYASR_RUST_TARGET} RESULT_VARIABLE TINYASR_RUSTUP_RC)
+endif()
+file(GLOB_RECURSE TINYASR_RS "${TINYASR_SRC}/src/*.rs")
+add_custom_command(
+    OUTPUT ${TINYASR_LIB}
+    COMMAND ${CMAKE_COMMAND} -E env --unset=RUSTFLAGS ${CARGO_EXE} build --release --locked --features c-api
+            --target ${TINYASR_RUST_TARGET} --manifest-path ${TINYASR_SRC}/Cargo.toml --target-dir ${TINYASR_TARGET_DIR}
+    DEPENDS ${TINYASR_RS} ${TINYASR_SRC}/Cargo.toml
+    COMMENT "cargo build tinyasr for ${TINYASR_RUST_TARGET}"
+    VERBATIM)
+add_custom_target(tinyasr_rust DEPENDS ${TINYASR_LIB})
+add_library(tinyasr_static STATIC IMPORTED)
+set_target_properties(tinyasr_static PROPERTIES IMPORTED_LOCATION ${TINYASR_LIB})
+add_dependencies(tinyasr_static tinyasr_rust)
+
+add_library(lsb_asr SHARED lsb_asr.cpp)
+target_include_directories(lsb_asr PRIVATE ${TINYASR_SRC}/include)
+add_dependencies(lsb_asr tinyasr_rust)
+target_link_libraries(lsb_asr PRIVATE tinyasr_static android log dl m)

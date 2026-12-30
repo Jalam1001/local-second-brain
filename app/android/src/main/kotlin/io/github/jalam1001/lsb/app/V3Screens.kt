@@ -324,7 +324,7 @@ private fun ChatPane() {
     var micHandle by remember { mutableStateOf<VoiceManager.RecordingHandle?>(null) }
     var micTick by remember { mutableIntStateOf(0) }
     fun startMic() {
-        if (!app.voice.listenerReady()) { problem = "To speak your question, download ${io.github.jalam1001.lsb.voice.VoiceCatalog.listener.displayName} in Setup, Voice."; return }
+        if (!app.voice.listenerReady()) { problem = "To speak your question, download ${io.github.jalam1001.lsb.voice.VoiceCatalog.listener.displayName} or ${io.github.jalam1001.lsb.voice.VoiceCatalog.tinyasr.displayName} in Setup, Voice."; return }
         runCatching { micHandle = app.voice.record(); micState = "recording"; problem = null }.onFailure { problem = it.message ?: it.toString() }
     }
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -491,8 +491,12 @@ private fun ChatPane() {
                     if (micState == "recording") {
                         Box(Modifier.size(10.dp).clip(CircleShape).background(MaterialTheme.colorScheme.error))
                         val secs = (micHandle?.seconds ?: 0.0).also { micTick }
-                        Text(String.format(Locale.US, "Listening %d:%02d", secs.toInt() / 60, secs.toInt() % 60), style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer)
+                        Column {
+                            Text(String.format(Locale.US, "Listening %d:%02d", secs.toInt() / 60, secs.toInt() % 60), style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer)
+                            Text(app.voice.listenerName(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.testTag("chat_mic_listener"))
+                        }
                         LinearProgressIndicator(progress = { (app.voice.level * 3f).coerceIn(0f, 1f).also { micTick } }, modifier = Modifier.weight(1f))
                         TextButton(onClick = { app.voice.stopRecording(); micState = "off"; micHandle = null }, modifier = Modifier.testTag("chat_mic_cancel")) { Text("Cancel") }
                         FilledTonalButton(onClick = {

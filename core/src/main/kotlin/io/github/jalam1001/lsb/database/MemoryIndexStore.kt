@@ -50,6 +50,13 @@ class MemoryIndexStore : IndexStore {
         cids.forEach { c -> chunks.remove(c); vectors.values.forEach { it.remove(c) } }
     }
 
+    @Synchronized override fun deleteChunksWithLocator(prefixes: List<String>): Int {
+        val cids = chunks.values.filter { c -> prefixes.any { c.locator?.startsWith(it) == true } }.map { it.id }
+        cids.forEach { c -> chunks.remove(c); vectors.values.forEach { it.remove(c) } }
+        if (cids.isNotEmpty()) version++
+        return cids.size
+    }
+
     @Synchronized override fun pending(sourceFilter: (String) -> Boolean) =
         files.values.filter { it.status == IndexStatus.PENDING && sourceFilter(it.location) }
 
