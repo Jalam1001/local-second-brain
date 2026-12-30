@@ -1210,7 +1210,7 @@ private fun SpokenWordsChoice(app: LsbApp, tick: Int, sounds: Int, videos: Int) 
                         R.drawable.ic_note, tag = "spoken_row", onClick = null,
                         action = { OutlinedButton(onClick = { sw.continuePass() }, modifier = Modifier.testTag("spoken_continue")) { Text("Continue") } },
                         menu = { SpokenMenu { removing = true } })
-                else -> ModelRowUi(tiny.displayName, "${mb(tiny.bytes)} · ${count(audioN)} audio files, ${count(videoN)} videos · ${speechTime(speech)} of speech",
+                else -> ModelRowUi(tiny.displayName, "${mb(tiny.bytes)} · ${count(audioN)} ${if (audioN == 1) "audio file" else "audio files"}, ${count(videoN)} ${if (videoN == 1) "video" else "videos"} · ${speechTime(speech)} of speech",
                     R.drawable.ic_note, tag = "spoken_row", onClick = null,
                     action = { Tick("spoken_in_use") }, menu = { SpokenMenu { removing = true } })
             }
@@ -1271,7 +1271,7 @@ private fun SpokenSheet(app: LsbApp, sounds: Int, videos: Int, onDone: (Boolean)
             }
             kv("Download", if (ready) "On this phone already (the mic's)" else "${mb(tiny.bytes)}, once (shared with the mic)", "spoken_sheet_download")
             kv("Memory while writing", "About ${mb(SPOKEN_MEMORY_BYTES)} · ${fitWord(fit)}", "spoken_sheet_memory")
-            kv("To write down", "${count(sounds)} audio files, ${count(videos)} videos", "spoken_sheet_count")
+            kv("To write down", "${count(sounds)} ${if (sounds == 1) "audio file" else "audio files"}, ${count(videos)} ${if (videos == 1) "video" else "videos"}", "spoken_sheet_count")
             kv("How much", "The whole recording", "spoken_sheet_length")
             kv("Language", "English. Recordings in other languages are left out", "spoken_sheet_language")
             kv("Time", "Measured on your phone after the first files", "spoken_sheet_time")

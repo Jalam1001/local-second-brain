@@ -2710,7 +2710,7 @@ def main():
             out["written"] = w
             out["counts"] = (w.get("audio") or 0) >= 3 and (w.get("videos") or 0) >= 1 and (w.get("other_language") or 0) >= 1
             wake(); xml = seek("spoken_row", 6); ev.append(shot("66_spoken_done"))
-            out["done_row"] = "audio files" in (xml or "") and "of speech" in xml and 'resource-id="spoken_in_use"' in xml
+            out["done_row"] = "audio file" in (xml or "") and "of speech" in xml and 'resource-id="spoken_in_use"' in xml
             out["left_out_note"] = "in other languages" in (text_of(xml, "spoken_note") or "")
             # Search finds the spoken words, with the minute.
             def said(q, name):
