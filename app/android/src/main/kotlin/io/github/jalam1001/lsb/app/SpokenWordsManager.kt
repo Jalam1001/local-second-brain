@@ -98,10 +98,14 @@ class SpokenWordsManager(context: Context, private val store: IndexStore, privat
         var checked = false; var leftOut: String? = null
         var rec: TinyAsr.Recording? = null
         var read = 0.0
+        var rateSeen = 0
+        var heardLang: TinyAsr.Heard? = null
         fun check(): Boolean {
             checked = true
             val pcm = head.copyOf(headN)
             val heard = t.detect(pcm)
+            heardLang = heard
+            android.util.Log.i("LSB", "spoken words: ${f.name}: rate $rateSeen, ${"%.1f".format(read)} s read, language ${heard?.lang} ${heard?.p}")
             if (heard != null && heard.lang != "en" && heard.p >= OTHER_LANGUAGE_P) { leftOut = SpokenWords.OTHER_LANGUAGE + " " + heard.lang; return false }
             rec = t.recording("en").also { r -> var i = 0; while (i < headN) { val n = minOf(16000, headN - i); r.push(pcm.copyOfRange(i, i + n)); i += n } }
             return true
@@ -109,7 +113,7 @@ class SpokenWordsManager(context: Context, private val store: IndexStore, privat
         try {
             val had = AndroidMediaDecode.stream(f.location) { s, n, rate ->
                 if (cancelled()) return@stream false
-                val rs = resample ?: Resample16k(rate).also { resample = it }
+                val rs = resample ?: Resample16k(rate).also { resample = it; rateSeen = rate }
                 val pcm = rs.push(s, n)
                 read += n.toDouble() / rate
                 if (!checked) {
@@ -124,7 +128,7 @@ class SpokenWordsManager(context: Context, private val store: IndexStore, privat
                 true
             }
             if (cancelled()) { rec?.abandon(); throw InterruptedException("stopped") }
-            if (!had) return SpokenWords.Result.LeftOut(SpokenWords.NO_SPEECH, read)
+            if (!had) { android.util.Log.i("LSB", "spoken words: ${f.name}: no sound read"); return SpokenWords.Result.LeftOut(SpokenWords.NO_SPEECH, read) }
             // The resampler's last samples.
             resample?.finish()?.takeIf { it.isNotEmpty() && leftOut == null }?.let { tail ->
                 if (!checked) { val k = minOf(tail.size, head.size - headN); tail.copyInto(head, headN, 0, k); headN += k }
@@ -132,7 +136,13 @@ class SpokenWordsManager(context: Context, private val store: IndexStore, privat
             }
             if (!checked && !check()) return SpokenWords.Result.LeftOut(leftOut!!, read)
             leftOut?.let { return SpokenWords.Result.LeftOut(it, read) }
-            return SpokenWords.Result.Words(rec!!.finish(), read)
+            val pieces = rec!!.finish()
+            android.util.Log.i("LSB", "spoken words: ${f.name}: ${pieces.size} words")
+            // The English model writes nothing down in another language. Where the check heard another one (even unsure
+            // of it), say so instead of "no speech".
+            if (pieces.isEmpty() && heardLang != null && heardLang!!.lang != "en")
+                return SpokenWords.Result.LeftOut(SpokenWords.OTHER_LANGUAGE + " " + heardLang!!.lang, read)
+            return SpokenWords.Result.Words(pieces, read)
         } catch (e: Throwable) { rec?.abandon(); throw e }
     }
 

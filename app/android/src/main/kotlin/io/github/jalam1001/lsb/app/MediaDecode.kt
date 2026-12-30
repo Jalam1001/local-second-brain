@@ -137,6 +137,7 @@ object AndroidMediaDecode {
             }
             return any
         } catch (e: Exception) {
+            android.util.Log.w("LSB", "spoken words: could not read the sound of $location: $e")
             return false
         } finally {
             runCatching { codec?.stop() }; runCatching { codec?.release() }
