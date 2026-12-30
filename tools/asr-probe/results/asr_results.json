@@ -1,0 +1,1332 @@
+{
+ "tinyasr_commit": "c2e03f26442ab2e4b9e14c3919a85eede2f86d84",
+ "errors": [
+  "https://us.openslr.org/resources/12/test-clean.tar.gz: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'us.openslr.org'. (_ssl.c:1081)>"
+ ],
+ "notes": [],
+ "license_file_first_line": "Apache License",
+ "cargo_license": "Apache-2.0",
+ "ndk": "30.0.16248370",
+ "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "build": {
+  "x86_64-linux-android": {
+   "build_s": 24.3,
+   "static_lib_bytes": 29828948,
+   "stripped_program_bytes": 2078992
+  },
+  "aarch64-linux-android": {
+   "build_s": 13.0,
+   "static_lib_bytes": 29291488,
+   "stripped_program_bytes": 1659792
+  }
+ },
+ "model_files": {
+  "en-ru-uk.tzf": {
+   "download_bytes": 33400935,
+   "unpacked_bytes": 38257705
+  },
+  "silero_vad.onnx": {
+   "download_bytes": 1936861,
+   "unpacked_bytes": 2204103
+  }
+ },
+ "set": {
+  "name": "LibriSpeech test-clean (people reading books aloud, CC BY 4.0)",
+  "recordings": 80,
+  "speakers": 40,
+  "seconds": 826.7,
+  "long": {
+   "chapter": "2830/3980",
+   "utterances": 77,
+   "seconds": 390.3,
+   "ref_words": 1122
+  }
+ },
+ "emulator": {
+  "abis": "x86_64",
+  "cpus": "4",
+  "cpu": "model name\t: Android virtual processor",
+  "ram_kb": "MemTotal:        8137024 kB"
+ },
+ "tinyasr": {
+  "short": {
+   "rows": [
+    {
+     "file": "61-70968-0000.f32",
+     "audio_s": 4.91,
+     "run_s": 0.15,
+     "x_realtime": 32.7,
+     "text": "He began a confused complaint against the wizard, who had vanished behind the curtain on the left."
+    },
+    {
+     "file": "61-70968-0003.f32",
+     "audio_s": 4.32,
+     "run_s": 0.129,
+     "x_realtime": 33.4,
+     "text": "He was like unto my father in a way, and yet was not my father."
+    },
+    {
+     "file": "121-121726-0000.f32",
+     "audio_s": 8.46,
+     "run_s": 0.243,
+     "x_realtime": 34.9,
+     "text": "Also a popular condrivens, whereby lovemaking may be suspended, but not stopped during the picnic season."
+    },
+    {
+     "file": "121-121726-0001.f32",
+     "audio_s": 5.92,
+     "run_s": 0.222,
+     "x_realtime": 26.7,
+     "text": "Her rang! The tiresome product of a tireless tongue."
+    },
+    {
+     "file": "237-126133-0000.f32",
+     "audio_s": 13.29,
+     "run_s": 0.382,
+     "x_realtime": 34.8,
+     "text": "Here she would stay, comforted and soothe among the lovely plants and rich exotics, rejoicing the heart of Old Turner, the gardener, who, since Polly's first rapturous entrance, had taken her into his good graces for all time."
+    },
+    {
+     "file": "237-126133-0001.f32",
+     "audio_s": 11.96,
+     "run_s": 0.352,
+     "x_realtime": 34.0,
+     "text": "Every chance she could steal after practice hours were over, and after the clamorous demands of the boys upon her time were fully satisfied, was ceased to fly on the wings of the wind to the flowers."
+    },
+    {
+     "file": "260-123286-0000.f32",
+     "audio_s": 7.04,
+     "run_s": 0.231,
+     "x_realtime": 30.4,
+     "text": "Saturday, August 15. The sea unbroken all round. No land in sight."
+    },
+    {
+     "file": "260-123286-0002.f32",
+     "audio_s": 9.98,
+     "run_s": 0.3,
+     "x_realtime": 33.2,
+     "text": "All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway."
+    },
+    {
+     "file": "672-122797-0000.f32",
+     "audio_s": 4.07,
+     "run_s": 0.316,
+     "x_realtime": 12.9,
+     "text": "Out in the wood stood a nice little furtree..."
+    },
+    {
+     "file": "672-122797-0001.f32",
+     "audio_s": 15.13,
+     "run_s": 0.87,
+     "x_realtime": 17.4,
+     "text": "The place he had was a very good one. The sun shown on him? As to fresh air, there was enough of that, and round him grew many large-sized comrades, pines as well as furs..."
+    },
+    {
+     "file": "908-157963-0000.f32",
+     "audio_s": 12.62,
+     "run_s": 0.837,
+     "x_realtime": 15.1,
+     "text": "To fade away like morning beauty from her mortal day, down by the river of Adana, her soft voice is heard, and thus her gentle lamentation falls like morning dew."
+    },
+    {
+     "file": "908-157963-0004.f32",
+     "audio_s": 13.99,
+     "run_s": 0.389,
+     "x_realtime": 36.0,
+     "text": "Thal is like a watery bow and like a parting cloud. Like a reflection in a glass, like shadows in the water, like dreams of infants, like a smile upon an infant's face."
+    },
+    {
+     "file": "1089-134686-0000.f32",
+     "audio_s": 10.44,
+     "run_s": 0.705,
+     "x_realtime": 14.8,
+     "text": "He hoped there would be stew for dinner, turnips and carrots and bruised potatoes and fat mutton pieces to be ladled out in thick, peppered, flour-fattened sauce..."
+    },
+    {
+     "file": "1089-134686-0002.f32",
+     "audio_s": 6.62,
+     "run_s": 0.195,
+     "x_realtime": 34.0,
+     "text": "After early nightfall, the yellow lamps would light up here and there the squalid quarter of the brothels."
+    },
+    {
+     "file": "1188-133604-0000.f32",
+     "audio_s": 10.72,
+     "run_s": 0.739,
+     "x_realtime": 14.5,
+     "text": "You will find me continually speaking of four men, Tishin, Holbine, Turner, and Tintarat in almost the same terms."
+    },
+    {
+     "file": "1188-133604-0001.f32",
+     "audio_s": 9.04,
+     "run_s": 0.627,
+     "x_realtime": 14.4,
+     "text": "They unite every quality. And sometimes you will find me referring to them as colorists, sometimes as kiaroscurists..."
+    },
+    {
+     "file": "1221-135766-0000.f32",
+     "audio_s": 12.44,
+     "run_s": 0.616,
+     "x_realtime": 20.2,
+     "text": "How strange it seemed to the sad woman as she watched the growth and the beauty that became every day more brilliant and the intelligence that threw its quivering sunshine over the tiny features of this child."
+    },
+    {
+     "file": "1221-135766-0001.f32",
+     "audio_s": 16.71,
+     "run_s": 0.478,
+     "x_realtime": 35.0,
+     "text": "God, as a direct consequence of the sin which man thus punished, had given her a lovely child, whose place was on that same dishonored bosom to connect her parent forever with the race and descent of mortals, and to be finally a blessed soul in heaven."
+    },
+    {
+     "file": "1284-1180-0000.f32",
+     "audio_s": 8.12,
+     "run_s": 0.397,
+     "x_realtime": 20.5,
+     "text": "He wore blue silk stockings, blue knee pants with gold buckles, a blue ruffled waist and a jacket of bright blue braided with gold."
+    },
+    {
+     "file": "1284-1180-0001.f32",
+     "audio_s": 7.75,
+     "run_s": 0.223,
+     "x_realtime": 34.8,
+     "text": "His hat had a peaked crown at a flat brim, and around the brim was a row of tiny golden bells that tinkled when he moved."
+    },
+    {
+     "file": "1320-122612-0000.f32",
+     "audio_s": 13.48,
+     "run_s": 0.379,
+     "x_realtime": 35.5,
+     "text": "Since the period of our tale, the active spirit of the country has surrounded it with a belt of rich and thriving settlements, though none but the hunter or the savage is ever known even now to penetrate its wild recesses."
+    },
+    {
+     "file": "1320-122612-0001.f32",
+     "audio_s": 9.52,
+     "run_s": 0.269,
+     "x_realtime": 35.4,
+     "text": "The dews were suffered to exhale, and the sun had dispersed the mists, and was shedding a strong and clear light in the forest when the travelers resumed their journey."
+    },
+    {
+     "file": "1580-141083-0000.f32",
+     "audio_s": 8.94,
+     "run_s": 0.252,
+     "x_realtime": 35.5,
+     "text": "I will endeavour in my statement to avoid such terms as would serve to limit the events to any particular place or give a clue as to the people concerned."
+    },
+    {
+     "file": "1580-141083-0001.f32",
+     "audio_s": 10.26,
+     "run_s": 0.28,
+     "x_realtime": 36.7,
+     "text": "I had always known him to be restless in his manner, but on this particular occasion he was in such a state of uncontrollable agitation that it was clear something very unusual had occurred."
+    },
+    {
+     "file": "1995-1826-0000.f32",
+     "audio_s": 9.48,
+     "run_s": 0.269,
+     "x_realtime": 35.3,
+     "text": "In the debate between the senior societies, her defense of the 15th Amendment had been not only a notable bit of reasoning, but delivered with real enthusiasm."
+    },
+    {
+     "file": "1995-1826-0001.f32",
+     "audio_s": 10.17,
+     "run_s": 0.275,
+     "x_realtime": 37.0,
+     "text": "The South she had not thought of seriously, and yet, knowing of its delightful hospitality and mild climate, she was not averse to Charleston or New Orleans."
+    },
+    {
+     "file": "2094-142345-0001.f32",
+     "audio_s": 8.03,
+     "run_s": 0.23,
+     "x_realtime": 34.8,
+     "text": "But the windows are patched with wooden pains, and the door, I think, is like the gate. It has never opened."
+    },
+    {
+     "file": "2094-142345-0002.f32",
+     "audio_s": 15.52,
+     "run_s": 0.499,
+     "x_realtime": 31.1,
+     "text": "For it is a solid, heavy, handsome door, and must once have been in the habit of shedding with a sonarous bang behind the livery lackie, who had just seen his master and mistress off the grounds in a carriage and pair."
+    },
+    {
+     "file": "2300-131720-0000.f32",
+     "audio_s": 5.08,
+     "run_s": 0.147,
+     "x_realtime": 34.5,
+     "text": "The Paris plant, like that at the Crystal Palace, was a temporary exhibit."
+    },
+    {
+     "file": "2300-131720-0001.f32",
+     "audio_s": 14.63,
+     "run_s": 0.398,
+     "x_realtime": 36.7,
+     "text": "The London plant was less temporary, but not permanent. Supplying before it was torn out, no fewer than 3,000 lamps in hotels, churches, stores, and dwellings in the vicinity of Holburn Viaduk."
+    },
+    {
+     "file": "2830-3979-0000.f32",
+     "audio_s": 6.12,
+     "run_s": 0.243,
+     "x_realtime": 25.2,
+     "text": "We want you to help us publish some leading work of Luther's for the General American market. Will you do it?"
+    },
+    {
+     "file": "2830-3979-0001.f32",
+     "audio_s": 16.13,
+     "run_s": 0.516,
+     "x_realtime": 31.2,
+     "text": "The condition is that I will be permitted to make Luther talk American. Streamline him, so to speak, because you will never get people, whether in or outside the Lutheran church, actually to read Luther unless we make him talk as he would talk today to Americans."
+    },
+    {
+     "file": "2961-960-0001.f32",
+     "audio_s": 8.25,
+     "run_s": 0.227,
+     "x_realtime": 36.3,
+     "text": "The influence which the Timeus has exercised upon posterity is dubed hardly to a misunderstanding."
+    },
+    {
+     "file": "2961-960-0002.f32",
+     "audio_s": 15.35,
+     "run_s": 0.422,
+     "x_realtime": 36.3,
+     "text": "In the supposed depths of this dialogue, the neoplatinists found hidden meanings in connections with the Jewish and Christian scriptures, and out of them they illicited doctrines quiet at variants with the spirit of Plato."
+    },
+    {
+     "file": "3570-5694-0000.f32",
+     "audio_s": 12.09,
+     "run_s": 0.358,
+     "x_realtime": 33.7,
+     "text": "But already at point in economic evolution, far antidating the emergence of the lady specialized consumption of goods as an evidence of pecuniary strength had begun to work out in a more or less celebrate system."
+    },
+    {
+     "file": "3570-5694-0001.f32",
+     "audio_s": 5.67,
+     "run_s": 0.174,
+     "x_realtime": 32.7,
+     "text": "The utility of consumption as an evidence of wealth is to be classed as a derivative growth."
+    },
+    {
+     "file": "3575-170457-0000.f32",
+     "audio_s": 8.23,
+     "run_s": 0.234,
+     "x_realtime": 35.1,
+     "text": "And often has my mother said, while on her lap I laid my head, she feared for time I was not made, but for eternity."
+    },
+    {
+     "file": "3575-170457-0003.f32",
+     "audio_s": 7.59,
+     "run_s": 0.306,
+     "x_realtime": 24.8,
+     "text": "Surely it must be because we're in danger of loving each other too well, of losing sight of the creator and idolatry of the creature."
+    },
+    {
+     "file": "3729-6852-0000.f32",
+     "audio_s": 11.17,
+     "run_s": 0.388,
+     "x_realtime": 28.8,
+     "text": "To celebrate the arrival of her son, Sylvia gave a splendid supper to which she had invited all her relatives, and it was a good opportunity for me to make their acquaintance."
+    },
+    {
+     "file": "3729-6852-0001.f32",
+     "audio_s": 12.2,
+     "run_s": 0.34,
+     "x_realtime": 35.9,
+     "text": "Without saying it positively, she made me understand that being herself an illustrious member of the Republic of Letters, she was well aware that she was speaking to an insect."
+    },
+    {
+     "file": "4077-13751-0000.f32",
+     "audio_s": 9.56,
+     "run_s": 0.265,
+     "x_realtime": 36.1,
+     "text": "On 6 April, 1830, the Church of Jesus Christ of Latter-day Saints was formerly organized and thus took on a legal existence."
+    },
+    {
+     "file": "4077-13751-0001.f32",
+     "audio_s": 8.74,
+     "run_s": 0.328,
+     "x_realtime": 26.7,
+     "text": "Its origin was small, adjourn, an insignificant seed, hardly to be thought of as likely to arouse opposition."
+    },
+    {
+     "file": "4446-2271-0001.f32",
+     "audio_s": 6.35,
+     "run_s": 0.328,
+     "x_realtime": 19.4,
+     "text": "He had preconceived ideas about everything, and his idea about Americans was that they should be engineers or mechanics."
+    },
+    {
+     "file": "4446-2271-0004.f32",
+     "audio_s": 12.01,
+     "run_s": 0.354,
+     "x_realtime": 33.9,
+     "text": "«Do you know, Alexander?» Main Hall looked with perplexity up into the top of the handsome and rubbed his pink cheek with his gloved finger. «Do you know I sometimes think of taking to criticism seriously myself?»"
+    },
+    {
+     "file": "4507-16021-0001.f32",
+     "audio_s": 11.32,
+     "run_s": 0.819,
+     "x_realtime": 13.8,
+     "text": "It engenders a whole world La Peg, for which red theft and a hell lapegren, for which red hunger."
+    },
+    {
+     "file": "4507-16021-0003.f32",
+     "audio_s": 4.89,
+     "run_s": 0.422,
+     "x_realtime": 11.6,
+     "text": "She has a son, theft, and a daughter, hunger..."
+    },
+    {
+     "file": "4970-29093-0001.f32",
+     "audio_s": 11.92,
+     "run_s": 1.014,
+     "x_realtime": 11.8,
+     "text": "To the young American, here or elsewhere, the paths to fortune are innumerable and all open. There is invitation in the air and success in all his wide horizon..."
+    },
+    {
+     "file": "4970-29093-0002.f32",
+     "audio_s": 10.73,
+     "run_s": 0.695,
+     "x_realtime": 15.4,
+     "text": "He has no traditions to bind him or guide him, and his impulse is to break away from the occupation his father has followed, and make a new way for himself."
+    },
+    {
+     "file": "4992-23283-0000.f32",
+     "audio_s": 6.64,
+     "run_s": 0.21,
+     "x_realtime": 31.6,
+     "text": "But the more forgetfulness had then prevailed, the more powerful was the force of remembrance when she awoke."
+    },
+    {
+     "file": "4992-23283-0003.f32",
+     "audio_s": 4.64,
+     "run_s": 0.141,
+     "x_realtime": 32.9,
+     "text": "«So there is, to me,» added Samford with a sarcastic snea."
+    },
+    {
+     "file": "5105-28233-0000.f32",
+     "audio_s": 4.51,
+     "run_s": 0.136,
+     "x_realtime": 33.2,
+     "text": "Length of service, 14 years, three months and five days."
+    },
+    {
+     "file": "5105-28233-0001.f32",
+     "audio_s": 4.49,
+     "run_s": 0.235,
+     "x_realtime": 19.1,
+     "text": "He seemed born to please without being conscious of the power he possessed."
+    },
+    {
+     "file": "5142-33396-0001.f32",
+     "audio_s": 5.02,
+     "run_s": 0.339,
+     "x_realtime": 14.8,
+     "text": "What is your country, Olaf? Have you always been a thrall? The Thrall's eyes flashed..."
+    },
+    {
+     "file": "5142-33396-0006.f32",
+     "audio_s": 6.23,
+     "run_s": 0.322,
+     "x_realtime": 19.4,
+     "text": "I made her for only 20 wars because I thought few men would follow me, for I was young, 15 years old..."
+    },
+    {
+     "file": "5639-40744-0000.f32",
+     "audio_s": 15.77,
+     "run_s": 0.465,
+     "x_realtime": 33.9,
+     "text": "11 o'clock had struck. It was a fine, clear night, there were the only persons on the road. And they saunted leisurely along, to avoid paying the price of fatigue for the recreation provided for the Taledons in the valley or on the banks of their river."
+    },
+    {
+     "file": "5639-40744-0001.f32",
+     "audio_s": 12.44,
+     "run_s": 0.362,
+     "x_realtime": 34.4,
+     "text": "Secure, as he thought, in the careful administration of justice in that city, and the character of its well-disposed inhabitants, the good head algo was far from thinking that any disaster could befall his family."
+    },
+    {
+     "file": "5683-32865-0004.f32",
+     "audio_s": 7.37,
+     "run_s": 0.219,
+     "x_realtime": 33.6,
+     "text": "Whatever Lord Shelford said, Miss Brandon received it very graciously, and even with a momentary smile."
+    },
+    {
+     "file": "5683-32865-0005.f32",
+     "audio_s": 10.12,
+     "run_s": 0.275,
+     "x_realtime": 36.8,
+     "text": "But her greeting to Captain Leek was more than usually haughty and frozen, and her features, I fancied, particularly proud and pale."
+    },
+    {
+     "file": "6829-68769-0000.f32",
+     "audio_s": 11.7,
+     "run_s": 0.345,
+     "x_realtime": 33.9,
+     "text": "Kenneth and Beth refrained from telling the other girls or Uncle John of Old Will Rogers' visit, but they got Mr. Watson in the library and questioned him closely about the penalty for forging a check."
+    },
+    {
+     "file": "6829-68769-0001.f32",
+     "audio_s": 9.31,
+     "run_s": 0.275,
+     "x_realtime": 33.9,
+     "text": "It was a serious crime indeed, Mr. Watson told them, and Tom Gates bade fair to serve a lengthy term in the state's prison as a consequence of his rash act."
+    },
+    {
+     "file": "6930-75918-0001.f32",
+     "audio_s": 14.22,
+     "run_s": 0.68,
+     "x_realtime": 20.9,
+     "text": "The English fooded to the French baskets of flowers, of which they had made a plentable provision to greet the arrival of the young princess. The French, in return, invited the English to a supper, which was to be given the next day."
+    },
+    {
+     "file": "6930-75918-0002.f32",
+     "audio_s": 5.03,
+     "run_s": 0.268,
+     "x_realtime": 18.8,
+     "text": "Congratulations were poured in upon the princess everywhere during her journey."
+    },
+    {
+     "file": "7021-79730-0001.f32",
+     "audio_s": 11.49,
+     "run_s": 0.558,
+     "x_realtime": 20.6,
+     "text": "To suppose that the object of this work is to aid in affecting such a substitution as that is entirely to mistake its nature and design."
+    },
+    {
+     "file": "7021-79730-0004.f32",
+     "audio_s": 17.95,
+     "run_s": 1.022,
+     "x_realtime": 17.6,
+     "text": "The mother, as soon as the chase is so far turned that Mary can no longer watch the expression of her continents, goes away from the door with a smile of complacency and satisfaction on her face at the ingenuity and success of her little artifice."
+    },
+    {
+     "file": "7127-75946-0000.f32",
+     "audio_s": 19.48,
+     "run_s": 0.557,
+     "x_realtime": 35.0,
+     "text": "At the conclusion of the banquet, which was served at 5 o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring. Which was the result of so much imagination and had caused so many efforts of thought to the designers and ornament workers of the court."
+    },
+    {
+     "file": "7127-75946-0002.f32",
+     "audio_s": 13.19,
+     "run_s": 0.495,
+     "x_realtime": 26.6,
+     "text": "«Let him come in then,» said the king. And as if Cole Bear had been listening at the door for the purpose of keeping himself occuront with the conversation, he entered as soon as the king had pronounced his name to the two courtiers."
+    },
+    {
+     "file": "7176-88083-0000.f32",
+     "audio_s": 5.7,
+     "run_s": 0.305,
+     "x_realtime": 18.7,
+     "text": "All about him was a tumult of bright and broken color, scattered in broad splashes."
+    },
+    {
+     "file": "7176-88083-0001.f32",
+     "audio_s": 16.57,
+     "run_s": 0.48,
+     "x_realtime": 34.5,
+     "text": "The mergancer had a crested head of iridescent green black, a broad collar of lustrous white, black-back, black and white wings, white belly, sides finely penciled in black and white, and a breast of rich chestnut red streaked with black."
+    },
+    {
+     "file": "7729-102255-0002.f32",
+     "audio_s": 8.3,
+     "run_s": 0.239,
+     "x_realtime": 34.7,
+     "text": "That summer's immigration, however, being mainly from the free states, greatly changed the relative strengths of the two parties."
+    },
+    {
+     "file": "7729-102255-0003.f32",
+     "audio_s": 19.81,
+     "run_s": 0.911,
+     "x_realtime": 21.7,
+     "text": "For general service, therefore, requiring no special effort, the numerical strength of the factions was about equal. While on extraordinary occasions, the 2000 borderuffean reserve lying a little farther back from the state line, could at any time easily turn the scale."
+    },
+    {
+     "file": "8224-274381-0000.f32",
+     "audio_s": 17.74,
+     "run_s": 0.992,
+     "x_realtime": 17.9,
+     "text": "Though thrown into prison for this enterprise and detained some time, he was not discouraged, but still continued by his countenance and protection to infuse spirit into the distressed royalists."
+    },
+    {
+     "file": "8224-274381-0003.f32",
+     "audio_s": 13.09,
+     "run_s": 0.365,
+     "x_realtime": 35.9,
+     "text": "The king's ears were now open to Montrose's councils, who proposed none but the boldest and most daring, agreeably to the desperate state of the royal cause in Scotland."
+    },
+    {
+     "file": "8230-279154-0000.f32",
+     "audio_s": 8.8,
+     "run_s": 0.245,
+     "x_realtime": 35.9,
+     "text": "The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise."
+    },
+    {
+     "file": "8230-279154-0001.f32",
+     "audio_s": 17.38,
+     "run_s": 0.477,
+     "x_realtime": 36.5,
+     "text": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates. Images and expectations of their usual correlates, all of which are subjectively indistinguishable from the sensation."
+    },
+    {
+     "file": "8455-210777-0000.f32",
+     "audio_s": 8.74,
+     "run_s": 0.265,
+     "x_realtime": 33.0,
+     "text": "I remain there alone for many hours, but I must acknowledge that before I left the chambers, I had gradually brought myself to look at the matter in another light."
+    },
+    {
+     "file": "8455-210777-0001.f32",
+     "audio_s": 18.12,
+     "run_s": 0.693,
+     "x_realtime": 26.1,
+     "text": "Had Either Crestweller not been good-looking? Had Jack been still at college? Had Sir Kennington Oval remained in England? Had Mr. Bunnett and the barkeeper not succeeded in stopping my carriage on the hill. Should I have succeeded in arranging for the final departure of my old friend?"
+    },
+    {
+     "file": "8463-287645-0000.f32",
+     "audio_s": 4.73,
+     "run_s": 0.249,
+     "x_realtime": 19.0,
+     "text": "This was what did the mischief so far as the running away was concerned."
+    },
+    {
+     "file": "8463-287645-0002.f32",
+     "audio_s": 12.92,
+     "run_s": 0.627,
+     "x_realtime": 20.6,
+     "text": "From the manner in which he expressed himself with regard to Robert Holland, no man in the whole range of his recollections will be longer remembered than he, his enthrallment while under Holland will hardly ever be forgotten."
+    },
+    {
+     "file": "8555-284447-0000.f32",
+     "audio_s": 9.61,
+     "run_s": 0.268,
+     "x_realtime": 35.8,
+     "text": "Then he rushed downstairs into the courtyard, shouting loudly for his soldiers and threatening to patch everybody in his dominions that the sailor man was not recaptured."
+    },
+    {
+     "file": "8555-284447-0001.f32",
+     "audio_s": 8.61,
+     "run_s": 0.623,
+     "x_realtime": 13.8,
+     "text": "Hold him fast mine, and as soon as I've had my coffee and oatmeal, I'll take him to the room of the great knife and patch him..."
+    }
+   ],
+   "summary": {
+    "summary": true,
+    "threads": 4,
+    "load_s": 0.182,
+    "audio_s": 826.7,
+    "run_s": 32.478,
+    "x_realtime": 25.5,
+    "rss_start_kb": 3200,
+    "rss_loaded_kb": 61600,
+    "rss_peak_kb": 108440
+   }
+  },
+  "long": {
+   "1": {
+    "row": {
+     "file": "long.f32",
+     "audio_s": 390.31,
+     "run_s": 19.434,
+     "x_realtime": 20.1,
+     "text": "In every way they sought to undermine the authority of St. Paul. They said to the Galatians, you have no right to think highly of Paul. He was the last to turn to Christ. Paul came later and is beneath us. Indeed, he persecuted the Church of Christ for a long time. Do you suppose that God, for the sake of a few Lutheran heretics, would disown his entire church? Against these boasting false apostles. Paul boldly defends his apostolic authority in ministry. As the ambassador of a government is honored for his office, and not for his private person, so the Minister of Christ should exalt his office. In order to gain authority among men. Paul takes pride in his ministry, not to his own praise, but to the praise of God, Paul and Apostle, not of men, etc. Either he calls ministers through the agency of men or he calls them directly as he called the prophets and apostles. Paul declares that the false apostles were called or sent neither by men nor by man. The most they could claim is that they were sent by others. He mentions the apostles first because they were appointed directly by God. The call is not to be taken lightly. For a person to possess knowledge is not enough. It spoils one's best work. When I was a young man, I thought Paul was making too much of his call. I did not then realize the importance of the ministry. I knew nothing of the doctrine of faith because we were taught sophistry instead of certainty, and nobody understood spiritual boasting. This is no sinful pride, it is holy pride. And God the Father who raised him from the dead. The claws seemed superviless on first sight. These pervertors of the righteousness of Christ resist the Father and the Son, and the works of them both. In this whole epistle, Paul treats of the resurrection of Christ. By his resurrection, Christ won the victory over law, sin, flesh, world, devil, death, hell, and every evil. Verse 2, and all the brethren which are with me. This should go far in shutting the mouths to the false apostles. Although the brethren with me are not apostles like myself. Yet they are all of one mind with me. Think, write, and teach as I do. They do not go where the enemies of the gospel predominate. They go where the Christians are. Why do they not invade the Catholic provinces and preach their doctrine to godless princes, bishops, and doctors, as we have done by the help of God? We look for that reward which I hath not seen, nor ear heard, neither hath entered into the heart of man. Not all the Galatians had become perverted. These means cannot be contaminated. They remain divine regardless of men's opinion. Wherever the means of grace are found, there is the holy church, even though Antichrist reigns there. So much for the title of the epistle now follows the greeting of the apostle. Verse 3: grace be to you in peace from God the Father and from our Lord Jesus Christ. The terms of grace and peace are common terms with Paul and are now pretty well understood. The greeting of the apostle is refreshing. Grace involves the remission of sins, peace, and a happy conscience. The world brands this a pernicious doctrine. Experience proves this. However, the grace and peace of God will, men should not speculate about the nature of God. Was it not enough to say from God the Father? To do so is to lose God altogether because God becomes intolerable when we seek to measure and to comprehend his infinite majesty. He came down to earth, lived among men, suffered, was crucified, and then he died, standing clearly before us, so that our hearts and eyes may fasten upon him. Embrace him and forget about the nature of God. Did not Christ himself say, I am the way and the truth and the life, no man cometh unto the Father but by me. When you argue about the nature of God, apart from the question of justification, you may be as profound as you like. We are to hear Christ who has been appointed by the Father as our divine teacher. At the same time, Paul confirms our creed that Christ is very God. That Christ is very God is apparent in that Paul ascribes to him divine powers equally with the Father, as for instance the power to dispense grace and peace. To bestow peace and grace lies in the province of God, who alone can create these blessings. The angels cannot. Otherwise, Paul should have written, grace from God the Father, and peace from our Lord Jesus Christ. The Arians took Christ for a noble and perfect creatures superior even to the angels, because by him God created heaven and earth. Muhammad also speaks highly of Christ. Paul sticks to his theme, he never loses sight of the purpose of his epistle. Not gold or silver or pastel lambs or an angel, but himself. What for? Not for a crown or a kingdom, or our goodness, but for our sins. Underscore these words, for they are full of comfort for sore consciences. How may we obtain remission of our sins? Paul answers, the man who is named Jesus Christ and the Son of God gave himself for our sins. Since Christ was given for our sins, it stands to reason that they cannot be put away by our own efforts. This sentence also defines our sins as great, so great in fact that the whole world could not make amends for a single sin. The greatness of the ransom, Christ the Son of God, indicates this. The vicious character of sin is brought out by the words who gave himself for our sins, but we are careless. We make light of sin. We think that by some little work or merit we can dismiss sin. This passage then bears out the fact that all men are sold under sin. This attitude springs from a false conception of sin, the conception that sin is a small matter, easily taken care of by good works, that we must present ourselves unto God with a good conscience. That we must feel no sin before we may feel that Christ was given for our sins. This attitude is universal and particularly developed in those who consider themselves better than others. But the real significance and comfort of the words for our sins is lost upon them. On the other hand, we are not to regard them as so terrible that we must despair."
+    },
+    "summary": {
+     "summary": true,
+     "threads": 1,
+     "load_s": 0.178,
+     "audio_s": 390.31,
+     "run_s": 19.434,
+     "x_realtime": 20.1,
+     "rss_start_kb": 3072,
+     "rss_loaded_kb": 61332,
+     "rss_peak_kb": 117208
+    }
+   },
+   "2": {
+    "row": {
+     "file": "long.f32",
+     "audio_s": 390.31,
+     "run_s": 12.652,
+     "x_realtime": 30.8,
+     "text": "In every way they sought to undermine the authority of St. Paul. They said to the Galatians, you have no right to think highly of Paul. He was the last to turn to Christ. Paul came later and is beneath us. Indeed, he persecuted the Church of Christ for a long time. Do you suppose that God, for the sake of a few Lutheran heretics, would disown his entire church? Against these boasting false apostles. Paul boldly defends his apostolic authority in ministry. As the ambassador of a government is honored for his office, and not for his private person, so the Minister of Christ should exalt his office. In order to gain authority among men. Paul takes pride in his ministry, not to his own praise, but to the praise of God, Paul and Apostle, not of men, etc. Either he calls ministers through the agency of men or he calls them directly as he called the prophets and apostles. Paul declares that the false apostles were called or sent neither by men nor by man. The most they could claim is that they were sent by others. He mentions the apostles first because they were appointed directly by God. The call is not to be taken lightly. For a person to possess knowledge is not enough. It spoils one's best work. When I was a young man, I thought Paul was making too much of his call. I did not then realize the importance of the ministry. I knew nothing of the doctrine of faith because we were taught sophistry instead of certainty, and nobody understood spiritual boasting. This is no sinful pride, it is holy pride. And God the Father who raised him from the dead. The claws seemed superviless on first sight. These pervertors of the righteousness of Christ resist the Father and the Son, and the works of them both. In this whole epistle, Paul treats of the resurrection of Christ. By his resurrection, Christ won the victory over law, sin, flesh, world, devil, death, hell, and every evil. Verse 2, and all the brethren which are with me. This should go far in shutting the mouths to the false apostles. Although the brethren with me are not apostles like myself. Yet they are all of one mind with me. Think, write, and teach as I do. They do not go where the enemies of the gospel predominate. They go where the Christians are. Why do they not invade the Catholic provinces and preach their doctrine to godless princes, bishops, and doctors, as we have done by the help of God? We look for that reward which I hath not seen, nor ear heard, neither hath entered into the heart of man. Not all the Galatians had become perverted. These means cannot be contaminated. They remain divine regardless of men's opinion. Wherever the means of grace are found, there is the holy church, even though Antichrist reigns there. So much for the title of the epistle now follows the greeting of the apostle. Verse 3: grace be to you in peace from God the Father and from our Lord Jesus Christ. The terms of grace and peace are common terms with Paul and are now pretty well understood. The greeting of the apostle is refreshing. Grace involves the remission of sins, peace, and a happy conscience. The world brands this a pernicious doctrine. Experience proves this. However, the grace and peace of God will, men should not speculate about the nature of God. Was it not enough to say from God the Father? To do so is to lose God altogether because God becomes intolerable when we seek to measure and to comprehend his infinite majesty. He came down to earth, lived among men, suffered, was crucified, and then he died, standing clearly before us, so that our hearts and eyes may fasten upon him. Embrace him and forget about the nature of God. Did not Christ himself say, I am the way and the truth and the life, no man cometh unto the Father but by me. When you argue about the nature of God, apart from the question of justification, you may be as profound as you like. We are to hear Christ who has been appointed by the Father as our divine teacher. At the same time, Paul confirms our creed that Christ is very God. That Christ is very God is apparent in that Paul ascribes to him divine powers equally with the Father, as for instance the power to dispense grace and peace. To bestow peace and grace lies in the province of God, who alone can create these blessings. The angels cannot. Otherwise, Paul should have written, grace from God the Father, and peace from our Lord Jesus Christ. The Arians took Christ for a noble and perfect creatures superior even to the angels, because by him God created heaven and earth. Muhammad also speaks highly of Christ. Paul sticks to his theme, he never loses sight of the purpose of his epistle. Not gold or silver or pastel lambs or an angel, but himself. What for? Not for a crown or a kingdom, or our goodness, but for our sins. Underscore these words, for they are full of comfort for sore consciences. How may we obtain remission of our sins? Paul answers, the man who is named Jesus Christ and the Son of God gave himself for our sins. Since Christ was given for our sins, it stands to reason that they cannot be put away by our own efforts. This sentence also defines our sins as great, so great in fact that the whole world could not make amends for a single sin. The greatness of the ransom, Christ the Son of God, indicates this. The vicious character of sin is brought out by the words who gave himself for our sins, but we are careless. We make light of sin. We think that by some little work or merit we can dismiss sin. This passage then bears out the fact that all men are sold under sin. This attitude springs from a false conception of sin, the conception that sin is a small matter, easily taken care of by good works, that we must present ourselves unto God with a good conscience. That we must feel no sin before we may feel that Christ was given for our sins. This attitude is universal and particularly developed in those who consider themselves better than others. But the real significance and comfort of the words for our sins is lost upon them. On the other hand, we are not to regard them as so terrible that we must despair."
+    },
+    "summary": {
+     "summary": true,
+     "threads": 2,
+     "load_s": 0.176,
+     "audio_s": 390.31,
+     "run_s": 12.652,
+     "x_realtime": 30.8,
+     "rss_start_kb": 3200,
+     "rss_loaded_kb": 61320,
+     "rss_peak_kb": 120512
+    }
+   },
+   "4": {
+    "row": {
+     "file": "long.f32",
+     "audio_s": 390.31,
+     "run_s": 13.443,
+     "x_realtime": 29.0,
+     "text": "In every way they sought to undermine the authority of St. Paul. They said to the Galatians, you have no right to think highly of Paul. He was the last to turn to Christ. Paul came later and is beneath us. Indeed, he persecuted the Church of Christ for a long time. Do you suppose that God, for the sake of a few Lutheran heretics, would disown his entire church? Against these boasting false apostles. Paul boldly defends his apostolic authority in ministry. As the ambassador of a government is honored for his office, and not for his private person, so the Minister of Christ should exalt his office. In order to gain authority among men. Paul takes pride in his ministry, not to his own praise, but to the praise of God, Paul and Apostle, not of men, etc. Either he calls ministers through the agency of men or he calls them directly as he called the prophets and apostles. Paul declares that the false apostles were called or sent neither by men nor by man. The most they could claim is that they were sent by others. He mentions the apostles first because they were appointed directly by God. The call is not to be taken lightly. For a person to possess knowledge is not enough. It spoils one's best work. When I was a young man, I thought Paul was making too much of his call. I did not then realize the importance of the ministry. I knew nothing of the doctrine of faith because we were taught sophistry instead of certainty, and nobody understood spiritual boasting. This is no sinful pride, it is holy pride. And God the Father who raised him from the dead. The claws seemed superviless on first sight. These pervertors of the righteousness of Christ resist the Father and the Son, and the works of them both. In this whole epistle, Paul treats of the resurrection of Christ. By his resurrection, Christ won the victory over law, sin, flesh, world, devil, death, hell, and every evil. Verse 2, and all the brethren which are with me. This should go far in shutting the mouths to the false apostles. Although the brethren with me are not apostles like myself. Yet they are all of one mind with me. Think, write, and teach as I do. They do not go where the enemies of the gospel predominate. They go where the Christians are. Why do they not invade the Catholic provinces and preach their doctrine to godless princes, bishops, and doctors, as we have done by the help of God? We look for that reward which I hath not seen, nor ear heard, neither hath entered into the heart of man. Not all the Galatians had become perverted. These means cannot be contaminated. They remain divine regardless of men's opinion. Wherever the means of grace are found, there is the holy church, even though Antichrist reigns there. So much for the title of the epistle now follows the greeting of the apostle. Verse 3: grace be to you in peace from God the Father and from our Lord Jesus Christ. The terms of grace and peace are common terms with Paul and are now pretty well understood. The greeting of the apostle is refreshing. Grace involves the remission of sins, peace, and a happy conscience. The world brands this a pernicious doctrine. Experience proves this. However, the grace and peace of God will, men should not speculate about the nature of God. Was it not enough to say from God the Father? To do so is to lose God altogether because God becomes intolerable when we seek to measure and to comprehend his infinite majesty. He came down to earth, lived among men, suffered, was crucified, and then he died, standing clearly before us, so that our hearts and eyes may fasten upon him. Embrace him and forget about the nature of God. Did not Christ himself say, I am the way and the truth and the life, no man cometh unto the Father but by me. When you argue about the nature of God, apart from the question of justification, you may be as profound as you like. We are to hear Christ who has been appointed by the Father as our divine teacher. At the same time, Paul confirms our creed that Christ is very God. That Christ is very God is apparent in that Paul ascribes to him divine powers equally with the Father, as for instance the power to dispense grace and peace. To bestow peace and grace lies in the province of God, who alone can create these blessings. The angels cannot. Otherwise, Paul should have written, grace from God the Father, and peace from our Lord Jesus Christ. The Arians took Christ for a noble and perfect creatures superior even to the angels, because by him God created heaven and earth. Muhammad also speaks highly of Christ. Paul sticks to his theme, he never loses sight of the purpose of his epistle. Not gold or silver or pastel lambs or an angel, but himself. What for? Not for a crown or a kingdom, or our goodness, but for our sins. Underscore these words, for they are full of comfort for sore consciences. How may we obtain remission of our sins? Paul answers, the man who is named Jesus Christ and the Son of God gave himself for our sins. Since Christ was given for our sins, it stands to reason that they cannot be put away by our own efforts. This sentence also defines our sins as great, so great in fact that the whole world could not make amends for a single sin. The greatness of the ransom, Christ the Son of God, indicates this. The vicious character of sin is brought out by the words who gave himself for our sins, but we are careless. We make light of sin. We think that by some little work or merit we can dismiss sin. This passage then bears out the fact that all men are sold under sin. This attitude springs from a false conception of sin, the conception that sin is a small matter, easily taken care of by good works, that we must present ourselves unto God with a good conscience. That we must feel no sin before we may feel that Christ was given for our sins. This attitude is universal and particularly developed in those who consider themselves better than others. But the real significance and comfort of the words for our sins is lost upon them. On the other hand, we are not to regard them as so terrible that we must despair."
+    },
+    "summary": {
+     "summary": true,
+     "threads": 4,
+     "load_s": 0.177,
+     "audio_s": 390.31,
+     "run_s": 13.443,
+     "x_realtime": 29.0,
+     "rss_start_kb": 3200,
+     "rss_loaded_kb": 61608,
+     "rss_peak_kb": 133408
+    }
+   }
+  }
+ },
+ "app_version": "0.4.1",
+ "whisper_download_s": 40,
+ "whisper": {
+  "short": [
+   {
+    "id": "61-70968-0000",
+    "code": 200,
+    "text": "He began a confused complaint against the wizard, who had vanished behind the curtain on the left.",
+    "ms": 4616,
+    "audio_s": 4.905
+   },
+   {
+    "id": "61-70968-0003",
+    "code": 200,
+    "text": "He was likened to my father in a way, and yet was not my father.",
+    "ms": 2513,
+    "audio_s": 4.315
+   },
+   {
+    "id": "121-121726-0000",
+    "code": 200,
+    "text": "Also a popular condrivens, whereby lovemaking may be suspended, but not stopped during the picnic season.",
+    "ms": 3359,
+    "audio_s": 8.46
+   },
+   {
+    "id": "121-121726-0001",
+    "code": 200,
+    "text": "The tiresome product of a tireless tongue.",
+    "ms": 2225,
+    "audio_s": 5.925
+   },
+   {
+    "id": "237-126133-0000",
+    "code": 200,
+    "text": "Here she would stay, comforted and soothed among the lovely plants and rich exotics, rejoicing the heart of old Turner the Gardener, who since Polly's first rapturous entrance had taken her into his good graces for all time.",
+    "ms": 6245,
+    "audio_s": 13.29
+   },
+   {
+    "id": "237-126133-0001",
+    "code": 200,
+    "text": "Every chance she could steal after practice hours were over, and after the clamorous demands of the boys upon her time were fully satisfied, was seized to fly on the wings of the wind to the flowers.",
+    "ms": 5060,
+    "audio_s": 11.965
+   },
+   {
+    "id": "260-123286-0000",
+    "code": 200,
+    "text": "Saturday, August 15th. The sea unbroken all round, no land in sight.",
+    "ms": 2779,
+    "audio_s": 7.04
+   },
+   {
+    "id": "260-123286-0002",
+    "code": 200,
+    "text": "All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway.",
+    "ms": 4378,
+    "audio_s": 9.985
+   },
+   {
+    "id": "672-122797-0000",
+    "code": 200,
+    "text": "Out in the woods stood a nice little fir tree.",
+    "ms": 2082,
+    "audio_s": 4.07
+   },
+   {
+    "id": "672-122797-0001",
+    "code": 200,
+    "text": "The place he had was a very good one. The sun shone on him. As to fresh air there was enough of that, and round him grew many large-sized comrades, pines as well as furs.",
+    "ms": 5945,
+    "audio_s": 15.13
+   },
+   {
+    "id": "908-157963-0000",
+    "code": 200,
+    "text": "to fade away like morning beauty from her mortal day. Down by the river of Adana, her soft voice is heard, and thus her gentle lamentation falls like morning dew.",
+    "ms": 4892,
+    "audio_s": 12.62
+   },
+   {
+    "id": "908-157963-0004",
+    "code": 200,
+    "text": "Thel is like a watery bowl and like a parting cloud, like a reflection in a glass, like shadows in the water, like dreams of infants, like a smile upon an infant's face.",
+    "ms": 5307,
+    "audio_s": 13.99
+   },
+   {
+    "id": "1089-134686-0000",
+    "code": 200,
+    "text": "He hoped there would be stew for dinner, turnips and carrots and bruised potatoes and fat mutton pieces to be ladled out in thick, peppered, flour-fattened sauce.",
+    "ms": 4853,
+    "audio_s": 10.435
+   },
+   {
+    "id": "1089-134686-0002",
+    "code": 200,
+    "text": "After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels.",
+    "ms": 3002,
+    "audio_s": 6.625
+   },
+   {
+    "id": "1188-133604-0000",
+    "code": 200,
+    "text": "You will find me continually speaking of 4 men, Titian, Holbein, Turner, and Tintoret in almost the same terms.",
+    "ms": 4075,
+    "audio_s": 10.725
+   },
+   {
+    "id": "1188-133604-0001",
+    "code": 200,
+    "text": "They unite every quality, and sometimes you will find me referring to them as colorists, sometimes as chiaroscurists.",
+    "ms": 3532,
+    "audio_s": 9.04
+   },
+   {
+    "id": "1221-135766-0000",
+    "code": 200,
+    "text": "How strange it seemed to the sad woman as she watched the growth and the beauty that became every day more brilliant and the intelligence that threw its quivering sunshine over the tiny features of this child.",
+    "ms": 5000,
+    "audio_s": 12.435
+   },
+   {
+    "id": "1221-135766-0001",
+    "code": 200,
+    "text": "God, as a direct consequence of the sin which man thus punished, had given her a lovely child, whose place was on that same dishonored bosom to connect her parent forever with the race and descent of mortals, and to be finally a blessed soul in heaven.",
+    "ms": 6906,
+    "audio_s": 16.715
+   },
+   {
+    "id": "1284-1180-0000",
+    "code": 200,
+    "text": "He wore blue silk stockings, blue knee-pants with gold buckles, a blue ruffled waist, and a jacket of bright blue braided with gold.",
+    "ms": 4000,
+    "audio_s": 8.12
+   },
+   {
+    "id": "1284-1180-0001",
+    "code": 200,
+    "text": "His hat had a peaked crown and a flat brim, and around the brim was a row of tiny golden bells that tinkled when he moved.",
+    "ms": 3907,
+    "audio_s": 7.755
+   },
+   {
+    "id": "1320-122612-0000",
+    "code": 200,
+    "text": "Since the period of our tale, the active spirit of the country has surrounded it with a belt of rich and thriving settlements, though none but the hunter or the savage is ever known even now to penetrate its wild recesses.",
+    "ms": 5632,
+    "audio_s": 13.48
+   },
+   {
+    "id": "1320-122612-0001",
+    "code": 200,
+    "text": "The Deweys were suffered to exhale, and the sun had dispersed the mists, and was shedding a strong and clear light in the forest when the travelers resumed their journey.",
+    "ms": 4389,
+    "audio_s": 9.52
+   },
+   {
+    "id": "1580-141083-0000",
+    "code": 200,
+    "text": "I will endeavor in my statement to avoid such terms as would serve to limit the events to any particular place or give a clue as to the people concerned.",
+    "ms": 3849,
+    "audio_s": 8.94
+   },
+   {
+    "id": "1580-141083-0001",
+    "code": 200,
+    "text": "I had always known him to be restless in his manner, but on this particular occasion he was in such a state of uncontrollable agitation that it was clear something very unusual had occurred.",
+    "ms": 4820,
+    "audio_s": 10.255
+   },
+   {
+    "id": "1995-1826-0000",
+    "code": 200,
+    "text": "In the debate between the senior societies, her defense of the 15th Amendment had been not only a notable bit of reasoning, but delivered with real enthusiasm.",
+    "ms": 4098,
+    "audio_s": 9.485
+   },
+   {
+    "id": "1995-1826-0001",
+    "code": 200,
+    "text": "The South she had not thought of seriously and yet, knowing of its delightful hospitality and mild climate, she was not averse to Charleston or New Orleans.",
+    "ms": 4190,
+    "audio_s": 10.17
+   },
+   {
+    "id": "2094-142345-0001",
+    "code": 200,
+    "text": "But the windows are patched with wooden panes, and the door, I think, is like the gate. It is never opened.",
+    "ms": 3584,
+    "audio_s": 8.03
+   },
+   {
+    "id": "2094-142345-0002",
+    "code": 200,
+    "text": "For it is a solid, heavy, handsome door, and must once have been in the habit of shutting with a sonorous bang behind the livery lackey, who had just seen his master and mistress off the grounds in a carriage and pair.",
+    "ms": 6185,
+    "audio_s": 15.52
+   },
+   {
+    "id": "2300-131720-0000",
+    "code": 200,
+    "text": "The Paris plant, like that at the Crystal Palace, was a temporary exhibit.",
+    "ms": 2455,
+    "audio_s": 5.08
+   },
+   {
+    "id": "2300-131720-0001",
+    "code": 200,
+    "text": "The London plant was less temporary, but not permanent. Supplying before it was torn out, no fewer than 3,000 lamps in hotels, churches, stores and dwellings in the vicinity of Holborn Viaduct.",
+    "ms": 5757,
+    "audio_s": 14.63
+   },
+   {
+    "id": "2830-3979-0000",
+    "code": 200,
+    "text": "We want you to help us publish some leading work of Luther's for the general American market. Will you do it?",
+    "ms": 3088,
+    "audio_s": 6.12
+   },
+   {
+    "id": "2830-3979-0001",
+    "code": 200,
+    "text": "The condition is that I will be permitted to make Luther talk American. Streamline him, so to speak, because you will never get people, whether in or outside the Lutheran Church, actually to read Luther unless we make him talk as he would talk today to Americans.",
+    "ms": 6829,
+    "audio_s": 16.1250625
+   },
+   {
+    "id": "2961-960-0001",
+    "code": 200,
+    "text": "The influence which the Timaeus has exercised upon posterity is due partly to a misunderstanding.",
+    "ms": 3227,
+    "audio_s": 8.2500625
+   },
+   {
+    "id": "2961-960-0002",
+    "code": 200,
+    "text": "In the supposed depths of this dialogue, the Neoplatonists found hidden meanings in connections with the Jewish and Christian scriptures, and out of them, they elicited doctrines quite at variance with the spirit of Plato.",
+    "ms": 5948,
+    "audio_s": 15.35
+   },
+   {
+    "id": "3570-5694-0000",
+    "code": 200,
+    "text": "But already at a point in economic evolution far ant-dating the emergence of the lady, specialized consumption of goods as an evidence of pecuniary strength had begun to work out in a more or less elaborate system.",
+    "ms": 5300,
+    "audio_s": 12.085
+   },
+   {
+    "id": "3570-5694-0001",
+    "code": 200,
+    "text": "The utility of consumption as an evidence of wealth is to be classed as a derivative growth.",
+    "ms": 2703,
+    "audio_s": 5.675
+   },
+   {
+    "id": "3575-170457-0000",
+    "code": 200,
+    "text": "And often has my mother said, While on her lap I laid my head, She feared for time I was not made, But for eternity.",
+    "ms": 3618,
+    "audio_s": 8.23
+   },
+   {
+    "id": "3575-170457-0003",
+    "code": 200,
+    "text": "Surely it must be because we're in danger of loving each other too well, of losing sight of the creator and idolatry of the creature.",
+    "ms": 3747,
+    "audio_s": 7.595
+   },
+   {
+    "id": "3729-6852-0000",
+    "code": 200,
+    "text": "To celebrate the arrival of her son, Sylvia gave a splendid supper to which she had invited all her relatives, and it was a good opportunity for me to make their acquaintance.",
+    "ms": 4659,
+    "audio_s": 11.17
+   },
+   {
+    "id": "3729-6852-0001",
+    "code": 200,
+    "text": "Without saying it positively, she made me understand that being herself an illustrious member of the Republic of Letters, she was well aware that she was speaking to an insect.",
+    "ms": 4887,
+    "audio_s": 12.195
+   },
+   {
+    "id": "4077-13751-0000",
+    "code": 200,
+    "text": "On the 6th of April, 1830, the Church of Jesus Christ of Latter-day Saints was formerly organized and thus took on a legal existence.",
+    "ms": 4173,
+    "audio_s": 9.56
+   },
+   {
+    "id": "4077-13751-0001",
+    "code": 200,
+    "text": "its origin was small, a germ, an insignificant seed, hardly to be thought of as likely to arouse opposition.",
+    "ms": 3439,
+    "audio_s": 8.745
+   },
+   {
+    "id": "4446-2271-0001",
+    "code": 200,
+    "text": "He had preconceived ideas about everything, and his idea about Americans was that they should be engineers or mechanics.",
+    "ms": 3021,
+    "audio_s": 6.35
+   },
+   {
+    "id": "4446-2271-0004",
+    "code": 200,
+    "text": "Do you know, Alexander, May Hall looked with perplexity up into the top of the handsome and rubbed his pink cheek with his gloved finger? Do you know I sometimes think of taking to criticism seriously myself?\"",
+    "ms": 5311,
+    "audio_s": 12.01
+   },
+   {
+    "id": "4507-16021-0001",
+    "code": 200,
+    "text": "It engenders a whole world, La Pegre, for which red theft, And a hell, La Pegren, for which red hunger.",
+    "ms": 4083,
+    "audio_s": 11.32
+   },
+   {
+    "id": "4507-16021-0003",
+    "code": 200,
+    "text": "She has a son, theft, and a daughter, hunger.",
+    "ms": 2270,
+    "audio_s": 4.895
+   },
+   {
+    "id": "4970-29093-0001",
+    "code": 200,
+    "text": "To the young American, here or elsewhere, the paths to fortune are innumerable and all open. There is invitation in the air and success in all his wide horizon.",
+    "ms": 4588,
+    "audio_s": 11.92
+   },
+   {
+    "id": "4970-29093-0002",
+    "code": 200,
+    "text": "He has no traditions to bind him or guide him, and his impulse is to break away from the occupation his father has followed, and make a new way for himself.",
+    "ms": 4323,
+    "audio_s": 10.73
+   },
+   {
+    "id": "4992-23283-0000",
+    "code": 200,
+    "text": "But the more forgetfulness had then prevailed, the more powerful was the force of remembrance when she awoke.",
+    "ms": 3104,
+    "audio_s": 6.645
+   },
+   {
+    "id": "4992-23283-0003",
+    "code": 200,
+    "text": "So there is to me, added Samford with a sarcastic sneer.",
+    "ms": 2404,
+    "audio_s": 4.645
+   },
+   {
+    "id": "5105-28233-0000",
+    "code": 200,
+    "text": "Length of service, 14 years, 3 months, and 5 days.",
+    "ms": 2328,
+    "audio_s": 4.51
+   },
+   {
+    "id": "5105-28233-0001",
+    "code": 200,
+    "text": "He seemed born to please without being conscious of the power he possessed.",
+    "ms": 2241,
+    "audio_s": 4.49
+   },
+   {
+    "id": "5142-33396-0001",
+    "code": 200,
+    "text": "What is your country, Olaf? Have you always been a thrall? The thrall's eyes flashed.",
+    "ms": 2889,
+    "audio_s": 5.02
+   },
+   {
+    "id": "5142-33396-0006",
+    "code": 200,
+    "text": "I made her for only 20 oars because I thought few men would follow me, for I was young, 15 years old.",
+    "ms": 3200,
+    "audio_s": 6.23
+   },
+   {
+    "id": "5639-40744-0000",
+    "code": 200,
+    "text": "11 o'clock had struck. It was a fine clear night. There were the only persons on the road, and they sauntered leisurely along, to avoid paying the price of fatigue for the recreation provided for the Toledans in the valley or on the banks of their river.",
+    "ms": 7237,
+    "audio_s": 15.77
+   },
+   {
+    "id": "5639-40744-0001",
+    "code": 200,
+    "text": "Secure, as he thought, in the careful administration of justice in that city, and the character of its well-disposed inhabitants, the good Hidalgo was far from thinking that any disaster could befall his family.",
+    "ms": 5609,
+    "audio_s": 12.44
+   },
+   {
+    "id": "5683-32865-0004",
+    "code": 200,
+    "text": "Whatever Lord Shelford said, Ms. Brandon received it very graciously, and even with a momentary smile.",
+    "ms": 3238,
+    "audio_s": 7.365
+   },
+   {
+    "id": "5683-32865-0005",
+    "code": 200,
+    "text": "But her greeting to Captain Leak was more than usually haughty and frozen, and her features, I fancied, particularly proud and pale.",
+    "ms": 4062,
+    "audio_s": 10.12
+   },
+   {
+    "id": "6829-68769-0000",
+    "code": 200,
+    "text": "Kenneth and Beth refrained from telling the other girls or Uncle John of Old Will Rogers' visit, but they got Mr. Watson in the library and questioned him closely about the penalty for forging a check.",
+    "ms": 5060,
+    "audio_s": 11.695
+   },
+   {
+    "id": "6829-68769-0001",
+    "code": 200,
+    "text": "It was a serious crime indeed, Mr. Watson told them, and Tom Gates bade fair to serve a lengthy term in the State's prison as a consequence of his rash act.",
+    "ms": 4383,
+    "audio_s": 9.315
+   },
+   {
+    "id": "6930-75918-0001",
+    "code": 200,
+    "text": "The English folded to the French baskets of flowers of which they had made a plentiful provision to greet the arrival of the young princess. The French, in return, invited the English to a supper, which was to be given the next day.",
+    "ms": 6138,
+    "audio_s": 14.225
+   },
+   {
+    "id": "6930-75918-0002",
+    "code": 200,
+    "text": "Congratulations were poured in upon the Princess everywhere during her journey.",
+    "ms": 2214,
+    "audio_s": 5.025
+   },
+   {
+    "id": "7021-79730-0001",
+    "code": 200,
+    "text": "to suppose that the object of this work is to aid in affecting such a substitution as that is entirely to mistake its nature and design.",
+    "ms": 3972,
+    "audio_s": 11.49
+   },
+   {
+    "id": "7021-79730-0004",
+    "code": 200,
+    "text": "The mother, as soon as the chase is so far turned that Mary can no longer watch the expression of her continence, goes away from the door with a smile of complacency and satisfaction on her face at the ingenuity and success of her little artifice.",
+    "ms": 6935,
+    "audio_s": 17.945
+   },
+   {
+    "id": "7127-75946-0000",
+    "code": 200,
+    "text": "At the conclusion of the banquet, which was served at five o'clock, the king entered his cabinet, where his tailors were awaiting him for the purpose of trying on the celebrated costume representing spring, which was the result of so much imagination and had cost so many efforts of thought to the designers and ornament workers of the court.",
+    "ms": 8356,
+    "audio_s": 19.475
+   },
+   {
+    "id": "7127-75946-0002",
+    "code": 200,
+    "text": "\"Let him come in,\" then said the king, and as if Colbert had been listening at the door for the purpose of keeping himself au courant with the conversation, he entered as soon as the king had pronounced his name to the two courtiers.",
+    "ms": 5969,
+    "audio_s": 13.19
+   },
+   {
+    "id": "7176-88083-0000",
+    "code": 200,
+    "text": "All about him was a tumult of bright and broken color, scattered and broad splashes.",
+    "ms": 2911,
+    "audio_s": 5.695
+   },
+   {
+    "id": "7176-88083-0001",
+    "code": 200,
+    "text": "The mergancer had a crusted head of iridescent green black, a broad collar of lustrous white, black back, black and white wings, white belly, sides finely penciled in black and white, and a breast of rich chestnut red streaked with black.",
+    "ms": 7216,
+    "audio_s": 16.575
+   },
+   {
+    "id": "7729-102255-0002",
+    "code": 200,
+    "text": "That summer's immigration, however, being mainly from the free states, greatly changed the relative strengths of the two parties.",
+    "ms": 3445,
+    "audio_s": 8.3
+   },
+   {
+    "id": "7729-102255-0003",
+    "code": 200,
+    "text": "For general service, therefore, requiring no special effort, the numerical strength of the factions was about equal, while on extraordinary occasions, the 2000 Borderoffian Reserve lying a little farther back from the state line could at any time easily turn the scale.",
+    "ms": 7178,
+    "audio_s": 19.8050625
+   },
+   {
+    "id": "8224-274381-0000",
+    "code": 200,
+    "text": "Though thrown into prison for this enterprise and detained some time, he was not discouraged, but still continued by his countenance and protection to infuse spirit into the distressed royalists.",
+    "ms": 5736,
+    "audio_s": 17.74
+   },
+   {
+    "id": "8224-274381-0003",
+    "code": 200,
+    "text": "The king's ears were now open to Montrose's councils, who proposed none but the boldest and most daring, agreeably to the desperate state of the royal cause in Scotland.",
+    "ms": 4917,
+    "audio_s": 13.085
+   },
+   {
+    "id": "8230-279154-0000",
+    "code": 200,
+    "text": "The analysis of knowledge will occupy us until the end of the 13th lecture and is the most difficult part of our whole enterprise.",
+    "ms": 3528,
+    "audio_s": 8.805
+   },
+   {
+    "id": "8230-279154-0001",
+    "code": 200,
+    "text": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations of their usual correlates, all of which are subjectively indistinguishable from the sensation.",
+    "ms": 6052,
+    "audio_s": 17.38
+   },
+   {
+    "id": "8455-210777-0000",
+    "code": 200,
+    "text": "I remained there alone for many hours, but I must acknowledge that before I left the chambers, I had gradually brought myself to look at the matter in another light.",
+    "ms": 4003,
+    "audio_s": 8.745
+   },
+   {
+    "id": "8455-210777-0001",
+    "code": 200,
+    "text": "Had Eva Kressweller not been good looking Had Jack been still at college Had Sir Kennington Oval remained in England Had Mr. Bunnet and the barkeeper not succeeded in stopping my carriage on the hill Should I have succeeded in arranging for the final departure of my old friend?",
+    "ms": 7504,
+    "audio_s": 18.125
+   },
+   {
+    "id": "8463-287645-0000",
+    "code": 200,
+    "text": "This was what did the mischief so far as the running away was concerned.",
+    "ms": 2433,
+    "audio_s": 4.73
+   },
+   {
+    "id": "8463-287645-0002",
+    "code": 200,
+    "text": "From the manner in which he expressed himself, with regard to Robert Holland, no man in the whole range of his recollections will be longer remembered than he. His enthrallment while under Holland will hardly ever be forgotten.",
+    "ms": 5835,
+    "audio_s": 12.92
+   },
+   {
+    "id": "8555-284447-0000",
+    "code": 200,
+    "text": "Then he rushed downstairs into the courtyard, shouting loudly for his soldiers and threatening to patch everybody and his dominions that the sailor man was not recaptured.",
+    "ms": 4159,
+    "audio_s": 9.605
+   },
+   {
+    "id": "8555-284447-0001",
+    "code": 200,
+    "text": "\"Hold him fast, my men, and as soon as I've had my coffee in Oakville, I'll take him to the room of the Great Knife and patch him.\"",
+    "ms": 4316,
+    "audio_s": 8.61
+   }
+  ],
+  "long": {
+   "code": 200,
+   "text": "In every way they sought to undermine the authority of Saint Paul. They said to the Galatians, \"You have no right to think highly of Paul. He was the last to turn to Christ. Paul came later in his beneath us.\" Indeed, he persecuted the Church of Christ for a long time. Do you suppose that God, for the sake of a few Lutheran heretics, would disown his entire church? Against these boasting false apostles, Paul boldly defends his apostolic authority and ministry.",
+   "ms": 19245,
+   "audio_s": 390.3050625
+  },
+  "app_memory_after_short": "TOTAL PSS:  1182679            TOTAL RSS:  1311988      TOTAL SWAP (KB):        0",
+  "threads_note": "the app uses 2 to 4 threads for Whisper (all 4 cores here), as TinyASR does in this test"
+ },
+ "score": {
+  "compared": 80,
+  "tinyasr_wer": [
+   0.0523,
+   115,
+   2200
+  ],
+  "whisper_wer": [
+   0.0341,
+   75,
+   2200
+  ],
+  "audio_s": 826.7,
+  "tinyasr_s": 32.5,
+  "whisper_s": 353.4,
+  "tinyasr_s_per_audio_min": 2.36,
+  "whisper_s_per_audio_min": 25.65,
+  "long": {
+   "seconds": 390.3,
+   "ref_words": 1122,
+   "tinyasr_wer": [
+    0.0125,
+    14,
+    1122
+   ],
+   "tinyasr_words": 1121,
+   "tinyasr_s": 13.443,
+   "whisper_words": 83,
+   "whisper_s": 19.245,
+   "whisper_wer": [
+    0.9278,
+    1041,
+    1122
+   ]
+  },
+  "examples": [
+   {
+    "ref": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "tinyasr": "He began a confused complaint against the wizard, who had vanished behind the curtain on the left.",
+    "whisper": "He began a confused complaint against the wizard, who had vanished behind the curtain on the left."
+   },
+   {
+    "ref": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "tinyasr": "He was like unto my father in a way, and yet was not my father.",
+    "whisper": "He was likened to my father in a way, and yet was not my father."
+   },
+   {
+    "ref": "ALSO A POPULAR CONTRIVANCE WHEREBY LOVE MAKING MAY BE SUSPENDED BUT NOT STOPPED DURING THE PICNIC SEASON",
+    "tinyasr": "Also a popular condrivens, whereby lovemaking may be suspended, but not stopped during the picnic season.",
+    "whisper": "Also a popular condrivens, whereby lovemaking may be suspended, but not stopped during the picnic season."
+   },
+   {
+    "ref": "HARANGUE THE TIRESOME PRODUCT OF A TIRELESS TONGUE",
+    "tinyasr": "Her rang! The tiresome product of a tireless tongue.",
+    "whisper": "The tiresome product of a tireless tongue."
+   },
+   {
+    "ref": "HERE SHE WOULD STAY COMFORTED AND SOOTHED AMONG THE LOVELY PLANTS AND RICH EXOTICS REJOICING THE HEART OF OLD TURNER THE GARDENER WHO SINCE POLLY'S FIRST RAPTUROUS ENTRANCE HAD TAKEN HER INTO HIS GOOD GRACES FOR ALL TIME",
+    "tinyasr": "Here she would stay, comforted and soothe among the lovely plants and rich exotics, rejoicing the heart of Old Turner, the gardener, who, since Polly's first rapturous entrance, had taken her into his good graces for all time.",
+    "whisper": "Here she would stay, comforted and soothed among the lovely plants and rich exotics, rejoicing the heart of old Turner the Gardener, who since Polly's first rapturous entrance had taken her into his good graces for all time."
+   },
+   {
+    "ref": "EVERY CHANCE SHE COULD STEAL AFTER PRACTICE HOURS WERE OVER AND AFTER THE CLAMOROUS DEMANDS OF THE BOYS UPON HER TIME WERE FULLY SATISFIED WAS SEIZED TO FLY ON THE WINGS OF THE WIND TO THE FLOWERS",
+    "tinyasr": "Every chance she could steal after practice hours were over, and after the clamorous demands of the boys upon her time were fully satisfied, was ceased to fly on the wings of the wind to the flowers.",
+    "whisper": "Every chance she could steal after practice hours were over, and after the clamorous demands of the boys upon her time were fully satisfied, was seized to fly on the wings of the wind to the flowers."
+   }
+  ]
+ }
+}
