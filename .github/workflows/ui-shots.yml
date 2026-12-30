@@ -33,7 +33,7 @@ jobs:
           OLD: ${{ inputs.old }}
         run: gh release download "$OLD" -R "$GITHUB_REPOSITORY" -p "local-second-brain-$OLD.apk" -O /tmp/old.apk
       - name: Test clips for audio and video (av_shots.py)
-        if: inputs.script == 'av_shots.py' || inputs.script == 'chat_shots.py' || inputs.script == 's26_shots.py'
+        if: inputs.script == 'av_shots.py' || inputs.script == 'chat_shots.py' || inputs.script == 's26_shots.py' || inputs.script == 'v050_shots.py'
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq espeak-ng ffmpeg > /dev/null
           python3 tools/av-probe/make_media.py /tmp/media
