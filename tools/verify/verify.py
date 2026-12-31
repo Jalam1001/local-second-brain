@@ -2702,7 +2702,9 @@ def main():
             out["off_by_default"] = s0.get("picked") == "off" and s0.get("files_ready") is True   # V65 downloaded TinyASR for the mic
             wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
             xml = seek("spoken_menu", 10); ev.append(shot("66_spoken_off"))
-            out["field_shown"] = "Spoken words" in xml and "Off" in xml and "so search finds the words and the minute" in (text_of(xml, "spoken_help") or "")
+            # The help line sits under the drop-down, below the screen's edge when the drop-down is found (run 52931911546).
+            xh = seek("spoken_help", 4)
+            out["field_shown"] = "Spoken words" in (xml + xh) and "Off" in (xml + xh) and "so search finds the words and the minute" in (text_of(xh, "spoken_help") or "")
             tap_id(xml, "spoken_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("66_spoken_menu"))
             out["menu_items"] = 'resource-id="spoken_item_off"' in xml and 'resource-id="spoken_item_tinyasr"' in xml and "writes down whole recordings" in xml
             tap_id(xml, "spoken_item_tinyasr"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("66_spoken_sheet"))
@@ -2726,7 +2728,8 @@ def main():
             out["written"] = w
             out["counts"] = (w.get("audio") or 0) >= 3 and (w.get("videos") or 0) >= 1 and (w.get("other_language") or 0) >= 1
             wake(); xml = seek("spoken_row", 6); ev.append(shot("66_spoken_done"))
-            out["done_row"] = "audio file" in (xml or "") and "of speech" in xml and 'resource-id="spoken_in_use"' in xml
+            xr = xml + seek("spoken_in_use", 4)   # the row's second line can be cut by the screen's edge (run 52931911546)
+            out["done_row"] = "audio file" in xr and "of speech" in xr and 'resource-id="spoken_in_use"' in xr
             # The note sits under the row, below the screen's edge when the row is found (run 52904256064).
             out["left_out_note"] = "in other languages" in (text_of(seek("spoken_note", 4), "spoken_note") or "")
             # Search finds the spoken words, with the minute.
