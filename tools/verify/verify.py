@@ -2682,7 +2682,14 @@ def main():
         sh(f"mkdir -p {root}", check=False)
         for n in ("garden_club.m4a", "VID_budget.mp4", "VID_library.mp4", "nota_es.wav"): adb("push", f"{d}/{n}", f"{root}/{n}", check=False)
         st, r = api("POST", "/roots", {"path": root, "label": "Spoken words test"}); rid = r.get("id")
-        api("POST", "/index"); poll_index(timeout=3600)
+        # Wait for this indexing run, not the last one: poll_index returns at once while the last run's finished_at still
+        # stands (run 52864201256: the sheet counted 7 audio files of 8, and the talk was not yet indexed when Ask ran).
+        _, p0 = api("GET", "/index/progress"); fin0 = p0.get("finished_at")
+        api("POST", "/index"); t_ix = time.time()
+        while time.time() - t_ix < 3600:
+            _, p1 = api("GET", "/index/progress")
+            if not p1.get("running") and p1.get("finished_at") and p1.get("finished_at") != fin0: break
+            time.sleep(3)
         def text_of(xml, rid_):
             m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid_) + '"', xml)
             return m.group(1) if m else None
@@ -2723,7 +2730,13 @@ def main():
                         ev_ = [e for e in h.get("evidence", []) if str(e.get("locator") or "").startswith("said at ")]
                         return ev_[0]["locator"] if ev_ else "found, no spoken passage"
                 return None
-            out["garden"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a")
+            # A recording indexed after the pass started is written down when its indexing ends: give it a few minutes.
+            t_sw = time.time()
+            while True:
+                out["garden"] = said("when do the greenhouse tomatoes need watering", "garden_club.m4a")
+                if str(out["garden"] or "").startswith("said at ") or time.time() - t_sw > 600: break
+                time.sleep(10)
+            out["garden_wait_s"] = round(time.time() - t_sw)
             out["library"] = said("when does the library open tomorrow", "VID_library.mp4")
             out["budget"] = said("which floor is the quarterly budget meeting on", "VID_budget.mp4")   # robotic voice: reported, not required
             out["plumber"] = said("call the plumber on Tuesday", "rec_0005.wav")
@@ -2764,7 +2777,7 @@ def main():
             out["player"] = 'resource-id="spoken_player"' in xml and "greenhouse" in (text_of(xml, "spoken_player_words") or "").lower() \
                 and minute(f"said at {t1}") >= 55 and minute(f"said at {t2}") > minute(f"said at {t1}")
             out["player_times"] = [t1, t2]
-            tap_id(xml2, "spoken_player_close"); time.sleep(1.5)
+            if 'resource-id="spoken_player_close"' in xml2: tap_id(xml2, "spoken_player_close"); time.sleep(1.5)
             xml = ui_dump(); out["player_closed"] = 'resource-id="spoken_player"' not in xml
             if 'resource-id="filter_all"' in xml: tap_id(xml, "filter_all"); time.sleep(1)
             # Off: search leaves the words out; on again: they come back at once, nothing written down again.
@@ -2781,6 +2794,11 @@ def main():
             _, s4 = api("GET", "/spoken-words"); _, v4 = api("GET", "/voice")
             out["removed"] = s4.get("picked") == "off" and not s4.get("files_ready") and ((s4.get("written") or {}).get("audio") or 0) == 0 \
                 and v4.get("listener") == "whisper-small" and said("when do the greenhouse tomatoes need watering", "garden_club.m4a") is None
+        except Exception as e:
+            # Keep what was seen so far in the report (the first runs lost it with the error).
+            out["error"] = f"{type(e).__name__}: {e}"
+            try: ev.append(shot("66_error"))
+            except Exception: pass
         finally:
             if rid: api("DELETE", f"/roots/{rid}")
             sh(f"rm -rf {root}", check=False)
@@ -2794,7 +2812,7 @@ def main():
                "with the minute (a talk after a minute of quiet, a video's sound, the dataset's voice memo); a Spanish note is left out; Ask shows Said at and Play from, which "
                "opens a small player at that minute; Off leaves the words out of search and on again brings them back at once; Remove deletes the download and the words",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; written {out.get('written')}; pass {out.get('pass_s')} s; garden {out.get('garden')}, budget {out.get('budget')}, "
-               f"plumber {out.get('plumber')}; player {out.get('player_times')}",
+               f"plumber {out.get('plumber')}, library {out.get('library')}; player {out.get('player_times')}; waited {out.get('garden_wait_s')} s; error {out.get('error')}",
                all(out.get(k) for k in keys), ev)
     check("V66", "Spoken words in search", "works as drawn", v66)
 
