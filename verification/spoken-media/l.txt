@@ -1,2 +1,2 @@
-file 'verification/spoken-media/quiet.wav'
-file 'verification/spoken-media/a.wav'
+file '/home/runner/work/local-second-brain/local-second-brain/verification/spoken-media/quiet.wav'
+file '/home/runner/work/local-second-brain/local-second-brain/verification/spoken-media/a.wav'
