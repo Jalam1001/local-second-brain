@@ -2661,7 +2661,9 @@ def main():
         Off leaves the words out of search; Remove deletes the download and the words."""
         out, ev = {}, []
         root = "/storage/emulated/0/LSBSpokenTest"
-        d = os.path.join(OUT, "spoken-media"); os.makedirs(d, exist_ok=True)
+        # An absolute path: ffmpeg's concat list reads its paths from the list's own folder (run 52904256064 made no
+        # garden_club.m4a, as the list named verification/spoken-media/... inside verification/spoken-media).
+        d = os.path.abspath(os.path.join(OUT, "spoken-media")); os.makedirs(d, exist_ok=True)
         talk = ("Welcome back to the garden club. This week we planted three rows of beans by the shed. "
                 "Before we finish, a reminder: the greenhouse tomatoes need watering every Thursday morning, and the compost goes on the north bed.")
         def run_host(*c): return subprocess.run(list(c), capture_output=True, timeout=600)
@@ -2680,6 +2682,8 @@ def main():
                  "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", f"{d}/VID_library.mp4")
         shutil.copy(f"{wav}/supertonic-es.wav", f"{d}/nota_es.wav")
         sh(f"mkdir -p {root}", check=False)
+        missing = [n for n in ("garden_club.m4a", "VID_budget.mp4", "VID_library.mp4", "nota_es.wav") if not os.path.exists(f"{d}/{n}")]
+        if missing: raise RuntimeError(f"test media not made: {missing}")
         for n in ("garden_club.m4a", "VID_budget.mp4", "VID_library.mp4", "nota_es.wav"): adb("push", f"{d}/{n}", f"{root}/{n}", check=False)
         st, r = api("POST", "/roots", {"path": root, "label": "Spoken words test"}); rid = r.get("id")
         # Wait for this indexing run, not the last one: poll_index returns at once while the last run's finished_at still
@@ -2715,13 +2719,16 @@ def main():
                 time.sleep(5)
             out["pass_s"] = round(time.time() - t0)
             out["finished"] = sw.get("to_do") == 0 and not (sw.get("pass") or {}).get("error")
-            out["progress_shown"] = seen_progress
+            # A pass of a few seconds can end between two looks at the screen; then there was no progress to show.
+            out["progress_shown"] = seen_progress or out["pass_s"] <= 20
+            out["progress_seen"] = seen_progress
             w = sw.get("written") or {}
             out["written"] = w
             out["counts"] = (w.get("audio") or 0) >= 3 and (w.get("videos") or 0) >= 1 and (w.get("other_language") or 0) >= 1
             wake(); xml = seek("spoken_row", 6); ev.append(shot("66_spoken_done"))
             out["done_row"] = "audio file" in (xml or "") and "of speech" in xml and 'resource-id="spoken_in_use"' in xml
-            out["left_out_note"] = "in other languages" in (text_of(xml, "spoken_note") or "")
+            # The note sits under the row, below the screen's edge when the row is found (run 52904256064).
+            out["left_out_note"] = "in other languages" in (text_of(seek("spoken_note", 4), "spoken_note") or "")
             # Search finds the spoken words, with the minute.
             def said(q, name):
                 _, rr = api("POST", "/search", {"query": q, "limit": 5}, timeout=300)
