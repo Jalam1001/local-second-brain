@@ -4,6 +4,7 @@ make_pages.py OUTDIR
 Writes at 200 dots per inch, A4 width (1654 px):
   page_text.png      a heading and three paragraphs of plain text
   page_photo.jpg     the same page as a phone photo: turned 1.2 degrees, blurred, uneven light, noise, JPEG
+  page_lowres.jpg    that photo at half the size (about 100 dots per inch), JPEG quality 45
   page_table.png     a ruled invoice table and a table without lines
   page_formula.png   five formulas
   page_mixed.png     heading, paragraph, table, formula and paragraph on one page
@@ -131,6 +132,16 @@ for r in [r for r in regions if r["page"] == "page_text"]:
     b = r["box"]
     ids.append(add("page_photo", "text", [b[0], b[1] - 14, b[2], b[3] + 14], r["truth"]))
 save_page("page_photo", ph, ids, "jpg")
+
+# 2b. the photo at half the size, as a quick or distant phone picture (about 100 dots per inch)
+lo = ph.resize((W // 2, H // 2), Image.LANCZOS)
+ids = []
+for r in [r for r in regions if r["page"] == "page_photo"]:
+    b = r["box"]
+    regions.append({"id": f"page_lowres_{len(ids) + 1}_text", "page": "page_lowres", "task": "text", "box": [v // 2 for v in b], "truth": r["truth"]})
+    ids.append(regions[-1]["id"])
+lo.save(f"{out}/page_lowres.jpg", quality=45)
+pages["page_lowres"] = {"file": "page_lowres.jpg", "regions": ids}
 
 # 3. tables
 img, d = new_page()

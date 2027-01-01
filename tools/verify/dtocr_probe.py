@@ -159,7 +159,7 @@ def prepare():
 
 def probe(binary, model, mmproj, items, env_extra=None, prefix=None, timeout=7200):
     args = [x for t, p in items for x in (t, p)]
-    env = dict(os.environ, THREADS="4", CTX="8192", MAX_TOKENS="2048", **(env_extra or {}))
+    env = {**os.environ, "THREADS": "4", "CTX": "8192", "MAX_TOKENS": "2048", **(env_extra or {})}
     if prefix is None:
         r = subprocess.run([binary, model, mmproj, *args], capture_output=True, text=True, env=env, timeout=timeout)
         if r.returncode != 0: say("probe failed", r.returncode, r.stderr[-2000:])
@@ -188,8 +188,14 @@ def host_runs():
 
 def layout():
     py = f"{W}/pdx/bin/python"
-    run(sys.executable, "-m", "venv", f"{W}/pdx")
-    run(py, "-m", "pip", "install", "-q", "paddlepaddle==3.3.0", "paddlex[ocr]==3.8.0", "paddle2onnx", "onnxruntime")
+    # PaddlePaddle 3.3.0 has no wheel for this runner's Python on PyPI: a Python 3.12 environment made with uv,
+    # with Paddle's own CPU package index, as DT-OCR's install.sh uses Paddle's index.
+    run(f"{W}/conv/bin/python", "-m", "pip", "install", "-q", "uv")
+    uv = f"{W}/conv/bin/uv"
+    run(uv, "venv", "-q", "--python", "3.12", f"{W}/pdx")
+    run(uv, "pip", "install", "-q", "--python", py, "paddlepaddle==3.3.0", "--index-url", "https://www.paddlepaddle.org.cn/packages/stable/cpu/",
+        "--extra-index-url", "https://pypi.org/simple", "--index-strategy", "unsafe-best-match")
+    run(uv, "pip", "install", "-q", "--python", py, "paddlex[ocr]==3.8.0", "paddle2onnx", "onnxruntime")
     ld = f"{W}/layout"; os.makedirs(ld, exist_ok=True)
     run("curl", "-sSfL", "--retry", "3", "-o", f"{W}/layout.tar", LAYOUT_TAR)
     res["layout_tar_bytes"] = os.path.getsize(f"{W}/layout.tar")
@@ -200,6 +206,32 @@ def layout():
     say("layout", r.returncode, r.stdout[-3000:], r.stderr[-2000:])
     res["layout"] = json.load(open(f"{W}/layout.json")) if os.path.exists(f"{W}/layout.json") else {"error": r.stderr[-2000:]}
     save()
+
+
+def pipeline_on_host():
+    """Whole pages the way DT-OCR's pipeline reads them: PP-DocLayoutV4's boxes, each part cut out and read by DT-OCR."""
+    lay = (res.get("layout") or {}).get("pages") or {}
+    if not lay: raise RuntimeError("no layout boxes")
+    d = f"{W}/lcrops"; os.makedirs(d, exist_ok=True)
+    job = {}
+    for n in ("page_mixed", "page_photo", "page_lowres", "page_table", "page_formula"):
+        if n not in lay: continue
+        for i, b in enumerate(lay[n]["boxes"]):
+            lab = b["label"]
+            task = "table" if "table" in lab else "formula" if "formula" in lab else None if lab in ("image", "chart", "seal", "header_image", "footer_image") else "text"
+            if task: job[f"{n}__{i}"] = {"page": n, "task": task, "box": b["box"], "label": lab}
+    json.dump({"pages": {n: (res.get("pages_files") or {}).get(n) for n in lay}, "job": job}, open(f"{d}/job.json", "w"))
+    cut = ("import json,sys; from PIL import Image; j=json.load(open(sys.argv[1]+'/job.json'))\n"
+           "for k,v in j['job'].items():\n"
+           " p=v['page']; im=Image.open(sys.argv[2]+'/'+p+('.jpg' if p in ('page_photo','page_lowres') else '.png')).convert('RGB')\n"
+           " im.crop(v['box']).save(sys.argv[1]+'/'+k+'.ppm')\n")
+    run(f"{W}/conv/bin/python", "-c", cut, d, f"{W}/pages")
+    rows = probe(f"{W}/hb/ocr-probe", f"{W}/gguf/dtocr-q8_0.gguf", f"{W}/gguf/mmproj-f16.gguf", [(v["task"], f"{d}/{k}.ppm") for k, v in job.items()])
+    for x in rows:
+        if x.get("summary"): continue
+        k = os.path.basename(x["image"])[:-4]
+        job[k].update(reply=x["reply"], ms=x["total_ms"])
+    res["pipeline_host"] = job; save()
 
 
 # ---------------------------------------------------------------- 2. on the emulator
@@ -293,7 +325,8 @@ def nlatex(s):
     for a, b in [(r"\dfrac", r"\frac"), (r"\tfrac", r"\frac"), (r"\displaystyle", ""), (r"\left", ""), (r"\right", ""), (r"\mid", "|"),
                  (r"\,", ""), (r"\;", ""), (r"\!", ""), (r"\quad", ""), ("\\ ", ""), (r"\mathrm{d}", "d"), (r"\operatorname*{lim}", r"\lim"), (r"\rightarrow", r"\to")]:
         s = s.replace(a, b)
-    return re.sub(r"[\s{}]", "", s)
+    s = re.sub(r"[\s{}]", "", s)
+    return s.replace(r"\operatorname*lim", r"\lim").replace(r"\operatornamelim", r"\lim").replace(r"^\prime", "'")
 
 
 class Cells(html.parser.HTMLParser):
@@ -321,17 +354,25 @@ def otsl_rows(reply):
     return p.rows, h
 
 
-def cells_found(truth_rows, text):
-    t = " " + ntext(text).lower() + " "
-    cells = [c for r in truth_rows for c in r if c]
-    return round(sum(1 for c in cells if " " + ntext(c).lower() + " " in t or ntext(c).lower() in t) / len(cells), 3)
+def cells_found(truth_rows, lines):
+    """Share of the table's filled cells read right, row by row: each row of the truth is matched to the line (or grid
+    row) that holds its first cell, and a cell counts when it stands there as whole words (letter case ignored)."""
+    lines = [ntext(l) for l in lines]
+    tot = good = 0
+    for row in truth_rows:
+        line = next((l for l in lines if re.search(r"(?<!\S)" + re.escape(ntext(row[0])) + r"(?!\S)", l, re.I)), "")
+        for c in row:
+            if not c: continue
+            tot += 1
+            if re.search(r"(?<!\S)" + re.escape(ntext(c)) + r"(?!\S)", line, re.I): good += 1
+    return round(good / max(1, tot), 3)
 
 
 def score_one(r, reply, reader):
     if r["task"] == "text":
         return {"cer": cer(reply, r["truth"])}
     if r["task"] == "table":
-        s = {"cells_found": cells_found(r["truth"], reply)}
+        s = {"cells_found": cells_found(r["truth"], reply.splitlines())}
         if reader == "dtocr":
             rows, h = otsl_rows(reply)
             if rows is None: s["structure"] = h
@@ -342,7 +383,7 @@ def score_one(r, reply, reader):
                         if i < len(rows) and j < len(rows[i]) and ntext(rows[i][j]) == ntext(c): good += 1
                 s["cells_in_place"] = round(good / tot, 3); s["grid"] = [len(rows), max((len(x) for x in rows), default=0)]
                 s["truth_grid"] = [len(r["truth"]), len(r["truth"][0])]
-                s["cells_found"] = cells_found(r["truth"], " ".join(c for x in rows for c in x))
+                s["cells_found"] = cells_found(r["truth"], [" ".join(x) for x in rows])
         else:
             s["cells_in_place"] = None  # PP-OCRv5 gives lines of text, no table structure
         return s
@@ -360,12 +401,12 @@ def summarize(rows, regions, reader):
         x = rows.get(r["id"])
         if x is None: continue
         s = score_one(r, x["reply"], reader)
-        kind = "photo" if r["page"] == "page_photo" else r["task"]
+        kind = "photo" if r["page"] == "page_photo" else "lowres" if r["page"] == "page_lowres" else r["task"]
         by.setdefault(kind, []).append({"id": r["id"], **s, "ms": x.get("ms")})
     out_ = {}
     for k, v in by.items():
         o = {"parts": len(v), "ms_each": round(sum((i["ms"] or 0) for i in v) / len(v))}
-        if k in ("text", "photo"):
+        if k in ("text", "photo", "lowres"):
             o["cer"] = round(sum(i["cer"] for i in v) / len(v), 4)
         if k == "table":
             o["cells_found"] = round(sum(i["cells_found"] for i in v) / len(v), 3)
@@ -395,7 +436,7 @@ def report():
     truth_text = {n: " ".join(r["truth"] if isinstance(r["truth"], str) else " ".join(" ".join(x) for x in r["truth"]) for r in regions if r["page"] == n) for n in t["pages"]}
     wp = {}
     for n, v in ((res.get("ppocr") or {}).get("pages") or {}).items():
-        if v.get("code") == 200 and n in ("page_text", "page_photo"): wp[f"ppocr_emu_{n}"] = {"cer": cer(v["text"], truth_text[n]), "ms": v["ms"]}
+        if v.get("code") == 200 and n in ("page_text", "page_photo", "page_lowres"): wp[f"ppocr_emu_{n}"] = {"cer": cer(v["text"], truth_text[n]), "ms": v["ms"]}
     for where, key in (("host", "whole_pages_q8_0"), ("emu", "whole_page_q8_0")):
         for x in (res.get(where) or {}).get(key, []):
             if x.get("summary"): continue
@@ -418,6 +459,19 @@ def report():
             if best and iou(best["box"], r["box"]) >= 0.5 and kind(best["label"]) == r["task"]: hit += 1
         lm[n] = {"parts": len(parts), "found_right_kind": hit, "seconds": v["seconds"], "boxes": len(v["boxes"])}
     sc["layout_match"] = lm
+    # the whole pipeline: each real part, read from the layout box that covers it
+    pj = res.get("pipeline_host") or {}
+    pl = {}
+    for n in {v["page"] for v in pj.values()}:
+        rows_ = []
+        for r in [r for r in regions if r["page"] == n]:
+            cand = [v for v in pj.values() if v["page"] == n and "reply" in v]
+            best = max(cand, key=lambda v: iou(v["box"], r["box"]), default=None)
+            if not best or iou(best["box"], r["box"]) < 0.3:
+                rows_.append({"id": r["id"], "found": False}); continue
+            rows_.append({"id": r["id"], "found": True, "read_as": best["task"], **(score_one(r, best["reply"], "dtocr") if best["task"] == r["task"] else {"wrong_kind": True}), "ms": best["ms"]})
+        pl[n] = {"parts": rows_, "ms_all": sum(v.get("ms") or 0 for v in pj.values() if v["page"] == n), "boxes_read": sum(1 for v in pj.values() if v["page"] == n)}
+    sc["pipeline_host"] = pl
     res["score"] = sc; save()
     L = ["# DT-OCR-1.0 check against PP-OCRv5 (Jan 1, 2027)", "", f"Emulator: {res.get('emulator')}", f"This machine: {res.get('host_cpu')}",
          f"Weights: {HF_REPO} at {res.get('hf_sha')}, {res.get('safetensors_bytes')} bytes; card licence {(res.get('hf_card') or {}).get('license')}; code licence: {res.get('dtocr_license_first_line')}",
@@ -427,7 +481,8 @@ def report():
          f"Other DT-OCR repositories on Hugging Face: {res.get('hf_search_dtocr')}", "", "## Scores (cer = character error rate, lower is better)"]
     for k, v in sc.items():
         if isinstance(v, dict) and "summary" in v: L += [f"### {k}", json.dumps(v["summary"], indent=1), f"process: {json.dumps(v.get('process'))}"]
-    L += ["### whole pages", json.dumps(sc.get("whole_pages"), indent=1), "### layout model against the real parts", json.dumps(sc.get("layout_match"), indent=1), "", "## What each wrote (emulator Q8_0 and PP-OCRv5)"]
+    L += ["### whole pages", json.dumps(sc.get("whole_pages"), indent=1), "### layout model against the real parts", json.dumps(sc.get("layout_match"), indent=1),
+          "### layout then DT-OCR, this machine, Q8_0", json.dumps(sc.get("pipeline_host"), indent=1), "", "## What each wrote (emulator Q8_0 and PP-OCRv5)"]
     emu = {id_of.get(x.get("image")): x for x in (res.get("emu") or {}).get("q8_0", []) if not x.get("summary")}
     for r in regions:
         L += [f"- {r['id']} truth: {json.dumps(r['truth'])[:300]}", f"  dtocr: {json.dumps((emu.get(r['id']) or {}).get('reply', ''))[:400]}",
@@ -437,7 +492,7 @@ def report():
     say("\n".join(L))
 
 
-steps = [("prepare", prepare), ("host", host_runs), ("layout", layout), ("ppocr", ppocr_on_emulator), ("dtocr_emulator", dtocr_on_emulator)]
+steps = [("prepare", prepare), ("host", host_runs), ("layout", layout), ("pipeline", pipeline_on_host), ("ppocr", ppocr_on_emulator), ("dtocr_emulator", dtocr_on_emulator)]
 try:
     for name, f in steps:
         t0 = time.time()
