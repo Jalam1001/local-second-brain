@@ -6,6 +6,7 @@ Tested by the tester on a Samsung Galaxy S26, by hand, from 2027-01-01. Hardware
 
 With the test build of commit c46834a (80,412,083 bytes, SHA-256 46202e51fae609ce9f3f7e8bea0fa96131bd31316fce8d6a0292b42e6e3ce9aa), installed over v0.4.1:
 PASS, step 1: the update installs, and Setup, Voice, Listening lists TinyASR English under Whisper small with "Download, 39 MB". The tester's words: "Yes it works".
+PASS, step 2: TinyASR English downloads and writes down English said into the mic, used here in Chat. The tester's words: "Tinyasr is loaded and working. But only in English". His screenshot shows one word heard wrong once: "handy" where the next try, "hindi", came out right. Whether he also tried the mic in Ask is not recorded.
 
 ## v0.4.1
 
