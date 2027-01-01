@@ -19,3 +19,7 @@ add_executable(embed-probe embed.cpp ${CORE}/lsb_core.cpp ${CORE}/lsb_av.cpp)
 target_include_directories(embed-probe PRIVATE ${CORE} ${CORE}/wemm ${LLAMA_SRC}/tools/mtmd ${LLAMA_SRC}/vendor)
 target_link_libraries(embed-probe PRIVATE mtmd llama ggml)
 target_compile_options(embed-probe PRIVATE -Wno-deprecated-declarations)
+# DT-OCR-1.0 check (Jan 1, 2027): tools/ocr-probe/ocr_probe.cpp, built here so it shares the app's native core.
+add_executable(ocr-probe ${CMAKE_CURRENT_SOURCE_DIR}/../ocr-probe/ocr_probe.cpp ${CORE}/lsb_core.cpp)
+target_include_directories(ocr-probe PRIVATE ${CORE} ${LLAMA_SRC}/tools/mtmd)
+target_link_libraries(ocr-probe PRIVATE mtmd llama ggml)
