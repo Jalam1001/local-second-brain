@@ -2,7 +2,7 @@
 
 ## v0.5.0
 
-Tested by the tester on a Samsung Galaxy S26, by hand, from 2027-01-01. Hardware results, not emulator results.
+Tested by the tester on his OnePlus 8 (his words: "Actually, I'm using my OnePlus 8. I didn't do it on S26"), by hand, on 2027-01-01. Hardware results, not emulator results. NOT TESTED on the Galaxy S26.
 
 With the test build of commit c46834a (80,412,083 bytes, SHA-256 46202e51fae609ce9f3f7e8bea0fa96131bd31316fce8d6a0292b42e6e3ce9aa), installed over v0.4.1:
 PASS, step 1: the update installs, and Setup, Voice, Listening lists TinyASR English under Whisper small with "Download, 39 MB". The tester's words: "Yes it works".
