@@ -78,9 +78,15 @@ On the Models page, under Model in use, Context size sets how many tokens the mo
 
 On the Cloud models page, under the model, Longest answer sets the most tokens a cloud model may write for one answer, its thinking included: 2,048, 4,096 (the default), 8,192 or 16,384, or your own number from 1,000 to 32,000. If a thinking model such as Kimi K3 stops short, pick a longer one.
 
+## TinyASR and Spoken words (from 0.5.0)
+
+In Setup, Voice, the Listening group lists Whisper small and TinyASR English, Telegram's speech-to-text (Apache 2.0). TinyASR is a 39 MB download, about 10 times faster than Whisper small and a little less exact: on our test recordings it got 5 words in 100 wrong, against Whisper's 3. Once downloaded it is what the mic in Ask and Chat uses, and the mic row says which one is listening. TinyASR hears English only; with Whisper small on the phone too, the mic hands speech in another language to Whisper small. Pick Whisper small in the same list to use it for everything.
+
+On the Models page, under Search models, the Spoken words drop-down is Off until you pick TinyASR English. The app first says what it will download, the memory it takes, how many recordings there are and how long they play, and asks. It then writes down what is said in your audio files and the sound of your videos, the whole recording, in the background, with Stop, Continue and the time left. Before writing a recording down it listens to its first 90 seconds, and a recording in another language, or with no speech, is left out and counted. New recordings are written down when they are indexed. Search then finds the words: a result shows "Said at 1:02" with the words, and Play from 1:02 opens a small player at that minute with the words around it. Off leaves the words out of search but keeps them; Remove, in the row's menu, deletes TinyASR and the words.
+
 ## Search inside pictures, audio and video
 
-Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. Text inside pictures and scanned pages is read on the device (from 0.1.1). From 0.4.0, with WeMM picked as the picture search model, the sound of audio files and the pictures and sound of videos are searched too, as above. Speech is not written down as text; see limitations.md.
+Photos, screenshots, diagrams and the four sampled frames of each video are searched by what they look like. Audio and video are searched by their name-independent metadata (title, artist, album, comment tags) and by a transcript or subtitle file with the same name (.srt, .vtt, .lrc or .txt) if you have one. Text inside pictures and scanned pages is read on the device (from 0.1.1). From 0.4.0, with WeMM picked as the picture search model, the sound of audio files and the pictures and sound of videos are searched too, as above. From 0.5.0, with Spoken words on, what is said in English is written down and searched too, as above.
 
 ## Privacy
 

@@ -23,7 +23,7 @@ v0.4.0, released Dec 27 (queued by the tester on Dec 19, scope set on Dec 26: "I
 
 v0.4.1, released Dec 28 (agreed by the tester on Dec 27: "build both"): a Context size setting for the model on the phone and a Longest answer setting for cloud models, as drawn on Dec 26.
 
-v0.5.0: open.
+v0.5.0, released Jan 1, 2027 (the tester, Dec 30: "Can we try this as an additional option", then "Both uses"): TinyASR English, Telegram's speech-to-text, beside Whisper small, at the mic and for Spoken words in search, with Play from the minute and a language check that leaves out recordings in other languages.
 
 v0.6.0: network storage (SMB and other shares), moved from v0.5.0. An agent mode was considered on Dec 23 and dropped for now.
 
