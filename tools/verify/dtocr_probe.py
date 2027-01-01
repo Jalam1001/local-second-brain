@@ -322,8 +322,8 @@ def cer(pred, truth):
 def nlatex(s):
     s = (s or "").strip()
     s = re.sub(r"^\$\$|\$\$$|^\$|\$$|^\\\[|\\\]$|^\\\(|\\\)$", "", s.strip()).strip()
-    for a, b in [(r"\dfrac", r"\frac"), (r"\tfrac", r"\frac"), (r"\displaystyle", ""), (r"\left", ""), (r"\right", ""), (r"\mid", "|"),
-                 (r"\,", ""), (r"\;", ""), (r"\!", ""), (r"\quad", ""), ("\\ ", ""), (r"\mathrm{d}", "d"), (r"\operatorname*{lim}", r"\lim"), (r"\rightarrow", r"\to")]:
+    for a, b in [(r"\rightarrow", r"\to"), (r"\dfrac", r"\frac"), (r"\tfrac", r"\frac"), (r"\displaystyle", ""), (r"\left", ""), (r"\right", ""), (r"\mid", "|"),
+                 (r"\,", ""), (r"\;", ""), (r"\!", ""), (r"\quad", ""), ("\\ ", ""), (r"\mathrm{d}", "d"), (r"\operatorname*{lim}", r"\lim")]:
         s = s.replace(a, b)
     s = re.sub(r"[\s{}]", "", s)
     return s.replace(r"\operatorname*lim", r"\lim").replace(r"\operatornamelim", r"\lim").replace(r"^\prime", "'")

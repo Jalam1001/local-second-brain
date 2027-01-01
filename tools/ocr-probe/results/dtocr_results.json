@@ -1,0 +1,4396 @@
+{
+ "hf_repo": "inclusionAI/DT-OCR-1.0",
+ "dtocr_source_commit": "07f2197df55cb0bea549953ce59ea688d00a9973",
+ "errors": [],
+ "notes": [],
+ "dtocr_prompts": "PROMPTS = {\n    \"text\": \"Extract the text in the image.\",\n    \"table\": \"Parse the table in the image into OTSL.\",\n    \"formula\": \"Identify the formula in the image and represent it using LATEX format.\",\n}\nFORMULA_RETRY_INSTRUCTION = (\n    \"Return only one complete LaTeX expression. Do not include nested math \"\n    r\"delimiters or standalone prose. Put words within the formula in \\text{...}.\"\n)\n",
+ "dtocr_license_first_line": "Apache License",
+ "hf_sha": "0ead0a95d2abedcd4de881472d21a8090984bef4",
+ "hf_card": {
+  "license": "apache-2.0",
+  "pipeline_tag": "image-text-to-text",
+  "library_name": null,
+  "tags": [
+   "safetensors",
+   "qwen3_5",
+   "ocr",
+   "document-parsing",
+   "table-recognition",
+   "formula-recognition",
+   "qwen3.5",
+   "image-text-to-text",
+   "conversational",
+   "en",
+   "zh",
+   "license:apache-2.0",
+   "eval-results",
+   "region:us"
+  ],
+  "lastModified": "2026-12-29T14:46:37.000Z",
+  "downloads": 3097
+ },
+ "hf_files": {
+  ".eval_results/real5_omnidocbench.yaml": 1417,
+  ".gitattributes": 1807,
+  "LICENSE": 11357,
+  "README.md": 12923,
+  "chat_template.jinja": 7755,
+  "config.json": 2765,
+  "docs/assets/omnidocbench-v1.6-comparison.png": 686871,
+  "docs/assets/real5-omnidocbench-comparison.png": 401204,
+  "docs/assets/throughput-comparison.png": 310954,
+  "generation_config.json": 163,
+  "model.safetensors": 1706030528,
+  "processor_config.json": 1300,
+  "tokenizer.json": 19989325,
+  "tokenizer_config.json": 1168
+ },
+ "hf_search_dtocr": [
+  "inclusionAI/DT-OCR-1.0",
+  "bartowski/DT-OCR-1.0-GGUF",
+  "calibress/DT-OCR-1.0-MLX-8bit",
+  "prithivMLmods/DT-OCR-1.0-GGUF",
+  "calibress/DT-OCR-1.0-MLX-4bit",
+  "calibress/DT-OCR-1.0-MLX-6bit",
+  "mlx-community/DT-OCR-1.0-OptiQ-4bit",
+  "mradermacher/DT-OCR-1.0-GGUF",
+  "IteraCompute/DT-OCR-1.0-NVFP4",
+  "IteraCompute/DT-OCR-1.0-MXFP4",
+  "ggufvault/DT-OCR-1.0-GGUF",
+  "ggufvault/DT-OCR-1.0-i1-GGUF",
+  "dtocre/llama-3-8b-Instruct-bnb-4bit-cgr",
+  "dtocre/llama-3.1-8b-Instruct-bnb-4bit-CGR-def2",
+  "dtocre/llama-3.1-8b-Instruct-bnb-4bit-CGR-def1",
+  "dtocre/llama-3.3-70b-Instruct-bnb-4bit-CGR-def1",
+  "dtocre/llama-3.3-70b-Instruct-bnb-4bit-CGR-def2",
+  "dtk9725/ocr_kaibo",
+  "flyeagle111/DT-OCR-1.0",
+  "1bit-MONSTER/DT-OCR-1.0-loom"
+ ],
+ "config": {
+  "architectures": [
+   "Qwen3_5ForConditionalGeneration"
+  ],
+  "model_type": "qwen3_5",
+  "dtype": "bfloat16",
+  "text": {
+   "num_hidden_layers": 24,
+   "hidden_size": 1024,
+   "vocab_size": 248320,
+   "model_type": "qwen3_5_text",
+   "layer_types": [
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention"
+   ]
+  },
+  "vision": {
+   "depth": 12,
+   "hidden_size": 768,
+   "patch_size": 16,
+   "spatial_merge_size": 2,
+   "model_type": "qwen3_5"
+  }
+ },
+ "processor_config": {
+  "image_processor": {
+   "data_format": "channels_first",
+   "do_convert_rgb": true,
+   "do_normalize": true,
+   "do_rescale": true,
+   "do_resize": true,
+   "image_mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "image_processor_type": "Qwen2VLImageProcessorFast",
+   "image_std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "merge_size": 2,
+   "patch_size": 16,
+   "resample": 3,
+   "rescale_factor": 0.00392156862745098,
+   "size": {
+    "longest_edge": 16777216,
+    "shortest_edge": 65536
+   },
+   "temporal_patch_size": 2
+  },
+  "processor_class": "Qwen3VLProcessor",
+  "video_processor": {
+   "data_format": "channels_first",
+   "default_to_square": true,
+   "do_convert_rgb": true,
+   "do_normalize": true,
+   "do_rescale": true,
+   "do_resize": true,
+   "do_sample_frames": true,
+   "fps": 2,
+   "image_mean": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "image_std": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "max_frames": 768,
+   "merge_size": 2,
+   "min_frames": 4,
+   "patch_size": 16,
+   "resample": 3,
+   "rescale_factor": 0.00392156862745098,
+   "return_metadata": false,
+   "size": {
+    "longest_edge": 25165824,
+    "shortest_edge": 4096
+   },
+   "temporal_patch_size": 2,
+   "video_processor_type": "Qwen3VLVideoProcessor"
+  }
+ },
+ "safetensors_bytes": 1706030528,
+ "llama_cpp": {
+  "tag": "b13468",
+  "commit": "87a9305f08205364d0b1c3fcee77ef72f6477501"
+ },
+ "convert": {
+  "text_f16": {
+   "code": 0,
+   "seconds": 10,
+   "tail": "  | 631M/1.51G [00:01<00:02, 433Mbyte/s]\nWriting:  47%|████▋     | 703M/1.51G [00:01<00:01, 476Mbyte/s]\nWriting:  52%|█████▏    | 778M/1.51G [00:01<00:01, 517Mbyte/s]\nWriting:  57%|█████▋    | 858M/1.51G [00:01<00:01, 560Mbyte/s]\nWriting:  62%|██████▏   | 927M/1.51G [00:01<00:00, 584Mbyte/s]\nWriting:  67%|██████▋   | 1.01G/1.51G [00:02<00:00, 624Mbyte/s]\nWriting:  72%|███████▏  | 1.08G/1.51G [00:02<00:00, 519Mbyte/s]\nWriting:  77%|███████▋  | 1.15G/1.51G [00:02<00:00, 397Mbyte/s]\nWriting:  80%|███████▉  | 1.20G/1.51G [00:02<00:00, 350Mbyte/s]\nWriting:  83%|████████▎ | 1.25G/1.51G [00:03<00:00, 293Mbyte/s]\nWriting:  86%|████████▌ | 1.30G/1.51G [00:03<00:00, 304Mbyte/s]\nWriting:  88%|████████▊ | 1.33G/1.51G [00:03<00:00, 288Mbyte/s]\nWriting:  91%|█████████ | 1.37G/1.51G [00:03<00:00, 276Mbyte/s]\nWriting:  93%|█████████▎| 1.40G/1.51G [00:03<00:00, 264Mbyte/s]\nWriting:  95%|█████████▌| 1.44G/1.51G [00:03<00:00, 244Mbyte/s]\nWriting:  97%|█████████▋| 1.46G/1.51G [00:03<00:00, 238Mbyte/s]\nWriting:  99%|█████████▉| 1.49G/1.51G [00:04<00:00, 228Mbyte/s]\nWriting: 100%|██████████| 1.51G/1.51G [00:04<00:00, 369Mbyte/s]\nINFO:hf-to-gguf:Model successfully exported to /tmp/dt/gguf/dtocr-f16.gguf\n"
+  },
+  "vision_f16": {
+   "code": 0,
+   "seconds": 2,
+   "tail": ",                       torch.bfloat16 --> F32, shape = {768}\nINFO:hf-to-gguf:v.post_ln.weight,                     torch.bfloat16 --> F32, shape = {768}\nINFO:hf-to-gguf:v.patch_embd.bias,                    torch.bfloat16 --> F32, shape = {768}\nINFO:hf-to-gguf:v.patch_embd.weight,                  torch.bfloat16 --> F16, shape = {16, 16, 3, 768}\nINFO:hf-to-gguf:v.patch_embd.weight.1,                torch.bfloat16 --> F16, shape = {16, 16, 3, 768}\nINFO:hf-to-gguf:v.position_embd.weight,               torch.bfloat16 --> F32, shape = {768, 2304}\nINFO:hf-to-gguf:Set meta model\nINFO:hf-to-gguf:Set model parameters\nINFO:hf-to-gguf:Set model quantization version\nINFO:gguf.gguf_writer:Writing the following files:\nINFO:gguf.gguf_writer:/tmp/dt/gguf/mmproj-dtocr-f16.gguf: n_tensors = 154, total_size = 205.0M\n\nWriting:   0%|          | 0.00/205M [00:00<?, ?byte/s]\nWriting:  23%|██▎       | 47.3M/205M [00:00<00:00, 301Mbyte/s]\nWriting:  39%|███▉      | 80.4M/205M [00:00<00:00, 272Mbyte/s]\nWriting:  76%|███████▌  | 156M/205M [00:00<00:00, 448Mbyte/s] \nWriting: 100%|██████████| 205M/205M [00:00<00:00, 441Mbyte/s]\nINFO:hf-to-gguf:Model successfully exported to /tmp/dt/gguf/mmproj-dtocr-f16.gguf\n"
+  }
+ },
+ "gguf_bytes": {
+  "mmproj-f16.gguf": 204986560,
+  "dtocr-q8_0.gguf": 811846624,
+  "dtocr-q4_k_m.gguf": 534707168,
+  "dtocr-f16.gguf": 1516742272
+ },
+ "ndk": "30.0.16248370",
+ "android_program_bytes": {
+  "x86_64": 75051464,
+  "arm64-v8a": 76984048
+ },
+ "step_seconds": {
+  "prepare": 511,
+  "host": 436,
+  "layout": 53,
+  "pipeline": 73,
+  "ppocr": 46,
+  "dtocr_emulator": 1156
+ },
+ "host": {
+  "q8_0": [
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_1_text.ppm",
+    "width": 476,
+    "height": 76,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 51,
+    "image_tokens": 30,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 393,
+    "write_ms": 96,
+    "total_ms": 489
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 2888,
+    "write_ms": 2648,
+    "total_ms": 5536
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_3_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 2915,
+    "write_ms": 2365,
+    "total_ms": 5280
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_4_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 2389,
+    "write_ms": 1606,
+    "total_ms": 3996
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_1_text.ppm",
+    "width": 500,
+    "height": 128,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 85,
+    "image_tokens": 64,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 745,
+    "write_ms": 109,
+    "total_ms": 855
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_2_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 4487,
+    "write_ms": 2242,
+    "total_ms": 6729
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_3_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 3978,
+    "write_ms": 2348,
+    "total_ms": 6326
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_4_text.ppm",
+    "width": 1422,
+    "height": 205,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 3104,
+    "write_ms": 1608,
+    "total_ms": 4713
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_1_text.ppm",
+    "width": 250,
+    "height": 64,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 37,
+    "image_tokens": 16,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 264,
+    "write_ms": 107,
+    "total_ms": 372
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_2_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 1074,
+    "write_ms": 2107,
+    "total_ms": 3182
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_3_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 1011,
+    "write_ms": 2247,
+    "total_ms": 3258
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_4_text.ppm",
+    "width": 711,
+    "height": 102,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 87,
+    "image_tokens": 66,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 866,
+    "write_ms": 1533,
+    "total_ms": 2399
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_table_1_table.ppm",
+    "width": 1364,
+    "height": 430,
+    "ok": true,
+    "reply": "<fcel>Item<fcel>Qty<fcel>Unit price<fcel>Total<nl><fcel>Heater repair<fcel>1<fcel>245.80<fcel>245.80<nl><fcel>Digital thermostat<fcel>1<fcel>89.99<fcel>89.99<nl><fcel>Tomato seedlings<fcel>40<fcel>1.25<fcel>50.00<nl><fcel>Shade cloth, 3 m<fcel>2<fcel>18.40<fcel>36.80<nl><fcel>Rain barrel<fcel>1<fcel>64.00<fcel>64.00<nl><fcel>Total due<ecel><ecel><fcel>486.59<nl>",
+    "prompt_tokens": 583,
+    "image_tokens": 559,
+    "output_tokens": 192,
+    "stopped_by_limit": false,
+    "read_ms": 6676,
+    "write_ms": 7028,
+    "total_ms": 13704
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_table_2_table.ppm",
+    "width": 1084,
+    "height": 314,
+    "ok": true,
+    "reply": "<fcel>Day<fcel>Time<fcel>Volunteer<nl><fcel>Monday<fcel>7:00<fcel>Rosa<nl><fcel>Wednesday<fcel>7:30<fcel>Imran<nl><fcel>Friday<fcel>7:00<fcel>Dana<nl><fcel>Sunday<fcel>9:15<fcel>Lee<nl>",
+    "prompt_tokens": 364,
+    "image_tokens": 340,
+    "output_tokens": 89,
+    "stopped_by_limit": false,
+    "read_ms": 4377,
+    "write_ms": 3026,
+    "total_ms": 7404
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_1_formula.ppm",
+    "width": 474,
+    "height": 160,
+    "ok": true,
+    "reply": "\\[x = { \\frac { - b \\pm { \\sqrt { b ^ { 2 } - 4 a c } } } { 2 a } }\\]",
+    "prompt_tokens": 105,
+    "image_tokens": 75,
+    "output_tokens": 36,
+    "stopped_by_limit": false,
+    "read_ms": 928,
+    "write_ms": 1214,
+    "total_ms": 2143
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_2_formula.ppm",
+    "width": 408,
+    "height": 156,
+    "ok": true,
+    "reply": "\\[\\int _ { - \\infty } ^ { \\infty } e ^ { - x ^ { 2 } } \\, d x = { \\sqrt { \\pi } }\\]",
+    "prompt_tokens": 95,
+    "image_tokens": 65,
+    "output_tokens": 41,
+    "stopped_by_limit": false,
+    "read_ms": 978,
+    "write_ms": 1389,
+    "total_ms": 2368
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_3_formula.ppm",
+    "width": 285,
+    "height": 158,
+    "ok": true,
+    "reply": "\\[\\sum _ { n = 1 } ^ { \\infty } { \\frac { 1 } { n ^ { 2 } } } = { \\frac { \\pi ^ { 2 } } { 6 } }\\]",
+    "prompt_tokens": 75,
+    "image_tokens": 45,
+    "output_tokens": 51,
+    "stopped_by_limit": false,
+    "read_ms": 602,
+    "write_ms": 1770,
+    "total_ms": 2373
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_4_formula.ppm",
+    "width": 556,
+    "height": 150,
+    "ok": true,
+    "reply": "\\[P (A \\mid B) = \\frac {P (B \\mid A) P (A)}{P (B)}\\]",
+    "prompt_tokens": 115,
+    "image_tokens": 85,
+    "output_tokens": 30,
+    "stopped_by_limit": false,
+    "read_ms": 1017,
+    "write_ms": 1068,
+    "total_ms": 2085
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_5_formula.ppm",
+    "width": 601,
+    "height": 137,
+    "ok": true,
+    "reply": "\\[f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } { \\frac { f ( x + h ) - f ( x ) } { h } }\\]",
+    "prompt_tokens": 106,
+    "image_tokens": 76,
+    "output_tokens": 49,
+    "stopped_by_limit": false,
+    "read_ms": 923,
+    "write_ms": 1698,
+    "total_ms": 2622
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_1_text.ppm",
+    "width": 569,
+    "height": 76,
+    "ok": true,
+    "reply": "Club report for March",
+    "prompt_tokens": 57,
+    "image_tokens": 36,
+    "output_tokens": 4,
+    "stopped_by_limit": false,
+    "read_ms": 589,
+    "write_ms": 182,
+    "total_ms": 772
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 2920,
+    "write_ms": 2214,
+    "total_ms": 5134
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_mixed_3_table.ppm",
+    "width": 1084,
+    "height": 256,
+    "ok": true,
+    "reply": "<fcel>Cost<fcel>Amount<fcel>Paid<nl><fcel>Heater repair<fcel>245.80<fcel>Yes<nl><fcel>Thermostat<fcel>89.99<fcel>Yes<nl><fcel>Seedlings<fcel>50.00<fcel>No<nl>",
+    "prompt_tokens": 296,
+    "image_tokens": 272,
+    "output_tokens": 77,
+    "stopped_by_limit": false,
+    "read_ms": 3042,
+    "write_ms": 2773,
+    "total_ms": 5816
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_mixed_4_formula.ppm",
+    "width": 242,
+    "height": 157,
+    "ok": true,
+    "reply": "\\[\\bar { t } { = } \\frac { 1 } { n } { \\sum _ { i = 1 } ^ { n } } t _ { i }\\]",
+    "prompt_tokens": 70,
+    "image_tokens": 40,
+    "output_tokens": 39,
+    "stopped_by_limit": false,
+    "read_ms": 557,
+    "write_ms": 1411,
+    "total_ms": 1968
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_5_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 2737,
+    "write_ms": 1643,
+    "total_ms": 4381
+   },
+   {
+    "summary": true,
+    "load_ms": 516,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 2232108
+   }
+  ],
+  "q4_k_m": [
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_1_text.ppm",
+    "width": 476,
+    "height": 76,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 51,
+    "image_tokens": 30,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 422,
+    "write_ms": 113,
+    "total_ms": 535
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 2811,
+    "write_ms": 2401,
+    "total_ms": 5213
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_3_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 2708,
+    "write_ms": 2478,
+    "total_ms": 5186
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_4_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 2276,
+    "write_ms": 1710,
+    "total_ms": 3986
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_1_text.ppm",
+    "width": 500,
+    "height": 128,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 85,
+    "image_tokens": 64,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 695,
+    "write_ms": 101,
+    "total_ms": 797
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_2_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 3635,
+    "write_ms": 2466,
+    "total_ms": 6101
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_3_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 3739,
+    "write_ms": 2466,
+    "total_ms": 6205
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_4_text.ppm",
+    "width": 1422,
+    "height": 205,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 3144,
+    "write_ms": 1650,
+    "total_ms": 4794
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_1_text.ppm",
+    "width": 250,
+    "height": 64,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 37,
+    "image_tokens": 16,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 320,
+    "write_ms": 150,
+    "total_ms": 471
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_2_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 1035,
+    "write_ms": 2490,
+    "total_ms": 3525
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_3_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 973,
+    "write_ms": 2360,
+    "total_ms": 3333
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_4_text.ppm",
+    "width": 711,
+    "height": 102,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 87,
+    "image_tokens": 66,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 763,
+    "write_ms": 1776,
+    "total_ms": 2539
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_table_1_table.ppm",
+    "width": 1364,
+    "height": 430,
+    "ok": true,
+    "reply": "<fcel>Item<fcel>Qty<fcel>Unit price<fcel>Total<nl><fcel>Heater repair<fcel>1<fcel>245.80<fcel>245.80<nl><fcel>Digital thermostat<fcel>1<fcel>89.99<fcel>89.99<nl><fcel>Tomato seedlings<fcel>40<fcel>1.25<fcel>50.00<nl><fcel>Shade cloth, 3 m<fcel>2<fcel>18.40<fcel>36.80<nl><fcel>Rain barrel<fcel>1<fcel>64.00<fcel>64.00<nl><fcel>Total due<ecel><ecel><fcel>486.59<nl>",
+    "prompt_tokens": 583,
+    "image_tokens": 559,
+    "output_tokens": 192,
+    "stopped_by_limit": false,
+    "read_ms": 6878,
+    "write_ms": 7518,
+    "total_ms": 14396
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_table_2_table.ppm",
+    "width": 1084,
+    "height": 314,
+    "ok": true,
+    "reply": "<fcel>Day<fcel>Time<fcel>Volunteer<nl><fcel>Monday<fcel>7:00<fcel>Rosa<nl><fcel>Wednesday<fcel>7:30<fcel>Imran<nl><fcel>Friday<fcel>7:00<fcel>Dana<nl><fcel>Sunday<fcel>9:15<fcel>Lee<nl>",
+    "prompt_tokens": 364,
+    "image_tokens": 340,
+    "output_tokens": 89,
+    "stopped_by_limit": false,
+    "read_ms": 3668,
+    "write_ms": 3408,
+    "total_ms": 7076
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_1_formula.ppm",
+    "width": 474,
+    "height": 160,
+    "ok": true,
+    "reply": "\\[ x = { \\frac { - b \\pm { \\sqrt { \\, b ^ { 2 } - 4 a c \\, } } } { 2 a } }\\]",
+    "prompt_tokens": 105,
+    "image_tokens": 75,
+    "output_tokens": 40,
+    "stopped_by_limit": false,
+    "read_ms": 895,
+    "write_ms": 1494,
+    "total_ms": 2389
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_2_formula.ppm",
+    "width": 408,
+    "height": 156,
+    "ok": true,
+    "reply": "\\[\\int _ { - \\infty } ^ { \\infty } e ^ { - x ^ { 2 } } \\, d x = { \\sqrt { \\pi } }\\]",
+    "prompt_tokens": 95,
+    "image_tokens": 65,
+    "output_tokens": 41,
+    "stopped_by_limit": false,
+    "read_ms": 832,
+    "write_ms": 1501,
+    "total_ms": 2334
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_3_formula.ppm",
+    "width": 285,
+    "height": 158,
+    "ok": true,
+    "reply": "\\[\\sum _ { n = 1 } ^ { \\infty } { \\frac { 1 } { n ^ { 2 } } } = { \\frac { \\pi ^ { 2 } } { 6 } }\\]",
+    "prompt_tokens": 75,
+    "image_tokens": 45,
+    "output_tokens": 51,
+    "stopped_by_limit": false,
+    "read_ms": 605,
+    "write_ms": 1879,
+    "total_ms": 2484
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_4_formula.ppm",
+    "width": 556,
+    "height": 150,
+    "ok": true,
+    "reply": "\\[P (A \\mid B) = \\frac {P (B \\mid A) P (A)}{P (B)}\\]",
+    "prompt_tokens": 115,
+    "image_tokens": 85,
+    "output_tokens": 30,
+    "stopped_by_limit": false,
+    "read_ms": 913,
+    "write_ms": 1105,
+    "total_ms": 2018
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_5_formula.ppm",
+    "width": 601,
+    "height": 137,
+    "ok": true,
+    "reply": "\\[f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\rightarrow 0 } { \\frac { f ( x + h ) - f ( x ) } { h } }\\]",
+    "prompt_tokens": 106,
+    "image_tokens": 76,
+    "output_tokens": 49,
+    "stopped_by_limit": false,
+    "read_ms": 900,
+    "write_ms": 1824,
+    "total_ms": 2724
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_1_text.ppm",
+    "width": 569,
+    "height": 76,
+    "ok": true,
+    "reply": "Club report for March",
+    "prompt_tokens": 57,
+    "image_tokens": 36,
+    "output_tokens": 4,
+    "stopped_by_limit": false,
+    "read_ms": 485,
+    "write_ms": 138,
+    "total_ms": 624
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 2702,
+    "write_ms": 2426,
+    "total_ms": 5128
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_mixed_3_table.ppm",
+    "width": 1084,
+    "height": 256,
+    "ok": true,
+    "reply": "<fcel>Cost<fcel>Amount<fcel>Paid<nl><fcel>Heater repair<fcel>245.80<fcel>Yes<nl><fcel>Thermostat<fcel>89.99<fcel>Yes<nl><fcel>Seedlings<fcel>50.00<fcel>No<nl>",
+    "prompt_tokens": 296,
+    "image_tokens": 272,
+    "output_tokens": 77,
+    "stopped_by_limit": false,
+    "read_ms": 2869,
+    "write_ms": 2941,
+    "total_ms": 5811
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_mixed_4_formula.ppm",
+    "width": 242,
+    "height": 157,
+    "ok": true,
+    "reply": "\\[\\bar { t } { = } \\frac { 1 } { n } { \\sum _ { i = 1 } ^ { n } } t _ { i }\\]",
+    "prompt_tokens": 70,
+    "image_tokens": 40,
+    "output_tokens": 39,
+    "stopped_by_limit": false,
+    "read_ms": 584,
+    "write_ms": 1426,
+    "total_ms": 2011
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_5_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 2207,
+    "write_ms": 1818,
+    "total_ms": 4026
+   },
+   {
+    "summary": true,
+    "load_ms": 479,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 1604756
+   }
+  ],
+  "f16": [
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_1_text.ppm",
+    "width": 476,
+    "height": 76,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 51,
+    "image_tokens": 30,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 707,
+    "write_ms": 208,
+    "total_ms": 915
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 3911,
+    "write_ms": 4494,
+    "total_ms": 8405
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_3_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 3773,
+    "write_ms": 4677,
+    "total_ms": 8451
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_text_4_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 3311,
+    "write_ms": 3023,
+    "total_ms": 6334
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_1_text.ppm",
+    "width": 500,
+    "height": 128,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 85,
+    "image_tokens": 64,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 1188,
+    "write_ms": 223,
+    "total_ms": 1411
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_2_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 5554,
+    "write_ms": 4488,
+    "total_ms": 10043
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_3_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 4939,
+    "write_ms": 4577,
+    "total_ms": 9516
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_photo_4_text.ppm",
+    "width": 1422,
+    "height": 205,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 3939,
+    "write_ms": 3202,
+    "total_ms": 7142
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_1_text.ppm",
+    "width": 250,
+    "height": 64,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 37,
+    "image_tokens": 16,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 560,
+    "write_ms": 214,
+    "total_ms": 774
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_2_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 1530,
+    "write_ms": 4480,
+    "total_ms": 6010
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_3_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 1410,
+    "write_ms": 4482,
+    "total_ms": 5892
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_lowres_4_text.ppm",
+    "width": 711,
+    "height": 102,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 87,
+    "image_tokens": 66,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 1423,
+    "write_ms": 3106,
+    "total_ms": 4529
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_table_1_table.ppm",
+    "width": 1364,
+    "height": 430,
+    "ok": true,
+    "reply": "<fcel>Item<fcel>Qty<fcel>Unit price<fcel>Total<nl><fcel>Heater repair<fcel>1<fcel>245.80<fcel>245.80<nl><fcel>Digital thermostat<fcel>1<fcel>89.99<fcel>89.99<nl><fcel>Tomato seedlings<fcel>40<fcel>1.25<fcel>50.00<nl><fcel>Shade cloth, 3 m<fcel>2<fcel>18.40<fcel>36.80<nl><fcel>Rain barrel<fcel>1<fcel>64.00<fcel>64.00<nl><fcel>Total due<ecel><ecel><fcel>486.59<nl>",
+    "prompt_tokens": 583,
+    "image_tokens": 559,
+    "output_tokens": 192,
+    "stopped_by_limit": false,
+    "read_ms": 8359,
+    "write_ms": 13271,
+    "total_ms": 21631
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_table_2_table.ppm",
+    "width": 1084,
+    "height": 314,
+    "ok": true,
+    "reply": "<fcel>Day<fcel>Time<fcel>Volunteer<nl><fcel>Monday<fcel>7:00<fcel>Rosa<nl><fcel>Wednesday<fcel>7:30<fcel>Imran<nl><fcel>Friday<fcel>7:00<fcel>Dana<nl><fcel>Sunday<fcel>9:15<fcel>Lee<nl>",
+    "prompt_tokens": 364,
+    "image_tokens": 340,
+    "output_tokens": 89,
+    "stopped_by_limit": false,
+    "read_ms": 5014,
+    "write_ms": 6194,
+    "total_ms": 11208
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_1_formula.ppm",
+    "width": 474,
+    "height": 160,
+    "ok": true,
+    "reply": "\\[x = { \\frac { - b \\pm { \\sqrt { \\, b ^ { 2 } - 4 a c \\, } } } { 2 a } }\\]",
+    "prompt_tokens": 105,
+    "image_tokens": 75,
+    "output_tokens": 40,
+    "stopped_by_limit": false,
+    "read_ms": 1499,
+    "write_ms": 2768,
+    "total_ms": 4267
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_2_formula.ppm",
+    "width": 408,
+    "height": 156,
+    "ok": true,
+    "reply": "\\[\\int _ { - \\infty } ^ { \\infty } e ^ { - x ^ { 2 } } \\, d x = { \\sqrt { \\pi } }\\]",
+    "prompt_tokens": 95,
+    "image_tokens": 65,
+    "output_tokens": 41,
+    "stopped_by_limit": false,
+    "read_ms": 1380,
+    "write_ms": 3062,
+    "total_ms": 4443
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_3_formula.ppm",
+    "width": 285,
+    "height": 158,
+    "ok": true,
+    "reply": "\\[\\sum _ { n = 1 } ^ { \\infty } { \\frac { 1 } { n ^ { 2 } } } = { \\frac { \\pi ^ { 2 } } { 6 } }\\]",
+    "prompt_tokens": 75,
+    "image_tokens": 45,
+    "output_tokens": 51,
+    "stopped_by_limit": false,
+    "read_ms": 1033,
+    "write_ms": 3433,
+    "total_ms": 4467
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_4_formula.ppm",
+    "width": 556,
+    "height": 150,
+    "ok": true,
+    "reply": "\\[P (A \\mid B) = \\frac {P (B \\mid A) P (A)}{P (B)}\\]",
+    "prompt_tokens": 115,
+    "image_tokens": 85,
+    "output_tokens": 30,
+    "stopped_by_limit": false,
+    "read_ms": 1721,
+    "write_ms": 2128,
+    "total_ms": 3850
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_formula_5_formula.ppm",
+    "width": 601,
+    "height": 137,
+    "ok": true,
+    "reply": "\\[f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } { \\frac { f ( x + h ) - f ( x ) } { h } }\\]",
+    "prompt_tokens": 106,
+    "image_tokens": 76,
+    "output_tokens": 49,
+    "stopped_by_limit": false,
+    "read_ms": 1429,
+    "write_ms": 3417,
+    "total_ms": 4847
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_1_text.ppm",
+    "width": 569,
+    "height": 76,
+    "ok": true,
+    "reply": "Club report for March",
+    "prompt_tokens": 57,
+    "image_tokens": 36,
+    "output_tokens": 4,
+    "stopped_by_limit": false,
+    "read_ms": 894,
+    "write_ms": 303,
+    "total_ms": 1197
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 3980,
+    "write_ms": 4524,
+    "total_ms": 8504
+   },
+   {
+    "task": "table",
+    "image": "/tmp/dt/pages/crops/page_mixed_3_table.ppm",
+    "width": 1084,
+    "height": 256,
+    "ok": true,
+    "reply": "<fcel>Cost<fcel>Amount<fcel>Paid<nl><fcel>Heater repair<fcel>245.80<fcel>Yes<nl><fcel>Thermostat<fcel>89.99<fcel>Yes<nl><fcel>Seedlings<fcel>50.00<fcel>No<nl>",
+    "prompt_tokens": 296,
+    "image_tokens": 272,
+    "output_tokens": 77,
+    "stopped_by_limit": false,
+    "read_ms": 3845,
+    "write_ms": 5438,
+    "total_ms": 9283
+   },
+   {
+    "task": "formula",
+    "image": "/tmp/dt/pages/crops/page_mixed_4_formula.ppm",
+    "width": 242,
+    "height": 157,
+    "ok": true,
+    "reply": "\\[\\bar { t } { = } \\frac { 1 } { n } { \\sum _ { i = 1 } ^ { n } } t _ { i }\\]",
+    "prompt_tokens": 70,
+    "image_tokens": 40,
+    "output_tokens": 39,
+    "stopped_by_limit": false,
+    "read_ms": 993,
+    "write_ms": 2700,
+    "total_ms": 3694
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/crops/page_mixed_5_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 3435,
+    "write_ms": 3190,
+    "total_ms": 6626
+   },
+   {
+    "summary": true,
+    "load_ms": 1063,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 3516976
+   }
+  ],
+  "whole_pages_q8_0": [
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/page_text.ppm",
+    "width": 1654,
+    "height": 2339,
+    "ok": true,
+    "reply": "Greenhouse Notes\n\nThe small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.\n\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.\n\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 2073,
+    "image_tokens": 2052,
+    "output_tokens": 177,
+    "stopped_by_limit": false,
+    "read_ms": 38250,
+    "write_ms": 7223,
+    "total_ms": 45473
+   },
+   {
+    "task": "text",
+    "image": "/tmp/dt/pages/page_mixed.ppm",
+    "width": 1654,
+    "height": 2339,
+    "ok": true,
+    "reply": "Club report for March\n\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.\n\n| Cost                  | Amount | Paid |\n|-----------------------|--------|------|\n| Heater repair       | 245.80 | Yes  |\n| Thermostat           | 89.99  | Yes  |\n| Seedlings            | 50.00  | No   |\n\n\\[ \\bar{t} = \\frac{1}{n} \\sum_{i=1}^{n} t_i \\]\n\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 2073,
+    "image_tokens": 2052,
+    "output_tokens": 212,
+    "stopped_by_limit": false,
+    "read_ms": 37254,
+    "write_ms": 8588,
+    "total_ms": 45842
+   },
+   {
+    "summary": true,
+    "load_ms": 550,
+    "threads": 4,
+    "ctx": 16384,
+    "vm_hwm_kb": 2503804
+   }
+  ]
+ },
+ "host_cpu": "model name\t: Intel(R) Xeon(R) 6973P-C\n4",
+ "layout_tar_bytes": 136847360,
+ "layout": {
+  "pages": {
+   "page_formula": {
+    "seconds": 2.24,
+    "boxes": [
+     {
+      "label": "paragraph_title",
+      "score": 0.387,
+      "box": [
+       131,
+       139,
+       483,
+       190
+      ]
+     },
+     {
+      "label": "display_formula",
+      "score": 0.932,
+      "box": [
+       591,
+       284,
+       1050,
+       421
+      ]
+     },
+     {
+      "label": "display_formula",
+      "score": 0.933,
+      "box": [
+       624,
+       530,
+       1026,
+       670
+      ]
+     },
+     {
+      "label": "display_formula",
+      "score": 0.925,
+      "box": [
+       687,
+       782,
+       957,
+       922
+      ]
+     },
+     {
+      "label": "display_formula",
+      "score": 0.912,
+      "box": [
+       553,
+       1033,
+       1092,
+       1168
+      ]
+     },
+     {
+      "label": "display_formula",
+      "score": 0.963,
+      "box": [
+       531,
+       1282,
+       1113,
+       1405
+      ]
+     }
+    ]
+   },
+   "page_lowres": {
+    "seconds": 1.66,
+    "boxes": [
+     {
+      "label": "paragraph_title",
+      "score": 0.962,
+      "box": [
+       54,
+       73,
+       289,
+       103
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.987,
+      "box": [
+       54,
+       115,
+       744,
+       218
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.989,
+      "box": [
+       57,
+       221,
+       735,
+       323
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.974,
+      "box": [
+       60,
+       326,
+       737,
+       408
+      ]
+     }
+    ]
+   },
+   "page_mixed": {
+    "seconds": 1.63,
+    "boxes": [
+     {
+      "label": "paragraph_title",
+      "score": 0.97,
+      "box": [
+       133,
+       140,
+       690,
+       191
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.983,
+      "box": [
+       129,
+       246,
+       1479,
+       418
+      ]
+     },
+     {
+      "label": "table",
+      "score": 0.989,
+      "box": [
+       137,
+       478,
+       1205,
+       716
+      ]
+     },
+     {
+      "label": "display_formula",
+      "score": 0.981,
+      "box": [
+       712,
+       778,
+       934,
+       918
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.988,
+      "box": [
+       130,
+       983,
+       1478,
+       1113
+      ]
+     }
+    ]
+   },
+   "page_photo": {
+    "seconds": 1.83,
+    "boxes": [
+     {
+      "label": "paragraph_title",
+      "score": 0.961,
+      "box": [
+       109,
+       147,
+       577,
+       205
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.988,
+      "box": [
+       109,
+       231,
+       1486,
+       436
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.99,
+      "box": [
+       114,
+       442,
+       1469,
+       646
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.979,
+      "box": [
+       119,
+       654,
+       1471,
+       817
+      ]
+     }
+    ]
+   },
+   "page_table": {
+    "seconds": 1.82,
+    "boxes": [
+     {
+      "label": "paragraph_title",
+      "score": 0.619,
+      "box": [
+       132,
+       139,
+       571,
+       189
+      ]
+     },
+     {
+      "label": "table",
+      "score": 0.991,
+      "box": [
+       136,
+       245,
+       1485,
+       656
+      ]
+     },
+     {
+      "label": "paragraph_title",
+      "score": 0.731,
+      "box": [
+       131,
+       746,
+       605,
+       799
+      ]
+     },
+     {
+      "label": "table",
+      "score": 0.971,
+      "box": [
+       139,
+       858,
+       1209,
+       1141
+      ]
+     }
+    ]
+   },
+   "page_text": {
+    "seconds": 1.68,
+    "boxes": [
+     {
+      "label": "paragraph_title",
+      "score": 0.966,
+      "box": [
+       133,
+       142,
+       597,
+       190
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.991,
+      "box": [
+       129,
+       246,
+       1503,
+       419
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.992,
+      "box": [
+       128,
+       459,
+       1479,
+       631
+      ]
+     },
+     {
+      "label": "text",
+      "score": 0.985,
+      "box": [
+       130,
+       670,
+       1479,
+       800
+      ]
+     }
+    ]
+   }
+  },
+  "errors": [
+   "onnx: Traceback (most recent call last):\n  File \"/home/runner/work/local-second-brain/local-second-brain/tools/ocr-probe/layout_run.py\", line 29, in <module>\n    r = subprocess.run([\"paddle2onnx\", \"--model_dir\", model_dir, \"--model_filename\", \"inference.json\", \"--params_filename\", \"inference.pdiparams\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/home/runner/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'paddle2onnx'\n"
+  ],
+  "paddle": "3.3.0",
+  "paddlex": "3.8.0",
+  "load_s": 0.46,
+  "model_files": {
+   "inference.pdiparams": 135557882,
+   "inference.json": 1277796,
+   "inference.yml": 1482
+  }
+ },
+ "pipeline_host": {
+  "page_mixed__0": {
+   "page": "page_mixed",
+   "task": "text",
+   "box": [
+    133,
+    140,
+    690,
+    191
+   ],
+   "label": "paragraph_title",
+   "reply": "# Club report for March",
+   "ms": 711
+  },
+  "page_mixed__1": {
+   "page": "page_mixed",
+   "task": "text",
+   "box": [
+    129,
+    246,
+    1479,
+    418
+   ],
+   "label": "text",
+   "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+   "ms": 4522
+  },
+  "page_mixed__2": {
+   "page": "page_mixed",
+   "task": "table",
+   "box": [
+    137,
+    478,
+    1205,
+    716
+   ],
+   "label": "table",
+   "reply": "<fcel>Cost<fcel>Amount<fcel>Paid<nl><fcel>Heater repair<fcel>245.80<fcel>Yes<nl><fcel>Thermostat<fcel>89.99<fcel>Yes<nl><fcel>Seedlings<fcel>50.00<fcel>No<nl>",
+   "ms": 5330
+  },
+  "page_mixed__3": {
+   "page": "page_mixed",
+   "task": "formula",
+   "box": [
+    712,
+    778,
+    934,
+    918
+   ],
+   "label": "display_formula",
+   "reply": "\\[\\bar { t } = \\frac { 1 } { n } \\sum _ { i = 1 } ^ { n } t _ { i }\\]",
+   "ms": 1643
+  },
+  "page_mixed__4": {
+   "page": "page_mixed",
+   "task": "text",
+   "box": [
+    130,
+    983,
+    1478,
+    1113
+   ],
+   "label": "text",
+   "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+   "ms": 3347
+  },
+  "page_photo__0": {
+   "page": "page_photo",
+   "task": "text",
+   "box": [
+    109,
+    147,
+    577,
+    205
+   ],
+   "label": "paragraph_title",
+   "reply": "Greenhouse Notes",
+   "ms": 492
+  },
+  "page_photo__1": {
+   "page": "page_photo",
+   "task": "text",
+   "box": [
+    109,
+    231,
+    1486,
+    436
+   ],
+   "label": "text",
+   "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+   "ms": 5228
+  },
+  "page_photo__2": {
+   "page": "page_photo",
+   "task": "text",
+   "box": [
+    114,
+    442,
+    1469,
+    646
+   ],
+   "label": "text",
+   "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+   "ms": 5063
+  },
+  "page_photo__3": {
+   "page": "page_photo",
+   "task": "text",
+   "box": [
+    119,
+    654,
+    1471,
+    817
+   ],
+   "label": "text",
+   "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+   "ms": 3838
+  },
+  "page_lowres__0": {
+   "page": "page_lowres",
+   "task": "text",
+   "box": [
+    54,
+    73,
+    289,
+    103
+   ],
+   "label": "paragraph_title",
+   "reply": "Greenhouse Notes",
+   "ms": 463
+  },
+  "page_lowres__1": {
+   "page": "page_lowres",
+   "task": "text",
+   "box": [
+    54,
+    115,
+    744,
+    218
+   ],
+   "label": "text",
+   "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+   "ms": 3257
+  },
+  "page_lowres__2": {
+   "page": "page_lowres",
+   "task": "text",
+   "box": [
+    57,
+    221,
+    735,
+    323
+   ],
+   "label": "text",
+   "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+   "ms": 3042
+  },
+  "page_lowres__3": {
+   "page": "page_lowres",
+   "task": "text",
+   "box": [
+    60,
+    326,
+    737,
+    408
+   ],
+   "label": "text",
+   "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+   "ms": 2298
+  },
+  "page_table__0": {
+   "page": "page_table",
+   "task": "text",
+   "box": [
+    132,
+    139,
+    571,
+    189
+   ],
+   "label": "paragraph_title",
+   "reply": "Invoice 2024-117",
+   "ms": 800
+  },
+  "page_table__1": {
+   "page": "page_table",
+   "task": "table",
+   "box": [
+    136,
+    245,
+    1485,
+    656
+   ],
+   "label": "table",
+   "reply": "<fcel>Item<fcel>Qty<fcel>Unit price<fcel>Total<nl><fcel>Heater repair<fcel>1<fcel>245.80<fcel>245.80<nl><fcel>Digital thermostat<fcel>1<fcel>89.99<fcel>89.99<nl><fcel>Tomato seedlings<fcel>40<fcel>1.25<fcel>50.00<nl><fcel>Shade cloth, 3 m<fcel>2<fcel>18.40<fcel>36.80<nl><fcel>Rain barrel<fcel>1<fcel>64.00<fcel>64.00<nl><fcel>Total due<ecel><ecel><fcel>486.59<nl>",
+   "ms": 13792
+  },
+  "page_table__2": {
+   "page": "page_table",
+   "task": "text",
+   "box": [
+    131,
+    746,
+    605,
+    799
+   ],
+   "label": "paragraph_title",
+   "reply": "Watering schedule",
+   "ms": 526
+  },
+  "page_table__3": {
+   "page": "page_table",
+   "task": "table",
+   "box": [
+    139,
+    858,
+    1209,
+    1141
+   ],
+   "label": "table",
+   "reply": "<fcel>Day<fcel>Time<fcel>Volunteer<nl><fcel>Monday<fcel>7:00<fcel>Rosa<nl><fcel>Wednesday<fcel>7:30<fcel>Imran<nl><fcel>Friday<fcel>7:00<fcel>Dana<nl><fcel>Sunday<fcel>9:15<fcel>Lee<nl>",
+   "ms": 6520
+  },
+  "page_formula__0": {
+   "page": "page_formula",
+   "task": "text",
+   "box": [
+    131,
+    139,
+    483,
+    190
+   ],
+   "label": "paragraph_title",
+   "reply": "Five formulas",
+   "ms": 405
+  },
+  "page_formula__1": {
+   "page": "page_formula",
+   "task": "formula",
+   "box": [
+    591,
+    284,
+    1050,
+    421
+   ],
+   "label": "display_formula",
+   "reply": "\\[x = { \\frac { - b \\pm { \\sqrt { \\, b ^ { \\, 2 } - 4 a c \\, } } } { 2 a } }\\]",
+   "ms": 2150
+  },
+  "page_formula__2": {
+   "page": "page_formula",
+   "task": "formula",
+   "box": [
+    624,
+    530,
+    1026,
+    670
+   ],
+   "label": "display_formula",
+   "reply": "\\[\\int _ { - \\infty } ^ { \\infty } e ^ { - x ^ { 2 } } \\, d x = { \\sqrt { \\pi } }\\]",
+   "ms": 2109
+  },
+  "page_formula__3": {
+   "page": "page_formula",
+   "task": "formula",
+   "box": [
+    687,
+    782,
+    957,
+    922
+   ],
+   "label": "display_formula",
+   "reply": "\\[\\sum_ {n = 1} ^ {\\infty} \\frac {1}{n ^ {2}} = \\frac {\\pi^ {2}}{6}\\]",
+   "ms": 1895
+  },
+  "page_formula__4": {
+   "page": "page_formula",
+   "task": "formula",
+   "box": [
+    553,
+    1033,
+    1092,
+    1168
+   ],
+   "label": "display_formula",
+   "reply": "\\[P (A \\mid B) = \\frac {P (B \\mid A) P (A)}{P (B)}\\]",
+   "ms": 1867
+  },
+  "page_formula__5": {
+   "page": "page_formula",
+   "task": "formula",
+   "box": [
+    531,
+    1282,
+    1113,
+    1405
+   ],
+   "label": "display_formula",
+   "reply": "\\[f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } { \\frac { f ( x + h ) - f ( x ) } { h } }\\]",
+   "ms": 2641
+  }
+ },
+ "app_version": "0.5.0",
+ "app_models": {
+  "ocr_installed": true,
+  "seconds": 22
+ },
+ "ppocr": {
+  "parts": {
+   "page_text_1_text": {
+    "code": 200,
+    "text": "Greenhouse Notes",
+    "ms": 273,
+    "by_ocr": true
+   },
+   "page_text_2_text": {
+    "code": 200,
+    "text": "The small greenhouse behind the library was built in 1987 from recycled window frames.\nIt holds about forty tomato plants in summer and a row of citrus trees that are moved\ninside before the first frost. Volunteers water the beds every morning at seven and write\nthe soil temperature in a notebook kept by the door.",
+    "ms": 542,
+    "by_ocr": true
+   },
+   "page_text_3_text": {
+    "code": 200,
+    "text": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was fitted on 15 March and has worked without\ntrouble since then.",
+    "ms": 487,
+    "by_ocr": true
+   },
+   "page_text_4_text": {
+    "code": 200,
+    "text": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 319,
+    "by_ocr": true
+   },
+   "page_photo_1_text": {
+    "code": 200,
+    "text": "Greenhouse Notes",
+    "ms": 78,
+    "by_ocr": true
+   },
+   "page_photo_2_text": {
+    "code": 200,
+    "text": "The small greenhouse behind the library was built in 1987 from recycled window frames.\nIt holds about forty tomato plants in summer and a row of citrus trees that are moved\ninside before the first frost. Volunteers water the beds every morning at seven and write\nthe soil temperature in a notebook kept by the door.",
+    "ms": 537,
+    "by_ocr": true
+   },
+   "page_photo_3_text": {
+    "code": 200,
+    "text": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was ftted on 15 March and has worked without\ntrouble since then.",
+    "ms": 472,
+    "by_ocr": true
+   },
+   "page_photo_4_text": {
+    "code": 200,
+    "text": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 392,
+    "by_ocr": true
+   },
+   "page_lowres_1_text": {
+    "code": 200,
+    "text": "Greenhouse Notes",
+    "ms": 60,
+    "by_ocr": true
+   },
+   "page_lowres_2_text": {
+    "code": 200,
+    "text": "The small greenhouse behind the library was built in 1987 from recycled window frames.\nIt holds about forty tomato plants in summer and a row of citrus trees that are moved\ninside before the first frost. Volunteers water the beds every morning at seven and write\nthe soil temperature in a notebook kept by the door.",
+    "ms": 433,
+    "by_ocr": true
+   },
+   "page_lowres_3_text": {
+    "code": 200,
+    "text": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was fitted on 15 March and has worked without\ntrouble since then.",
+    "ms": 391,
+    "by_ocr": true
+   },
+   "page_lowres_4_text": {
+    "code": 200,
+    "text": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 291,
+    "by_ocr": true
+   },
+   "page_table_1_table": {
+    "code": 200,
+    "text": "Item Qty Unit price Total\nHeater repair 1 245.80 245.80\nDigital thermostat 89.99 89.99\nTomato seedlings 1.25 50.00\nShade cloth, 3 m 2 18.40 36.80\nRain barrel 1 64.00 64.00\nTotal due 486.59",
+    "ms": 482,
+    "by_ocr": true
+   },
+   "page_table_2_table": {
+    "code": 200,
+    "text": "Day Time Volunteer\nMonday 7:00 Rosa\nWednesday 7:30 Imran\nFriday 7:00 Dana\nSunday 9:15 Lee",
+    "ms": 309,
+    "by_ocr": true
+   },
+   "page_formula_1_formula": {
+    "code": 200,
+    "text": "−b ± √ b2 − 4ac\nx =\n2a",
+    "ms": 118,
+    "by_ocr": true
+   },
+   "page_formula_2_formula": {
+    "code": 200,
+    "text": "00\n22 dx = √π\n18",
+    "ms": 126,
+    "by_ocr": true
+   },
+   "page_formula_3_formula": {
+    "code": 200,
+    "text": "□8 8 1 72\nn=1n 2 9",
+    "ms": 143,
+    "by_ocr": true
+   },
+   "page_formula_4_formula": {
+    "code": 200,
+    "text": "P(A | B) = P(B | A) P(A)\nP(B)",
+    "ms": 101,
+    "by_ocr": true
+   },
+   "page_formula_5_formula": {
+    "code": 200,
+    "text": "f(x + h) − f(x)\nf ′(x) = lim\nh→0 h",
+    "ms": 112,
+    "by_ocr": true
+   },
+   "page_mixed_1_text": {
+    "code": 200,
+    "text": "Club report for March",
+    "ms": 86,
+    "by_ocr": true
+   },
+   "page_mixed_2_text": {
+    "code": 200,
+    "text": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was fitted on 15 March and has worked without\ntrouble since then.",
+    "ms": 482,
+    "by_ocr": true
+   },
+   "page_mixed_3_table": {
+    "code": 200,
+    "text": "Cost Amount Paid\nHeater repair 245.80 Yes\nThermostat 89.99 Yes\nSeedlings 50.00 NO",
+    "ms": 226,
+    "by_ocr": true
+   },
+   "page_mixed_4_formula": {
+    "code": 200,
+    "text": "n\n1\n=1",
+    "ms": 94,
+    "by_ocr": true
+   },
+   "page_mixed_5_text": {
+    "code": 200,
+    "text": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 327,
+    "by_ocr": true
+   }
+  },
+  "pages": {
+   "page_text": {
+    "code": 200,
+    "text": "Greenhouse Notes\nThe small greenhouse behind the library was built in 1987 from recycled window frames.\nIt holds about forty tomato plants in summer and a row of citrus trees that are moved\ninside before the first frost. Volunteers water the beds every morning at seven and write\nthe soil temperature in a notebook kept by the door.\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was ftted on 15 March and has worked without\ntrouble since then.\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 1532
+   },
+   "page_photo": {
+    "code": 200,
+    "text": "Greenhouse Notes\nThe small greenhouse behind the library was built in 1987 from recycled window frames.\nIt holds about forty tomato plants in summer and a row of citrus trees that are moved\ninside before the first frost. Volunteers water the beds every morning at seven and write\nthe soil temperature in a notebook kept by the door.\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was ftted on 15 March and has worked without\ntrouble since then.\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 1528
+   },
+   "page_lowres": {
+    "code": 200,
+    "text": "Greenhouse Notes\nThe small greenhouse behind the library was built in 1987 from recycled window frames.\nIt holds about forty tomato plants in summer and a row of citrus trees that are moved\ninside before the first frost. Volunteers water the beds every morning at seven and write\nthe soil temperature in a notebook kept by the door.\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreod to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was fitted on 15 March and has worked without\ntrouble since then.\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 1365
+   },
+   "page_table": {
+    "code": 200,
+    "text": "Invoice 2024-117\nItem Qty Unit price Total\nHeater repair 1 245.80 245.80\nDigital thermostat 1 89.99 89.99\nTomato seedlings 1.25 50.00\nShade cloth, 3 m 2 18.40 36.80\nRain barrel 1 64.00 64.00\nTotal due 486.59\nWatering schedule\nDay Time Volunteer\nMonday 7:00 ROsa\nWednesday 7:30 Imran\nFriday 7:00 Dana\nSunday 9:15 LEE",
+    "ms": 936
+   },
+   "page_formula": {
+    "code": 200,
+    "text": "Five formulas\n−b ± √ b2 − 4ac\nx =\n2a\n8\n日 -x2 dx = π\n18\n1 8 I 72\nn=1n 9\nP(B | A) P(A)\nP(A | B) = :\nP( B)\nf (x) = im f(x + h) − f(x)\nh→0 h",
+    "ms": 668
+   },
+   "page_mixed": {
+    "code": 200,
+    "text": "Club report for March\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to\nreplace the old thermostat with a digital one that sends a warning when the air drops\nbelow 8 degrees Celsius. The new unit was ftted on 15 March and has worked without\ntrouble since then.\nCost Amount Paid\nHeater repair 245.80 YES\nThermostat 89.99 YEs\nSeedlings 50.00 N\nn\nt=\n=1\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade\ncloth for July. Anyone who wants to help can sign the sheet at the front desk or write to\nthe garden committee.",
+    "ms": 1296
+   }
+  }
+ },
+ "emulator": {
+  "abis": "x86_64",
+  "cpus": "4",
+  "cpu": "model name\t: Android virtual processor",
+  "ram": "MemTotal:        8137024 kB"
+ },
+ "emu": {
+  "q8_0": [
+   {
+    "task": "text",
+    "image": "crops/page_text_1_text.ppm",
+    "width": 476,
+    "height": 76,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 51,
+    "image_tokens": 30,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 2552,
+    "write_ms": 168,
+    "total_ms": 2720
+   },
+   {
+    "task": "text",
+    "image": "crops/page_text_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 19697,
+    "write_ms": 3755,
+    "total_ms": 23452
+   },
+   {
+    "task": "text",
+    "image": "crops/page_text_3_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 19353,
+    "write_ms": 3807,
+    "total_ms": 23160
+   },
+   {
+    "task": "text",
+    "image": "crops/page_text_4_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 16373,
+    "write_ms": 2629,
+    "total_ms": 19003
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_1_text.ppm",
+    "width": 500,
+    "height": 128,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 85,
+    "image_tokens": 64,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 4891,
+    "write_ms": 171,
+    "total_ms": 5062
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_2_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 26322,
+    "write_ms": 4168,
+    "total_ms": 30491
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_3_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 26671,
+    "write_ms": 4073,
+    "total_ms": 30745
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_4_text.ppm",
+    "width": 1422,
+    "height": 205,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 19600,
+    "write_ms": 2646,
+    "total_ms": 22247
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_1_text.ppm",
+    "width": 250,
+    "height": 64,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 37,
+    "image_tokens": 16,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 1590,
+    "write_ms": 171,
+    "total_ms": 1761
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_2_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 6987,
+    "write_ms": 3878,
+    "total_ms": 10865
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_3_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 6565,
+    "write_ms": 3958,
+    "total_ms": 10524
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_4_text.ppm",
+    "width": 711,
+    "height": 102,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 87,
+    "image_tokens": 66,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 5378,
+    "write_ms": 2605,
+    "total_ms": 7983
+   },
+   {
+    "task": "table",
+    "image": "crops/page_table_1_table.ppm",
+    "width": 1364,
+    "height": 430,
+    "ok": true,
+    "reply": "<fcel>Item<fcel>Qty<fcel>Unit price<fcel>Total<nl><fcel>Heater repair<fcel>1<fcel>245.80<fcel>245.80<nl><fcel>Digital thermostat<fcel>1<fcel>89.99<fcel>89.99<nl><fcel>Tomato seedlings<fcel>40<fcel>1.25<fcel>50.00<nl><fcel>Shade cloth, 3 m<fcel>2<fcel>18.40<fcel>36.80<nl><fcel>Rain barrel<fcel>1<fcel>64.00<fcel>64.00<nl><fcel>Total due<ecel><ecel><fcel>486.59<nl>",
+    "prompt_tokens": 583,
+    "image_tokens": 559,
+    "output_tokens": 192,
+    "stopped_by_limit": false,
+    "read_ms": 43170,
+    "write_ms": 11962,
+    "total_ms": 55132
+   },
+   {
+    "task": "table",
+    "image": "crops/page_table_2_table.ppm",
+    "width": 1084,
+    "height": 314,
+    "ok": true,
+    "reply": "<fcel>Day<fcel>Time<fcel>Volunteer<nl><fcel>Monday<fcel>7:00<fcel>Rosa<nl><fcel>Wednesday<fcel>7:30<fcel>Imran<nl><fcel>Friday<fcel>7:00<fcel>Dana<nl><fcel>Sunday<fcel>9:15<fcel>Lee<nl>",
+    "prompt_tokens": 364,
+    "image_tokens": 340,
+    "output_tokens": 89,
+    "stopped_by_limit": false,
+    "read_ms": 26072,
+    "write_ms": 5452,
+    "total_ms": 31524
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_1_formula.ppm",
+    "width": 474,
+    "height": 160,
+    "ok": true,
+    "reply": "\\[x = { \\frac { - b \\pm { \\sqrt { \\, b ^ { 2 } - 4 a c \\, } } } { 2 a } }\\]",
+    "prompt_tokens": 105,
+    "image_tokens": 75,
+    "output_tokens": 40,
+    "stopped_by_limit": false,
+    "read_ms": 6134,
+    "write_ms": 2562,
+    "total_ms": 8696
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_2_formula.ppm",
+    "width": 408,
+    "height": 156,
+    "ok": true,
+    "reply": "\\[\\int _ { - \\infty } ^ { \\infty } e ^ { - x ^ { 2 } } \\, d x = { \\sqrt { \\pi } }\\]",
+    "prompt_tokens": 95,
+    "image_tokens": 65,
+    "output_tokens": 41,
+    "stopped_by_limit": false,
+    "read_ms": 5179,
+    "write_ms": 2428,
+    "total_ms": 7608
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_3_formula.ppm",
+    "width": 285,
+    "height": 158,
+    "ok": true,
+    "reply": "\\[\\sum _ { n = 1 } ^ { \\infty } { \\frac { 1 } { n ^ { 2 } } } = { \\frac { \\pi ^ { 2 } } { 6 } }\\]",
+    "prompt_tokens": 75,
+    "image_tokens": 45,
+    "output_tokens": 51,
+    "stopped_by_limit": false,
+    "read_ms": 3793,
+    "write_ms": 3002,
+    "total_ms": 6795
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_4_formula.ppm",
+    "width": 556,
+    "height": 150,
+    "ok": true,
+    "reply": "\\[P (A \\mid B) = \\frac {P (B \\mid A) P (A)}{P (B)}\\]",
+    "prompt_tokens": 115,
+    "image_tokens": 85,
+    "output_tokens": 30,
+    "stopped_by_limit": false,
+    "read_ms": 6561,
+    "write_ms": 1754,
+    "total_ms": 8315
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_5_formula.ppm",
+    "width": 601,
+    "height": 137,
+    "ok": true,
+    "reply": "\\[f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\to 0 } { \\frac { f ( x + h ) - f ( x ) } { h } }\\]",
+    "prompt_tokens": 106,
+    "image_tokens": 76,
+    "output_tokens": 49,
+    "stopped_by_limit": false,
+    "read_ms": 6070,
+    "write_ms": 2861,
+    "total_ms": 8931
+   },
+   {
+    "task": "text",
+    "image": "crops/page_mixed_1_text.ppm",
+    "width": 569,
+    "height": 76,
+    "ok": true,
+    "reply": "Club report for March",
+    "prompt_tokens": 57,
+    "image_tokens": 36,
+    "output_tokens": 4,
+    "stopped_by_limit": false,
+    "read_ms": 2949,
+    "write_ms": 247,
+    "total_ms": 3196
+   },
+   {
+    "task": "text",
+    "image": "crops/page_mixed_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 19210,
+    "write_ms": 3869,
+    "total_ms": 23079
+   },
+   {
+    "task": "table",
+    "image": "crops/page_mixed_3_table.ppm",
+    "width": 1084,
+    "height": 256,
+    "ok": true,
+    "reply": "<fcel>Cost<fcel>Amount<fcel>Paid<nl><fcel>Heater repair<fcel>245.80<fcel>Yes<nl><fcel>Thermostat<fcel>89.99<fcel>Yes<nl><fcel>Seedlings<fcel>50.00<fcel>No<nl>",
+    "prompt_tokens": 296,
+    "image_tokens": 272,
+    "output_tokens": 77,
+    "stopped_by_limit": false,
+    "read_ms": 20851,
+    "write_ms": 4613,
+    "total_ms": 25465
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_mixed_4_formula.ppm",
+    "width": 242,
+    "height": 157,
+    "ok": true,
+    "reply": "\\[\\bar { t } { = } \\frac { 1 } { n } { \\sum _ { i = 1 } ^ { n } } t _ { i }\\]",
+    "prompt_tokens": 70,
+    "image_tokens": 40,
+    "output_tokens": 39,
+    "stopped_by_limit": false,
+    "read_ms": 3584,
+    "write_ms": 2481,
+    "total_ms": 6065
+   },
+   {
+    "task": "text",
+    "image": "crops/page_mixed_5_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 16048,
+    "write_ms": 2605,
+    "total_ms": 18654
+   },
+   {
+    "summary": true,
+    "load_ms": 907,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 1332408
+   }
+  ],
+  "q4_k_m": [
+   {
+    "task": "text",
+    "image": "crops/page_text_1_text.ppm",
+    "width": 476,
+    "height": 76,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 51,
+    "image_tokens": 30,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 3939,
+    "write_ms": 239,
+    "total_ms": 4179
+   },
+   {
+    "task": "text",
+    "image": "crops/page_text_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 27308,
+    "write_ms": 5489,
+    "total_ms": 32797
+   },
+   {
+    "task": "text",
+    "image": "crops/page_text_3_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 27133,
+    "write_ms": 5331,
+    "total_ms": 32465
+   },
+   {
+    "task": "text",
+    "image": "crops/page_text_4_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 22860,
+    "write_ms": 3662,
+    "total_ms": 26522
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_1_text.ppm",
+    "width": 500,
+    "height": 128,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 85,
+    "image_tokens": 64,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 7584,
+    "write_ms": 243,
+    "total_ms": 7827
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_2_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 35601,
+    "write_ms": 5679,
+    "total_ms": 41280
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_3_text.ppm",
+    "width": 1422,
+    "height": 248,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 373,
+    "image_tokens": 352,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 36663,
+    "write_ms": 5376,
+    "total_ms": 42040
+   },
+   {
+    "task": "text",
+    "image": "crops/page_photo_4_text.ppm",
+    "width": 1422,
+    "height": 205,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 26792,
+    "write_ms": 3656,
+    "total_ms": 30448
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_1_text.ppm",
+    "width": 250,
+    "height": 64,
+    "ok": true,
+    "reply": "Greenhouse Notes",
+    "prompt_tokens": 37,
+    "image_tokens": 16,
+    "output_tokens": 3,
+    "stopped_by_limit": false,
+    "read_ms": 2566,
+    "write_ms": 259,
+    "total_ms": 2825
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_2_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "The small greenhouse behind the library was built in 1987 from recycled window frames. It holds about forty tomato plants in summer and a row of citrus trees that are moved inside before the first frost. Volunteers water the beds every morning at seven and write the soil temperature in a notebook kept by the door.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 63,
+    "stopped_by_limit": false,
+    "read_ms": 9585,
+    "write_ms": 5349,
+    "total_ms": 14934
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_3_text.ppm",
+    "width": 711,
+    "height": 124,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 109,
+    "image_tokens": 88,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 9404,
+    "write_ms": 5773,
+    "total_ms": 15177
+   },
+   {
+    "task": "text",
+    "image": "crops/page_lowres_4_text.ppm",
+    "width": 711,
+    "height": 102,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 87,
+    "image_tokens": 66,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 7319,
+    "write_ms": 3574,
+    "total_ms": 10894
+   },
+   {
+    "task": "table",
+    "image": "crops/page_table_1_table.ppm",
+    "width": 1364,
+    "height": 430,
+    "ok": true,
+    "reply": "<fcel>Item<fcel>Qty<fcel>Unit price<fcel>Total<nl><fcel>Heater repair<fcel>1<fcel>245.80<fcel>245.80<nl><fcel>Digital thermostat<fcel>1<fcel>89.99<fcel>89.99<nl><fcel>Tomato seedlings<fcel>40<fcel>1.25<fcel>50.00<nl><fcel>Shade cloth, 3 m<fcel>2<fcel>18.40<fcel>36.80<nl><fcel>Rain barrel<fcel>1<fcel>64.00<fcel>64.00<nl><fcel>Total due<ecel><ecel><fcel>486.59<nl>",
+    "prompt_tokens": 583,
+    "image_tokens": 559,
+    "output_tokens": 192,
+    "stopped_by_limit": false,
+    "read_ms": 58375,
+    "write_ms": 16514,
+    "total_ms": 74889
+   },
+   {
+    "task": "table",
+    "image": "crops/page_table_2_table.ppm",
+    "width": 1084,
+    "height": 314,
+    "ok": true,
+    "reply": "<fcel>Day<fcel>Time<fcel>Volunteer<nl><fcel>Monday<fcel>7:00<fcel>Rosa<nl><fcel>Wednesday<fcel>7:30<fcel>Imran<nl><fcel>Friday<fcel>7:00<fcel>Dana<nl><fcel>Sunday<fcel>9:15<fcel>Lee<nl>",
+    "prompt_tokens": 364,
+    "image_tokens": 340,
+    "output_tokens": 89,
+    "stopped_by_limit": false,
+    "read_ms": 35486,
+    "write_ms": 7493,
+    "total_ms": 42979
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_1_formula.ppm",
+    "width": 474,
+    "height": 160,
+    "ok": true,
+    "reply": "\\[ x = { \\frac { - b \\pm { \\sqrt { \\, b ^ { 2 } - 4 a c \\, } } } { 2 a } }\\]",
+    "prompt_tokens": 105,
+    "image_tokens": 75,
+    "output_tokens": 40,
+    "stopped_by_limit": false,
+    "read_ms": 8551,
+    "write_ms": 3286,
+    "total_ms": 11837
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_2_formula.ppm",
+    "width": 408,
+    "height": 156,
+    "ok": true,
+    "reply": "\\[\\int _ { - \\infty } ^ { \\infty } e ^ { - x ^ { 2 } } \\, d x = { \\sqrt { \\pi } }\\]",
+    "prompt_tokens": 95,
+    "image_tokens": 65,
+    "output_tokens": 41,
+    "stopped_by_limit": false,
+    "read_ms": 7603,
+    "write_ms": 3339,
+    "total_ms": 10943
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_3_formula.ppm",
+    "width": 285,
+    "height": 158,
+    "ok": true,
+    "reply": "\\[\\sum _ { n = 1 } ^ { \\infty } { \\frac { 1 } { n ^ { 2 } } } = { \\frac { \\pi ^ { 2 } } { 6 } }\\]",
+    "prompt_tokens": 75,
+    "image_tokens": 45,
+    "output_tokens": 51,
+    "stopped_by_limit": false,
+    "read_ms": 5688,
+    "write_ms": 4151,
+    "total_ms": 9840
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_4_formula.ppm",
+    "width": 556,
+    "height": 150,
+    "ok": true,
+    "reply": "\\[P (A \\mid B) = \\frac {P (B \\mid A) P (A)}{P (B)}\\]",
+    "prompt_tokens": 115,
+    "image_tokens": 85,
+    "output_tokens": 30,
+    "stopped_by_limit": false,
+    "read_ms": 9512,
+    "write_ms": 2425,
+    "total_ms": 11938
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_formula_5_formula.ppm",
+    "width": 601,
+    "height": 137,
+    "ok": true,
+    "reply": "\\[f ^ { \\prime } ( x ) = \\operatorname* { l i m } _ { h \\rightarrow 0 } { \\frac { f ( x + h ) - f ( x ) } { h } }\\]",
+    "prompt_tokens": 106,
+    "image_tokens": 76,
+    "output_tokens": 49,
+    "stopped_by_limit": false,
+    "read_ms": 8705,
+    "write_ms": 4234,
+    "total_ms": 12940
+   },
+   {
+    "task": "text",
+    "image": "crops/page_mixed_1_text.ppm",
+    "width": 569,
+    "height": 76,
+    "ok": true,
+    "reply": "Club report for March",
+    "prompt_tokens": 57,
+    "image_tokens": 36,
+    "output_tokens": 4,
+    "stopped_by_limit": false,
+    "read_ms": 4666,
+    "write_ms": 331,
+    "total_ms": 4998
+   },
+   {
+    "task": "text",
+    "image": "crops/page_mixed_2_text.ppm",
+    "width": 1398,
+    "height": 196,
+    "ok": true,
+    "reply": "In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.",
+    "prompt_tokens": 285,
+    "image_tokens": 264,
+    "output_tokens": 64,
+    "stopped_by_limit": false,
+    "read_ms": 27684,
+    "write_ms": 5319,
+    "total_ms": 33004
+   },
+   {
+    "task": "table",
+    "image": "crops/page_mixed_3_table.ppm",
+    "width": 1084,
+    "height": 256,
+    "ok": true,
+    "reply": "<fcel>Cost<fcel>Amount<fcel>Paid<nl><fcel>Heater repair<fcel>245.80<fcel>Yes<nl><fcel>Thermostat<fcel>89.99<fcel>Yes<nl><fcel>Seedlings<fcel>50.00<fcel>No<nl>",
+    "prompt_tokens": 296,
+    "image_tokens": 272,
+    "output_tokens": 77,
+    "stopped_by_limit": false,
+    "read_ms": 28225,
+    "write_ms": 6792,
+    "total_ms": 35017
+   },
+   {
+    "task": "formula",
+    "image": "crops/page_mixed_4_formula.ppm",
+    "width": 242,
+    "height": 157,
+    "ok": true,
+    "reply": "\\[\\bar { t } { = } \\frac { 1 } { n } { \\sum _ { i = 1 } ^ { n } } t _ { i }\\]",
+    "prompt_tokens": 70,
+    "image_tokens": 40,
+    "output_tokens": 39,
+    "stopped_by_limit": false,
+    "read_ms": 5230,
+    "write_ms": 3160,
+    "total_ms": 8391
+   },
+   {
+    "task": "text",
+    "image": "crops/page_mixed_5_text.ppm",
+    "width": 1398,
+    "height": 153,
+    "ok": true,
+    "reply": "Next year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 241,
+    "image_tokens": 220,
+    "output_tokens": 44,
+    "stopped_by_limit": false,
+    "read_ms": 22939,
+    "write_ms": 3768,
+    "total_ms": 26707
+   },
+   {
+    "summary": true,
+    "load_ms": 549,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 1061864
+   }
+  ],
+  "whole_page_q8_0": [
+   {
+    "task": "text",
+    "image": "page_mixed.ppm",
+    "width": 1654,
+    "height": 2339,
+    "ok": true,
+    "reply": "Club report for March\n\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.\n\n| Cost                  | Amount | Paid |\n|-----------------------|--------|------|\n| Heater repair       | 245.80 | Yes  |\n| Thermostat           | 89.99  | Yes  |\n| Seedlings            | 50.00  | No   |\n\n\\[ \\bar{t} = \\frac{1}{n} \\sum_{i=1}^{n} t_i \\]\n\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee.",
+    "prompt_tokens": 2073,
+    "image_tokens": 2052,
+    "output_tokens": 212,
+    "stopped_by_limit": false,
+    "read_ms": 193576,
+    "write_ms": 15412,
+    "total_ms": 208989
+   },
+   {
+    "summary": true,
+    "load_ms": 614,
+    "threads": 4,
+    "ctx": 16384,
+    "vm_hwm_kb": 1591344
+   }
+  ]
+ },
+ "score": {
+  "dtocr_host_q8_0": {
+   "summary": {
+    "text": {
+     "parts": 7,
+     "ms_each": 3655,
+     "cer": 0.0
+    },
+    "photo": {
+     "parts": 4,
+     "ms_each": 4656,
+     "cer": 0.0
+    },
+    "lowres": {
+     "parts": 4,
+     "ms_each": 2303,
+     "cer": 0.0
+    },
+    "table": {
+     "parts": 3,
+     "ms_each": 8975,
+     "cells_found": 1.0,
+     "cells_in_place": 1.0
+    },
+    "formula": {
+     "parts": 6,
+     "ms_each": 2260,
+     "exact": 6,
+     "cer": 0.0
+    }
+   },
+   "detail": {
+    "text": [
+     {
+      "id": "page_text_1_text",
+      "cer": 0.0,
+      "ms": 489
+     },
+     {
+      "id": "page_text_2_text",
+      "cer": 0.0,
+      "ms": 5536
+     },
+     {
+      "id": "page_text_3_text",
+      "cer": 0.0,
+      "ms": 5280
+     },
+     {
+      "id": "page_text_4_text",
+      "cer": 0.0,
+      "ms": 3996
+     },
+     {
+      "id": "page_mixed_1_text",
+      "cer": 0.0,
+      "ms": 772
+     },
+     {
+      "id": "page_mixed_2_text",
+      "cer": 0.0,
+      "ms": 5134
+     },
+     {
+      "id": "page_mixed_5_text",
+      "cer": 0.0,
+      "ms": 4381
+     }
+    ],
+    "photo": [
+     {
+      "id": "page_photo_1_text",
+      "cer": 0.0,
+      "ms": 855
+     },
+     {
+      "id": "page_photo_2_text",
+      "cer": 0.0,
+      "ms": 6729
+     },
+     {
+      "id": "page_photo_3_text",
+      "cer": 0.0,
+      "ms": 6326
+     },
+     {
+      "id": "page_photo_4_text",
+      "cer": 0.0,
+      "ms": 4713
+     }
+    ],
+    "lowres": [
+     {
+      "id": "page_lowres_1_text",
+      "cer": 0.0,
+      "ms": 372
+     },
+     {
+      "id": "page_lowres_2_text",
+      "cer": 0.0,
+      "ms": 3182
+     },
+     {
+      "id": "page_lowres_3_text",
+      "cer": 0.0,
+      "ms": 3258
+     },
+     {
+      "id": "page_lowres_4_text",
+      "cer": 0.0,
+      "ms": 2399
+     }
+    ],
+    "table": [
+     {
+      "id": "page_table_1_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       7,
+       4
+      ],
+      "truth_grid": [
+       7,
+       4
+      ],
+      "ms": 13704
+     },
+     {
+      "id": "page_table_2_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       5,
+       3
+      ],
+      "truth_grid": [
+       5,
+       3
+      ],
+      "ms": 7404
+     },
+     {
+      "id": "page_mixed_3_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       4,
+       3
+      ],
+      "truth_grid": [
+       4,
+       3
+      ],
+      "ms": 5816
+     }
+    ],
+    "formula": [
+     {
+      "id": "page_formula_1_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2143
+     },
+     {
+      "id": "page_formula_2_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2368
+     },
+     {
+      "id": "page_formula_3_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2373
+     },
+     {
+      "id": "page_formula_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2085
+     },
+     {
+      "id": "page_formula_5_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2622
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 1968
+     }
+    ]
+   },
+   "process": {
+    "summary": true,
+    "load_ms": 516,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 2232108
+   }
+  },
+  "dtocr_host_q4_k_m": {
+   "summary": {
+    "text": {
+     "parts": 7,
+     "ms_each": 3528,
+     "cer": 0.0
+    },
+    "photo": {
+     "parts": 4,
+     "ms_each": 4474,
+     "cer": 0.0
+    },
+    "lowres": {
+     "parts": 4,
+     "ms_each": 2467,
+     "cer": 0.0
+    },
+    "table": {
+     "parts": 3,
+     "ms_each": 9094,
+     "cells_found": 1.0,
+     "cells_in_place": 1.0
+    },
+    "formula": {
+     "parts": 6,
+     "ms_each": 2327,
+     "exact": 6,
+     "cer": 0.0
+    }
+   },
+   "detail": {
+    "text": [
+     {
+      "id": "page_text_1_text",
+      "cer": 0.0,
+      "ms": 535
+     },
+     {
+      "id": "page_text_2_text",
+      "cer": 0.0,
+      "ms": 5213
+     },
+     {
+      "id": "page_text_3_text",
+      "cer": 0.0,
+      "ms": 5186
+     },
+     {
+      "id": "page_text_4_text",
+      "cer": 0.0,
+      "ms": 3986
+     },
+     {
+      "id": "page_mixed_1_text",
+      "cer": 0.0,
+      "ms": 624
+     },
+     {
+      "id": "page_mixed_2_text",
+      "cer": 0.0,
+      "ms": 5128
+     },
+     {
+      "id": "page_mixed_5_text",
+      "cer": 0.0,
+      "ms": 4026
+     }
+    ],
+    "photo": [
+     {
+      "id": "page_photo_1_text",
+      "cer": 0.0,
+      "ms": 797
+     },
+     {
+      "id": "page_photo_2_text",
+      "cer": 0.0,
+      "ms": 6101
+     },
+     {
+      "id": "page_photo_3_text",
+      "cer": 0.0,
+      "ms": 6205
+     },
+     {
+      "id": "page_photo_4_text",
+      "cer": 0.0,
+      "ms": 4794
+     }
+    ],
+    "lowres": [
+     {
+      "id": "page_lowres_1_text",
+      "cer": 0.0,
+      "ms": 471
+     },
+     {
+      "id": "page_lowres_2_text",
+      "cer": 0.0,
+      "ms": 3525
+     },
+     {
+      "id": "page_lowres_3_text",
+      "cer": 0.0,
+      "ms": 3333
+     },
+     {
+      "id": "page_lowres_4_text",
+      "cer": 0.0,
+      "ms": 2539
+     }
+    ],
+    "table": [
+     {
+      "id": "page_table_1_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       7,
+       4
+      ],
+      "truth_grid": [
+       7,
+       4
+      ],
+      "ms": 14396
+     },
+     {
+      "id": "page_table_2_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       5,
+       3
+      ],
+      "truth_grid": [
+       5,
+       3
+      ],
+      "ms": 7076
+     },
+     {
+      "id": "page_mixed_3_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       4,
+       3
+      ],
+      "truth_grid": [
+       4,
+       3
+      ],
+      "ms": 5811
+     }
+    ],
+    "formula": [
+     {
+      "id": "page_formula_1_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2389
+     },
+     {
+      "id": "page_formula_2_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2334
+     },
+     {
+      "id": "page_formula_3_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2484
+     },
+     {
+      "id": "page_formula_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2018
+     },
+     {
+      "id": "page_formula_5_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2724
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2011
+     }
+    ]
+   },
+   "process": {
+    "summary": true,
+    "load_ms": 479,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 1604756
+   }
+  },
+  "dtocr_host_f16": {
+   "summary": {
+    "text": {
+     "parts": 7,
+     "ms_each": 5776,
+     "cer": 0.0
+    },
+    "photo": {
+     "parts": 4,
+     "ms_each": 7028,
+     "cer": 0.0
+    },
+    "lowres": {
+     "parts": 4,
+     "ms_each": 4301,
+     "cer": 0.0
+    },
+    "table": {
+     "parts": 3,
+     "ms_each": 14041,
+     "cells_found": 1.0,
+     "cells_in_place": 1.0
+    },
+    "formula": {
+     "parts": 6,
+     "ms_each": 4261,
+     "exact": 6,
+     "cer": 0.0
+    }
+   },
+   "detail": {
+    "text": [
+     {
+      "id": "page_text_1_text",
+      "cer": 0.0,
+      "ms": 915
+     },
+     {
+      "id": "page_text_2_text",
+      "cer": 0.0,
+      "ms": 8405
+     },
+     {
+      "id": "page_text_3_text",
+      "cer": 0.0,
+      "ms": 8451
+     },
+     {
+      "id": "page_text_4_text",
+      "cer": 0.0,
+      "ms": 6334
+     },
+     {
+      "id": "page_mixed_1_text",
+      "cer": 0.0,
+      "ms": 1197
+     },
+     {
+      "id": "page_mixed_2_text",
+      "cer": 0.0,
+      "ms": 8504
+     },
+     {
+      "id": "page_mixed_5_text",
+      "cer": 0.0,
+      "ms": 6626
+     }
+    ],
+    "photo": [
+     {
+      "id": "page_photo_1_text",
+      "cer": 0.0,
+      "ms": 1411
+     },
+     {
+      "id": "page_photo_2_text",
+      "cer": 0.0,
+      "ms": 10043
+     },
+     {
+      "id": "page_photo_3_text",
+      "cer": 0.0,
+      "ms": 9516
+     },
+     {
+      "id": "page_photo_4_text",
+      "cer": 0.0,
+      "ms": 7142
+     }
+    ],
+    "lowres": [
+     {
+      "id": "page_lowres_1_text",
+      "cer": 0.0,
+      "ms": 774
+     },
+     {
+      "id": "page_lowres_2_text",
+      "cer": 0.0,
+      "ms": 6010
+     },
+     {
+      "id": "page_lowres_3_text",
+      "cer": 0.0,
+      "ms": 5892
+     },
+     {
+      "id": "page_lowres_4_text",
+      "cer": 0.0,
+      "ms": 4529
+     }
+    ],
+    "table": [
+     {
+      "id": "page_table_1_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       7,
+       4
+      ],
+      "truth_grid": [
+       7,
+       4
+      ],
+      "ms": 21631
+     },
+     {
+      "id": "page_table_2_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       5,
+       3
+      ],
+      "truth_grid": [
+       5,
+       3
+      ],
+      "ms": 11208
+     },
+     {
+      "id": "page_mixed_3_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       4,
+       3
+      ],
+      "truth_grid": [
+       4,
+       3
+      ],
+      "ms": 9283
+     }
+    ],
+    "formula": [
+     {
+      "id": "page_formula_1_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 4267
+     },
+     {
+      "id": "page_formula_2_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 4443
+     },
+     {
+      "id": "page_formula_3_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 4467
+     },
+     {
+      "id": "page_formula_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 3850
+     },
+     {
+      "id": "page_formula_5_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 4847
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 3694
+     }
+    ]
+   },
+   "process": {
+    "summary": true,
+    "load_ms": 1063,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 3516976
+   }
+  },
+  "dtocr_emu_q8_0": {
+   "summary": {
+    "text": {
+     "parts": 7,
+     "ms_each": 16181,
+     "cer": 0.0
+    },
+    "photo": {
+     "parts": 4,
+     "ms_each": 22136,
+     "cer": 0.0
+    },
+    "lowres": {
+     "parts": 4,
+     "ms_each": 7783,
+     "cer": 0.0
+    },
+    "table": {
+     "parts": 3,
+     "ms_each": 37374,
+     "cells_found": 1.0,
+     "cells_in_place": 1.0
+    },
+    "formula": {
+     "parts": 6,
+     "ms_each": 7735,
+     "exact": 6,
+     "cer": 0.0
+    }
+   },
+   "detail": {
+    "text": [
+     {
+      "id": "page_text_1_text",
+      "cer": 0.0,
+      "ms": 2720
+     },
+     {
+      "id": "page_text_2_text",
+      "cer": 0.0,
+      "ms": 23452
+     },
+     {
+      "id": "page_text_3_text",
+      "cer": 0.0,
+      "ms": 23160
+     },
+     {
+      "id": "page_text_4_text",
+      "cer": 0.0,
+      "ms": 19003
+     },
+     {
+      "id": "page_mixed_1_text",
+      "cer": 0.0,
+      "ms": 3196
+     },
+     {
+      "id": "page_mixed_2_text",
+      "cer": 0.0,
+      "ms": 23079
+     },
+     {
+      "id": "page_mixed_5_text",
+      "cer": 0.0,
+      "ms": 18654
+     }
+    ],
+    "photo": [
+     {
+      "id": "page_photo_1_text",
+      "cer": 0.0,
+      "ms": 5062
+     },
+     {
+      "id": "page_photo_2_text",
+      "cer": 0.0,
+      "ms": 30491
+     },
+     {
+      "id": "page_photo_3_text",
+      "cer": 0.0,
+      "ms": 30745
+     },
+     {
+      "id": "page_photo_4_text",
+      "cer": 0.0,
+      "ms": 22247
+     }
+    ],
+    "lowres": [
+     {
+      "id": "page_lowres_1_text",
+      "cer": 0.0,
+      "ms": 1761
+     },
+     {
+      "id": "page_lowres_2_text",
+      "cer": 0.0,
+      "ms": 10865
+     },
+     {
+      "id": "page_lowres_3_text",
+      "cer": 0.0,
+      "ms": 10524
+     },
+     {
+      "id": "page_lowres_4_text",
+      "cer": 0.0,
+      "ms": 7983
+     }
+    ],
+    "table": [
+     {
+      "id": "page_table_1_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       7,
+       4
+      ],
+      "truth_grid": [
+       7,
+       4
+      ],
+      "ms": 55132
+     },
+     {
+      "id": "page_table_2_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       5,
+       3
+      ],
+      "truth_grid": [
+       5,
+       3
+      ],
+      "ms": 31524
+     },
+     {
+      "id": "page_mixed_3_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       4,
+       3
+      ],
+      "truth_grid": [
+       4,
+       3
+      ],
+      "ms": 25465
+     }
+    ],
+    "formula": [
+     {
+      "id": "page_formula_1_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 8696
+     },
+     {
+      "id": "page_formula_2_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 7608
+     },
+     {
+      "id": "page_formula_3_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 6795
+     },
+     {
+      "id": "page_formula_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 8315
+     },
+     {
+      "id": "page_formula_5_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 8931
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 6065
+     }
+    ]
+   },
+   "process": {
+    "summary": true,
+    "load_ms": 907,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 1332408
+   }
+  },
+  "dtocr_emu_q4_k_m": {
+   "summary": {
+    "text": {
+     "parts": 7,
+     "ms_each": 22953,
+     "cer": 0.0
+    },
+    "photo": {
+     "parts": 4,
+     "ms_each": 30399,
+     "cer": 0.0
+    },
+    "lowres": {
+     "parts": 4,
+     "ms_each": 10958,
+     "cer": 0.0
+    },
+    "table": {
+     "parts": 3,
+     "ms_each": 50962,
+     "cells_found": 1.0,
+     "cells_in_place": 1.0
+    },
+    "formula": {
+     "parts": 6,
+     "ms_each": 10982,
+     "exact": 6,
+     "cer": 0.0
+    }
+   },
+   "detail": {
+    "text": [
+     {
+      "id": "page_text_1_text",
+      "cer": 0.0,
+      "ms": 4179
+     },
+     {
+      "id": "page_text_2_text",
+      "cer": 0.0,
+      "ms": 32797
+     },
+     {
+      "id": "page_text_3_text",
+      "cer": 0.0,
+      "ms": 32465
+     },
+     {
+      "id": "page_text_4_text",
+      "cer": 0.0,
+      "ms": 26522
+     },
+     {
+      "id": "page_mixed_1_text",
+      "cer": 0.0,
+      "ms": 4998
+     },
+     {
+      "id": "page_mixed_2_text",
+      "cer": 0.0,
+      "ms": 33004
+     },
+     {
+      "id": "page_mixed_5_text",
+      "cer": 0.0,
+      "ms": 26707
+     }
+    ],
+    "photo": [
+     {
+      "id": "page_photo_1_text",
+      "cer": 0.0,
+      "ms": 7827
+     },
+     {
+      "id": "page_photo_2_text",
+      "cer": 0.0,
+      "ms": 41280
+     },
+     {
+      "id": "page_photo_3_text",
+      "cer": 0.0,
+      "ms": 42040
+     },
+     {
+      "id": "page_photo_4_text",
+      "cer": 0.0,
+      "ms": 30448
+     }
+    ],
+    "lowres": [
+     {
+      "id": "page_lowres_1_text",
+      "cer": 0.0,
+      "ms": 2825
+     },
+     {
+      "id": "page_lowres_2_text",
+      "cer": 0.0,
+      "ms": 14934
+     },
+     {
+      "id": "page_lowres_3_text",
+      "cer": 0.0,
+      "ms": 15177
+     },
+     {
+      "id": "page_lowres_4_text",
+      "cer": 0.0,
+      "ms": 10894
+     }
+    ],
+    "table": [
+     {
+      "id": "page_table_1_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       7,
+       4
+      ],
+      "truth_grid": [
+       7,
+       4
+      ],
+      "ms": 74889
+     },
+     {
+      "id": "page_table_2_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       5,
+       3
+      ],
+      "truth_grid": [
+       5,
+       3
+      ],
+      "ms": 42979
+     },
+     {
+      "id": "page_mixed_3_table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       4,
+       3
+      ],
+      "truth_grid": [
+       4,
+       3
+      ],
+      "ms": 35017
+     }
+    ],
+    "formula": [
+     {
+      "id": "page_formula_1_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 11837
+     },
+     {
+      "id": "page_formula_2_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 10943
+     },
+     {
+      "id": "page_formula_3_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 9840
+     },
+     {
+      "id": "page_formula_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 11938
+     },
+     {
+      "id": "page_formula_5_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 12940
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 8391
+     }
+    ]
+   },
+   "process": {
+    "summary": true,
+    "load_ms": 549,
+    "threads": 4,
+    "ctx": 8192,
+    "vm_hwm_kb": 1061864
+   }
+  },
+  "ppocr_emu": {
+   "summary": {
+    "text": {
+     "parts": 7,
+     "ms_each": 359,
+     "cer": 0.0
+    },
+    "photo": {
+     "parts": 4,
+     "ms_each": 370,
+     "cer": 0.0009
+    },
+    "lowres": {
+     "parts": 4,
+     "ms_each": 294,
+     "cer": 0.0
+    },
+    "table": {
+     "parts": 3,
+     "ms_each": 339,
+     "cells_found": 0.974
+    },
+    "formula": {
+     "parts": 6,
+     "ms_each": 116
+    }
+   },
+   "detail": {
+    "text": [
+     {
+      "id": "page_text_1_text",
+      "cer": 0.0,
+      "ms": 273
+     },
+     {
+      "id": "page_text_2_text",
+      "cer": 0.0,
+      "ms": 542
+     },
+     {
+      "id": "page_text_3_text",
+      "cer": 0.0,
+      "ms": 487
+     },
+     {
+      "id": "page_text_4_text",
+      "cer": 0.0,
+      "ms": 319
+     },
+     {
+      "id": "page_mixed_1_text",
+      "cer": 0.0,
+      "ms": 86
+     },
+     {
+      "id": "page_mixed_2_text",
+      "cer": 0.0,
+      "ms": 482
+     },
+     {
+      "id": "page_mixed_5_text",
+      "cer": 0.0,
+      "ms": 327
+     }
+    ],
+    "photo": [
+     {
+      "id": "page_photo_1_text",
+      "cer": 0.0,
+      "ms": 78
+     },
+     {
+      "id": "page_photo_2_text",
+      "cer": 0.0,
+      "ms": 537
+     },
+     {
+      "id": "page_photo_3_text",
+      "cer": 0.0036,
+      "ms": 472
+     },
+     {
+      "id": "page_photo_4_text",
+      "cer": 0.0,
+      "ms": 392
+     }
+    ],
+    "lowres": [
+     {
+      "id": "page_lowres_1_text",
+      "cer": 0.0,
+      "ms": 60
+     },
+     {
+      "id": "page_lowres_2_text",
+      "cer": 0.0,
+      "ms": 433
+     },
+     {
+      "id": "page_lowres_3_text",
+      "cer": 0.0,
+      "ms": 391
+     },
+     {
+      "id": "page_lowres_4_text",
+      "cer": 0.0,
+      "ms": 291
+     }
+    ],
+    "table": [
+     {
+      "id": "page_table_1_table",
+      "cells_found": 0.923,
+      "cells_in_place": null,
+      "ms": 482
+     },
+     {
+      "id": "page_table_2_table",
+      "cells_found": 1.0,
+      "cells_in_place": null,
+      "ms": 309
+     },
+     {
+      "id": "page_mixed_3_table",
+      "cells_found": 1.0,
+      "cells_in_place": null,
+      "ms": 226
+     }
+    ],
+    "formula": [
+     {
+      "id": "page_formula_1_formula",
+      "exact": false,
+      "note": "PP-OCRv5 writes plain characters, not LaTeX",
+      "ms": 118
+     },
+     {
+      "id": "page_formula_2_formula",
+      "exact": false,
+      "note": "PP-OCRv5 writes plain characters, not LaTeX",
+      "ms": 126
+     },
+     {
+      "id": "page_formula_3_formula",
+      "exact": false,
+      "note": "PP-OCRv5 writes plain characters, not LaTeX",
+      "ms": 143
+     },
+     {
+      "id": "page_formula_4_formula",
+      "exact": false,
+      "note": "PP-OCRv5 writes plain characters, not LaTeX",
+      "ms": 101
+     },
+     {
+      "id": "page_formula_5_formula",
+      "exact": false,
+      "note": "PP-OCRv5 writes plain characters, not LaTeX",
+      "ms": 112
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "exact": false,
+      "note": "PP-OCRv5 writes plain characters, not LaTeX",
+      "ms": 94
+     }
+    ]
+   }
+  },
+  "whole_pages": {
+   "ppocr_emu_page_text": {
+    "cer": 0.0012,
+    "ms": 1532
+   },
+   "ppocr_emu_page_photo": {
+    "cer": 0.0012,
+    "ms": 1528
+   },
+   "ppocr_emu_page_lowres": {
+    "cer": 0.0012,
+    "ms": 1365
+   },
+   "dtocr_host_page_text": {
+    "cer": 0.0,
+    "ms": 45473,
+    "image_tokens": 2052
+   },
+   "dtocr_host_page_mixed": {
+    "ms": 45842,
+    "image_tokens": 2052,
+    "words": 132,
+    "start": "Club report for March\n\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.\n\n| Cost                  | Amount | Paid |\n|-----------------------|--------|------|\n| Heater repa"
+   },
+   "dtocr_emu_page_mixed": {
+    "ms": 208989,
+    "image_tokens": 2052,
+    "words": 132,
+    "start": "Club report for March\n\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.\n\n| Cost                  | Amount | Paid |\n|-----------------------|--------|------|\n| Heater repa"
+   }
+  },
+  "layout_match": {
+   "page_formula": {
+    "parts": 5,
+    "found_right_kind": 5,
+    "seconds": 2.24,
+    "boxes": 6
+   },
+   "page_lowres": {
+    "parts": 4,
+    "found_right_kind": 3,
+    "seconds": 1.66,
+    "boxes": 4
+   },
+   "page_mixed": {
+    "parts": 5,
+    "found_right_kind": 5,
+    "seconds": 1.63,
+    "boxes": 5
+   },
+   "page_photo": {
+    "parts": 4,
+    "found_right_kind": 3,
+    "seconds": 1.83,
+    "boxes": 4
+   },
+   "page_table": {
+    "parts": 2,
+    "found_right_kind": 2,
+    "seconds": 1.82,
+    "boxes": 4
+   },
+   "page_text": {
+    "parts": 4,
+    "found_right_kind": 4,
+    "seconds": 1.68,
+    "boxes": 4
+   }
+  },
+  "pipeline_host": {
+   "page_mixed": {
+    "parts": [
+     {
+      "id": "page_mixed_1_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 711
+     },
+     {
+      "id": "page_mixed_2_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 4522
+     },
+     {
+      "id": "page_mixed_3_table",
+      "found": true,
+      "read_as": "table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       4,
+       3
+      ],
+      "truth_grid": [
+       4,
+       3
+      ],
+      "ms": 5330
+     },
+     {
+      "id": "page_mixed_4_formula",
+      "found": true,
+      "read_as": "formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 1643
+     },
+     {
+      "id": "page_mixed_5_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 3347
+     }
+    ],
+    "ms_all": 15553,
+    "boxes_read": 5
+   },
+   "page_photo": {
+    "parts": [
+     {
+      "id": "page_photo_1_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 492
+     },
+     {
+      "id": "page_photo_2_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 5228
+     },
+     {
+      "id": "page_photo_3_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 5063
+     },
+     {
+      "id": "page_photo_4_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 3838
+     }
+    ],
+    "ms_all": 14621,
+    "boxes_read": 4
+   },
+   "page_formula": {
+    "parts": [
+     {
+      "id": "page_formula_1_formula",
+      "found": true,
+      "read_as": "formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2150
+     },
+     {
+      "id": "page_formula_2_formula",
+      "found": true,
+      "read_as": "formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2109
+     },
+     {
+      "id": "page_formula_3_formula",
+      "found": true,
+      "read_as": "formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 1895
+     },
+     {
+      "id": "page_formula_4_formula",
+      "found": true,
+      "read_as": "formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 1867
+     },
+     {
+      "id": "page_formula_5_formula",
+      "found": true,
+      "read_as": "formula",
+      "exact": true,
+      "cer": 0.0,
+      "ms": 2641
+     }
+    ],
+    "ms_all": 11067,
+    "boxes_read": 6
+   },
+   "page_lowres": {
+    "parts": [
+     {
+      "id": "page_lowres_1_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 463
+     },
+     {
+      "id": "page_lowres_2_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 3257
+     },
+     {
+      "id": "page_lowres_3_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 3042
+     },
+     {
+      "id": "page_lowres_4_text",
+      "found": true,
+      "read_as": "text",
+      "cer": 0.0,
+      "ms": 2298
+     }
+    ],
+    "ms_all": 9060,
+    "boxes_read": 4
+   },
+   "page_table": {
+    "parts": [
+     {
+      "id": "page_table_1_table",
+      "found": true,
+      "read_as": "table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       7,
+       4
+      ],
+      "truth_grid": [
+       7,
+       4
+      ],
+      "ms": 13792
+     },
+     {
+      "id": "page_table_2_table",
+      "found": true,
+      "read_as": "table",
+      "cells_found": 1.0,
+      "cells_in_place": 1.0,
+      "grid": [
+       5,
+       3
+      ],
+      "truth_grid": [
+       5,
+       3
+      ],
+      "ms": 6520
+     }
+    ],
+    "ms_all": 21638,
+    "boxes_read": 4
+   }
+  }
+ }
+}
