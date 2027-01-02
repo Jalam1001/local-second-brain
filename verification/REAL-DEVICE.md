@@ -1,5 +1,14 @@
 # Real-device results
 
+## v0.5.1
+
+Tested by the tester on his phone (which phone was not named), by hand, on 2027-01-02. Hardware results, not emulator results.
+
+With the test build of commit f2252e1 (80,864,714 bytes, SHA-256 d8e57063a4ea1ad9c7a8820d105ac2e9ec38c679605281edc9168c0f924ec77f), installed over v0.5.0:
+PASS, steps 1 and 2: the update installs, DT-OCR-1.0 downloads under Tables and formulas, and Tables and formulas in Chat reads a handwritten equation. The tester's words: "Works perfect like a charm. This is what I needed to get handwritten equation properly interpreted." How long the reading took is not recorded.
+
+NOT TESTED on hardware in v0.5.1: a table, a PDF, Stop while reading, and Off removing DT-OCR (checked on the emulator only, V67). The emulator's test pages are printed; handwriting was tried on the phone only.
+
 ## v0.5.0
 
 Tested by the tester on his OnePlus 8 (his words: "Actually, I'm using my OnePlus 8. I didn't do it on S26"), by hand, on 2027-01-01. Hardware results, not emulator results. NOT TESTED on the Galaxy S26.

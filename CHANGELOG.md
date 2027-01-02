@@ -10,7 +10,7 @@ In Chat. With DT-OCR on the phone, OCR on an attached picture or PDF asks which 
 
 REST API: POST /chat/read takes "reader": "tables" and gives tables, formulas and stopped_before_end; GET /tables-formulas; POST /tables-formulas/pick {"choice": "dtocr"} or {"choice": "off"}, /cancel and /stop (docs/api.md). New unit tests (TablesFormulasTest) and emulator check V67.
 
-Tested: 120 unit tests and all 67 emulator checks passed (V67 is new), and so did the update check from v0.5.0 (5 of 5). On the emulator, a full page with a table and a formula took 3.3 to 5.9 minutes, the two-page PDF 6.3 to 10.9 minutes, and Stop ended a reading in 8 to 10 seconds; the app used 1.73 GB of memory at its peak while reading. Not yet tested on a phone.
+Tested: 120 unit tests and all 67 emulator checks passed (V67 is new), and so did the update check from v0.5.0 (5 of 5). On the emulator, a full page with a table and a formula took 3.3 to 5.9 minutes, the two-page PDF 6.3 to 10.9 minutes, and Stop ended a reading in 8 to 10 seconds; the app used 1.73 GB of memory at its peak while reading. On the tester's phone, the update installed, DT-OCR-1.0 downloaded and it read a handwritten equation right (his words: "Works perfect like a charm"); tables, PDFs and Stop were tested on the emulator only.
 
 ## 0.5.0 (2027-01-01)
 
