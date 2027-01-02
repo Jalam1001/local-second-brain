@@ -1,11 +1,12 @@
 package io.github.jalam1001.lsb.inference
 
-// The files' commit, sizes and SHA-256 on Hugging Face, checked with tools/verify/dtocr_pin.py (Jan 2, 2027).
-private const val PIN_REV = "PENDING"
-private const val PIN_MODEL_SHA256 = "PENDING"
-private const val PIN_MODEL_BYTES = 0L
-private const val PIN_MMPROJ_SHA256 = "PENDING"
-private const val PIN_MMPROJ_BYTES = 0L
+// The files' commit, sizes and SHA-256 on Hugging Face, checked with tools/verify/dtocr_pin.py (run 53236567429, Jan 2, 2027):
+// the same scores on the test pages as our own conversion, through the app's own page-reading code, on the emulator.
+private const val PIN_REV = "1edc6347ced89a5f206839968eb4551a5da706c8"
+private const val PIN_MODEL_SHA256 = "eab5a4d9fc27de2f32ab959036f3b4a05a018f73ccf57adb3841f164b993509e"
+private const val PIN_MODEL_BYTES = 811_847_168L
+private const val PIN_MMPROJ_SHA256 = "28b0dfd5f04f30740fed1ec8629d2ca696b5540ef3e458e73f5b63bd51918b90"
+private const val PIN_MMPROJ_BYTES = 204_986_912L
 
 /**
  * Tables and formulas (v0.5.1, the tester's "Build it" of Jan 2, 2027 to the drawings of that night): DT-OCR-1.0, an
