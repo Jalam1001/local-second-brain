@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MoreVert
@@ -307,6 +308,11 @@ private fun ChatPane() {
     var problem by remember { mutableStateOf<String?>(null) }
     var messages by remember { mutableStateOf(app.chat.messages) }
     var reading by remember { mutableStateOf(false) }
+    // Tables and formulas (v0.5.1): reading with DT-OCR, with the time so far and Stop in the bubble (drawing 8 of Jan 2).
+    var tablesReading by remember { mutableStateOf(false) }
+    var readSince by remember { mutableStateOf(0L) }
+    var readTick by remember { mutableStateOf(0) }
+    LaunchedEffect(tablesReading) { while (tablesReading) { kotlinx.coroutines.delay(1000); readTick++ } }
     var retrying by remember { mutableStateOf(false) }
     // Voice (v0.3.2): which answer is being read aloud, the microphone, and a line on who read it.
     var speakingIdx by remember { mutableStateOf<Int?>(null) }
@@ -381,12 +387,19 @@ private fun ChatPane() {
                 UserBubble(m.user, m.attachment)
                 ModelBubble {
                     // Text read from the attachment (OCR or the document's own text): marked as such, since no model wrote it.
-                    if (m.kind == "text") Text("Text read on this phone by ${m.model ?: "the text reader"}" + (if (m.note == null) ", ${m.reply.lines().count { it.isNotBlank() }} lines" else ""),
+                    val byTables = m.kind == "text" && m.model == io.github.jalam1001.lsb.inference.TablesFormulas.NAME
+                    if (byTables) {
+                        val (nt, nf) = remember(m.reply) { io.github.jalam1001.lsb.inference.TablesFormulas.counts(m.reply) }
+                        Text("Read on this phone by ${m.model}" + (if (m.note == null) " · ${countOf(nt, "table")}, ${countOf(nf, "formula")}" else ""),
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("chat_text_label_$i"))
+                    }
+                    else if (m.kind == "text") Text("Text read on this phone by ${m.model ?: "the text reader"}" + (if (m.note == null) ", ${m.reply.lines().count { it.isNotBlank() }} lines" else ""),
                         style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("chat_text_label_$i"))
                     if (m.cloud && m.reply.isNotBlank()) CloudBadge(io.github.jalam1001.lsb.cloud.CloudLanguageModel.label(m.model!!), Modifier.testTag("chat_cloud_$i"))
                     m.fallbackNote?.let { Text(it.replaceFirstChar { c -> c.uppercase() } + ".", style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.testTag("chat_fallback_$i")) }
                     if (m.note != null && m.reply.isBlank()) Text(m.note, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("chat_note_$i"))
+                    else if (byTables) TablesView(m.reply, Modifier.testTag("chat_reply_$i"))
                     else if (m.kind == "text") SelectionContainer { Text(m.reply, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                     else SelectionContainer { Text(markdownLite(m.reply, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_reply_$i")) }
                 }
@@ -412,10 +425,12 @@ private fun ChatPane() {
                             .onFailure { error = "Nothing on this phone can take shared text." }
                     },
                     onRetry = {
-                        busy = true; retrying = true; reading = m.kind == "text"; partial = ""; pendingQuestion = m.user; pendingAttachment = m.attachment; error = null
+                        val again = m.kind == "text" && m.model == io.github.jalam1001.lsb.inference.TablesFormulas.NAME
+                        busy = true; retrying = true; reading = m.kind == "text"; tablesReading = again; readSince = System.currentTimeMillis()
+                        partial = ""; pendingQuestion = m.user; pendingAttachment = m.attachment; error = null
                         scope.launch {
-                            runCatching { withContext(Dispatchers.IO) { app.chat.retryLast { so -> partial = so } } }.onFailure { error = it.message ?: it.toString() }
-                            messages = app.chat.messages; translations = app.chat.translations; busy = false; retrying = false; reading = false
+                            runCatching { withContext(Dispatchers.IO) { app.chat.retryLast { so -> if (!again) partial = so } } }.onFailure { error = it.message ?: it.toString() }
+                            messages = app.chat.messages; translations = app.chat.translations; busy = false; retrying = false; reading = false; tablesReading = false
                         }
                     },
                     onEdit = {
@@ -472,7 +487,18 @@ private fun ChatPane() {
             }
             if (busy) {
                 UserBubble(pendingQuestion, pendingAttachment)
-                ModelBubble {
+                if (tablesReading) ModelBubble {
+                    Text("Reading with ${io.github.jalam1001.lsb.inference.TablesFormulas.NAME} on this phone", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                    val secs = ((System.currentTimeMillis() - readSince) / 1000).also { readTick }
+                    Text(String.format(Locale.US, "Reading the page · %d:%02d so far", secs / 60, secs % 60), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("chat_tables_time"))
+                    LinearProgressIndicator(Modifier.fillMaxWidth().clip(CircleShape))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                        TextButton(onClick = { app.chat.stop() }, modifier = Modifier.testTag("chat_tables_stop"),
+                            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Stop") }
+                    }
+                }
+                else ModelBubble {
                     if (partial.isBlank()) Text(if (reading) "Reading the text..." else if (pendingAttachment != null && att?.picture == true) "Looking at the picture..." else "Thinking...",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else Text(markdownLite(partial, codeBg), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("chat_partial"))
@@ -520,14 +546,42 @@ private fun ChatPane() {
                         Box(Modifier.weight(1f, fill = false)) { AttachedChip(a) { att = null } }
                         // OCR in the chat: the text of the picture or PDF is read on the phone (PP-OCRv5 for pictures and
                         // scanned pages) and shown as a message; questions after it are about that text.
-                        FilledTonalButton(enabled = !busy, onClick = {
+                        val words = {
                             busy = true; retrying = false; reading = true; partial = ""; pendingQuestion = "Read the text in ${a.name}"; pendingAttachment = a.name; error = null
                             scope.launch {
                                 runCatching { withContext(Dispatchers.IO) { app.chat.readIntoChat(a) } }.onSuccess { att = null }.onFailure { error = it.message ?: it.toString() }
                                 messages = app.chat.messages; busy = false; reading = false
                             }
-                        }, modifier = Modifier.testTag("chat_read")) {
-                            Icon(painterResource(R.drawable.ic_scan_text), contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("OCR")
+                        }
+                        val tables = {
+                            busy = true; retrying = false; reading = true; tablesReading = true; readSince = System.currentTimeMillis(); partial = ""
+                            pendingQuestion = "Read tables and formulas in ${a.name}"; pendingAttachment = a.name; error = null
+                            scope.launch {
+                                runCatching { withContext(Dispatchers.IO) { app.chat.readTablesIntoChat(a) } }.onSuccess { att = null }.onFailure { error = it.message ?: it.toString() }
+                                messages = app.chat.messages; busy = false; reading = false; tablesReading = false
+                            }
+                        }
+                        // With DT-OCR on the phone, OCR asks which reader (drawing 7 of Jan 2); without it, OCR reads words as before.
+                        val offerTables = app.tables.ready() && (a.picture || a.format == "pdf")
+                        var readerMenu by remember { mutableStateOf(false) }
+                        Box {
+                            FilledTonalButton(enabled = !busy, onClick = { if (offerTables) readerMenu = true else words() }, modifier = Modifier.testTag("chat_read")) {
+                                Icon(painterResource(R.drawable.ic_scan_text), contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("OCR")
+                                if (offerTables) Icon(androidx.compose.material.icons.Icons.Filled.ArrowDropDown, contentDescription = null, modifier = Modifier.size(18.dp))
+                            }
+                            DropdownMenu(expanded = readerMenu, onDismissRequest = { readerMenu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                                Text("Read it with", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                                DropdownMenuItem(text = { Column { Text("Words", style = MaterialTheme.typography.bodyLarge)
+                                    Text("PP-OCRv5 · under a second · as today", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } },
+                                    leadingIcon = { Icon(painterResource(R.drawable.ic_text_lines), null) },
+                                    onClick = { readerMenu = false; words() }, modifier = Modifier.testTag("chat_read_words"))
+                                HorizontalDivider()
+                                DropdownMenuItem(text = { Column { Text("Tables and formulas", style = MaterialTheme.typography.bodyLarge)
+                                    Text("${io.github.jalam1001.lsb.inference.TablesFormulas.NAME} · about a minute a table, longer for a full page", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) } },
+                                    leadingIcon = { Icon(painterResource(R.drawable.ic_table), null, tint = MaterialTheme.colorScheme.primary) },
+                                    onClick = { readerMenu = false; tables() }, modifier = Modifier.testTag("chat_read_tables"))
+                            }
                         }
                     }
                 }
@@ -848,4 +902,46 @@ fun HuggingFaceSection(app: LsbApp, tick: Int) {
             }
         }
     }
+}
+
+
+private fun countOf(n: Int, word: String) = "$n $word" + if (n == 1) "" else "s"
+
+/**
+ * What DT-OCR read, as drawn (drawing 9 of Jan 2): text, tables as tables and formulas as math. The page is built from
+ * the text's blocks with every word escaped (OcrMarkdown.toHtml), so nothing the model wrote runs; KaTeX, kept in the
+ * app's assets, draws the formulas. The viewer loads nothing from the network.
+ */
+@Composable
+private fun TablesView(md: String, modifier: Modifier = Modifier) {
+    val cs = MaterialTheme.colorScheme
+    fun hex(c: Color) = String.format(Locale.US, "#%06X", (c.value shr 32).toLong() and 0xFFFFFF)
+    val body = remember(md) { io.github.jalam1001.lsb.inference.OcrMarkdown.toHtml(md) }
+    val page = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+        "<link rel=\"stylesheet\" href=\"katex.min.css\"><script src=\"katex.min.js\"></script><script src=\"contrib/auto-render.min.js\"></script>" +
+        "<style>body{margin:0;font:16px/1.45 sans-serif;color:${hex(cs.onSurface)};background:transparent}p{margin:0 0 8px}p.h{font-weight:600}" +
+        "table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}td,th{border:1px solid ${hex(cs.outline)};padding:5px 7px;text-align:left}" +
+        "th{background:${hex(cs.surfaceContainerHighest)};font-weight:600}td.n{text-align:right}.f{overflow-x:auto;margin:6px 0 10px}</style></head><body>" +
+        body + "<script>try{renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true}],throwOnError:false,trust:false})}catch(e){}" +
+        "setTimeout(function(){Lsb.height(document.body.scrollHeight)},50)</script></body></html>"
+    var heightPx by remember(md) { mutableStateOf(0) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.ui.viewinterop.AndroidView(factory = { ctx ->
+        android.webkit.WebView(ctx).apply {
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            settings.javaScriptEnabled = true
+            settings.blockNetworkLoads = true
+            settings.allowContentAccess = false
+            settings.allowFileAccess = false
+            isVerticalScrollBarEnabled = false
+            addJavascriptInterface(object {
+                @android.webkit.JavascriptInterface fun height(px: Float) { post { heightPx = (px * resources.displayMetrics.density).toInt() } }
+            }, "Lsb")
+            webViewClient = object : android.webkit.WebViewClient() {
+                override fun shouldOverrideUrlLoading(view: android.webkit.WebView?, request: android.webkit.WebResourceRequest?) = true
+            }
+        }
+    }, update = { w ->
+        if (w.tag != md) { w.tag = md; w.loadDataWithBaseURL("file:///android_asset/katex/", page, "text/html", "utf-8", null) }
+    }, modifier = modifier.fillMaxWidth().then(if (heightPx > 0) Modifier.height(with(density) { heightPx.toDp() }) else Modifier.heightIn(min = 48.dp)))
 }

@@ -119,8 +119,12 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
     path == "/chat/read" && method == "POST" -> {
         if (body?.optBoolean("new", false) == true) app.chat.reset()
         val att = attachmentFrom(app, body) ?: throw ApiServer.ApiError(400, "missing_path", "give {\"path\": a picture or document in shared storage}")
-        val m = app.chat.readIntoChat(att)
-        ApiServer.ApiResponse(200, JSONObject().put("text", m.reply).put("reader", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
+        // From 0.5.1, "reader": "tables" reads it with DT-OCR-1.0 (Tables and formulas) instead of PP-OCRv5 ("words", the default).
+        val tables = body?.optString("reader", "words") == "tables"
+        if (tables && !app.tables.ready()) throw ApiServer.ApiError(409, "not_ready", "Tables and formulas (DT-OCR-1.0) is not on this phone; POST /tables-formulas/pick {\"choice\": \"dtocr\"} first")
+        val m = if (tables) app.chat.readTablesIntoChat(att) else app.chat.readIntoChat(att)
+        val (nt, nf) = io.github.jalam1001.lsb.inference.TablesFormulas.counts(m.reply)
+        ApiServer.ApiResponse(200, JSONObject().put("text", m.reply).put("tables", nt).put("formulas", nf).put("stopped_before_end", m.fallbackNote != null).put("reader", m.model ?: JSONObject.NULL).put("attachment", m.attachment ?: JSONObject.NULL)
             .put("by_ocr", att.picture).put("lines", m.reply.lines().count { it.isNotBlank() }).put("ms", m.millis).put("note", m.note ?: JSONObject.NULL)
             .put("kind", m.kind).put("turns", app.chat.messages.size))
     }
@@ -172,6 +176,17 @@ fun v3Routes(app: LsbApp, method: String, path: String, body: JSONObject?): ApiS
         ApiServer.ApiResponse(200, JSONObject().put("text", h.text).put("ms", h.millis).put("audio_s", h.audioSeconds).put("lang", h.lang ?: JSONObject.NULL).put("by", h.by))
     }
     // Spoken words in search (v0.5.0).
+    // Tables and formulas (v0.5.1): DT-OCR-1.0 as a second reader in Chat, beside PP-OCRv5.
+    path == "/tables-formulas" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.tables.describe()) as JSONObject)
+    path == "/tables-formulas/pick" && method == "POST" -> {
+        val c = body?.optString("choice").orEmpty()
+        if (c != io.github.jalam1001.lsb.inference.TablesFormulas.OFF && c != io.github.jalam1001.lsb.inference.TablesFormulas.DTOCR)
+            throw ApiServer.ApiError(400, "unknown_choice", "give {\"choice\": \"off\" or \"dtocr\"}; off deletes DT-OCR's files")
+        app.tables.pick(c)
+        ApiServer.ApiResponse(if (app.tables.install.running) 202 else 200, io.github.jalam1001.lsb.api.Json.any(app.tables.describe()) as JSONObject)
+    }
+    path == "/tables-formulas/cancel" && method == "POST" -> { app.tables.cancelDownload(); ApiServer.ApiResponse(200, JSONObject().put("cancelling", app.tables.install.running)) }
+    path == "/tables-formulas/stop" && method == "POST" -> { app.tables.stop(); ApiServer.ApiResponse(200, JSONObject().put("stopping", app.tables.reading)) }
     path == "/spoken-words" && method == "GET" -> ApiServer.ApiResponse(200, io.github.jalam1001.lsb.api.Json.any(app.spoken.describe()) as JSONObject)
     path == "/spoken-words/pick" && method == "POST" -> {
         val c = body?.optString("choice").orEmpty()

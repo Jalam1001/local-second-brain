@@ -56,6 +56,21 @@ class LlamaModel private constructor(
         io.github.jalam1001.lsb.rag.LlmCatalog.withoutThinking(String(bytes, Charsets.UTF_8))
     }
 
+    /**
+     * Reads a page with DT-OCR-1.0 (v0.5.1): its prompt before the picture, thinking off, greedy with no repetition penalty,
+     * as DT-OCR's own pipeline asks for it. Null when the image part is not loaded or the page did not fit.
+     */
+    fun readPage(img: Rgb, prompt: String, maxTokens: Int, onText: ((String) -> Boolean)?): String? = synchronized(this) {
+        check(handle != 0L) { "model is closed" }
+        if (!vision) return null
+        val rgb = ByteArray(img.width * img.height * 3)
+        var j = 0
+        for (p in img.argb) { rgb[j++] = (p shr 16).toByte(); rgb[j++] = (p shr 8).toByte(); rgb[j++] = p.toByte() }
+        val sink = onText?.let { cb -> ByteSink { b -> cb(decodePartial(b)) } }
+        val bytes = nativeReadPage(handle, prompt.toByteArray(), rgb, img.width, img.height, maxTokens, sink) ?: return null
+        String(bytes, Charsets.UTF_8)
+    }
+
     /** Stats of the last call: prompt tokens, output tokens, prefill us, generation us, stopped by limit, image tokens, image us. */
     fun lastStats(): LongArray = synchronized(this) { nativeLastStats(handle) }
 
@@ -102,5 +117,6 @@ class LlamaModel private constructor(
         @JvmStatic private external fun nativeLoadVision(handle: Long, mmproj: String, maxImageTokens: Int): Boolean
         @JvmStatic private external fun nativeGenerate(handle: Long, system: ByteArray, user: ByteArray, rgb: ByteArray?, width: Int, height: Int,
                                                        noThink: Boolean, maxTokens: Int, sink: ByteSink?): ByteArray?
+        @JvmStatic private external fun nativeReadPage(handle: Long, user: ByteArray, rgb: ByteArray, width: Int, height: Int, maxTokens: Int, sink: ByteSink?): ByteArray?
     }
 }

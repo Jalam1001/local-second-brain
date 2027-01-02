@@ -1028,6 +1028,9 @@ private fun SearchChoices(app: LsbApp, tick: Int) {
     // Spoken words (v0.5.0)
     SpokenWordsChoice(app, tick, sounds, videos)
 
+    // Tables and formulas (v0.5.1)
+    TablesFormulasChoice(app, tick)
+
     // Search storage
     Spacer(Modifier.height(18.dp))
     var openS by remember { mutableStateOf(false) }
@@ -1280,6 +1283,103 @@ private fun SpokenSheet(app: LsbApp, sounds: Int, videos: Int, onDone: (Boolean)
                 TextButton(onClick = { onDone(false) }, modifier = Modifier.testTag("spoken_sheet_cancel")) { Text("Cancel") }
                 Spacer(Modifier.width(12.dp))
                 Button(onClick = { onDone(true) }, modifier = Modifier.height(48.dp).testTag("spoken_sheet_go")) { Text(if (ready) "Start" else "Download and start") }
+            }
+        }
+    }
+}
+
+/**
+ * Tables and formulas under Spoken words (drawings 2 to 6 and 10 of Jan 2): Off, as before, or DT-OCR-1.0, which asks
+ * first, downloads with Stop, and is then offered on the OCR button in Chat. Picking Off asks, then removes it.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TablesFormulasChoice(app: LsbApp, tick: Int) {
+    val tf = app.tables
+    val tfc = io.github.jalam1001.lsb.inference.TablesFormulas
+    val st = remember(tick) { tf.install }
+    val ready = remember(tick) { tf.filesReady() }
+    val on = remember(tick) { tf.picked == tfc.DTOCR }
+    var sheet by remember { mutableStateOf(false) }
+    var removing by remember { mutableStateOf(false) }
+    Spacer(Modifier.height(18.dp))
+    var open by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }) {
+        when {
+            on && st.running -> TwoLineField("Tables and formulas", tfc.NAME, "Downloading · ${gb(st.bytesDone)} of ${gb(st.bytesTotal)}", open, "tables_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+            on && ready -> TwoLineField("Tables and formulas", tfc.NAME, "Optional · on this phone · ${gb(tfc.bytes)}", open, "tables_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+            else -> TwoLineField("Tables and formulas", "Off", "PP-OCRv5 reads the words, as today", open, "tables_menu", Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable))
+        }
+        ExposedDropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            DropdownMenuItem(text = {
+                Column { Text("Off", style = MaterialTheme.typography.bodyLarge)
+                    Text("PP-OCRv5 reads the words, as today", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }, trailingIcon = { if (!on) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { open = false; if (on && st.running) tf.cancelDownload() else if (on) removing = true }, modifier = Modifier.testTag("tables_item_off"))
+            val fit = fitWord(PhoneAdvisor.fit(tfc.MEMORY_BYTES, app.llm.deviceRamBytes))
+            DropdownMenuItem(text = {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) { Text(tfc.NAME, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f, fill = false)); Spacer(Modifier.width(8.dp)); OptionalTag() }
+                    Text("Tables as tables, formulas as math · ${gb(tfc.bytes)} · $fit", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }, trailingIcon = { if (on) Icon(Icons.Filled.Check, null, tint = MaterialTheme.colorScheme.primary) },
+                onClick = { open = false; if (!on) sheet = true }, modifier = Modifier.testTag("tables_item_dtocr"))
+        }
+    }
+    if (on && st.running) {
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            LinearProgressIndicator(progress = { if (st.bytesTotal > 0) st.bytesDone.toFloat() / st.bytesTotal else 0f },
+                modifier = Modifier.weight(1f).height(4.dp).clip(CircleShape).testTag("tables_dl_progress"))
+            TextButton(onClick = { tf.cancelDownload() }, modifier = Modifier.testTag("tables_dl_stop"),
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Stop") }
+        }
+        Help("It is checked against its pinned SHA-256 when it finishes. You can leave this page.", "tables_help")
+    } else {
+        val failed = st.error?.takeIf { it != "stopped" && !ready }
+        Help(if (failed != null) "The download did not finish: $failed. Pick ${tfc.NAME} to try again."
+             else "Reads tables as tables and formulas as math when you tap OCR in Chat. PP-OCRv5 still reads the words everywhere else.", "tables_help")
+    }
+    if (sheet) TablesSheet(app) { go -> sheet = false; if (go) tf.pick(tfc.DTOCR) }
+    if (removing) AlertDialog(onDismissRequest = { removing = false },
+        title = { Text("Remove ${tfc.NAME}?") },
+        text = { Text("Its ${gb(tfc.bytes)} is deleted from this phone. OCR in Chat goes back to reading words with PP-OCRv5, which keeps working as before.") },
+        confirmButton = { TextButton(onClick = { removing = false; kotlin.concurrent.thread(isDaemon = true) { tf.pick(tfc.OFF) } }, modifier = Modifier.testTag("tables_remove_confirm"),
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text("Remove") } },
+        dismissButton = { TextButton(onClick = { removing = false }, modifier = Modifier.testTag("tables_remove_cancel")) { Text("Keep") } },
+        modifier = Modifier.semantics { testTagsAsResourceId = true })
+}
+
+/** The panel shown when DT-OCR-1.0 is picked (drawing 4 of Jan 2). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TablesSheet(app: LsbApp, onDone: (Boolean) -> Unit) {
+    val tfc = io.github.jalam1001.lsb.inference.TablesFormulas
+    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val fit = PhoneAdvisor.fit(tfc.MEMORY_BYTES, app.llm.deviceRamBytes)
+    ModalBottomSheet(onDismissRequest = { onDone(false) }, sheetState = sheet, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp).testTag("tables_sheet")) {
+            Text("Read tables and formulas with ${tfc.NAME}?", style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(10.dp))
+            Text("When you tap OCR in Chat, you can pick it to read a table as a table and a formula as math. PP-OCRv5 stays for everything else.",
+                style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(12.dp))
+            @Composable fun kv(k: String, v: String, tag: String) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(Modifier.fillMaxWidth().padding(vertical = 12.dp).testTag(tag)) {
+                    Text(k, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.42f))
+                    Text(v, style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(0.58f))
+                }
+            }
+            kv("Download", "${gb(tfc.bytes)} (model ${mb(tfc.files[0].bytes)}, picture part ${mb(tfc.files[1].bytes)})", "tables_sheet_download")
+            kv("Memory it needs", "About ${gb(tfc.MEMORY_BYTES)} while reading · ${fitWord(fit)}", "tables_sheet_memory")
+            kv("Speed", "About 40 s a table, 10 s a formula, 3.5 min a full page (measured on the emulator)", "tables_sheet_speed")
+            kv("Languages", "English and Chinese", "tables_sheet_languages")
+            kv("Licence", "Apache 2.0 · inclusionAI (Ant Group)", "tables_sheet_licence")
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onDone(false) }, modifier = Modifier.testTag("tables_sheet_cancel")) { Text("Not now") }
+                Spacer(Modifier.width(12.dp))
+                Button(onClick = { onDone(true) }, modifier = Modifier.height(48.dp).testTag("tables_sheet_go")) { Text("Download") }
             }
         }
     }

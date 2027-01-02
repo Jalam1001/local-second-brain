@@ -50,7 +50,7 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
     private val docCache = HashMap<String, Chat.Document>()
 
     fun reset() { messages = emptyList(); translations = emptyMap(); synchronized(docCache) { docCache.clear() } }
-    fun stop() { stop = true }
+    fun stop() { stop = true; app.tables.stop() }
 
     fun attachment(file: File, name: String = file.name): Attachment {
         val c = Classifier.classify(name, runCatching { file.inputStream().use { it.readNBytes(64) } }.getOrNull())
@@ -92,6 +92,30 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         val r = readText(a)
         val m = Message("Read the text in ${a.name}", r.text.ifBlank { "" }, a.name, if (r.byOcr) "Text reader (PP-OCRv5)" else "Document text",
             0.0, r.millis, if (r.text.isBlank()) "No text was found in ${a.name}." else null, kind = "text", attachmentPath = a.file.absolutePath)
+        messages = messages + m
+        return m
+    }
+
+    /**
+     * Reads [a] with DT-OCR-1.0 into the chat (v0.5.1, "Tables and formulas" on the OCR button): a picture, or each page of
+     * a PDF in turn. The message holds DT-OCR's Markdown, tables and LaTeX formulas in it, so Copy gives Markdown and a
+     * question after it is about that text, as after Words. [onText] gets the text so far.
+     */
+    fun readTablesIntoChat(a: Attachment, onText: ((String) -> Unit)? = null): Message {
+        val t0 = System.currentTimeMillis()
+        val (text, stopped) = if (a.picture) {
+            val img = AndroidImagePlatform.decode(a.file.absolutePath, 1024) ?: throw IllegalArgumentException("${a.name} could not be opened as a picture")
+            app.tables.read(null, { i -> if (i == 0) img else null }, onText)
+        } else if (a.format == "pdf") {
+            val n = runCatching {
+                android.os.ParcelFileDescriptor.open(a.file, android.os.ParcelFileDescriptor.MODE_READ_ONLY).use { fd -> android.graphics.pdf.PdfRenderer(fd).use { it.pageCount } }
+            }.getOrNull() ?: throw IllegalArgumentException("${a.name} could not be opened as a PDF")
+            app.tables.read(n, { i -> AndroidPdfPageRenderer.render(a.file.absolutePath, i, io.github.jalam1001.lsb.inference.TablesFormulas.MAX_EDGE) }, onText)
+        } else throw IllegalArgumentException("${io.github.jalam1001.lsb.inference.TablesFormulas.NAME} reads pictures and PDFs; ${a.name} is neither")
+        val note = when { stopped && text.isBlank() -> "Stopped"; stopped -> null; text.isBlank() -> "No text was found in ${a.name}."; else -> null }
+        val m = Message("Read tables and formulas in ${a.name}", text, a.name, io.github.jalam1001.lsb.inference.TablesFormulas.NAME,
+            0.0, System.currentTimeMillis() - t0, note, kind = "text", attachmentPath = a.file.absolutePath,
+            fallbackNote = if (stopped && text.isNotBlank()) "Stopped before the end" else null)
         messages = messages + m
         return m
     }
@@ -166,7 +190,8 @@ class ChatEngine(private val app: LsbApp, private val extractors: () -> List<Ext
         translations = translations.filterKeys { it < messages.lastIndex }   // a new answer needs a new translation
         messages = messages.dropLast(1)
         return try {
-            if (last.kind == "text") readIntoChat(a!!) else send(last.user, a, maxTokens, onText)
+            if (last.kind == "text" && last.model == io.github.jalam1001.lsb.inference.TablesFormulas.NAME) readTablesIntoChat(a!!, onText)
+            else if (last.kind == "text") readIntoChat(a!!) else send(last.user, a, maxTokens, onText)
         } catch (e: Throwable) { messages = before; throw e }
     }
 

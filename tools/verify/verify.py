@@ -146,7 +146,7 @@ MODELS_AREAS = (("hf_", "hf"), ("tab_hf", "hf"), ("advice_", "add"), ("sug_", "a
                 ("menu_", "menu"), ("model_text", "search"), ("model_visual", "search"), ("model_ocr", "search"), ("llm_", "home"),
                 ("download_models", "home"), ("models_", "home"), ("search_", "home"), ("leftover_", "home"), ("add_model", "home"),
                 ("picture_", "home"), ("wemm_", "home"), ("storage_", "home"), ("context_", "home"), ("answer_length", "cloud"),
-                ("answer_item_", "cloud"), ("answer_own_", "cloud"), ("spoken_", "home"))
+                ("answer_item_", "cloud"), ("answer_own_", "cloud"), ("spoken_", "home"), ("tables_", "home"))
 
 
 def models_area(rid):
@@ -2825,6 +2825,139 @@ def main():
                f"plumber {out.get('plumber')}, library {out.get('library')}; player {out.get('player_times')}; waited {out.get('garden_wait_s')} s; error {out.get('error')}",
                all(out.get(k) for k in keys), ev)
     check("V66", "Spoken words in search", "works as drawn", v66)
+
+    # ---------------------------------------------------------------- V67 Tables and formulas (v0.5.1, the tester's drawings of Jan 2)
+    def v67():
+        """His words "Draw it", then "Build it": DT-OCR-1.0 as an extra reader for tables and formulas, beside PP-OCRv5.
+        Models gets a "Tables and formulas" drop-down (Off, or DT-OCR-1.0 after an ask-first sheet, downloaded with Stop);
+        then OCR in Chat asks which reader, and DT-OCR's text shows tables as tables and formulas as math. Off removes it."""
+        out, ev = {}, []
+        pages = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ocr-probe", "pages")
+        dev = "/storage/emulated/0/Download"
+        for n in ("tables_mixed.png", "tables_two_pages.pdf"): adb("push", os.path.join(pages, n), f"{dev}/{n}", check=False)
+        sh(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://{dev}/tables_mixed.png", check=False)
+        sh("cmd connectivity airplane-mode disable", check=False); sh("svc wifi enable", check=False); sh("svc data enable", check=False)
+        def text_of(xml, rid_):
+            m = re.search(r'text="([^"]*)"[^>]*resource-id="' + re.escape(rid_) + '"', xml)
+            return m.group(1) if m else None
+        def tap_text(xml, t):
+            m = re.search(r'text="' + re.escape(t) + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+            if not m: return False
+            x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); return True
+        _, t0s = api("GET", "/tables-formulas")
+        out["off_by_default"] = t0s.get("picked") == "off" and t0s.get("files_ready") is False and t0s.get("ready") is False
+        # PP-OCRv5 reads the same page, as before (the regression part of OCR in Chat, V48).
+        c, w = api("POST", "/chat/read", {"path": f"{dev}/tables_mixed.png", "new": True}, timeout=600)
+        out["words_before"] = c == 200 and w.get("reader") == "Text reader (PP-OCRv5)" and "Heater repair" in (w.get("text") or "")
+        c, nr = api("POST", "/chat/read", {"path": f"{dev}/tables_mixed.png", "new": True, "reader": "tables"}, timeout=60)
+        out["asks_for_the_download_first"] = c == 409
+        # Models: the drop-down under Spoken words (drawings 2 to 6).
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        xml = seek("tables_menu", 10); ev.append(shot("67_tables_off"))
+        xh = seek("tables_help", 4)
+        out["field_shown"] = "Tables and formulas" in (xml + xh) and "PP-OCRv5 reads the words, as today" in (xml + xh) \
+            and "when you tap OCR in Chat" in (text_of(xh, "tables_help") or "")
+        tap_id(seek("tables_menu", 4), "tables_menu"); time.sleep(1.2); xml = ui_dump(); ev.append(shot("67_tables_menu"))
+        out["menu_items"] = 'resource-id="tables_item_off"' in xml and 'resource-id="tables_item_dtocr"' in xml and "Tables as tables, formulas as math" in xml
+        tap_id(xml, "tables_item_dtocr"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("67_tables_sheet"))
+        out["sheet"] = 'resource-id="tables_sheet"' in xml and "Read tables and formulas with DT-OCR-1.0?" in xml and "English and Chinese" in xml \
+            and "measured on the emulator" in xml and "Apache 2.0" in xml
+        tap_id(xml, "tables_sheet_go"); time.sleep(4)
+        xml = seek("tables_dl_stop", 4); ev.append(shot("67_tables_downloading"))
+        out["download_shown"] = 'resource-id="tables_dl_stop"' in xml and 'resource-id="tables_dl_progress"' in xml and "Downloading" in xml
+        t_dl = time.time(); ts = {}
+        while time.time() - t_dl < 3600:
+            _, ts = api("GET", "/tables-formulas")
+            if ts.get("ready"): break
+            if not (ts.get("download") or {}).get("running") and (ts.get("download") or {}).get("error"): break
+            time.sleep(5)
+        out["downloaded"] = ts.get("ready") is True; out["download_s"] = round(time.time() - t_dl)
+        out["download_bytes"] = ts.get("on_phone_bytes")
+        wake(); xml = seek("tables_menu", 6); ev.append(shot("67_tables_ready"))
+        out["ready_shown"] = "Optional · on this phone" in xml
+        # Reading a picture with DT-OCR (the mixed page: heading, paragraph, table, formula, paragraph).
+        def pid():
+            return (sh(f"pidof {PKG}", check=False) or "").strip().split(" ")[0]
+        p = pid(); hwm0 = sh(f"grep VmHWM /proc/{p}/status", check=False)
+        c, r = api("POST", "/chat/read", {"path": f"{dev}/tables_mixed.png", "new": True, "reader": "tables"}, timeout=3600)
+        hwm1 = sh(f"grep VmHWM /proc/{p}/status", check=False)
+        txt = r.get("text") or ""
+        rows = [l for l in txt.splitlines() if l.strip().startswith("|")]
+        out["picture_read"] = c == 200 and r.get("reader") == "DT-OCR-1.0" and r.get("tables") == 1 and r.get("formulas") == 1
+        out["table_cells"] = any("Heater repair" in l and "245.80" in l and "Yes" in l for l in rows) and any("Seedlings" in l and "50.00" in l and "No" in l for l in rows)
+        out["formula_latex"] = "\\frac" in txt and "\\sum" in txt and "\\bar" in txt
+        out["text_kept"] = "Club report for March" in txt and "rain barrel" in txt
+        metrics["tables_picture"] = {"ms": r.get("ms"), "tables": r.get("tables"), "formulas": r.get("formulas"), "vm_hwm_before": hwm0.strip(), "vm_hwm_after": hwm1.strip(), "text": txt[:1500]}
+        # What Chat shows (drawing 9): the label with the counts, the table and the formula drawn.
+        wake(); sh(f"am start -W -n {PKG}/io.github.jalam1001.lsb.app.MainActivity", check=False); time.sleep(2)
+        tap_id(wait_ui("tab_ask", 30), "tab_ask"); time.sleep(1); tap_id(wait_ui("tab_chat", 20), "tab_chat"); time.sleep(3)
+        xml = ui_dump()
+        if 'resource-id="mode_chat"' in xml: tap_id(xml, "mode_chat"); time.sleep(2)
+        xml = seek("chat_text_label_0", 3); time.sleep(2); ev.append(shot("67_tables_result"))
+        out["result_label"] = text_of(xml, "chat_text_label_0") == "Read on this phone by DT-OCR-1.0 · 1 table, 1 formula"
+        out["result_view"] = 'resource-id="chat_reply_0"' in xml
+        # A PDF of two scanned pages: each page in turn, marked.
+        c, r2 = api("POST", "/chat/read", {"path": f"{dev}/tables_two_pages.pdf", "new": True, "reader": "tables"}, timeout=5400)
+        t2 = r2.get("text") or ""
+        out["pdf_read"] = c == 200 and "[Page 1]" in t2 and "[Page 2]" in t2 and (r2.get("tables") or 0) >= 2 and (r2.get("formulas") or 0) >= 5
+        out["pdf_cells"] = "486.59" in t2 and "Imran" in t2 and "\\sqrt" in t2 and "\\int" in t2
+        metrics["tables_pdf"] = {"ms": r2.get("ms"), "tables": r2.get("tables"), "formulas": r2.get("formulas"), "text": t2[:2500]}
+        # Words still reads with PP-OCRv5 once DT-OCR is there.
+        c, w2 = api("POST", "/chat/read", {"path": f"{dev}/tables_mixed.png", "new": True, "reader": "words"}, timeout=600)
+        out["words_after"] = c == 200 and w2.get("reader") == "Text reader (PP-OCRv5)" and "Heater repair" in (w2.get("text") or "")
+        # OCR in Chat asks which reader (drawing 7), and Stop in the reading bubble (drawing 8). The picture comes in through
+        # Android's file picker, as a person attaches it.
+        api("POST", "/chat/reset")
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        tap_id(wait_ui("tab_ask", 30), "tab_ask"); time.sleep(1); tap_id(wait_ui("tab_chat", 20), "tab_chat"); time.sleep(2)
+        xml = ui_dump()
+        if 'resource-id="mode_chat"' in xml: tap_id(xml, "mode_chat"); time.sleep(1.5); xml = ui_dump()
+        tap_id(xml, "attach"); time.sleep(3)
+        picked = False
+        for _ in range(10):
+            xml = ui_dump()
+            if 'resource-id="chat_read"' in xml: picked = True; break
+            if tap_text(xml, "tables_mixed.png"): time.sleep(3); continue
+            if tap_text(xml, "Download") or tap_text(xml, "Downloads"): time.sleep(2); continue
+            m = re.search(r'content-desc="Show roots"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', xml)
+            if m:
+                x1, y1, x2, y2 = map(int, m.groups()); sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}"); time.sleep(2); continue
+            time.sleep(2)
+        out["attached"] = picked
+        if picked:
+            tap_id(xml, "chat_read"); time.sleep(1.5); xml = ui_dump(); ev.append(shot("67_ocr_menu"))
+            out["ocr_menu"] = 'resource-id="chat_read_words"' in xml and 'resource-id="chat_read_tables"' in xml and "Read it with" in xml \
+                and "PP-OCRv5 · under a second · as today" in xml
+            tap_id(xml, "chat_read_tables"); time.sleep(8); xml = ui_dump(); ev.append(shot("67_reading"))
+            out["reading_bubble"] = 'resource-id="chat_tables_time"' in xml and 'resource-id="chat_tables_stop"' in xml and "so far" in (text_of(xml, "chat_tables_time") or "")
+            if 'resource-id="chat_tables_stop"' in xml: tap_id(xml, "chat_tables_stop")
+            stopped = False
+            for _ in range(60):
+                time.sleep(2); _, tsr = api("GET", "/tables-formulas")
+                if not tsr.get("reading"): stopped = True; break
+            out["stop_works"] = stopped
+            time.sleep(2); xml = ui_dump(); ev.append(shot("67_stopped"))
+        # Off asks, then removes it (drawing 10).
+        wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
+        xml = seek("tables_menu", 10); tap_id(xml, "tables_menu"); time.sleep(1.2); tap_id(ui_dump(), "tables_item_off"); time.sleep(1.5)
+        xml = ui_dump(); ev.append(shot("67_remove_dialog"))
+        out["remove_asks"] = "Remove DT-OCR-1.0?" in xml and "OCR in Chat goes back to reading words with PP-OCRv5" in xml and 'resource-id="tables_remove_confirm"' in xml
+        if 'resource-id="tables_remove_confirm"' in xml: tap_id(xml, "tables_remove_confirm")
+        tr = {}
+        for _ in range(30):
+            time.sleep(2); _, tr = api("GET", "/tables-formulas")
+            if tr.get("picked") == "off" and not tr.get("files_ready"): break
+        out["removed"] = tr.get("picked") == "off" and tr.get("files_ready") is False and tr.get("on_phone_bytes") == 0
+        keys = ["off_by_default", "words_before", "asks_for_the_download_first", "field_shown", "menu_items", "sheet", "download_shown", "downloaded", "ready_shown",
+                "picture_read", "table_cells", "formula_latex", "text_kept", "result_label", "result_view", "pdf_read", "pdf_cells", "words_after",
+                "attached", "ocr_menu", "reading_bubble", "stop_works", "remove_asks", "removed"]
+        record("V67", "Tables and formulas with DT-OCR-1.0 beside PP-OCRv5 (v0.5.1, the tester's drawings of Jan 2)",
+               "Off by default and PP-OCRv5 reads as before; the drop-down, ask-first sheet, download with Stop and ready state as drawn; a picture is read with its table "
+               "(cells in place) and formula (LaTeX), shown with the counts; a 2-page PDF is read page by page; Words still uses PP-OCRv5; OCR asks which reader; Stop works; Off asks, then removes it",
+               ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; download {out.get('download_s')} s, {out.get('download_bytes')} bytes; picture {metrics['tables_picture']['ms']} ms "
+               f"({metrics['tables_picture']['vm_hwm_after']}); PDF {metrics['tables_pdf']['ms']} ms",
+               all(out.get(k) for k in keys), ev)
+    check("V67", "Tables and formulas with DT-OCR-1.0", "works as drawn", v67)
 
     # ---------------------------------------------------------------- V35 model library and test bench (v0.1.1 phone test)
     def v35():

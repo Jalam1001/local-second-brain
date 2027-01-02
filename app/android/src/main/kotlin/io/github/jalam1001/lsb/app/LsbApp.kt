@@ -43,6 +43,8 @@ class LsbApp : Application() {
     lateinit var pictures: PictureSearchManager; private set
     /** Spoken words in search, written down with TinyASR English (v0.5.0). */
     lateinit var spoken: SpokenWordsManager; private set
+    /** Tables and formulas in Chat, read with DT-OCR-1.0 (v0.5.1). */
+    lateinit var tables: TablesFormulasManager; private set
     /** The test bench that compares answer models on this device. */
     val bench by lazy { BenchRunner(this) }
     /** Chat mode and the translator. */
@@ -78,6 +80,8 @@ class LsbApp : Application() {
                 (f.category == io.github.jalam1001.lsb.model.Category.IMAGE || f.format == "pdf") })
         pictures = PictureSearchManager(this, ModelCache(File(filesDir, "picture"), { sharedModels("picture") }, record), store) { brain.progress().running }
         spoken = SpokenWordsManager(this, store, voice, { models.textEncoder() }, { brain.progress().running })
+        // DT-OCR reads one page at a time in Chat; the answer model and WeMM give their memory back first.
+        tables = TablesFormulasManager(this, ModelCache(File(filesDir, "tables"), { sharedModels("tables") }, record)) { llm.unload(); pictures.unload() }
         val retriever = Retriever(store, { models.textEncoder() }, { models.visualEncoder() },
             pictureModel = { pictures.retrievalModel() }, vectorSearch = { pictures.vectorSearch() }, usable = { spoken.usable() })
         brain = SecondBrain(store, indexer, retriever, models, languageModel = { cloud.answerModel() ?: llm.model() })
