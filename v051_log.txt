@@ -1,0 +1,4 @@
+Performing Streamed Install
+Success
+
+[PASS] V67 Tables and formulas with DT-OCR-1.0 beside PP-OCRv5 (v0.5.1, the tester's drawings of Jan 2): off_by_default=True, words_before=True, asks_for_the_download_first=True, field_shown=True, menu_items=True, sheet=True, download_shown=True, downloaded=True, ready_shown=True, picture_read=True, table_cells=True, formula_latex=True, text_kept=True, result_label=True, result_view=True, pdf_read=True, pdf_cells=True, words_after=True, attached=True, ocr_menu=True, reading_bubble=True, stop_works=True, remove_asks=True, removed=True; download 55 s, 1016834080 bytes; picture 220439 ms (VmHWM:	 1730788 kB); PDF 412661 ms; Stop took 10 s

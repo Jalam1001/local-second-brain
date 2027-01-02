@@ -1,0 +1,41 @@
+{
+ "results": [
+  {
+   "id": "V67",
+   "objective": "Tables and formulas with DT-OCR-1.0 beside PP-OCRv5 (v0.5.1, the tester's drawings of Jan 2)",
+   "expected": "Off by default and PP-OCRv5 reads as before; the drop-down, ask-first sheet, download with Stop and ready state as drawn; a picture is read with its table (cells in place) and formula (LaTeX), shown with the counts; a 2-page PDF is read page by page; Words still uses PP-OCRv5; OCR asks which reader; Stop works; Off asks, then removes it",
+   "actual": "off_by_default=True, words_before=True, asks_for_the_download_first=True, field_shown=True, menu_items=True, sheet=True, download_shown=True, downloaded=True, ready_shown=True, picture_read=True, table_cells=True, formula_latex=True, text_kept=True, result_label=True, result_view=True, pdf_read=True, pdf_cells=True, words_after=True, attached=True, ocr_menu=True, reading_bubble=True, stop_works=True, remove_asks=True, removed=True; download 55 s, 1016834080 bytes; picture 220439 ms (VmHWM:\t 1730788 kB); PDF 412661 ms; Stop took 10 s",
+   "status": "PASS",
+   "evidence": [
+    "screenshots/67_tables_off.png",
+    "screenshots/67_tables_menu.png",
+    "screenshots/67_tables_sheet.png",
+    "screenshots/67_tables_downloading.png",
+    "screenshots/67_tables_ready.png",
+    "screenshots/67_tables_result.png",
+    "screenshots/67_tables_result_table.png",
+    "screenshots/67_ocr_menu.png",
+    "screenshots/67_reading.png",
+    "screenshots/67_stopped.png",
+    "screenshots/67_remove_dialog.png"
+   ]
+  }
+ ],
+ "metrics": {
+  "tables_picture": {
+   "ms": 220439,
+   "tables": 1,
+   "formulas": 1,
+   "vm_hwm_before": "VmHWM:\t  193900 kB",
+   "vm_hwm_after": "VmHWM:\t 1730788 kB",
+   "text": "Club report for March\n\nIn March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat with a digital one that sends a warning when the air drops below 8 degrees Celsius. The new unit was fitted on 15 March and has worked without trouble since then.\n\n| Cost                  | Amount | Paid |\n|-----------------------|--------|------|\n| Heater repair       | 245.80 | Yes  |\n| Thermostat           | 89.99  | Yes  |\n| Seedlings            | 50.00  | No   |\n\n\\[ \\bar{t} = \\frac{1}{n} \\sum_{i=1}^{n} t_i \\]\n\nNext year the club plans to add a rain barrel, a second bench for seedlings and a shade cloth for July. Anyone who wants to help can sign the sheet at the front desk or write to the garden committee."
+  },
+  "tables_pdf": {
+   "ms": 412661,
+   "tables": 2,
+   "formulas": 5,
+   "text": "[Page 1]\n\nInvoice 2024-117\n\nItem | Qty | Unit price | Total\n---|---|---|---\nHeater repair | 1 | 245.80 | 245.80\nDigital thermostat | 1 | 89.99 | 89.99\nTomato seedlings | 40 | 1.25 | 50.00\nShade cloth, 3 m | 2 | 18.40 | 36.80\nRain barrel | 1 | 64.00 | 64.00\nTotal due | | | 486.59\n\nWatering schedule\n\nDay | Time | Volunteer\n---|---|---\nMonday | 7:00 | Rosa\nWednesday | 7:30 | Imran\nFriday | 7:00 | Dana\nSunday | 9:15 | Lee\n\n[Page 2]\n\nFive formulas\n\n\\[ x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\]\n\n\\[ \\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi} \\]\n\n\\[ \\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6} \\]\n\n\\[ P(A \\mid B) = \\frac{P(B \\mid A) P(A)}{P(B)} \\]\n\n\\[ f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h} \\]"
+  },
+  "tables_stop_s": 10
+ }
+}
