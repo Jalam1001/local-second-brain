@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=block" rel="stylesheet">
+<style>
+:root{--p:#4F46E5;--pc:#E0E7FF;--onpc:#1E1B4B;--bg:#F6F7FB;--on:#161827;--var:#4A4E66;--muted:#6B7088;--line:#DCDFEA;--card:#FFFFFF;--sc:#EEF0F7;--sch:#E8EAF3;--err:#B3261E;--ter:#0D9488;--terc:#CCFBF1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:Roboto,sans-serif;color:var(--on);-webkit-font-smoothing:antialiased;width:412px}
+.screen{width:412px;height:892px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:500;color:var(--on)}
+.navbar{position:absolute;bottom:0;left:0;right:0;height:24px;display:flex;justify-content:center;align-items:center;background:var(--bg)}
+.navbar i{width:108px;height:4px;border-radius:2px;background:#1b1b1f;opacity:.85}
+.appbar{height:64px;display:flex;align-items:center;padding:0 4px 0 4px;gap:4px}
+.icbtn{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px}
+.appbar h1{font-size:22px;font-weight:400;flex:1;letter-spacing:0}
+.content{flex:1;overflow:hidden;padding:0 16px 40px}
+.phone{font-size:12px;color:var(--muted);letter-spacing:.2px;margin:0 4px 14px}
+.sec{font-size:14px;font-weight:500;color:var(--p);margin:18px 4px 8px;letter-spacing:.1px;display:flex;justify-content:space-between;align-items:baseline}
+.sec small{font-size:12px;font-weight:400;color:var(--muted)}
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:12px 8px 12px 14px;min-height:64px;position:relative}
+.row+.row{border-top:1px solid var(--line)}
+.tile{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.t1{background:var(--pc)} .t2{background:var(--terc)} .t3{background:#FDE9D7} .t4{background:#F1E4FF} .t5{background:var(--sch)}
+.txt{flex:1;min-width:0}
+.name{font-size:16px;font-weight:400;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:14px;color:var(--var);line-height:20px}
+.sub2{font-size:12px;color:var(--muted);line-height:16px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--ter);text-transform:uppercase;margin-bottom:1px}
+.btn{height:36px;padding:0 16px;border-radius:18px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;flex:none;letter-spacing:.1px}
+.filled{background:var(--p);color:#fff}
+.tonal{background:var(--pc);color:var(--onpc)}
+.outl{border:1px solid #7A7F96;color:var(--p)}
+.text{color:var(--p);padding:0 10px}
+.dis{border:1px solid #DCDFEA;color:#A9ADC0}
+.inuse{background:var(--terc);color:#053B36;height:32px;border-radius:8px;padding:0 12px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;flex:none}
+.more{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:20px}
+.bar{height:4px;border-radius:2px;background:var(--sch);margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--p);border-radius:2px}
+.stop{color:var(--err);font-size:14px;font-weight:500;padding:0 8px;flex:none}
+.empty{padding:18px 16px;font-size:14px;color:var(--var);line-height:20px}
+.empty b{display:block;font-weight:500;font-size:16px;color:var(--on);margin-bottom:2px}
+.showmore{display:flex;justify-content:center;padding:10px;font-size:14px;font-weight:500;color:var(--p);border-top:1px solid var(--line)}
+.chev{flex:none;margin-right:8px}
+.menu{position:absolute;right:20px;top:46px;background:#fff;border-radius:8px;box-shadow:0 4px 14px rgba(20,20,50,.22),0 1px 3px rgba(20,20,50,.15);width:196px;padding:8px 0;z-index:5}
+.menu div{height:48px;display:flex;align-items:center;padding:0 16px;font-size:14px;gap:12px}
+.label{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:0}
+.setcard{background:var(--card);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.tabs{position:absolute;bottom:24px;left:0;right:0;height:80px;background:var(--sc);display:flex;justify-content:space-around;align-items:center;font-size:12px;font-weight:500;color:var(--var)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs .on span{background:var(--pc);border-radius:16px;width:64px;height:32px;display:flex;align-items:center;justify-content:center}
+.hero{background:var(--pc);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px}
+.hero .tile{background:#fff}
+.hero .name{font-size:18px;font-weight:500;color:var(--onpc)}
+.hero .sub{color:#3B3F6B}
+.muted{padding:14px 16px;font-size:14px;color:var(--muted)}
+.sec{margin-top:16px}
+.field{position:relative;border:1px solid #7A7F96;border-radius:8px;height:60px;display:flex;align-items:center;padding:0 12px 0 16px;background:var(--card);margin-top:6px}
+.field.focus{border:2px solid var(--p)}
+.field label{position:absolute;top:-9px;left:12px;background:var(--bg);padding:0 4px;font-size:12px;color:var(--var)}
+.field.focus label{color:var(--p)}
+.field .v{flex:1;font-size:16px}
+.help{font-size:12px;color:var(--muted);margin:4px 16px 0}
+.dd{position:absolute;left:16px;right:16px;background:#fff;border-radius:4px;box-shadow:0 4px 14px rgba(20,20,50,.22),0 1px 3px rgba(20,20,50,.15);padding:8px 0;z-index:6}
+.dd .it{height:56px;display:flex;align-items:center;padding:0 16px;gap:14px}
+.dd .it.sel{background:#EEF0FF}
+.dd .it .n{font-size:16px}.dd .it .d{font-size:12px;color:var(--muted)}
+.fab{position:absolute;right:16px;bottom:44px;height:56px;border-radius:16px;background:var(--pc);color:var(--onpc);display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;font-size:15px;font-weight:500;box-shadow:0 3px 8px rgba(20,20,50,.22)}
+.seg{display:flex;border:1px solid #7A7F96;border-radius:20px;height:40px;overflow:hidden;margin:4px 0 6px}
+.seg div{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;gap:6px}
+.seg div+div{border-left:1px solid #7A7F96}
+.seg .on{background:var(--sch);color:var(--onpc)}
+.ibtn{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.scrim{position:absolute;inset:0;background:rgba(10,10,30,.32);z-index:7}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;z-index:8;padding:10px 24px 48px}
+.handle{width:32px;height:4px;border-radius:2px;background:#7A7F96;margin:6px auto 18px;opacity:.6}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.kv span:first-child{color:var(--var)}
+.selrow{background:#F3F4FF}
+.rowtag{font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--ter);text-transform:uppercase}
+.why{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{height:32px;border:1px solid #7A7F96;border-radius:8px;padding:0 12px;display:flex;align-items:center;font-size:14px;color:var(--var)}
+.dialog{position:absolute;left:40px;right:40px;top:300px;background:#fff;border-radius:28px;padding:24px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dialog h2{font-size:24px;font-weight:400;margin-bottom:16px}
+.dialog p{font-size:14px;color:var(--var);line-height:20px}
+.dlgb{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.bottombar{position:absolute;left:0;right:0;bottom:24px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.bigbtn{height:48px;border-radius:24px;background:var(--p);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+</style>
+
+<!-- SVG icons -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-4.86 8.86-3 3.87L9 13.14 6 17h12l-3.86-5.14z"/></symbol>
+<symbol id="txt" viewBox="0 0 24 24"><path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm14-11h-4V3H9v6H5l7 7 7-7z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></symbol>
+<symbol id="del" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></symbol>
+<symbol id="ask" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></symbol>
+<symbol id="cmp" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></symbol>
+<symbol id="ask" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 14H5.17L4 17.17V4h16v12z"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 12H4V8h16v10z"/></symbol>
+<symbol id="cmp" viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></symbol>
+<symbol id="dropup" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></symbol>
+<symbol id="stopi" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7.03 7.03 0 0 0-1.62-.94L14.88 3.6h-3.84l-.36 2.58c-.58.24-1.12.56-1.62.94l-2.39-.96-1.92 3.32 2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.38 1.04.7 1.62.94l.36 2.58h3.84l.36-2.58c.58-.24 1.12-.56 1.62-.94l2.39.96 1.92-3.32-2.03-1.58zM12.96 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></symbol>
+</defs></svg>
+<style>
+.sub{color:#3F4360}.help{font-size:13px;color:#3F4360;margin:6px 16px 0;line-height:18px}
+.ddv{font-size:16px}.ddv small{display:block;font-size:12px;color:#3F4360}
+.field{height:64px}
+.opt{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.3px;color:#3730A3;background:#E0E7FF;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.dd .it{height:auto;min-height:64px;padding:10px 16px;align-items:flex-start}.dd .it .d{color:#3F4360;line-height:16px;margin-top:2px}
+.kv span:last-child{text-align:right;max-width:58%;color:#161827}
+.sheet h2{font-size:22px;font-weight:400;margin-bottom:8px}.sheet p{font-size:14px;color:#3F4360;line-height:20px;margin-bottom:12px}
+.sbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.fade{opacity:.55}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+<symbol id="vid" viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+<symbol id="voice" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12z"/></symbol>
+</defs></svg>
+<style>
+.new{background:#FEF3C7;border-radius:4px;padding:0 2px}
+.newbox{outline:3px solid #F59E0B;outline-offset:2px}
+.map{padding:8px 18px 40px;font-size:14px;line-height:20px}
+.map h2{font-size:20px;font-weight:500;margin:6px 0 4px}
+.map .lead{color:#3F4360;margin-bottom:14px}
+.map .node{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid #DCDFEA}
+.map .path{font-size:12px;font-weight:500;color:#4F46E5;letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px}
+.map ul{margin:4px 0 0 18px}.map li{margin:2px 0}
+.map .key{font-size:12px;color:#3F4360;margin-top:6px}
+.fold{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.fold .h{display:flex;justify-content:space-between;align-items:center}
+.fold .t{font-size:16px;font-weight:500}.fold .s{font-size:13px;color:#3F4360;margin-top:2px}
+.vlist{background:var(--sch);border-radius:12px;padding:6px 0;margin-top:8px}
+.vlist .g{font-size:13px;font-weight:500;color:var(--p);padding:8px 16px 2px}
+.vlist .i{padding:7px 16px}.vlist .i .n{font-size:16px}.vlist .i .d{font-size:12px;color:#3F4360}.vlist .i .d.on{color:var(--p)}
+.vmenu{border:1px solid #7A7F96;border-radius:12px;padding:10px 16px;display:flex;align-items:center;margin-top:10px;background:#fff}
+.vmenu .l{font-size:12px;font-weight:500;color:var(--p)}.vmenu .v{font-size:16px}
+.pill{display:inline-block;font-size:13px;font-weight:500;border-radius:8px;padding:4px 10px;margin:8px 0}
+.pill.ok{background:var(--terc);color:#053B36}.pill.dl{background:var(--pc);color:var(--onpc)}
+.small{font-size:13px;color:#3F4360;line-height:18px;margin-top:8px}
+.brow{display:flex;gap:8px;align-items:center;margin-top:4px}
+.res{background:#FBFBFE;border:1px solid #DCDFEA;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.res .top{display:flex;align-items:center;gap:12px}
+.num{width:30px;height:30px;border-radius:15px;background:var(--pc);color:var(--onpc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.res .fn{font-size:15px;font-weight:500}
+.rpill{display:inline-block;background:var(--sch);color:var(--onpc);font-size:12px;font-weight:500;border-radius:8px;padding:3px 8px;margin:8px 0 4px}
+.res .loc{font-size:12px;color:var(--p)}
+.res .ev{font-size:14px;line-height:20px;margin-top:6px}
+.res .acts{display:flex;align-items:center;margin-top:8px;gap:6px}
+.ans{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.ans .k{font-size:12px;font-weight:600;color:var(--p);letter-spacing:.5px}
+.ans .a{font-size:16px;line-height:24px;margin-top:6px}
+.q{border:2px solid var(--p);border-radius:12px;height:56px;display:flex;align-items:center;padding:0 12px 0 16px;background:#fff;font-size:16px;margin-top:4px}
+.q .v{flex:1}
+.microw{display:flex;align-items:center;gap:10px;background:var(--sch);border-radius:14px;padding:8px 10px 8px 14px;margin-top:8px}
+.lvl{display:flex;gap:2px;align-items:center;height:20px}.lvl i{width:3px;background:var(--p);border-radius:2px}
+.scrub{height:4px;background:var(--sch);border-radius:2px;margin:14px 0 6px;position:relative}.scrub i{position:absolute;left:0;top:0;bottom:0;background:var(--p);border-radius:2px}
+.scrub b{position:absolute;top:-6px;width:16px;height:16px;border-radius:8px;background:var(--p)}
+.times{display:flex;justify-content:space-between;font-size:12px;color:#3F4360}
+.line{background:#EEF0FF;border-radius:10px;padding:10px 12px;font-size:15px;line-height:22px;margin-top:12px}
+.line s{text-decoration:none;color:#3F4360}
+.caption{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:11px;color:#6B7088;z-index:20}
+</style>
+<style>
+.cap2{position:absolute;left:0;right:0;bottom:0;height:34px;background:#1E1B4B;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;letter-spacing:.2px;z-index:30;padding:0 10px;text-align:center}
+.top2{display:flex;align-items:center;gap:12px;padding:10px 16px}
+.brand{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6D28D9,#4F46E5)}
+.top2 h1{font-size:22px;font-weight:500;flex:1}
+.pill2{font-size:13px;color:#065F46;background:#D1FAE5;border-radius:16px;padding:6px 12px}
+.seg2{margin:6px 16px 10px;display:flex;border:1px solid #79747E;border-radius:22px;overflow:hidden;height:40px}
+.seg2 div{flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.seg2 .on{background:var(--pc)}
+.cchat{flex:1;overflow:hidden;padding:4px 16px}
+.cq{margin-left:auto;max-width:80%;background:var(--p);color:#fff;border-radius:20px 20px 6px 20px;padding:12px 16px;font-size:15px;line-height:21px;margin-bottom:14px;width:fit-content}
+.ca{display:flex;gap:10px;align-items:flex-start}
+.cav{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6D28D9,#4F46E5);flex:none}
+.cbub{background:var(--card);border:1px solid var(--line);border-radius:6px 20px 20px 20px;padding:12px 14px;font-size:15px;line-height:22px;flex:1;min-width:0}
+.clab{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:#3F4360;background:var(--sc);border-radius:12px;padding:3px 10px;margin-bottom:8px}
+.attrow{display:flex;gap:8px;align-items:center;margin:0 12px 8px}
+.attchip{flex:1;min-width:0;height:40px;border:1px solid #7A7F96;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:14px;background:#fff}
+.ocrbtn{height:40px;border-radius:20px;background:var(--pc);color:var(--onpc);font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;padding:0 16px;flex:none}
+.bar2{margin:0 12px 6px;background:var(--card);border:1px solid var(--line);border-radius:26px;height:56px;display:flex;align-items:center;padding:0 16px;color:var(--muted);font-size:15px;gap:10px}
+.bar2 .sp{flex:1}
+.send{width:40px;height:40px;border-radius:20px;background:var(--sc)}
+.tabs2{height:64px;background:#EEF0F7;display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--var);margin-bottom:34px}
+.tabs2 .on{color:var(--on);font-weight:500}
+.omenu{position:absolute;right:12px;bottom:228px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,20,50,.25),0 1px 3px rgba(20,20,50,.15);width:300px;padding:8px 0;z-index:6}
+.omenu .h{font-size:12px;color:#3F4360;padding:6px 16px 4px}
+.omenu .it{padding:10px 16px;display:flex;gap:12px;align-items:flex-start}
+.omenu .it .n{font-size:16px}.omenu .it .d{font-size:12px;color:#3F4360;line-height:16px;margin-top:2px}
+.omenu .sep{border-top:1px solid var(--line);margin:4px 0}
+table.t{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+table.t td,table.t th{border:1px solid #C9CCDA;padding:4px 6px;text-align:left}
+table.t th{background:#EEF0F7;font-weight:500}
+table.t td.n{text-align:right}
+.math{font-family:"Times New Roman",serif;font-size:20px;text-align:center;margin:10px 0 6px;font-style:italic}
+.math .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:16px;margin:0 2px}
+.math .fr span:first-child{border-bottom:1px solid #161827;padding:0 3px}
+.mdnote{font-size:12px;color:#3F4360;margin-top:6px}
+.kvs{margin-top:4px}
+</style></head><body><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="map"><h2>Where DT-OCR goes</h2>
+<div class="lead">One optional download, DT-OCR-1.0 (1.0 GB), for tables and formulas. PP-OCRv5 stays the reader for everything else. New parts are <span class="new">marked</span>.</div>
+<div class="node"><div class="path">Setup › Models › Search models</div>
+<ul><li>Picture search, Spoken words, Search storage: as today</li><li><span class="new">Tables and formulas</span>: Off (today) or DT-OCR-1.0</li></ul>
+<div class="key">Picking DT-OCR-1.0 asks first, with its size, memory and speed, then downloads it.</div></div>
+<div class="node"><div class="path">Chat › attach a picture or PDF › OCR</div>
+<ul><li>With DT-OCR on the phone, OCR asks <span class="new">which reader</span>: Words (PP-OCRv5, under a second) or Tables and formulas (DT-OCR, about a minute a table)</li><li>The answer shows <span class="new">tables as tables and formulas as math</span>; questions after it are about that text, as today</li></ul></div>
+<div class="node"><div class="path">Remove</div><ul><li>Picking Off asks, then deletes the 1.0 GB; OCR goes back to PP-OCRv5 only</li></ul></div>
+<div class="node"><div class="path">Not in this drawing</div><ul><li>Reading your whole library with DT-OCR when indexing. At about 3.5 minutes a page on the emulator, 500 pages would take more than a day, so search keeps PP-OCRv5.</li><li>Translate keeps PP-OCRv5.</li></ul></div>
+</div><div class="cap2">1 · Menu map: one new drop-down and one new choice in Chat</div><div class="navbar"><i></i></div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div><div class="content"><div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+<div class="group fade"><div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div></div>
+<div class="sec">Search models</div>
+<div class="group"><div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field fade" style="margin-top:20px"><label>Spoken words</label><div class="v ddv">TinyASR English<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field newbox" style="margin-top:22px"><label>Tables and formulas</label><div class="v ddv">Off<small>PP-OCRv5 reads the words, as today</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div><div class="help">Reads tables as tables and formulas as math when you tap OCR in Chat. PP-OCRv5 still reads the words everywhere else.</div>
+<div class="field fade" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+</div><div class="bottombar"><div class="bigbtn"><svg width="22" height="22" fill="#fff"><use href="#add"/></svg>Add a model</div></div><div class="cap2">2 · Setup › Models: a new drop-down under Spoken words, Off as today</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div><div class="content"><div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+<div class="group fade"><div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div></div>
+<div class="sec">Search models</div>
+<div class="group"><div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field fade" style="margin-top:20px"><label>Spoken words</label><div class="v ddv">TinyASR English<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field focus newbox" style="margin-top:22px"><label>Tables and formulas</label><div class="v ddv">Off<small>PP-OCRv5 reads the words, as today</small></div><svg width="24" height="24" fill="#4F46E5"><use href="#dropup"/></svg></div>
+<div class="dd" style="top:560px"><div class="it sel"><div><div class="n">Off</div><div class="d">PP-OCRv5 reads the words, as today</div></div></div>
+<div class="it"><div><div class="n">DT-OCR-1.0 <span class="opt">Optional</span></div><div class="d">Tables as tables, formulas as math · 1.0 GB · Fits this phone</div></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+</div><div class="cap2">3 · The drop-down: Off, or DT-OCR-1.0 with its size and fit</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div><div class="content"><div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+<div class="group fade"><div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div></div>
+<div class="sec">Search models</div>
+<div class="group"><div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field fade" style="margin-top:20px"><label>Spoken words</label><div class="v ddv">TinyASR English<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field newbox" style="margin-top:22px"><label>Tables and formulas</label><div class="v ddv">Off<small>PP-OCRv5 reads the words, as today</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div><div class="help">Reads tables as tables and formulas as math when you tap OCR in Chat. PP-OCRv5 still reads the words everywhere else.</div>
+<div class="field fade" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+</div><div class="scrim"></div><div class="sheet"><div class="handle"></div><h2>Read tables and formulas with DT-OCR-1.0?</h2>
+<p>When you tap OCR in Chat, you can pick it to read a table as a table and a formula as math. PP-OCRv5 stays for everything else.</p>
+<div class="kvs"><div class="kv"><span>Download</span><span>1.0 GB (model 812 MB, picture part 205 MB)</span></div>
+<div class="kv"><span>Memory it needs</span><span>About 1.3 GB while reading · Fits this phone</span></div>
+<div class="kv"><span>Speed</span><span>About 40 s a table, 10 s a formula, 3.5 min a full page (measured on the emulator)</span></div>
+<div class="kv"><span>Languages</span><span>English and Chinese</span></div>
+<div class="kv"><span>Licence</span><span>Apache 2.0 · inclusionAI (Ant Group)</span></div></div>
+<div class="sbtns"><div class="btn text">Not now</div><div class="btn filled">Download</div></div></div><div class="cap2">4 · Picking it asks first: size, memory, speed and languages</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div><div class="content"><div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+<div class="group fade"><div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div></div>
+<div class="sec">Search models</div>
+<div class="group"><div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field fade" style="margin-top:20px"><label>Spoken words</label><div class="v ddv">TinyASR English<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field newbox" style="margin-top:22px"><label>Tables and formulas</label><div class="v ddv">DT-OCR-1.0<small>Downloading · 430 MB of 1.0 GB</small></div><div class="stop">Stop</div></div>
+<div class="bar" style="margin:8px 16px 0"><i style="width:42%"></i></div>
+<div class="help">It is checked against its pinned SHA-256 when it finishes. You can leave this page.</div>
+<div class="field fade" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+</div><div class="cap2">5 · Downloading, with Stop; checked when done</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div><div class="content"><div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+<div class="group fade"><div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div></div>
+<div class="sec">Search models</div>
+<div class="group"><div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field fade" style="margin-top:20px"><label>Spoken words</label><div class="v ddv">TinyASR English<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field newbox" style="margin-top:22px"><label>Tables and formulas</label><div class="v ddv">DT-OCR-1.0<small>Optional · on this phone · 1.0 GB</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div><div class="help">Reads tables as tables and formulas as math when you tap OCR in Chat. PP-OCRv5 still reads the words everywhere else.</div>
+<div class="field fade" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+</div><div class="cap2">6 · Ready: the drop-down names it; pick Off to remove it</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="top2"><div class="brand"></div><h1>Second Brain</h1><span class="pill2">On this phone</span></div>
+<div class="seg2"><div class="on">Chat</div><div>Translate</div></div>
+<div class="cchat"><div style="padding:30px 20px;text-align:center;color:#3F4360;font-size:14px;line-height:20px">Attach a picture or a PDF to ask about it, or tap OCR to see the words in it.</div></div><div class="attrow"><div class="attchip">🖼 <span style="flex:1">club_report_march.jpg</span>✕</div><div class="ocrbtn newbox">▤ OCR ▾</div></div>
+<div class="bar2">📎<span class="sp">Message</span>🎤<span class="send"></span></div>
+<div class="tabs2"><span>Ask</span><span class="on">Chat</span><span>Folders</span><span>Compare</span><span>Setup</span></div><div class="omenu newbox"><div class="h">Read it with</div>
+<div class="it"><svg width="22" height="22" fill="#4A4E66"><use href="#txt"/></svg><div><div class="n">Words</div><div class="d">PP-OCRv5 · under a second · as today</div></div></div>
+<div class="sep"></div>
+<div class="it"><svg width="22" height="22" fill="#4F46E5"><use href="#cmp"/></svg><div><div class="n">Tables and formulas</div><div class="d">DT-OCR-1.0 · about a minute a table, longer for a full page</div></div></div></div><div class="cap2">7 · Chat: with DT-OCR on the phone, OCR asks which reader</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="top2"><div class="brand"></div><h1>Second Brain</h1><span class="pill2">On this phone</span></div>
+<div class="seg2"><div class="on">Chat</div><div>Translate</div></div>
+<div class="cchat"><div class="cq">🖼 club_report_march.jpg · Tables and formulas</div>
+<div class="ca"><div class="cav"></div><div class="cbub"><div class="clab">Reading with DT-OCR-1.0 on this phone</div>
+<div style="font-size:14px;color:#3F4360">Reading the page · 1:12 so far</div><div class="bar"><i style="width:35%"></i></div>
+<div style="display:flex;justify-content:flex-end"><span class="stop">Stop</span></div></div></div></div>
+<div class="bar2">📎<span class="sp">Message</span>🎤<span class="send"></span></div>
+<div class="tabs2"><span>Ask</span><span class="on">Chat</span><span>Folders</span><span>Compare</span><span>Setup</span></div><div class="cap2">8 · Reading: time so far and Stop, as other long steps</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="top2"><div class="brand"></div><h1>Second Brain</h1><span class="pill2">On this phone</span></div>
+<div class="seg2"><div class="on">Chat</div><div>Translate</div></div>
+<div class="cchat"><div class="cq">🖼 club_report_march.jpg · Tables and formulas</div>
+<div class="ca"><div class="cav"></div><div class="cbub"><div class="clab">Read on this phone by DT-OCR-1.0 · 1 table, 1 formula</div>
+<div style="font-weight:500">Club report for March</div>
+<div style="font-size:14px;line-height:20px;margin-top:4px">In March the heater failed twice. The repair cost 245.80 dollars, and the club agreed to replace the old thermostat…</div>
+<table class="t"><tr><th>Cost</th><th>Amount</th><th>Paid</th></tr><tr><td>Heater repair</td><td class="n">245.80</td><td>Yes</td></tr><tr><td>Thermostat</td><td class="n">89.99</td><td>Yes</td></tr><tr><td>Seedlings</td><td class="n">50.00</td><td>No</td></tr></table>
+<div class="math">t̄ = <span class="fr"><span>1</span><span>n</span></span> Σ<sub>i=1</sub><sup>n</sup> t<sub>i</sub></div>
+<div style="font-size:14px;line-height:20px">Next year the club plans to add a rain barrel…</div>
+<div class="mdnote">Copy gives the text with the table and formula in Markdown.</div></div></div></div><div style="display:flex;gap:8px;padding:0 12px 8px;overflow:hidden;white-space:nowrap"><span class="chip">Summarise this text</span><span class="chip">List the key points</span></div>
+<div class="bar2">📎<span class="sp">Message</span>🎤<span class="send"></span></div>
+<div class="tabs2"><span>Ask</span><span class="on">Chat</span><span>Folders</span><span>Compare</span><span>Setup</span></div><div class="cap2">9 · The result: a real table and the formula as math; ask about it as today</div></div><div class="screen"><div class="status"><span>9:42</span><span>5G ▮▮▮ 82%</span></div><div class="appbar"><div class="icbtn"><svg width="24" height="24" fill="#161827"><use href="#back"/></svg></div><h1>Models</h1><div class="icbtn"><svg width="24" height="24" fill="#4A4E66"><use href="#dots"/></svg></div></div><div class="content"><div class="sec fade" style="margin-top:4px">On this phone <small>5 models · 6.8 GB</small></div>
+<div class="group fade"><div class="row"><div class="tile t1"><svg width="22" height="22" fill="#4338CA"><use href="#txt"/></svg></div><div class="txt"><div class="name">Hy-MT2 1.8B Q4_K_M</div><div class="sub">1.1 GB · Translator, used in Translate</div></div><div class="more"><svg width="22" height="22" fill="#4A4E66"><use href="#dots"/></svg></div></div></div>
+<div class="sec">Search models</div>
+<div class="group"><div class="row"><div class="tile t5"><svg width="22" height="22" fill="#4A4E66"><use href="#search"/></svg></div><div class="txt"><div class="name">Text, picture and OCR search</div><div class="sub">199 MB · 3 of 3 on this phone</div></div><div class="ibtn"><svg width="24" height="24" fill="#0D9488"><use href="#check"/></svg></div></div></div>
+<div class="field fade" style="margin-top:20px"><label>Picture search</label><div class="v ddv">CLIP ViT-B/32<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field fade" style="margin-top:20px"><label>Spoken words</label><div class="v ddv">TinyASR English<small>Optional · on this phone</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+<div class="field newbox" style="margin-top:22px"><label>Tables and formulas</label><div class="v ddv">DT-OCR-1.0<small>Optional · on this phone · 1.0 GB</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div><div class="help">Reads tables as tables and formulas as math when you tap OCR in Chat. PP-OCRv5 still reads the words everywhere else.</div>
+<div class="field fade" style="margin-top:20px"><label>Search storage</label><div class="v ddv">Standard<small>Built in</small></div><svg width="24" height="24" fill="#4A4E66"><use href="#drop"/></svg></div>
+</div><div class="scrim"></div><div class="dialog" style="top:280px"><h2>Remove DT-OCR-1.0?</h2><p>Its 1.0 GB is deleted from this phone. OCR in Chat goes back to reading words with PP-OCRv5, which keeps working as before.</p>
+<div class="dlgb"><div class="btn text">Keep</div><div class="btn text" style="color:#B3261E">Remove</div></div></div><div class="cap2">10 · Picking Off asks before it deletes anything</div></div></body></html>
