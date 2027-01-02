@@ -25,6 +25,8 @@ v0.4.1, released Dec 28 (agreed by the tester on Dec 27: "build both"): a Contex
 
 v0.5.0, released Jan 1, 2027 (the tester, Dec 30: "Can we try this as an additional option", then "Both uses"): TinyASR English, Telegram's speech-to-text, beside Whisper small, at the mic and for Spoken words in search, with Play from the minute and a language check that leaves out recordings in other languages.
 
+v0.5.1, Jan 2027 (the tester, Dec 30: "Check it after v0.5.0"; Jan 1: "Yes"; Jan 2: "Draw it", then "Build it"): DT-OCR-1.0 as a second reader for tables and formulas in Chat, beside PP-OCRv5, as an optional 1.0 GB download.
+
 v0.6.0: network storage (SMB and other shares), moved from v0.5.0. An agent mode was considered on Dec 23 and dropped for now.
 
 v0.1.1 brought forward two v0.3 items after the first phone test: on-device OCR for screenshots, photos of text and scanned PDFs, and a larger answer model (Qwen3.5 4B) that also describes pictures.

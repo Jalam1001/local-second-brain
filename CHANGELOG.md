@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.1 (2027-01-02)
+
+Tables and formulas with DT-OCR-1.0, a second reader beside PP-OCRv5 (the tester, Jan 1: "Yes" to checking it; his OK on the drawings, Jan 2: "Build it"). DT-OCR-1.0 is inclusionAI's (Ant Group) page reader, 0.85 billion parameters, Apache 2.0, English and Chinese. It runs on the phone in the app's own llama.cpp, from pinned files (bartowski's Q8_0 model, 812 MB, and its picture part, 205 MB, each checked against its SHA-256). PP-OCRv5 stays as it was, and search indexing and Translate keep using it.
+
+In Models. A new Tables and formulas drop-down under Spoken words, Off by default. Pick DT-OCR-1.0 and the app first says what it downloads (1.0 GB), the memory it takes while reading (about 1.6 GB), how fast it is and its languages, and asks; the download shows its progress with Stop. Picking Off asks, then deletes it.
+
+In Chat. With DT-OCR on the phone, OCR on an attached picture or PDF asks which reader: Words (PP-OCRv5, under a second, as before) or Tables and formulas (DT-OCR-1.0). DT-OCR shows a table as a table, number columns aligned, and a formula as math (KaTeX 0.19.8, MIT, inside the app; nothing is loaded from the network), with the text around them; the label says how many tables and formulas it found. Copy gives the text with tables and formulas in Markdown, and a question after it is about that text. A PDF is read page by page, each page marked. It is slow: on the emulator a full page took 4 to 6 minutes, a table alone about 40 s and a formula about 10 s, so the reading bubble shows the time so far and Stop, which ends the reading within seconds and keeps what was read. On the test pages, DT-OCR kept every table's rows, columns and cells, and wrote each formula as LaTeX; PP-OCRv5 reads the same cells as lines of words and cannot write formulas (tools/ocr-probe/results/DTOCR.md).
+
+REST API: POST /chat/read takes "reader": "tables" and gives tables, formulas and stopped_before_end; GET /tables-formulas; POST /tables-formulas/pick {"choice": "dtocr"} or {"choice": "off"}, /cancel and /stop (docs/api.md). New unit tests (TablesFormulasTest) and emulator check V67.
+
+Tested: 120 unit tests and all 67 emulator checks passed (V67 is new), and so did the update check from v0.5.0 (5 of 5). On the emulator, a full page with a table and a formula took 3.3 to 5.9 minutes, the two-page PDF 6.3 to 10.9 minutes, and Stop ended a reading in 8 to 10 seconds; the app used 1.73 GB of memory at its peak while reading. Not yet tested on a phone.
+
 ## 0.5.0 (2027-01-01)
 
 TinyASR English, a second speech-to-text model (the tester, Dec 30: "Can we try this as an additional option"; his choice "Both uses"; his OK on the drawings: "Good go ahead finish it"). TinyASR is Telegram's speech-to-text (github.com/dkaraush/tinyasr, Apache 2.0, the Dec 29 version). Whisper small stays as it was. TinyASR is downloaded (39 MB: the English model, 33 MB, the Silero voice detector and a 4 MB language check) only when you pick it. On the emulator's 80 LibriSpeech recordings, TinyASR got 5 words in 100 wrong against Whisper small's 3, and took 2.4 s for each minute of speech against 25.7 s; it used about 130 MB of memory against Whisper's 1.2 GB.
