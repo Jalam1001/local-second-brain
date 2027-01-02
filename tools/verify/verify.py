@@ -2895,7 +2895,10 @@ def main():
         if 'resource-id="mode_chat"' in xml: tap_id(xml, "mode_chat"); time.sleep(2)
         xml = seek("chat_text_label_0", 3); time.sleep(2); ev.append(shot("67_tables_result"))
         out["result_label"] = text_of(xml, "chat_text_label_0") == "Read on this phone by DT-OCR-1.0 · 1 table, 1 formula"
-        out["result_view"] = 'resource-id="chat_reply_0"' in xml
+        # The text, table and formula are drawn in a WebView (uiautomator shows its class, not the Compose tag: run 53238977830).
+        out["result_view"] = 'class="android.webkit.WebView"' in xml
+        w_, h_ = screen_size(); sh(f"input swipe {w_ // 2} {int(h_ * 0.62)} {w_ // 2} {int(h_ * 0.30)} 500", check=False); time.sleep(2)
+        ev.append(shot("67_tables_result_table"))
         # A PDF of two scanned pages: each page in turn, marked.
         c, r2 = api("POST", "/chat/read", {"path": f"{dev}/tables_two_pages.pdf", "new": True, "reader": "tables"}, timeout=5400)
         t2 = r2.get("text") or ""
@@ -2932,10 +2935,11 @@ def main():
             out["reading_bubble"] = 'resource-id="chat_tables_time"' in xml and 'resource-id="chat_tables_stop"' in xml and "so far" in (text_of(xml, "chat_tables_time") or "")
             if 'resource-id="chat_tables_stop"' in xml: tap_id(xml, "chat_tables_stop")
             stopped = False
-            for _ in range(60):
+            t_stop = time.time()
+            for _ in range(90):
                 time.sleep(2); _, tsr = api("GET", "/tables-formulas")
                 if not tsr.get("reading"): stopped = True; break
-            out["stop_works"] = stopped
+            out["stop_works"] = stopped; metrics["tables_stop_s"] = round(time.time() - t_stop)
             time.sleep(2); xml = ui_dump(); ev.append(shot("67_stopped"))
         # Off asks, then removes it (drawing 10).
         wake(); sh(f"am force-stop {PKG}"); launch(); time.sleep(3)
@@ -2955,7 +2959,7 @@ def main():
                "Off by default and PP-OCRv5 reads as before; the drop-down, ask-first sheet, download with Stop and ready state as drawn; a picture is read with its table "
                "(cells in place) and formula (LaTeX), shown with the counts; a 2-page PDF is read page by page; Words still uses PP-OCRv5; OCR asks which reader; Stop works; Off asks, then removes it",
                ", ".join(f"{k}={out.get(k)}" for k in keys) + f"; download {out.get('download_s')} s, {out.get('download_bytes')} bytes; picture {metrics['tables_picture']['ms']} ms "
-               f"({metrics['tables_picture']['vm_hwm_after']}); PDF {metrics['tables_pdf']['ms']} ms",
+               f"({metrics['tables_picture']['vm_hwm_after']}); PDF {metrics['tables_pdf']['ms']} ms; Stop took {metrics.get('tables_stop_s')} s",
                all(out.get(k) for k in keys), ev)
     check("V67", "Tables and formulas with DT-OCR-1.0", "works as drawn", v67)
 

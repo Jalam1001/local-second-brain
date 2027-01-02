@@ -96,11 +96,12 @@ object OcrMarkdown {
                     out += Block.Heading(level, l.drop(level).trim())
                     i++
                 }
-                l.startsWith("|") && i + 1 < lines.size && sepRow.matches(lines[i + 1].trim()) -> {
+                // A pipe table, with or without the outer pipes (DT-OCR wrote both on the emulator, Jan 2).
+                l.contains("|") && i + 1 < lines.size && sepRow.matches(lines[i + 1].trim()) -> {
                     flush()
                     val header = cells(l); i += 2
                     val rows = ArrayList<List<String>>()
-                    while (i < lines.size && lines[i].trim().startsWith("|")) { rows += cells(lines[i].trim()); i++ }
+                    while (i < lines.size && lines[i].trim().let { it.isNotEmpty() && it.contains("|") }) { rows += cells(lines[i].trim()); i++ }
                     out += Block.Table(header, rows)
                 }
                 else -> { para.append(l).append(' '); i++ }

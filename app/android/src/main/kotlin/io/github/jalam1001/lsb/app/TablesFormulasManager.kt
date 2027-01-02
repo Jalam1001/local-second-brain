@@ -26,6 +26,7 @@ class TablesFormulasManager(context: Context, private val cache: ModelCache, pri
     @Volatile private var stopRead = false
     @Volatile var reading = false; private set
     @Volatile var lastError: String? = null; private set
+    @Volatile private var current: LlamaModel? = null
 
     /** "off" or "dtocr": what the drop-down shows. DT-OCR is offered in Chat once its files are on the phone. */
     var picked: String
@@ -129,7 +130,8 @@ class TablesFormulasManager(context: Context, private val cache: ModelCache, pri
         return removed
     }
 
-    fun stop() { stopRead = true }
+    /** Stop: ends the page being read at once, also while DT-OCR still reads the picture, and keeps what was written. */
+    fun stop() { stopRead = true; current?.abort() }
 
     /**
      * Reads [pages] (one picture, or the pages of a PDF, made when asked for) with DT-OCR and gives back its text:
@@ -144,6 +146,7 @@ class TablesFormulasManager(context: Context, private val cache: ModelCache, pri
             try {
                 freeMemory()
                 val lm = LlamaModel.load(fileOf(TablesFormulas.files[0])!!, TablesFormulas.NAME, TablesFormulas.CONTEXT_TOKENS, noThink = true)
+                current = lm
                 try {
                     if (!lm.loadVision(fileOf(TablesFormulas.files[1])!!, 0)) throw IllegalStateException("${TablesFormulas.NAME}'s picture part did not load")
                     val out = StringBuilder()
@@ -154,8 +157,10 @@ class TablesFormulasManager(context: Context, private val cache: ModelCache, pri
                         val fit = fit(img)
                         val label = if (pageCount != null && pageCount > 1) "[Page ${i + 1}]\n\n" else ""
                         val before = out.toString() + label
-                        val text = lm.readPage(fit, TablesFormulas.PROMPT, TablesFormulas.CONTEXT_TOKENS) { so -> onText?.invoke(before + so); !stopRead }
-                            ?: throw IllegalStateException("${TablesFormulas.NAME} could not read page ${i + 1}")
+                        var so = ""
+                        val text = lm.readPage(fit, TablesFormulas.PROMPT, TablesFormulas.CONTEXT_TOKENS) { t -> so = t; onText?.invoke(before + t); !stopRead }
+                            ?: if (stopRead) so else throw IllegalStateException("${TablesFormulas.NAME} could not read page ${i + 1}")
+                        if (stopRead && text.isBlank()) break
                         if (out.isNotEmpty()) out.append("\n\n")
                         out.append(label).append(text.trim())
                         i++
@@ -163,7 +168,7 @@ class TablesFormulasManager(context: Context, private val cache: ModelCache, pri
                     }
                     lastError = null
                     return out.toString().trim() to stopRead
-                } finally { lm.close() }
+                } finally { current = null; lm.close() }
             } catch (e: Throwable) { lastError = e.message ?: e.toString(); throw e }
             finally { reading = false }
         }

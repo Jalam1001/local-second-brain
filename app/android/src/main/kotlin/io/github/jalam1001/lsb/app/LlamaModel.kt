@@ -71,6 +71,9 @@ class LlamaModel private constructor(
         String(bytes, Charsets.UTF_8)
     }
 
+    /** Stops the generation under way, also while it reads its prompt or picture (not synchronized: it is called while one runs). */
+    fun abort() { val h = handle; if (h != 0L) nativeAbort(h) }
+
     /** Stats of the last call: prompt tokens, output tokens, prefill us, generation us, stopped by limit, image tokens, image us. */
     fun lastStats(): LongArray = synchronized(this) { nativeLastStats(handle) }
 
@@ -117,6 +120,7 @@ class LlamaModel private constructor(
         @JvmStatic private external fun nativeLoadVision(handle: Long, mmproj: String, maxImageTokens: Int): Boolean
         @JvmStatic private external fun nativeGenerate(handle: Long, system: ByteArray, user: ByteArray, rgb: ByteArray?, width: Int, height: Int,
                                                        noThink: Boolean, maxTokens: Int, sink: ByteSink?): ByteArray?
+        @JvmStatic private external fun nativeAbort(handle: Long)
         @JvmStatic private external fun nativeReadPage(handle: Long, user: ByteArray, rgb: ByteArray, width: Int, height: Int, maxTokens: Int, sink: ByteSink?): ByteArray?
     }
 }

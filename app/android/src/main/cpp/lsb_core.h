@@ -2,6 +2,7 @@
 // models, its image part), build the prompt and generate greedily. Used by the
 // Android JNI wrapper (lsb_llm.cpp) and by the host probe (tools/vlm-probe).
 #pragma once
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <mutex>
@@ -23,6 +24,8 @@ struct Session {
     const llama_vocab *vocab = nullptr;
     mtmd_context *vision = nullptr;
     int threads = 4;
+    /** Set from another thread to stop the reading of a long prompt or picture (v0.5.1, Stop while DT-OCR reads a page). */
+    std::atomic<bool> abort{false};
     std::mutex lock;
     Stats stats;
 };

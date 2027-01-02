@@ -90,6 +90,7 @@ Session *load(const std::string &path, int n_ctx, int n_threads) {
     if (!ctx) { llama_model_free(model); return nullptr; }
     auto *s = new Session();
     s->model = model; s->ctx = ctx; s->vocab = llama_model_get_vocab(model); s->threads = n_threads;
+    llama_set_abort_callback(ctx, [](void *d) { return static_cast<Session *>(d)->abort.load(); }, s);
     return s;
 }
 
@@ -120,6 +121,7 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
 bool generate(Session *s, const std::string &system, const std::string &user, const Rgb *image, bool no_think,
               int max_tokens, const Sink &sink, std::string &out, const GenOptions &opt) {
     std::lock_guard<std::mutex> g(s->lock);
+    s->abort = false;
     s->stats = Stats{};
     out.clear();
     const int n_ctx = static_cast<int>(llama_n_ctx(s->ctx));

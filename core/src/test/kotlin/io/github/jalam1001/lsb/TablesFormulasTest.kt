@@ -46,6 +46,16 @@ class TablesFormulasTest {
         assertEquals(1 to 1, TablesFormulas.counts(md))
     }
 
+    @Test fun `a pipe table without its outer pipes is a table too`() {
+        // What DT-OCR wrote for the invoice page of the test PDF on the emulator (run 53238977830, Jan 2).
+        val md = "Invoice 2024-117\n\nItem | Qty | Unit price | Total\n---|---|---|---\nHeater repair | 1 | 245.80 | 245.80\nTotal due | | | 486.59\n\nWatering schedule"
+        val b = OcrMarkdown.blocks(md)
+        assertEquals(listOf("Para", "Table", "Para"), b.map { it::class.simpleName })
+        val t = b[1] as OcrMarkdown.Block.Table
+        assertEquals(listOf("Item", "Qty", "Unit price", "Total"), t.header)
+        assertEquals(listOf(listOf("Heater repair", "1", "245.80", "245.80"), listOf("Total due", "", "", "486.59")), t.rows)
+    }
+
     @Test fun `headings and plain lines stay text, and no text gives no blocks`() {
         val b = OcrMarkdown.blocks("# Invoice 2024-117\nLine one\nline two\n\n| not a table")
         assertEquals(OcrMarkdown.Block.Heading(1, "Invoice 2024-117"), b[0])

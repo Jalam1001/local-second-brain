@@ -126,6 +126,12 @@ Java_io_github_jalam1001_lsb_app_LlamaModel_nativeReadPage(JNIEnv *env, jclass, 
     return jbytes(env, out);
 }
 
+// Stops a generation that is reading its prompt or picture (the next computation step ends it); generate() returns false.
+JNIEXPORT void JNICALL
+Java_io_github_jalam1001_lsb_app_LlamaModel_nativeAbort(JNIEnv *, jclass, jlong h) {
+    if (h) reinterpret_cast<lsb::Session *>(h)->abort = true;
+}
+
 // ---- Embeddings (v0.4.0, WeMM picture search) ----
 
 JNIEXPORT jlong JNICALL
