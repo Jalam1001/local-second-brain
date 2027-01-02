@@ -919,8 +919,8 @@ private fun TablesView(md: String, modifier: Modifier = Modifier) {
     val body = remember(md) { io.github.jalam1001.lsb.inference.OcrMarkdown.toHtml(md) }
     val page = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
         "<link rel=\"stylesheet\" href=\"katex.min.css\"><script src=\"katex.min.js\"></script><script src=\"contrib/auto-render.min.js\"></script>" +
-        "<style>body{margin:0;font:16px/1.45 sans-serif;color:${hex(cs.onSurface)};background:transparent}p{margin:0 0 8px}p.h{font-weight:600}" +
-        "table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}td,th{border:1px solid ${hex(cs.outline)};padding:5px 7px;text-align:left}" +
+        "<style>body{margin:0;padding:0 2px;font:16px/1.45 sans-serif;color:${hex(cs.onSurface)};background:transparent}p{margin:0 0 8px}p.h{font-weight:600}" +
+        "table{border-collapse:collapse;width:100%;box-sizing:border-box;font-size:14px;margin:6px 0 10px}td,th{border:1px solid ${hex(cs.outline)};padding:5px 7px;text-align:left}" +
         "th{background:${hex(cs.surfaceContainerHighest)};font-weight:600}td.n{text-align:right}.f{overflow-x:auto;margin:6px 0 10px}</style></head><body>" +
         body + "<script>try{renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true}],throwOnError:false,trust:false})}catch(e){}" +
         "setTimeout(function(){Lsb.height(document.body.scrollHeight)},50)</script></body></html>"
