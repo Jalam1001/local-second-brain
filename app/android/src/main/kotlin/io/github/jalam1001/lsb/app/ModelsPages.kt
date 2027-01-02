@@ -1372,7 +1372,7 @@ private fun TablesSheet(app: LsbApp, onDone: (Boolean) -> Unit) {
             }
             kv("Download", "${gb(tfc.bytes)} (model ${mb(tfc.files[0].bytes)}, picture part ${mb(tfc.files[1].bytes)})", "tables_sheet_download")
             kv("Memory it needs", "About ${gb(tfc.MEMORY_BYTES)} while reading · ${fitWord(fit)}", "tables_sheet_memory")
-            kv("Speed", "About 40 s a table, 10 s a formula, 3.5 min a full page (measured on the emulator)", "tables_sheet_speed")
+            kv("Speed", "About 40 s a table, 10 s a formula, 4 to 6 min a full page (measured on the emulator)", "tables_sheet_speed")
             kv("Languages", "English and Chinese", "tables_sheet_languages")
             kv("Licence", "Apache 2.0 · inclusionAI (Ant Group)", "tables_sheet_licence")
             Spacer(Modifier.height(16.dp))
