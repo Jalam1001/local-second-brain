@@ -114,6 +114,11 @@ int count_tokens(Session *s, const std::string &text) { return static_cast<int>(
 
 bool generate(Session *s, const std::string &system, const std::string &user, const Rgb *image, bool no_think,
               int max_tokens, const Sink &sink, std::string &out) {
+    return generate(s, system, user, image, no_think, max_tokens, sink, out, GenOptions{});
+}
+
+bool generate(Session *s, const std::string &system, const std::string &user, const Rgb *image, bool no_think,
+              int max_tokens, const Sink &sink, std::string &out, const GenOptions &opt) {
     std::lock_guard<std::mutex> g(s->lock);
     s->stats = Stats{};
     out.clear();
@@ -126,7 +131,7 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
 
     if (image) {
         if (!s->vision) { llama_batch_ext_free(batch); return false; }
-        std::string u = std::string(mtmd_default_marker()) + "\n" + user;
+        std::string u = opt.text_first ? user + mtmd_default_marker() : std::string(mtmd_default_marker()) + "\n" + user;
         std::string prompt = apply_template(s->model, system, u, no_think);
         mtmd_bitmap *bmp = mtmd_bitmap_init(image->width, image->height, image->data.data());
         mtmd_input_chunks *chunks = mtmd_input_chunks_init();
@@ -169,7 +174,8 @@ bool generate(Session *s, const std::string &system, const std::string &user, co
     if (image) s->stats.image_us = t1 - t0;
 
     llama_sampler *smpl = llama_sampler_chain_init(llama_sampler_chain_default_params());
-    llama_sampler_chain_add(smpl, llama_sampler_init_penalties(llama_vocab_n_tokens(s->vocab), 64, 1.1f, 0.0f, 0.0f));
+    if (opt.repeat_penalty != 1.0f)
+        llama_sampler_chain_add(smpl, llama_sampler_init_penalties(llama_vocab_n_tokens(s->vocab), 64, opt.repeat_penalty, 0.0f, 0.0f));
     llama_sampler_chain_add(smpl, llama_sampler_init_greedy());
     int produced = 0;
     bool limit = false;

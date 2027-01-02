@@ -25,6 +25,11 @@ DT_SHA = "07f2197df55cb0bea549953ce59ea688d00a9973"  # read on Jan 1, 2027
 LAYOUT_TAR = "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-DocLayoutV4_infer.tar"
 WEIGHTS = ["chat_template.jinja", "config.json", "generation_config.json", "model.safetensors", "processor_config.json", "tokenizer.json", "tokenizer_config.json"]
 LLAMA = "/tmp/llama.cpp"
+# DTOCR_SOURCE=bartowski (tools/verify/dtocr_pin.py, v0.5.1): skip the conversion and check the ready-made GGUF files the
+# app downloads, pinned to one commit with their SHA-256, instead of our own conversion.
+SOURCE = os.environ.get("DTOCR_SOURCE", "")
+PIN_REPO = "bartowski/DT-OCR-1.0-GGUF"
+PIN_FILES = {"dtocr-q8_0.gguf": "DT-OCR-1.0-Q8_0.gguf", "mmproj-f16.gguf": "mmproj-DT-OCR-1.0-f16.gguf"}
 res = {"hf_repo": HF_REPO, "dtocr_source_commit": DT_SHA, "errors": [], "notes": []}
 log = []
 
@@ -80,13 +85,17 @@ def lines_json(text):
 def prepare():
     py = f"{W}/conv/bin/python"
     run(sys.executable, "-m", "venv", f"{W}/conv")
-    run(py, "-m", "pip", "install", "-q", "--index-url", "https://download.pytorch.org/whl/cpu", "torch==2.10.0")
-    run(py, "-m", "pip", "install", "-q", "transformers==5.2.0", "safetensors", "sentencepiece", "numpy", "pillow", "matplotlib", "huggingface_hub", "protobuf")
+    if SOURCE != "bartowski":
+        run(py, "-m", "pip", "install", "-q", "--index-url", "https://download.pytorch.org/whl/cpu", "torch==2.10.0")
+        run(py, "-m", "pip", "install", "-q", "transformers==5.2.0", "safetensors", "sentencepiece", "numpy", "pillow", "matplotlib", "huggingface_hub", "protobuf")
+    else:
+        run(py, "-m", "pip", "install", "-q", "numpy", "pillow", "matplotlib")
     # DT-OCR's source at a fixed commit: prompts, OTSL table converter, licence files
     src = f"{W}/dtocr-src"
     run("git", "init", "-q", src); run("git", "-C", src, "fetch", "-q", "--depth", "1", DT_SRC, DT_SHA); run("git", "-C", src, "checkout", "-q", "FETCH_HEAD")
     res["dtocr_prompts"] = open(f"{src}/src/dtocr/recognition/prompts.py").read()
     res["dtocr_license_first_line"] = open(f"{src}/LICENSE").read().strip().splitlines()[0]
+    if SOURCE == "bartowski": return prepare_pinned(py)
     # The weights at the commit Hugging Face serves today, recorded
     info = getjson(f"https://huggingface.co/api/models/{HF_REPO}?blobs=true")
     sha = info.get("sha"); res["hf_sha"] = sha
@@ -107,6 +116,38 @@ def prepare():
     res["processor_config"] = json.load(open(f"{wd}/processor_config.json"))
     res["safetensors_bytes"] = os.path.getsize(f"{wd}/model.safetensors")
     save()
+    llama_checkout()
+    convert_and_quantize(py, wd)
+    build_and_pages(py)
+
+
+def prepare_pinned(py):
+    """The files the app will download: the repository's current commit, each file's size and SHA-256 (from Hugging
+    Face's own LFS record), downloaded and checked."""
+    info = getjson(f"https://huggingface.co/api/models/{PIN_REPO}?blobs=true")
+    sha = info["sha"]
+    sib = {x["rfilename"]: x for x in info.get("siblings", [])}
+    res["pin"] = {"repo": PIN_REPO, "commit": sha, "license": (info.get("cardData") or {}).get("license"),
+                  "base_model": (info.get("cardData") or {}).get("base_model"), "files": {}}
+    g = f"{W}/gguf"; os.makedirs(g, exist_ok=True)
+    import hashlib
+    for local, name in PIN_FILES.items():
+        x = sib[name]; size = (x.get("lfs") or {}).get("size") or x.get("size"); want = (x.get("lfs") or {}).get("sha256")
+        url = f"https://huggingface.co/{PIN_REPO}/resolve/{sha}/{name}"
+        run("curl", "-sSfL", "--retry", "3", "-o", f"{g}/{local}", url)
+        h = hashlib.sha256()
+        with open(f"{g}/{local}", "rb") as f:
+            for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+        got = h.hexdigest(); n = os.path.getsize(f"{g}/{local}")
+        res["pin"]["files"][name] = {"url": url, "bytes": n, "sha256": got, "hf_sha256": want, "hf_bytes": size, "match": got == want and n == size}
+        if got != want or n != size: raise RuntimeError(f"{name}: size or SHA-256 differs from Hugging Face's record")
+    res["gguf_bytes"] = {os.path.basename(f): os.path.getsize(f) for f in glob.glob(f"{g}/*.gguf")}
+    save()
+    llama_checkout()
+    build_and_pages(py)
+
+
+def llama_checkout():
     # llama.cpp at the app's pinned commit
     cm = open(f"{REPO}/app/android/src/main/cpp/CMakeLists.txt").read()
     tag = re.search(r'set\(LLAMA_CPP_TAG "(.*)"\)', cm).group(1); commit = re.search(r'set\(LLAMA_CPP_COMMIT "(.*)"\)', cm).group(1)
@@ -114,6 +155,9 @@ def prepare():
     head = run("git", "-C", LLAMA, "rev-parse", "HEAD").strip()
     if head != commit: raise RuntimeError(f"llama.cpp {head} is not the app's {commit}")
     res["llama_cpp"] = {"tag": tag, "commit": commit}
+
+
+def convert_and_quantize(py, wd):
     run(py, "-m", "pip", "install", "-q", f"{LLAMA}/gguf-py")
     g = f"{W}/gguf"; os.makedirs(g, exist_ok=True)
     conv = {}
@@ -134,6 +178,9 @@ def prepare():
     for q in ("Q8_0", "Q4_K_M"):
         run(qbin, f"{g}/dtocr-f16.gguf", f"{g}/dtocr-{q.lower()}.gguf", q)
     res["gguf_bytes"] = {os.path.basename(f): os.path.getsize(f) for f in glob.glob(f"{g}/*.gguf")}
+
+
+def build_and_pages(py):
     # the test program, for this machine and for the emulator
     run("cmake", "-S", f"{REPO}/tools/vlm-probe", "-B", f"{W}/hb", f"-DLLAMA_SRC={LLAMA}", "-DCMAKE_BUILD_TYPE=Release", "-DGGML_NATIVE=ON")
     run("cmake", "--build", f"{W}/hb", "-j4", "--target", "ocr-probe")
@@ -174,7 +221,7 @@ def host_runs():
     g = f"{W}/gguf"; b = f"{W}/hb/ocr-probe"
     items = [(r["task"], f"{W}/pages/crops/{r['id']}.ppm") for r in t["regions"]]
     host = {}
-    for q in ("q8_0", "q4_k_m", "f16"):
+    for q in (("q8_0",) if SOURCE == "bartowski" else ("q8_0", "q4_k_m", "f16")):
         t0 = time.time()
         host[q] = probe(b, f"{g}/dtocr-{q}.gguf", f"{g}/mmproj-f16.gguf", items)
         say("host", q, round(time.time() - t0), "s,", sum(1 for x in host[q] if x.get("ok")), "ok")
@@ -278,7 +325,8 @@ def dtocr_on_emulator():
     sh(f"rm -rf {dd}; mkdir -p {dd}/crops")
     adb("push", f"{W}/ab-x86_64/ocr-probe", f"{dd}/"); sh(f"chmod 755 {dd}/ocr-probe")
     g = f"{W}/gguf"
-    for f in ("dtocr-q8_0.gguf", "dtocr-q4_k_m.gguf", "mmproj-f16.gguf"): adb("push", f"{g}/{f}", f"{dd}/")
+    for f in ("dtocr-q8_0.gguf", "dtocr-q4_k_m.gguf", "mmproj-f16.gguf"):
+        if os.path.exists(f"{g}/{f}"): adb("push", f"{g}/{f}", f"{dd}/")
     t = json.load(open(f"{W}/pages/truth.json"))
     for r in t["regions"]: adb("push", f"{W}/pages/crops/{r['id']}.ppm", f"{dd}/crops/")
     adb("push", f"{W}/pages/page_mixed.ppm", f"{dd}/")
@@ -286,7 +334,7 @@ def dtocr_on_emulator():
                        "cpu": sh("grep -m1 'model name' /proc/cpuinfo").strip(), "ram": sh("grep MemTotal /proc/meminfo").strip()}
     items = [(r["task"], f"crops/{r['id']}.ppm") for r in t["regions"]]
     emu = {}
-    for q in ("q8_0", "q4_k_m"):
+    for q in (("q8_0",) if SOURCE == "bartowski" else ("q8_0", "q4_k_m")):
         t0 = time.time()
         emu[q] = probe(None, f"dtocr-{q}.gguf", "mmproj-f16.gguf", items, prefix=dd)
         say("emulator", q, round(time.time() - t0), "s,", sum(1 for x in emu[q] if x.get("ok")), "ok")
@@ -473,7 +521,7 @@ def report():
         pl[n] = {"parts": rows_, "ms_all": sum(v.get("ms") or 0 for v in pj.values() if v["page"] == n), "boxes_read": sum(1 for v in pj.values() if v["page"] == n)}
     sc["pipeline_host"] = pl
     res["score"] = sc; save()
-    L = ["# DT-OCR-1.0 check against PP-OCRv5 (Jan 1, 2027)", "", f"Emulator: {res.get('emulator')}", f"This machine: {res.get('host_cpu')}",
+    L = ["# DT-OCR-1.0 check against PP-OCRv5 (Jan 1, 2027)", "", f"Files: {json.dumps(res.get('pin')) if res.get('pin') else 'our own conversion'}", f"Emulator: {res.get('emulator')}", f"This machine: {res.get('host_cpu')}",
          f"Weights: {HF_REPO} at {res.get('hf_sha')}, {res.get('safetensors_bytes')} bytes; card licence {(res.get('hf_card') or {}).get('license')}; code licence: {res.get('dtocr_license_first_line')}",
          f"Config: {json.dumps(res.get('config'))}", f"llama.cpp: {res.get('llama_cpp')}", f"Conversion: {json.dumps({k: v['code'] for k, v in (res.get('convert') or {}).items()})}",
          f"GGUF files: {json.dumps(res.get('gguf_bytes'))}", f"Test program: {json.dumps(res.get('android_program_bytes'))}",
@@ -493,6 +541,7 @@ def report():
 
 
 steps = [("prepare", prepare), ("host", host_runs), ("layout", layout), ("pipeline", pipeline_on_host), ("ppocr", ppocr_on_emulator), ("dtocr_emulator", dtocr_on_emulator)]
+if SOURCE == "bartowski": steps = [x for x in steps if x[0] not in ("layout", "pipeline")]
 try:
     for name, f in steps:
         t0 = time.time()

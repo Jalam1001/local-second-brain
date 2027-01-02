@@ -41,7 +41,7 @@ jobs:
           ffmpeg -y -loglevel error -i /tmp/media/video_redball.mp4 -c copy /tmp/media/video_redball.mkv
           ffmpeg -y -loglevel error -i /tmp/media/video_birthday.mp4 -c:v libvpx-vp9 -b:v 500k -c:a libopus /tmp/media/video_birthday.webm
       - name: Room and tools for the DT-OCR check (dtocr_probe.py)
-        if: inputs.script == 'dtocr_probe.py'
+        if: inputs.script == 'dtocr_probe.py' || inputs.script == 'dtocr_pin.py'
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
           sudo apt-get update -qq; sudo apt-get install -y -qq python3-venv fonts-dejavu-core > /dev/null

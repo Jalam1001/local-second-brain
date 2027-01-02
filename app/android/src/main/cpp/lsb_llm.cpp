@@ -100,6 +100,32 @@ Java_io_github_jalam1001_lsb_app_LlamaModel_nativeGenerate(JNIEnv *env, jclass, 
     return jbytes(env, out);
 }
 
+// Reads a page with DT-OCR-1.0 (v0.5.1): its prompt before the picture, no system turn, thinking off, greedy with no
+// repetition penalty, as DT-OCR's own pipeline asks for it. callback as for nativeGenerate.
+JNIEXPORT jbyteArray JNICALL
+Java_io_github_jalam1001_lsb_app_LlamaModel_nativeReadPage(JNIEnv *env, jclass, jlong h, jbyteArray juser,
+                                                          jbyteArray jrgb, jint width, jint height, jint max_tokens, jobject callback) {
+    auto *s = reinterpret_cast<lsb::Session *>(h);
+    jmethodID on_bytes = callback ? env->GetMethodID(env->GetObjectClass(callback), "onBytes", "([B)Z") : nullptr;
+    lsb::Rgb img;
+    img.width = static_cast<uint32_t>(width); img.height = static_cast<uint32_t>(height);
+    img.data.resize(static_cast<size_t>(env->GetArrayLength(jrgb)));
+    env->GetByteArrayRegion(jrgb, 0, static_cast<jsize>(img.data.size()), reinterpret_cast<jbyte *>(img.data.data()));
+    lsb::Sink sink = [&](const std::string &so_far) {
+        if (!on_bytes) return true;
+        jbyteArray b = jbytes(env, so_far);
+        jboolean go_on = env->CallBooleanMethod(callback, on_bytes, b);
+        env->DeleteLocalRef(b);
+        if (env->ExceptionCheck()) { env->ExceptionClear(); return false; }
+        return go_on == JNI_TRUE;
+    };
+    std::string out;
+    lsb::GenOptions opt; opt.text_first = true; opt.repeat_penalty = 1.0f;
+    bool ok = lsb::generate(s, "", jstr(env, juser), &img, true, max_tokens, sink, out, opt);
+    if (!ok) { LOGE("page reading failed"); return nullptr; }
+    return jbytes(env, out);
+}
+
 // ---- Embeddings (v0.4.0, WeMM picture search) ----
 
 JNIEXPORT jlong JNICALL

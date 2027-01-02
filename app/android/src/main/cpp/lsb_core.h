@@ -54,6 +54,18 @@ std::string render_prompt(Session *s, const std::string &system, const std::stri
 bool generate(Session *s, const std::string &system, const std::string &user, const Rgb *image, bool no_think,
               int max_tokens, const Sink &sink, std::string &out);
 
+/**
+ * How a reply is written, where a model needs it otherwise (v0.5.1, DT-OCR-1.0): text_first puts the user's text
+ * before the picture, as DT-OCR's own pipeline sends it; repeat_penalty 1.0 leaves out the repetition penalty, which
+ * would change numbers that repeat in a table.
+ */
+struct GenOptions {
+    bool text_first = false;
+    float repeat_penalty = 1.1f;
+};
+bool generate(Session *s, const std::string &system, const std::string &user, const Rgb *image, bool no_think,
+              int max_tokens, const Sink &sink, std::string &out, const GenOptions &opt);
+
 // ---- Embeddings (v0.4.0): WeMM-Embedding-Omni as an optional picture-search model ----
 
 /** Loads a model for embeddings: last-token pooling, the whole prompt in one batch of n_ctx tokens. */
