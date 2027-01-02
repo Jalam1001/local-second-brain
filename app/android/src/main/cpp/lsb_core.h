@@ -26,6 +26,7 @@ struct Session {
     int threads = 4;
     /** Set from another thread to stop the reading of a long prompt or picture (v0.5.1, Stop while DT-OCR reads a page). */
     std::atomic<bool> abort{false};
+    unsigned vision_steps = 0;
     std::mutex lock;
     Stats stats;
 };

@@ -101,6 +101,14 @@ bool load_vision(Session *s, const std::string &mmproj, int max_image_tokens) {
     p.print_timings = false;
     p.warmup = false;
     if (max_image_tokens > 0) p.image_max_tokens = max_image_tokens;
+    // Stop while the picture is being read: the picture part looks at every 32nd step and ends its work when the
+    // session is told to abort (llama.cpp stops a graph when this callback answers false). Then llama_decode aborts too.
+    p.cb_eval = [](struct ggml_tensor *, bool ask, void *d) -> bool {
+        auto *ss = static_cast<Session *>(d);
+        if (ask) return (++ss->vision_steps & 31) == 0;
+        return !ss->abort.load();
+    };
+    p.cb_eval_user_data = s;
     s->vision = mtmd_init_from_file(mmproj.c_str(), s->model, p);
     return s->vision != nullptr && mtmd_support_vision(s->vision);
 }
